@@ -1,6 +1,6 @@
 # Lambda-Code (Python): Datei in S3 ablegen
 
-**Stichwörter:** python, boto3, put_object, lambda code, handler, s3 schreiben, sprint 2
+**Stichwörter:** python, boto3, put_object, lambda code, handler, s3 schreiben
 
 ## Wofür
 
@@ -17,7 +17,7 @@ ziel_bucket = "BUCKET"
 
 def lambda_handler(event, context):
     key = "reports/" + datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S") + ".txt"
-    s3.put_object(Bucket=ziel_bucket, Key=key, Body="SPRINT-2-OK")
+    s3.put_object(Bucket=ziel_bucket, Key=key, Body="REPORT-OK")
     return {"statusCode": 200, "key": key}
 ```
 
@@ -38,7 +38,7 @@ ziel_bucket = "firma-reports"
 
 def lambda_handler(event, context):
     key = "reports/" + datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S") + ".txt"
-    s3.put_object(Bucket=ziel_bucket, Key=key, Body="SPRINT-2-OK")
+    s3.put_object(Bucket=ziel_bucket, Key=key, Body="REPORT-OK")
     return {"statusCode": 200, "key": key}
 ```
 

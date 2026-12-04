@@ -1,4 +1,4 @@
-# Titel (z. B. Sprint 1 – Webserver mit Nachweis)
+# Titel (z. B. «Bucket privat anlegen»)
 
 **Dienste:** · **Gemacht am:** · **Zeit gebraucht:**
 

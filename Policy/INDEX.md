@@ -117,7 +117,7 @@ Zuerst lesen: [ARN-Aufbau](grundlagen/arn-aufbau.md) · [Aufbau einer Policy](gr
 | [Lambda: DynamoDB Stream als Trigger](lambda/lambda-dynamodb-stream.md) | lambda, dynamodb streams, trigger, getrecords, getsharditerator, AWSLambdaDynamoDBExecutionRole |
 | [Lambda: Logs schreiben (Grundrechte)](lambda/lambda-logs.md) | lambda, logs, cloudwatch logs, log group, basic execution, AWSLambdaBasicExecutionRole |
 | [Lambda: aus S3 lesen](lambda/lambda-s3-lesen.md) | lambda, s3, getobject, lesen, trigger, datei verarbeiten |
-| [Lambda: in S3 schreiben (Sprint 2 komplett)](lambda/lambda-s3-schreiben.md) | lambda, s3, putobject, reports, sprint 2, ausführungsrolle |
+| [Lambda: in S3 schreiben](lambda/lambda-s3-schreiben.md) | lambda, s3, putobject, reports, ausführungsrolle |
 | [Lambda: Secret rotieren](lambda/lambda-secret-rotation.md) | lambda, secrets manager, rotation, putsecretvalue, updatesecretversionstage |
 | [Lambda: Secret lesen](lambda/lambda-secrets.md) | lambda, secrets manager, getsecretvalue, passwort, datenbank zugang |
 | [Lambda: Meldung über SNS senden](lambda/lambda-sns-senden.md) | lambda, sns, publish, mail senden, benachrichtigung |
@@ -128,7 +128,7 @@ Zuerst lesen: [ARN-Aufbau](grundlagen/arn-aufbau.md) · [Aufbau einer Policy](gr
 | [Lambda-Code (Python): Eintrag aus DynamoDB lesen](lambda/python-dynamodb-get.md) | python, boto3, dynamodb, get_item, lambda code, lesen |
 | [Lambda-Code (Python): Eintrag in DynamoDB](lambda/python-dynamodb-put.md) | python, boto3, dynamodb, put_item, lambda code |
 | [Lambda-Code (Python): Datei aus S3 lesen (S3-Trigger)](lambda/python-s3-get.md) | python, boto3, get_object, s3 event, trigger, records, lambda code |
-| [Lambda-Code (Python): Datei in S3 ablegen](lambda/python-s3-put.md) | python, boto3, put_object, lambda code, handler, s3 schreiben, sprint 2 |
+| [Lambda-Code (Python): Datei in S3 ablegen](lambda/python-s3-put.md) | python, boto3, put_object, lambda code, handler, s3 schreiben |
 | [Lambda-Code (Python): Secret lesen](lambda/python-secret-lesen.md) | python, boto3, secretsmanager, get_secret_value, json, lambda code |
 | [Lambda-Code (Python): Meldung an SNS](lambda/python-sns-senden.md) | python, boto3, sns, publish, lambda code |
 | [Lambda-Code (Python): SQS-Nachrichten verarbeiten](lambda/python-sqs-verarbeiten.md) | python, sqs, records, body, lambda code, queue |
@@ -167,7 +167,7 @@ Zuerst lesen: [ARN-Aufbau](grundlagen/arn-aufbau.md) · [Aufbau einer Policy](gr
 | [S3: Bucket nur lesen (auflisten und herunterladen)](s3/s3-nur-lesen-mit-liste.md) | s3, read only, nur lesen, listbucket, getobject, auflisten |
 | [S3 Bucket Policy: Upload nur mit KMS-Verschlüsselung](s3/s3-nur-verschluesselt-hochladen.md) | s3, verschlüsselung, sse-kms, server-side-encryption, deny, putobject, kms |
 | [S3: jeder Benutzer nur sein eigener Ordner](s3/s3-ordner-pro-benutzer.md) | s3, home ordner, aws:username, s3:prefix, listbucket, pro benutzer, variable |
-| [S3: nur schreiben unter einem Präfix](s3/s3-putobject-praefix.md) | s3, putobject, schreiben, upload, präfix, prefix, ordner, reports, least privilege, sprint 2 |
+| [S3: nur schreiben unter einem Präfix](s3/s3-putobject-praefix.md) | s3, putobject, schreiben, upload, präfix, prefix, ordner, reports, least privilege |
 | [S3: Rolle für Replikation](s3/s3-replikation-rolle.md) | s3, replikation, replication, crr, srr, kopie, zweiter bucket |
 
 ## secrets-ssm-kms

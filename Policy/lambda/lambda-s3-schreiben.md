@@ -1,6 +1,6 @@
-# Lambda: in S3 schreiben (Sprint 2 komplett)
+# Lambda: in S3 schreiben
 
-**Stichwörter:** lambda, s3, putobject, reports, sprint 2, ausführungsrolle
+**Stichwörter:** lambda, s3, putobject, reports, ausführungsrolle
 
 ## Wofür
 

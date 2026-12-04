@@ -1,6 +1,6 @@
 # S3: nur schreiben unter einem Präfix
 
-**Stichwörter:** s3, putobject, schreiben, upload, präfix, prefix, ordner, reports, least privilege, sprint 2
+**Stichwörter:** s3, putobject, schreiben, upload, präfix, prefix, ordner, reports, least privilege
 
 ## Wofür
 

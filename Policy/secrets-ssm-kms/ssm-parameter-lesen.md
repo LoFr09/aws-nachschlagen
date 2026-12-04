@@ -13,13 +13,22 @@ Lesen aller Parameter unter `/app/`.
   "Version": "2012-10-17",
   "Statement": [
     {
+      "Sid": "Einzeln",
       "Effect": "Allow",
       "Action": [
         "ssm:GetParameter",
-        "ssm:GetParameters",
-        "ssm:GetParametersByPath"
+        "ssm:GetParameters"
       ],
       "Resource": "arn:aws:ssm:REGION:KONTO-ID:parameter/app/*"
+    },
+    {
+      "Sid": "NachPfad",
+      "Effect": "Allow",
+      "Action": "ssm:GetParametersByPath",
+      "Resource": [
+        "arn:aws:ssm:REGION:KONTO-ID:parameter/app",
+        "arn:aws:ssm:REGION:KONTO-ID:parameter/app/*"
+      ]
     }
   ]
 }
@@ -27,7 +36,7 @@ Lesen aller Parameter unter `/app/`.
 
 ## Darauf achten
 
-Im ARN fehlt der führende Schrägstrich: Parameter `/app/db` wird zu `parameter/app/db`. SecureString mit eigenem Key braucht zusätzlich `kms:Decrypt`.
+Im ARN fehlt der führende Schrägstrich: Parameter `/app/db` wird zu `parameter/app/db`. `GetParametersByPath` wird gegen den abgefragten Pfad geprüft, deshalb steht `parameter/app` ohne `/*` zusätzlich drin. SecureString mit eigenem Key braucht zusätzlich `kms:Decrypt`.
 
 ## Beispiel ausgefüllt
 
@@ -40,13 +49,22 @@ Eingesetzt: Konto `111122223333`, Region `eu-central-1`.
   "Version": "2012-10-17",
   "Statement": [
     {
+      "Sid": "Einzeln",
       "Effect": "Allow",
       "Action": [
         "ssm:GetParameter",
-        "ssm:GetParameters",
-        "ssm:GetParametersByPath"
+        "ssm:GetParameters"
       ],
       "Resource": "arn:aws:ssm:eu-central-1:111122223333:parameter/app/*"
+    },
+    {
+      "Sid": "NachPfad",
+      "Effect": "Allow",
+      "Action": "ssm:GetParametersByPath",
+      "Resource": [
+        "arn:aws:ssm:eu-central-1:111122223333:parameter/app",
+        "arn:aws:ssm:eu-central-1:111122223333:parameter/app/*"
+      ]
     }
   ]
 }
