@@ -13,10 +13,15 @@ Was jede Lambda-Funktion braucht, damit Start- und Report-Einträge im Log lande
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "Logs",
+      "Sid": "LogGroupAnlegen",
+      "Effect": "Allow",
+      "Action": "logs:CreateLogGroup",
+      "Resource": "arn:aws:logs:REGION:KONTO-ID:*"
+    },
+    {
+      "Sid": "LogsSchreiben",
       "Effect": "Allow",
       "Action": [
-        "logs:CreateLogGroup",
         "logs:CreateLogStream",
         "logs:PutLogEvents"
       ],
