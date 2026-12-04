@@ -1,0 +1,36 @@
+# Lambda: Logs schreiben (Grundrechte)
+
+**Stichwörter:** lambda, logs, cloudwatch logs, log group, basic execution, AWSLambdaBasicExecutionRole
+
+## Wofür
+
+Was jede Lambda-Funktion braucht, damit Start- und Report-Einträge im Log landen.
+
+## JSON / Code
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "Logs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "arn:aws:logs:REGION:KONTO-ID:log-group:/aws/lambda/FUNKTION:*"
+    }
+  ]
+}
+```
+
+## Darauf achten
+
+Gleich wie die verwaltete Policy `AWSLambdaBasicExecutionRole`, nur auf eine Funktion beschränkt. FUNKTION = Name der Funktion.
+
+## Quelle zum Gegenprüfen
+
+- Beispiele: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_examples.html
+- Aktionen pro Dienst: https://docs.aws.amazon.com/service-authorization/latest/reference/reference_policies_actions-resources-contextkeys.html
