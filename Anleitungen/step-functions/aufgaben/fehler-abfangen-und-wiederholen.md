@@ -1,5 +1,9 @@
 [Startseite](../../../README.md) · [Step Functions](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
+Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
+
+**Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
+
 # Fehler abfangen und Schritt wiederholen (Retry, Catch)
 
 **Dienst:** Step Functions · **Stichwörter:** retry, catch, wiederholen, fehlerbehandlung, states.all, backoffrate, maxattempts, intervalseconds, sns publish, benachrichtigung bei fehler

@@ -1,5 +1,7 @@
 [Startseite](../../../README.md) · [VPC](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
+Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
+
 # VPC planen, wenn nur die Anzahl Hosts gegeben ist
 
 **Dienst:** VPC · **Stichwörter:** cidr berechnen, subnetting, subnetzmaske, anzahl hosts, nutzbare adressen, 5 reservierte, /26, /25, /24, main route table, haupt-routing-tabelle, network acl, http https

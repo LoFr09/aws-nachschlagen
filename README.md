@@ -11,50 +11,50 @@ Alle 24 Dienste der Regio-Liste (Entwurf auf skills53.ch, Stand 22.12.2026, endg
 
 | Dienst | Wofür | Aufgaben | Anleitungen |
 |---|---|---|---|
-| [EC2](Anleitungen/ec2/README.md) | virtuelle Server | 3 | 11 |
-| [EC2 Auto Scaling](Anleitungen/auto-scaling/README.md) | Anzahl Server automatisch anpassen | 3 | 4 |
-| [Elastic Load Balancing](Anleitungen/elb/README.md) | Last auf mehrere Ziele verteilen | 2 | 3 |
-| [Lambda](Anleitungen/lambda/README.md) | Code ohne Server ausführen | 2 | 9 |
-| [ECS (Fargate)](Anleitungen/ecs/README.md) | Container laufen lassen | 3 | 6 |
-| [ECR](Anleitungen/ecr/README.md) | Container-Images ablegen | 1 | 3 |
+| [EC2](Anleitungen/ec2/README.md) | virtuelle Server | 3 | 16 |
+| [EC2 Auto Scaling](Anleitungen/auto-scaling/README.md) | Anzahl Server automatisch anpassen | 3 | 16 |
+| [Elastic Load Balancing](Anleitungen/elb/README.md) | Last auf mehrere Ziele verteilen | 2 | 15 |
+| [Lambda](Anleitungen/lambda/README.md) | Code ohne Server ausführen | 2 | 16 |
+| [ECS (Fargate)](Anleitungen/ecs/README.md) | Container laufen lassen | 3 | 15 |
+| [ECR](Anleitungen/ecr/README.md) | Container-Images ablegen | 1 | 15 |
 
 **Netz und Auslieferung**
 
 | Dienst | Wofür | Aufgaben | Anleitungen |
 |---|---|---|---|
-| [VPC](Anleitungen/vpc/README.md) | eigenes Netz | 2 | 8 |
-| [Route 53](Anleitungen/route53/README.md) | DNS, also Namen zu Adressen | 2 | 3 |
-| [CloudFront](Anleitungen/cloudfront/README.md) | Inhalte weltweit schnell ausliefern | 1 | 3 |
-| [Certificate Manager (ACM)](Anleitungen/acm/README.md) | Zertifikate für HTTPS | 1 | 1 |
-| [API Gateway](Anleitungen/api-gateway/README.md) | HTTP-Schnittstelle vor Lambda | 1 | 2 |
+| [VPC](Anleitungen/vpc/README.md) | eigenes Netz | 2 | 16 |
+| [Route 53](Anleitungen/route53/README.md) | DNS, also Namen zu Adressen | 2 | 15 |
+| [CloudFront](Anleitungen/cloudfront/README.md) | Inhalte weltweit schnell ausliefern | 1 | 15 |
+| [Certificate Manager (ACM)](Anleitungen/acm/README.md) | Zertifikate für HTTPS | 1 | 15 |
+| [API Gateway](Anleitungen/api-gateway/README.md) | HTTP-Schnittstelle vor Lambda | 1 | 15 |
 
 **Daten**
 
 | Dienst | Wofür | Aufgaben | Anleitungen |
 |---|---|---|---|
-| [S3](Anleitungen/s3/README.md) | Dateien ablegen | 3 | 6 |
-| [RDS](Anleitungen/rds/README.md) | relationale Datenbank | 1 | 5 |
-| [DynamoDB](Anleitungen/dynamodb/README.md) | NoSQL-Tabellen | 1 | 5 |
+| [S3](Anleitungen/s3/README.md) | Dateien ablegen | 3 | 15 |
+| [RDS](Anleitungen/rds/README.md) | relationale Datenbank | 1 | 15 |
+| [DynamoDB](Anleitungen/dynamodb/README.md) | NoSQL-Tabellen | 1 | 15 |
 
 **Abläufe und Nachrichten**
 
 | Dienst | Wofür | Aufgaben | Anleitungen |
 |---|---|---|---|
-| [Step Functions](Anleitungen/step-functions/README.md) | mehrere Schritte zu einem Ablauf verbinden | 2 | 0 |
-| [EventBridge und Scheduler](Anleitungen/eventbridge/README.md) | auf Ereignisse oder Zeiten reagieren | 2 | 3 |
-| [SQS](Anleitungen/sqs/README.md) | Warteschlange für Nachrichten | 1 | 2 |
-| [SNS](Anleitungen/sns/README.md) | Nachrichten an viele verteilen | 2 | 2 |
+| [Step Functions](Anleitungen/step-functions/README.md) | mehrere Schritte zu einem Ablauf verbinden | 2 | 15 |
+| [EventBridge und Scheduler](Anleitungen/eventbridge/README.md) | auf Ereignisse oder Zeiten reagieren | 2 | 15 |
+| [SQS](Anleitungen/sqs/README.md) | Warteschlange für Nachrichten | 1 | 15 |
+| [SNS](Anleitungen/sns/README.md) | Nachrichten an viele verteilen | 2 | 15 |
 
 **Sicherheit, Betrieb, Vorlagen**
 
 | Dienst | Wofür | Aufgaben | Anleitungen |
 |---|---|---|---|
-| [IAM](Anleitungen/iam/README.md) | wer darf was | 2 | 6 |
-| [Secrets Manager](Anleitungen/secrets-manager/README.md) | Passwörter sicher ablegen | 1 | 5 |
-| [Systems Manager (SSM)](Anleitungen/ssm/README.md) | Server verwalten ohne SSH | 1 | 4 |
-| [CloudWatch](Anleitungen/cloudwatch/README.md) | Metriken, Logs und Alarme | 3 | 6 |
-| [CloudTrail](Anleitungen/cloudtrail/README.md) | wer hat was im Konto gemacht | 2 | 0 |
-| [CloudFormation](Anleitungen/cloudformation/README.md) | Infrastruktur als Vorlage | 1 | 5 |
+| [IAM](Anleitungen/iam/README.md) | wer darf was | 2 | 15 |
+| [Secrets Manager](Anleitungen/secrets-manager/README.md) | Passwörter sicher ablegen | 1 | 15 |
+| [Systems Manager (SSM)](Anleitungen/ssm/README.md) | Server verwalten ohne SSH | 1 | 15 |
+| [CloudWatch](Anleitungen/cloudwatch/README.md) | Metriken, Logs und Alarme | 3 | 15 |
+| [CloudTrail](Anleitungen/cloudtrail/README.md) | wer hat was im Konto gemacht | 2 | 15 |
+| [CloudFormation](Anleitungen/cloudformation/README.md) | Infrastruktur als Vorlage | 1 | 15 |
 
 <!-- dienste:end -->
 

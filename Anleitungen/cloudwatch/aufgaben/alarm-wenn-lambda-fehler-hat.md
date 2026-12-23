@@ -1,5 +1,9 @@
 [Startseite](../../../README.md) · [CloudWatch](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
+Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
+
+**Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
+
 # Mail bekommen, wenn eine Lambda-Funktion Fehler hat
 
 **Dienst:** CloudWatch · **Stichwörter:** alarm, lambda errors, fehler, sns, mail, metrik, summe, treat missing data, fehlende daten, insufficient data, überwachung

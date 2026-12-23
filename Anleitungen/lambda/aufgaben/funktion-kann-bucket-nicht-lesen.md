@@ -1,5 +1,7 @@
 [Startseite](../../../README.md) · [Lambda](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
+Springen: [Lösung](#lösung-der-reihe-nach-prüfen) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht)
+
 # Defekte Lambda-Funktion: S3-Dateien werden nicht aufgelistet
 
 **Dienst:** Lambda · **Stichwörter:** troubleshooting, fehlersuche, lambda, s3, listbucket, getobject, accessdenied, umgebungsvariable, bucket_name, timeout, handler, logs, statuscode 500

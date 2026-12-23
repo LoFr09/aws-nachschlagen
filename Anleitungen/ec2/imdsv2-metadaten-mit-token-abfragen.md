@@ -1,5 +1,7 @@
 [Startseite](../../README.md) · [EC2](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
+Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler)
+
 # IMDSv2: Metadaten mit Token abfragen (Instance-ID, AZ, IP)
 
 **Dienst:** EC2 · **Stichwörter:** imdsv2, imds, instance metadata, metadaten, token, put, 169.254.169.254, instance-id, http-tokens required, 401 unauthorized, curl, hop limit

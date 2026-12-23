@@ -1,5 +1,7 @@
 [Startseite](../../README.md) · [ECR](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
+Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+
 # Repository mit Scan on push anlegen und Image bauen, taggen, pushen
 
 **Dienst:** ECR · **Stichwörter:** ecr, repository, docker push, image hochladen, tag, scan on push, tag immutability, get-login-password, docker login, registry, dockerfile, build
@@ -32,7 +34,7 @@ EXPOSE 80
 
 ```bash
 export AWS_REGION=eu-central-1
-KONTO=111122223333
+KONTO=$(aws sts get-caller-identity --query Account --output text)
 REG=$KONTO.dkr.ecr.eu-central-1.amazonaws.com
 
 # 1. Repository anlegen (muss VOR dem Push existieren, ECR legt es nicht selbst an)

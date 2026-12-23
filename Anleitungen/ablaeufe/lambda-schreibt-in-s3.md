@@ -1,5 +1,7 @@
 [Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
+Springen: [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+
 # Lambda schreibt Dateien in einen privaten S3-Bucket
 
 **Dienst:** Lambda, IAM, S3 · **Stichwörter:** lambda, python, s3, putobject, ausführungsrolle, execution role, least privilege, reports, präfix, block public access, test event, accessdenied

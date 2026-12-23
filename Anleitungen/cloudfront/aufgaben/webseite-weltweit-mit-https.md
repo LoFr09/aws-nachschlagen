@@ -1,5 +1,7 @@
 [Startseite](../../../README.md) · [CloudFront](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
+Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
+
 # Statische Webseite weltweit und nur über HTTPS ausliefern
 
 **Dienst:** CloudFront · **Stichwörter:** cloudfront, s3, https erzwingen, redirect http to https, default root object, index.html, kontaktseite, statische webseite, oac, acm, zertifikat, us-east-1

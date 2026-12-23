@@ -1,5 +1,7 @@
 [Startseite](../../../README.md) · [EC2](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
+Springen: [Lösung](#lösung-der-reihe-nach-prüfen) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht)
+
 # Defekte Instanz: SSH geht nicht mehr
 
 **Dienst:** EC2 · **Stichwörter:** fehlersuche, troubleshooting, ssh, port 22, connection timed out, permission denied, connection refused, instanz gestoppt, security group, meine ip, öffentliche ip, route table, network acl

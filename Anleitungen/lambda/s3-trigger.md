@@ -1,5 +1,7 @@
 [Startseite](../../README.md) · [Lambda](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
+Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+
 # Lambda bei S3-Upload starten (S3-Trigger)
 
 **Dienst:** Lambda, S3 · **Stichwörter:** lambda, s3 trigger, s3 event, upload, objectcreated, event notification, bucket notification, add-permission, resource-based policy, prefix, suffix, unquote_plus
@@ -24,7 +26,7 @@ Jedes Mal, wenn eine Datei in den Bucket `firma-reports` hochgeladen wird, läuf
 ## Schritte mit der CLI
 ```bash
 REGION=eu-central-1
-KONTO=111122223333
+KONTO=$(aws sts get-caller-identity --query Account --output text)
 BUCKET=firma-reports
 FUNKTION=report-schreiber
 

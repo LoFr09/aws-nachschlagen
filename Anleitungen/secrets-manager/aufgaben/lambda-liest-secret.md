@@ -1,5 +1,7 @@
 [Startseite](../../../README.md) · [Secrets Manager](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
+Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
+
 # Lambda liest ein Passwort aus Secrets Manager
 
 **Dienst:** Secrets Manager · **Stichwörter:** secret, get_secret_value, lambda, umgebungsvariable, passwort nicht im code, getsecretvalue, arn mit zufallszeichen, sechs zeichen

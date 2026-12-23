@@ -1,5 +1,9 @@
 [Startseite](../../../README.md) · [IAM](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
+Springen: [Lösung](#lösung) · [Prüfen](#prüfen)
+
+**Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
+
 # «AccessDenied» beheben, ohne zu viel zu erlauben
 
 **Dienst:** IAM · **Stichwörter:** accessdenied, not authorized to perform, fehlersuche, explicit deny, implicit deny, bucket arn, objekt arn, least privilege, simulator, passrole

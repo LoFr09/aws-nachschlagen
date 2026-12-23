@@ -1,5 +1,7 @@
 [Startseite](../../README.md) · [S3](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
+Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+
 # Event Notification an Lambda oder SQS einrichten
 
 **Dienst:** S3 · **Stichwörter:** s3, event notification, ereignis, objectcreated, trigger, lambda, sqs, queue, präfix, suffix, add-permission, queue policy, put-bucket-notification-configuration
@@ -24,7 +26,7 @@ Jedes neue Objekt unter einem Präfix löst eine Lambda-Funktion aus oder legt e
 ## Schritte mit der CLI
 ```bash
 REGION=eu-central-1
-KONTO=111122223333
+KONTO=$(aws sts get-caller-identity --query Account --output text)
 BUCKET=firma-reports
 
 # --- Variante A: Lambda ---

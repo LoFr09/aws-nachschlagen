@@ -1,5 +1,7 @@
 [Startseite](../../../README.md) · [API Gateway](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
+Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
+
 # API zum Speichern, Lesen und Löschen (API Gateway, Lambda, DynamoDB)
 
 **Dienst:** API Gateway · **Stichwörter:** api, crud, http api, routen, put, get, delete, items, lambda, dynamodb, serverless, routekey, internal server error

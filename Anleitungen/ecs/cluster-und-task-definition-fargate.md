@@ -1,5 +1,9 @@
 [Startseite](../../README.md) · [ECS (Fargate)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
+Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+
+**Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
+
 # Cluster und Task Definition für Fargate anlegen (Execution Role, Logs, Port Mapping)
 
 **Dienst:** ECS · **Stichwörter:** ecs, fargate, cluster, task definition, taskdefinition, execution role, ecsTaskExecutionRole, awslogs, cloudwatch logs, port mapping, containerport, awsvpc, cpu, memory, register-task-definition
@@ -35,7 +39,7 @@ Trust Policy als `trust-ecs-tasks.json` (Inhalt aus [../../Policy/vertrauen/trus
 
 ```bash
 export AWS_REGION=eu-central-1
-KONTO=111122223333
+KONTO=$(aws sts get-caller-identity --query Account --output text)
 
 # 1. Execution Role (zieht das Image aus ECR und schreibt Logs)
 aws iam create-role --role-name ecsTaskExecutionRole \

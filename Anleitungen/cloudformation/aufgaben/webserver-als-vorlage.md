@@ -1,5 +1,7 @@
 [Startseite](../../../README.md) · [CloudFormation](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
+Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
+
 # Webserver mit einer Vorlage aufbauen (CloudFormation)
 
 **Dienst:** CloudFormation · **Stichwörter:** template, vorlage, yaml, stack, ec2, security group, user data, fn::base64, sub, parameter, outputs, ami ssm parameter

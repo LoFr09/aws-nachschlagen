@@ -1,5 +1,7 @@
 [Startseite](../../../README.md) · [Elastic Load Balancing](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
+Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
+
 # Zwei Anwendungen hinter einem Load Balancer (nach Pfad)
 
 **Dienst:** Elastic Load Balancing · **Stichwörter:** pfadbasiert, path based routing, listener rule, listener-regel, /api/*, zwei target groups, priorität, fixed response, host header

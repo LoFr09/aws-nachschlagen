@@ -1,5 +1,9 @@
 [Startseite](../../README.md) · [CloudFront](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
+Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+
+**Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
+
 # Distribution vor privatem S3-Bucket mit OAC
 
 **Dienst:** CloudFront · **Stichwörter:** cloudfront, distribution, cdn, oac, origin access control, s3 origin, privat, bucket policy, aws:sourcearn, default root object, index.html, cache policy, redirect-to-https, custom error response
@@ -30,7 +34,7 @@ Willst du die OAC selbst steuern (eigener Name, eigene Einstellungen): CloudFron
 ```bash
 BUCKET=firma-reports
 REGION=eu-central-1
-KONTO=111122223333
+KONTO=$(aws sts get-caller-identity --query Account --output text)
 
 # 1. OAC anlegen
 OAC_ID=$(aws cloudfront create-origin-access-control \

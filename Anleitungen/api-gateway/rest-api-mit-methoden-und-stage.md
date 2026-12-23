@@ -1,5 +1,7 @@
 [Startseite](../../README.md) · [API Gateway](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
+Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+
 # REST API mit Ressource, Methoden GET/POST, Lambda-Proxy und Stage
 
 **Dienst:** API Gateway (REST API), Lambda · **Stichwörter:** api gateway, rest api, resource, ressource, method, methode, lambda proxy, AWS_PROXY, deployment, stage, prod, invoke url, 502 bad gateway, enable cors, test-invoke-method
@@ -24,7 +26,7 @@ Unterschied zur HTTP API: Bei der REST API wird nichts automatisch veröffentlic
 ## Schritte mit der CLI
 ```bash
 REGION=eu-central-1
-KONTO=111122223333
+KONTO=$(aws sts get-caller-identity --query Account --output text)
 FUNKTION=report-schreiber
 
 FUNKTION_ARN=$(aws lambda get-function-configuration \

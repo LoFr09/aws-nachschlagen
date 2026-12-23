@@ -1,5 +1,7 @@
 [Startseite](../../README.md) · [CloudFront](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
+Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+
 # Invalidation auslösen, damit neue Inhalte sichtbar werden
 
 **Dienst:** CloudFront · **Stichwörter:** cloudfront, invalidation, invalidierung, cache leeren, cache löschen, alte version, neue inhalte, create-invalidation, paths, wildcard, /*
@@ -48,8 +50,8 @@ curl -s https://<dist-domain>/index.html | head -5
 - Wildcard wirkt nicht → `*` steht nicht am Ende des Pfads und gilt dann als normales Zeichen → `*` nur ans Ende.
 - Datei bleibt alt → Gross-/Kleinschreibung im Pfad falsch, Pfade sind case sensitive → exakt wie der Objektschlüssel.
 - Nach der Invalidation immer noch alt → Browser-Cache → mit `curl` prüfen oder privates Fenster.
-- `/` zeigt alt, `/index.html` neu → laut Doku invalidierst du das Default Root Object wie jede andere Datei; ob `/` getrennt gecacht wird, habe ich nicht nachgelesen → im Zweifel `"/*"`.
-- Kosten: Invalidations sind nur bis zu einer Monatsmenge gratis (Zahl und Zählweise in den CloudFront-Quotas, hier nicht nachgelesen) → nicht dieselben Pfade mehrfach invalidieren.
+- `/` zeigt alt → das Default Root Object wird wie jede andere Datei invalidiert → `"/index.html"` angeben.
+- Kosten: 1000 Pfade pro Monat und Konto sind gratis, `/*` zählt als ein Pfad → nicht dieselben Pfade mehrfach invalidieren.
 
 ## Aufräumen
 Nichts. Invalidations lassen sich nicht löschen und verschwinden nicht aus der Liste.

@@ -1,5 +1,7 @@
 [Startseite](../../../README.md) · [EC2 Auto Scaling](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
+Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
+
 # Zu festen Zeiten mehr Instanzen laufen lassen
 
 **Dienst:** EC2 Auto Scaling · **Stichwörter:** geplante aktion, scheduled action, scheduled scaling, uhrzeit, büroöffnungszeiten, nachts herunterfahren, cron, zeitzone, kosten sparen

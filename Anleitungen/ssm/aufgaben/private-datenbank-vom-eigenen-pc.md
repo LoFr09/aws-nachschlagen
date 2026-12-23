@@ -1,5 +1,7 @@
 [Startseite](../../../README.md) · [Systems Manager (SSM)](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
+Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
+
 # Private Datenbank vom eigenen PC erreichen, ohne offenen Port
 
 **Dienst:** Systems Manager · **Stichwörter:** session manager, port forwarding, portweiterleitung, tunnel, rds, private datenbank, bastion, aws-startportforwardingsessiontoremotehost, session manager plugin

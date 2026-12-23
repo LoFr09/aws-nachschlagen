@@ -1,5 +1,7 @@
 [Startseite](../../README.md) · [EventBridge und Scheduler](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
+Springen: [Konsole](#schritte-in-der-konsole-regel) · [CLI](#schritte-mit-der-cli-regel) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+
 # EventBridge: Zeitplan anlegen (Regel oder Scheduler)
 
 **Dienst:** EventBridge · **Stichwörter:** eventbridge, zeitplan, schedule, cron, rate, scheduled rule, eventbridge scheduler, put-rule, put-targets, create-schedule, täglich, alle 5 minuten, utc, zeitzone
@@ -42,7 +44,7 @@ Cron hat **sechs** Felder: Minuten, Stunden, Tag im Monat, Monat, Wochentag, Jah
 ## Schritte mit der CLI (Regel)
 ```bash
 REGION=eu-central-1
-KONTO=111122223333
+KONTO=$(aws sts get-caller-identity --query Account --output text)
 FUNKTION=report-schreiber
 REGEL=report-alle-5-minuten
 

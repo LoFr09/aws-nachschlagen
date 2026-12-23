@@ -1,5 +1,7 @@
 [Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
+Springen: [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+
 # CPU-Alarm, der eine Mail schickt und eine Instanz dazunimmt
 
 **Dienst:** CloudWatch, SNS, EC2 Auto Scaling · **Stichwörter:** cloudwatch alarm, cpuutilization, autoscalinggroupname, sns, mail, email, pendingconfirmation, einfache skalierung, simple scaling, plus eine instanz, alarm testen, set-alarm-state, period 300

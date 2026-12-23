@@ -1,5 +1,7 @@
 [Startseite](../../README.md) · [API Gateway](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
+Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+
 # HTTP API mit Lambda-Integration, Routen GET/POST und CORS
 
 **Dienst:** API Gateway (HTTP API), Lambda · **Stichwörter:** api gateway, http api, apigatewayv2, lambda integration, route, GET, POST, cors, $default stage, auto deploy, invoke url, payload format 2.0, routeKey, 403, 500
@@ -21,7 +23,7 @@ Funktion existiert: [Funktion mit eigener Rolle erstellen](../lambda/funktion-mi
 ## Schritte mit der CLI
 ```bash
 REGION=eu-central-1
-KONTO=111122223333
+KONTO=$(aws sts get-caller-identity --query Account --output text)
 FUNKTION=report-schreiber
 
 FUNKTION_ARN=$(aws lambda get-function-configuration \

@@ -1,5 +1,7 @@
 [Startseite](../../README.md) · [CloudWatch](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
+Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+
 # CloudWatch-Alarm mit SNS-Benachrichtigung
 
 **Dienst:** CloudWatch, SNS · **Stichwörter:** cloudwatch, alarm, put-metric-alarm, sns, benachrichtigung, threshold, schwellwert, statistic, sum, average, period, evaluation periods, cpu alarm, lambda errors, treat missing data, set-alarm-state
@@ -25,7 +27,7 @@ Vor dem Anlegen die drei Dinge klären, an denen Alarme am häufigsten scheitern
 2. CPU: **EC2** → **Per-Instance Metrics** → Zeile mit der Instance ID und `CPUUtilization` anhaken → **Select metric**.
    Fehler: **Lambda** → **By Function Name** → `report-schreiber` / `Errors`.
 3. **Statistic** (`Average` bzw. `Sum`) und **Period** `5 minutes` prüfen. Der Name im Feld Metric name bleibt die Metrik, nicht der Alarmname.
-4. Conditions: **Static**, **Greater/Equal** bzw. **Greater**, Threshold `70` bzw. `1`. Unter **Additional configuration** die Datapoints to alarm (z. B. `2 out of 2`) und **Missing data treatment**.
+4. Conditions: **Static**, CPU **Greater** `70`, Fehler **Greater/Equal** `1`. Unter **Additional configuration** die Datapoints to alarm (z. B. `2 out of 2`) und **Missing data treatment**.
 5. Next → Notification: Alarm state trigger **In alarm**, **Select an existing SNS topic** → `bestellungen-alarm`.
 6. Next → Alarm name `report-schreiber-fehler` bzw. `webshop-cpu-hoch` → **Create alarm**.
 

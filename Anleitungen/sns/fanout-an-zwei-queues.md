@@ -1,5 +1,7 @@
 [Startseite](../../README.md) · [SNS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
+Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+
 # SNS Fan-out: ein Topic an zwei SQS-Queues
 
 **Dienst:** SNS, SQS · **Stichwörter:** sns, sqs, fan-out, fanout, topic an queue, subscription sqs, queue policy, sqs:SendMessage, aws:SourceArn, raw message delivery, zwei queues, publish
@@ -23,7 +25,7 @@ Legst du das Abo stattdessen in der SNS-Konsole an (**Create subscription**, Pro
 ## Schritte mit der CLI
 ```bash
 REGION=eu-central-1
-KONTO=111122223333
+KONTO=$(aws sts get-caller-identity --query Account --output text)
 
 # 1. Topic
 TOPIC_ARN=$(aws sns create-topic --name bestellungen-topic --query TopicArn --output text)

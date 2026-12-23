@@ -1,5 +1,7 @@
 [Startseite](../../../README.md) · [DynamoDB](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
+Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
+
 # Bestellungen eines Kunden finden, ohne die ganze Tabelle zu lesen
 
 **Dienst:** DynamoDB · **Stichwörter:** query statt scan, gsi, global secondary index, partition key, sort key, bestellungen, kunde, status, begins_with, projection

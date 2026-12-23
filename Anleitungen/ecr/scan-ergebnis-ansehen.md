@@ -1,5 +1,7 @@
 [Startseite](../../README.md) · [ECR](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
+Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+
 # Scan-Ergebnis eines Images ansehen
 
 **Dienst:** ECR · **Stichwörter:** ecr, image scan, scan on push, schwachstellen, vulnerabilities, cve, findings, severity, critical, high, basic scanning, describe-image-scan-findings
@@ -44,11 +46,15 @@ aws ecr describe-image-scan-findings --repository-name webshop --image-id imageT
 
 Schritt 3 zeigt `"Status": "COMPLETE"`. Unter `Befunde` steht die Anzahl pro Schweregrad, z. B. `{"MEDIUM": 1}`. Ist dort nichts eingetragen, hat der Scan keine Befunde gemeldet.
 
-Übersicht über alle Images mit Scan-Zusammenfassung:
+Übersicht über alle Images mit Tag (`describe-images` liefert beim Basic Scanning keine Scan-Ergebnisse mehr):
 
 ```bash
-aws ecr describe-images --repository-name webshop \
-  --query 'imageDetails[].{Tag:imageTags[0],Scan:imageScanStatus.status,Befunde:imageScanFindingsSummary.findingSeverityCounts}'
+for TAG in $(aws ecr list-images --repository-name webshop --filter tagStatus=TAGGED \
+  --query 'imageIds[].imageTag' --output text); do
+  echo $TAG
+  aws ecr describe-image-scan-findings --repository-name webshop --image-id imageTag=$TAG \
+    --query '{Status:imageScanStatus.status,Befunde:imageScanFindings.findingSeverityCounts}'
+done
 ```
 
 ## Typische Fehler

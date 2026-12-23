@@ -1,5 +1,7 @@
 [Startseite](../../../README.md) · [CloudTrail](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
+Springen: [Lösung](#lösung) · [Fehler](#wenn-es-nicht-geht)
+
 # Herausfinden, wer etwas geändert oder gelöscht hat
 
 **Dienst:** CloudTrail · **Stichwörter:** event history, ereignisverlauf, wer hat gelöscht, lookup-events, terminateinstances, deletebucket, username, source ip, 90 tage, untersuchung
