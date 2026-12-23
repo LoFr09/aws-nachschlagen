@@ -1,3 +1,5 @@
+[Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
+
 # Eigene VPC mit öffentlichen und privaten Subnetzen über zwei AZ anlegen
 
 **Dienst:** VPC · **Stichwörter:** vpc, eigene vpc, subnet, subnetz, public subnet, private subnet, internet gateway, igw, route table, routing, availability zone, az, dns hostnames, map public ip, 0.0.0.0/0

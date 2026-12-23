@@ -1,3 +1,5 @@
+[Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
+
 # Metric Filter: aus Log-Zeilen eine Metrik machen
 
 **Dienst:** CloudWatch Logs, CloudWatch · **Stichwörter:** metric filter, metrikfilter, logs, filter pattern, fehler zählen, ERROR, put-metric-filter, metric transformation, default value, alarm auf log, log group, put-log-events

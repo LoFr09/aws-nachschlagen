@@ -1,3 +1,5 @@
+[Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
+
 # Invalidation auslösen, damit neue Inhalte sichtbar werden
 
 **Dienst:** CloudFront · **Stichwörter:** cloudfront, invalidation, invalidierung, cache leeren, cache löschen, alte version, neue inhalte, create-invalidation, paths, wildcard, /*

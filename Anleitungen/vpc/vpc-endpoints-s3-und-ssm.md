@@ -1,3 +1,5 @@
+[Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
+
 # VPC Endpoints: Gateway Endpoint für S3 und Interface Endpoints für Session Manager
 
 **Dienst:** VPC · **Stichwörter:** vpc endpoint, gateway endpoint, interface endpoint, privatelink, s3 endpoint, ssm, ssmmessages, ec2messages, session manager, private dns, ohne internet, kein nat, endpoint sg, port 443

@@ -1,3 +1,5 @@
+[Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
+
 # Health Check anlegen und Failover-Routing (Primary/Secondary) einrichten
 
 **Dienst:** Route 53 · **Stichwörter:** route53, health check, failover, failover routing, primary, secondary, active-passive, set identifier, healthcheckid, evaluate target health, dns failover, zweite region, ausfallsicherheit, route53_healthchecks

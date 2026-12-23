@@ -1,3 +1,5 @@
+[Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
+
 # Fehlersuche: Instanz nicht erreichbar (Prüfreihenfolge)
 
 **Dienst:** VPC · **Stichwörter:** fehlersuche, troubleshooting, nicht erreichbar, timeout, connection refused, verbindung verweigert, 403, security group, nacl, route table, internet gateway, öffentliche ip, ssm offline, reachability analyzer
@@ -90,6 +92,7 @@ Gegenprobe: Funktioniert eine zweite Instanz im selben Subnetz mit derselben SG,
 - Timeout, SG stimmt → keine öffentliche IP. Ein IGW allein genügt nicht.
 - Webserver fehlt komplett → User Data konnte `dnf install` nicht ausführen, weil beim Boot kein Internet da war (keine öffentliche IP, NAT noch `pending`) → Netz korrigieren, Instanz ersetzen. User Data läuft nur beim ersten Boot.
 - 403 vom Webserver → Apache läuft, aber `/var/www/html/index.html` fehlt → Datei anlegen. Ein Health Check auf `/` sieht die Instanz dann als unhealthy.
+- Instanz im privaten Subnetz ohne NAT, Webserver fehlt → `dnf` kommt dort nie ins Internet, Session Manager geht ohne Endpoints auch nicht → Systemlog lesen (`get-console-output`), Webserver ohne Paket bauen: [../ec2/webserver-im-privaten-subnetz-ohne-internet.md](../ec2/webserver-im-privaten-subnetz-ohne-internet.md).
 - `aws s3 cp` im User Data scheitert mit `Unable to locate credentials` → Rolle wurde erst nach dem Start der Instanz angehängt → Rolle vor der Instanz bauen.
 - `curl` auf die Metadaten gibt 401 → IMDSv2 verlangt zuerst ein Token per `PUT`.
 - Subnetz-Name sagt «1a», Instanz steht aber in einer anderen AZ → AZ-Spalte prüfen, nicht den Namen.

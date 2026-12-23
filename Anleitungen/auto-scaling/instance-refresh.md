@@ -1,3 +1,5 @@
+[Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
+
 # Instance Refresh: laufende Instanzen auf neue Launch-Template-Version bringen
 
 **Dienst:** EC2 Auto Scaling · **Stichwörter:** instance refresh, rolling update, neue version, launch template version, start-instance-refresh, min healthy percentage, instance warmup, skip matching, rollback, instanzen ersetzen

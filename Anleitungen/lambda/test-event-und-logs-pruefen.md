@@ -1,3 +1,5 @@
+[Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
+
 # Lambda mit Test-Event aufrufen und Logs prüfen
 
 **Dienst:** Lambda, CloudWatch Logs · **Stichwörter:** lambda, test event, testen, invoke, payload, logs, cloudwatch logs, log group, /aws/lambda, fehler finden, logs tail, accessdenied

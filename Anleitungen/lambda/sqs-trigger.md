@@ -1,3 +1,5 @@
+[Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
+
 # Lambda verarbeitet Nachrichten aus einer SQS-Queue (SQS-Trigger)
 
 **Dienst:** Lambda, SQS · **Stichwörter:** lambda, sqs trigger, event source mapping, queue, batch size, visibility timeout, AWSLambdaSQSQueueExecutionRole, worker, nachrichten verarbeiten, ReportBatchItemFailures

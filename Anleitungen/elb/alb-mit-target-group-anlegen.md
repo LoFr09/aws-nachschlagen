@@ -1,3 +1,5 @@
+[Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
+
 # Application Load Balancer mit Target Group und HTTP-Listener anlegen
 
 **Dienst:** Elastic Load Balancing · **Stichwörter:** alb, application load balancer, target group, zielgruppe, listener, port 80, health check, internet-facing, zwei az, register-targets, dns name, lastverteilung

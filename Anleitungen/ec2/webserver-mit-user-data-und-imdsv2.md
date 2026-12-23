@@ -1,3 +1,5 @@
+[Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
+
 # Webserver mit User Data starten, der seine Instance-ID zeigt
 
 **Dienst:** EC2 · **Stichwörter:** ec2, run-instances, user data, benutzerdaten, webserver, apache, httpd, dnf, amazon linux 2023, instance-id, imdsv2, kein key pair, öffentliche ip, startseite
@@ -108,6 +110,7 @@ Läuft die Seite nicht: auf die Instanz per Session Manager und `sudo tail -50 /
 - Seite zeigt `Instance-ID:` ohne Wert → Token-Schritt fehlt oder falscher Header → siehe [imdsv2-metadaten-mit-token-abfragen.md](imdsv2-metadaten-mit-token-abfragen.md).
 - Skript geändert, aber nichts passiert → User Data läuft nur beim ersten Start. Neue Instanz starten statt neu booten.
 - Skript läuft gar nicht → erste Zeile ist nicht `#!/bin/bash`.
+- Instanz steht absichtlich im privaten Subnetz ohne Internet → `dnf` scheitert dort immer (Log: `Curl error (28)`, `Unable to find a match: httpd`) → Python statt httpd: [webserver-im-privaten-subnetz-ohne-internet.md](webserver-im-privaten-subnetz-ohne-internet.md).
 
 ## Aufräumen
 ```bash

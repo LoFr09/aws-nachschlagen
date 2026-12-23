@@ -1,3 +1,5 @@
+[Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
+
 # buildspec.yml für Docker-Build mit Push nach ECR (und imagedefinitions.json für ECS)
 
 **Dienst:** CodeBuild · **Stichwörter:** codebuild, buildspec, buildspec.yml, docker build, docker push, ecr login, pre_build, build, post_build, artifacts, imagedefinitions.json, image tag, phasen, yaml

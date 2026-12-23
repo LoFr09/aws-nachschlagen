@@ -4,7 +4,7 @@ Schritt-für-Schritt-Anleitungen, sortiert nach AWS-Dienst. Zuerst selbst versuc
 
 Mit Ctrl+F nach einem Stichwort suchen. Jede Anleitung hat: Ziel, Voraussetzungen, Schritte in der Konsole, Schritte mit der CLI, Prüfen, Typische Fehler, Aufräumen, Passende Policys.
 
-Mit KI-Unterstützung (Claude) erstellt. Jeder `aws`-Befehl und jede Option ist gegen die Hilfe der AWS CLI 2.37 geprüft. In AWS ausgeführt wurde nichts, und Konsolen-Menünamen können abweichen.
+Mit KI-Unterstützung (Claude) erstellt. Jeder `aws`-Befehl und jede Option ist gegen die Hilfe der AWS CLI 2.37 geprüft. Die Anleitungen nach Dienst sind nicht in AWS ausgeführt. Die kompletten Abläufe beruhen auf eigenen Übungen, wurden aber nicht Zeile für Zeile nachgespielt. Menünamen in der Konsole können abweichen.
 
 Neue eigene Anleitung: `_vorlage.md` kopieren und unten eintragen.
 
@@ -16,7 +16,14 @@ Neue eigene Anleitung: `_vorlage.md` kopieren und unten eintragen.
 
 | Anleitung | Stichwörter |
 |---|---|
+| [CPU-Alarm, der eine Mail schickt und eine Instanz dazunimmt](ablaeufe/alarm-mit-mail-und-skalierung.md) | cloudwatch alarm, cpuutilization, autoscalinggroupname, sns, mail, email, pendingconfirmation, einfache skalierung, simple scaling, plus eine instanz, alarm testen, set-alarm-state, period 300 |
 | [Container-Webseite auf Fargate mit Logs in CloudWatch](ablaeufe/container-webseite-fargate-mit-logs.md) | ecs, fargate, container, webseite, öffentliches image, httpd, task definition, aufgabendefinition, einstiegspunkt, entrypoint, befehl, command, awslogs, protokollgruppe, log group, öffentliche ip, service, ohne load balancer |
+| [Interne Namen in der VPC mit Route 53 (A-Record und CNAME)](ablaeufe/interne-dns-namen-route53.md) | route 53, private hosted zone, privat gehostete zone, interner name, a record, cname, zweiter name, ttl, dig, nslookup, enablednshostnames, enablednssupport, vpc dns, nxdomain |
+| [Lambda schreibt Dateien in einen privaten S3-Bucket](ablaeufe/lambda-schreibt-in-s3.md) | lambda, python, s3, putobject, ausführungsrolle, execution role, least privilege, reports, präfix, block public access, test event, accessdenied |
+| [Load Balancer mit Auto Scaling über zwei Zonen](ablaeufe/load-balancer-mit-auto-scaling.md) | alb, load balancer, auto scaling group, asg, target group, zielgruppe, launch template, startvorlage, zwei az, health check, /health, elb health check, unhealthy, 502, 504, min max desired |
+| [Statische Webseite auf S3 mit eigener Fehlerseite](ablaeufe/statische-webseite-s3-mit-fehlerseite.md) | s3, static website hosting, statische webseite, index.html, error.html, fehlerseite, 404, 403, bucket policy, öffentlich, block public access, acl gesperrt, website endpoint |
+| [Eigene VPC mit öffentlicher und privater Instanz](ablaeufe/vpc-oeffentliche-und-private-instanz.md) | vpc, subnetz, öffentlich, privat, internet gateway, route table, routing-tabelle, ohne nat, private instanz, sg referenz, python http.server, curl intern, isoliert |
+| [Webserver auf EC2, öffentlich erreichbar, ohne SSH](ablaeufe/webserver-ec2-oeffentlich.md) | ec2, webserver, httpd, apache, user data, benutzerdaten, instance-id, statusseite, port 80, kein ssh, port 22 zu, öffentliche ip, amazon linux 2023 |
 
 ## IAM
 
@@ -82,6 +89,7 @@ Neue eigene Anleitung: `_vorlage.md` kopieren und unten eintragen.
 | [Key Pair anlegen, importieren und löschen](ec2/key-pair-anlegen.md) | key pair, schlüsselpaar, ssh key, pem, ppk, rsa, ed25519, create-key-pair, import-key-pair, private key, chmod 400 |
 | [Launch Template für einen Webserver anlegen und neue Version erstellen](ec2/launch-template-anlegen.md) | launch template, startvorlage, version, default version, $latest, user data base64, auto scaling, security group im template, imdsv2, create-launch-template |
 | [Security Group für einen Webserver ohne SSH anlegen](ec2/security-group-webserver-ohne-ssh.md) | security group, sg, port 80, port 443, kein ssh, port 22, inbound, eingehend, firewall, source group, alb, webserver |
+| [Webserver im privaten Subnetz ohne Internet (Python statt httpd)](ec2/webserver-im-privaten-subnetz-ohne-internet.md) | privates subnetz, private subnet, kein internet, ohne nat, ohne öffentliche ip, user data, python, http.server, httpd fehlt, dnf scheitert, curl error 28, timeout, unable to find a match, systemd, get-console-output, systemlog, nur aus der vpc erreichbar |
 | [Webserver mit User Data starten, der seine Instance-ID zeigt](ec2/webserver-mit-user-data-und-imdsv2.md) | ec2, run-instances, user data, benutzerdaten, webserver, apache, httpd, dnf, amazon linux 2023, instance-id, imdsv2, kein key pair, öffentliche ip, startseite |
 
 ## EBS

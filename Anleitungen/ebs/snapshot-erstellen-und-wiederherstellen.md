@@ -1,3 +1,5 @@
+[Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
+
 # EBS-Snapshot erstellen und daraus ein Volume wiederherstellen
 
 **Dienst:** EBS · **Stichwörter:** ebs, snapshot, backup, sicherung, create-snapshot, wiederherstellen, restore, volume aus snapshot, andere az, delete-snapshot

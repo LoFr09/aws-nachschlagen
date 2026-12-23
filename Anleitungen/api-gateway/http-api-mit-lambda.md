@@ -1,3 +1,5 @@
+[Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
+
 # HTTP API mit Lambda-Integration, Routen GET/POST und CORS
 
 **Dienst:** API Gateway (HTTP API), Lambda · **Stichwörter:** api gateway, http api, apigatewayv2, lambda integration, route, GET, POST, cors, $default stage, auto deploy, invoke url, payload format 2.0, routeKey, 403, 500

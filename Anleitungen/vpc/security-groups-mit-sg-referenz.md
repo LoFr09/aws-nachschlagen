@@ -1,3 +1,5 @@
+[Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
+
 # Security Groups für Web- und Datenbankschicht, mit Verweis auf andere Security Group
 
 **Dienst:** VPC · **Stichwörter:** security group, sg, firewall, inbound rule, eingehend, source security group, sg referenz, sg-chaining, alb sg, web sg, db sg, port 80, port 443, port 3306, port 5432, least privilege
@@ -74,11 +76,20 @@ In der Konsole: Security Group wählen, Reiter **Inbound rules**, Spalte **Sourc
 - Datenbank nicht erreichbar, obwohl Regel stimmt → die Regel verweist auf die Web-SG, aber die Instanz hat eine andere SG → die SG an der Instanz muss genau die referenzierte sein.
 - Health Checks des Load Balancers schlagen fehl → Web-SG erlaubt den Health-Check-Port nicht vom ALB → gleiche Regel für den Health-Check-Port.
 - Gruppe lässt sich nicht löschen → sie wird von einer anderen Gruppe referenziert oder hängt an einer ENI → zuerst die verweisende Regel bzw. die Ressource entfernen.
+- Instanz A erreicht Instanz B im selben VPC nicht, `curl` hängt → Regel bei B hat als Quelle die eigene Heim-IP (`x.x.x.x/32`) statt der SG von A. Verkehr innerhalb der VPC kommt von der privaten IP von A, nicht von zu Hause → Quelle auf die SG von A setzen.
 
 ## Aufräumen
 
 1. Ressourcen löschen, die die Gruppen benutzen (Instanzen, ALB, RDS).
 2. Regeln mit Verweis entfernen oder Gruppen von unten nach oben löschen: zuerst `firma-db-sg`, dann `firma-web-sg`, dann `firma-alb-sg`.
+
+Verweist eine Gruppe auf eine andere, die du zuerst löschen willst, meldet AWS `DependencyViolation`. Dann zuerst die Regel mit dem Verweis entfernen:
+
+```bash
+# Regel «Port 80 von WEB_SG» aus der DB-Gruppe entfernen (Port und Gruppen anpassen)
+aws ec2 revoke-security-group-ingress --group-id $DB_SG \
+  --ip-permissions 'IpProtocol=tcp,FromPort=80,ToPort=80,UserIdGroupPairs=[{GroupId='$WEB_SG'}]'
+```
 
 ```bash
 aws ec2 delete-security-group --group-id $DB_SG

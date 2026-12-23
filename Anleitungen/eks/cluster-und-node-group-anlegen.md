@@ -1,3 +1,5 @@
+[Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
+
 # EKS-Cluster und Managed Node Group anlegen, kubectl verbinden (Vertiefung, Grundzüge)
 
 **Dienst:** EKS · **Stichwörter:** eks, kubernetes, k8s, cluster, node group, managed node group, kubectl, update-kubeconfig, cluster role, node role, AmazonEKSClusterPolicy, AmazonEKSWorkerNodePolicy, access entry, worker nodes
