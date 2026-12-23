@@ -1,4 +1,4 @@
-[Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
+[Startseite](../../README.md) · [DynamoDB](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
 # Point-in-time Recovery einschalten und Tabelle wiederherstellen
 

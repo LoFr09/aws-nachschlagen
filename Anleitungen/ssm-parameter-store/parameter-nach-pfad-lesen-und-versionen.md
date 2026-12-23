@@ -1,4 +1,4 @@
-[Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
+[Startseite](../../README.md) · [SSM Parameter Store](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
 # Parameter nach Pfad lesen, Versionen und Verlauf ansehen
 

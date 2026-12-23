@@ -1,4 +1,4 @@
-[Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
+[Startseite](../../README.md) · [EC2 Auto Scaling](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
 # Auto Scaling Group mit Launch Template hinter einem ALB
 

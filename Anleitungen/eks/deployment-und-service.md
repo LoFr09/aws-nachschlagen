@@ -1,4 +1,4 @@
-[Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
+[Startseite](../../README.md) · [EKS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
 # Deployment und Service in EKS ausrollen (Vertiefung, Grundzüge)
 
