@@ -10,7 +10,13 @@ Neue eigene Anleitung: `_vorlage.md` kopieren und unten eintragen.
 
 ## Dienste
 
-[IAM](#iam) · [KMS](#kms) · [Secrets Manager](#secrets-manager) · [SSM Parameter Store](#ssm-parameter-store) · [VPC](#vpc) · [Route 53](#route-53) · [EC2](#ec2) · [EBS](#ebs) · [SSM (Session Manager, Run Command)](#ssm-session-manager-run-command) · [Elastic Load Balancing](#elastic-load-balancing) · [EC2 Auto Scaling](#ec2-auto-scaling) · [S3](#s3) · [CloudFront](#cloudfront) · [ACM](#acm) · [RDS](#rds) · [DynamoDB](#dynamodb) · [Lambda](#lambda) · [API Gateway](#api-gateway) · [SQS](#sqs) · [SNS](#sns) · [EventBridge](#eventbridge) · [CloudWatch](#cloudwatch) · [ECR](#ecr) · [ECS (Fargate)](#ecs-fargate) · [CodeBuild](#codebuild) · [CodePipeline](#codepipeline) · [CloudFormation](#cloudformation) · [EKS (Vertiefung)](#eks-vertiefung)
+[Komplette Abläufe](#komplette-abläufe) · [IAM](#iam) · [KMS](#kms) · [Secrets Manager](#secrets-manager) · [SSM Parameter Store](#ssm-parameter-store) · [VPC](#vpc) · [Route 53](#route-53) · [EC2](#ec2) · [EBS](#ebs) · [SSM (Session Manager, Run Command)](#ssm-session-manager-run-command) · [Elastic Load Balancing](#elastic-load-balancing) · [EC2 Auto Scaling](#ec2-auto-scaling) · [S3](#s3) · [CloudFront](#cloudfront) · [ACM](#acm) · [RDS](#rds) · [DynamoDB](#dynamodb) · [Lambda](#lambda) · [API Gateway](#api-gateway) · [SQS](#sqs) · [SNS](#sns) · [EventBridge](#eventbridge) · [CloudWatch](#cloudwatch) · [ECR](#ecr) · [ECS (Fargate)](#ecs-fargate) · [CodeBuild](#codebuild) · [CodePipeline](#codepipeline) · [CloudFormation](#cloudformation) · [EKS (Vertiefung)](#eks-vertiefung)
+
+## Komplette Abläufe
+
+| Anleitung | Stichwörter |
+|---|---|
+| [Container-Webseite auf Fargate mit Logs in CloudWatch](ablaeufe/container-webseite-fargate-mit-logs.md) | ecs, fargate, container, webseite, öffentliches image, httpd, task definition, aufgabendefinition, einstiegspunkt, entrypoint, befehl, command, awslogs, protokollgruppe, log group, öffentliche ip, service, ohne load balancer |
 
 ## IAM
 
