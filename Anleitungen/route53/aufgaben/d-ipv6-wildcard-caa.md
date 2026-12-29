@@ -21,7 +21,7 @@ Zone `example.com`, Domain `fest.example.com`.
 
 <details><summary>Zuerst selbst versuchen, dann aufklappen</summary>
 
-Vorne: `fest`.
+In jeden Namen gehört `fest`.
 
 | Name | Typ | TTL | Wert |
 |---|---|---|---|

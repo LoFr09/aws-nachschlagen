@@ -33,11 +33,11 @@ Jemand wollte das so eintragen. Finde die sieben Fehler:
 
 1. **Zeile 1:** TTL `300` sind fünf Minuten. Richtig ist `60`.
 2. **Zeile 2:** Das Ziel ist die Zone statt der Domain. Richtig ist `velo.example.com`.
-3. **Zeile 4:** Vorne fehlt. Richtig ist `mail2.velo`.
+3. **Zeile 4:** Im Namen fehlt `velo`. Richtig ist `mail2.velo`.
 4. **Zeile 5:** Die Zahlen sind vertauscht. Die kleinere kommt zuerst, also `10` bei `mail1`.
 5. **Zeile 6:** `mail2` fehlt im SPF.
 6. **Zeile 6:** `~all` weist nicht ab. Richtig ist `-all`.
-7. **Zeile 7:** Vorne fehlt. Richtig ist `_sip._tcp.velo`.
+7. **Zeile 7:** Im Namen fehlt `velo`. Richtig ist `_sip._tcp.velo`.
 
 So ist es richtig:
 

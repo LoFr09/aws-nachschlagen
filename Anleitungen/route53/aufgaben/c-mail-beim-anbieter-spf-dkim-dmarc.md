@@ -20,7 +20,7 @@ Zone `example.com`, Domain ebenfalls `example.com`. Die Mail läuft bei einem fr
 
 <details><summary>Zuerst selbst versuchen, dann aufklappen</summary>
 
-Vorne: Domain und Zone sind gleich, Vorne ist **leer**.
+Domain und Zone sind gleich. Für die Domain selbst bleibt der Name **leer**.
 
 | Name | Typ | TTL | Wert |
 |---|---|---|---|

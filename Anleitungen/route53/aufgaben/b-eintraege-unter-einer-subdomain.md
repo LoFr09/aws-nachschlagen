@@ -22,7 +22,7 @@ Zone `example.com`, Domain `brot.example.com`. Du darfst nur diese Domain und Na
 
 <details><summary>Zuerst selbst versuchen, dann aufklappen</summary>
 
-Vorne: `brot.example.com` ohne `example.com` ergibt `brot`.
+In jeden Namen gehört `brot`.
 
 | Name | Typ | TTL | Wert |
 |---|---|---|---|
