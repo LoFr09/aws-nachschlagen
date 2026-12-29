@@ -7,7 +7,7 @@ Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler)
 **Dienst:** Lambda · **Stichwörter:** lambda, serverless, einfach erklärt, überblick, welcher trigger, welche einstellung, funktion ohne server, unbekannte aufgabe
 
 ## Ziel
-Lambda ist wie ein Licht mit Bewegungsmelder. Passiert etwas, läuft dein Code kurz.
+Wie ein Licht mit Bewegungsmelder: Passiert etwas, läuft dein Code.
 
 ## Wörter
 | Wort | Heisst |
@@ -22,6 +22,7 @@ Lambda ist wie ein Licht mit Bewegungsmelder. Passiert etwas, läuft dein Code k
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
+| Funktion selber schreiben | [Python-Baukasten](code-selber-schreiben.md) |
 | Zugriff auf einen Dienst | [Funktion mit eigener Rolle](funktion-mit-eigener-rolle-erstellen.md) |
 | Datei wird hochgeladen | [S3-Trigger](s3-trigger.md) |
 | Nachrichten in Queue | [SQS-Trigger](sqs-trigger.md) |
@@ -35,12 +36,12 @@ Lambda ist wie ein Licht mit Bewegungsmelder. Passiert etwas, läuft dein Code k
 | Höchstens 5 gleichzeitig | [Concurrency](reserved-und-provisioned-concurrency.md) |
 | Fehler aufheben | [Destination](destinations-und-dlq-bei-async.md) |
 | Python-Paket fehlt | [Layer](layer-mit-python-paket.md) |
-| Mehrere Schritte | [Step Functions](../step-functions/lambda-aufrufen.md) |
+| Ablauf | [Step Functions](../step-functions/lambda-aufrufen.md) |
 
 ## Neue Aufgabe? So gehst du vor
 1. Was startet sie? Das ist der Trigger.
 2. Worauf greift sie zu? Das gehört in die Rolle.
-3. Funktion anlegen und testen, erst dann den Trigger dazu.
+3. Funktion testen, dann den Trigger dazu.
 
 ## Prüfen
 Tab **Test** → **Test**, dann **Monitor** → **View CloudWatch logs**: kein Fehler.

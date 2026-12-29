@@ -13,6 +13,8 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 | Aufgabe | Stichwörter |
 |---|---|
 | [Defekte Lambda-Funktion: S3-Dateien werden nicht aufgelistet](aufgaben/funktion-kann-bucket-nicht-lesen.md) | troubleshooting, fehlersuche, lambda, s3, listbucket, getobject, accessdenied, umgebungsvariable, bucket_name, timeout, handler, logs, statuscode 500 |
+| [Lambda holt Kontakte aus einer API und macht Text daraus](aufgaben/kontakte-aus-api-formatieren.md) | lambda, python, api, urllib, json, 404, text formatieren, liste, übung code schreiben |
+| [Lambda baut aus einer Bestellung eine Quittung](aufgaben/quittung-aus-bestellung-bauen.md) | lambda, python, event, liste, schleife, summe, rabatt, text formatieren, übung code schreiben, ohne api |
 | [Lambda schreibt Dateien in einen privaten S3-Bucket](../ablaeufe/lambda-schreibt-in-s3.md) | lambda, python, s3, putobject, ausführungsrolle, execution role, least privilege, reports, präfix, block public access, test event, accessdenied |
 
 ## Anleitungen
@@ -21,6 +23,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 |---|---|
 | [Lambda einfach erklärt](einfach-erklaert.md) | lambda, serverless, einfach erklärt, überblick, welcher trigger, welche einstellung, funktion ohne server, unbekannte aufgabe |
 | [Lambda-Code ändern und neu deployen](code-aendern-und-deployen.md) | lambda, code ändern, deploy, update function code, zip, neu hochladen, timeout, memory, handler ändern, function updated, konfiguration |
+| [Lambda-Code selber schreiben, ohne Vorwissen (Python-Baukasten)](code-selber-schreiben.md) | lambda, python, code schreiben, baukasten, event, return, api abfragen, urllib, urlopen, json, 404, httperror, replace, join, f-string, liste, schleife, handler, syntaxerror, text formatieren |
 | [Lambda-Funktion aus einem Container-Image](container-image-als-funktion.md) | lambda, container image, docker, ecr, package-type image, ImageUri, dockerfile, public.ecr.aws/lambda/python, provenance, InvalidParameterValueException, image manifest not supported |
 | [Fehlgeschlagene asynchrone Aufrufe auffangen (Destination oder DLQ)](destinations-und-dlq-bei-async.md) | lambda, destination, on failure, on success, dead-letter queue, dlq, asynchron, invocation-type event, retry, put-function-event-invoke-config, sqs:SendMessage, RetriesExhausted, DestinationDeliveryFailures |
 | [Lambda bei Änderungen in einer DynamoDB-Tabelle auslösen](dynamodb-streams-trigger.md) | lambda, dynamodb streams, trigger, event source mapping, AWSLambdaDynamoDBExecutionRole, NEW_AND_OLD_IMAGES, TRIM_HORIZON, LATEST, insert, modify, remove, GetRecords, batchItemFailures |

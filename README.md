@@ -16,7 +16,7 @@ Alle 24 Dienste der Regio-Liste (Entwurf auf skills53.ch, Stand 22.12.2026, endg
 | [EC2](Anleitungen/ec2/README.md) | virtuelle Server | 3 | 17 |
 | [EC2 Auto Scaling](Anleitungen/auto-scaling/README.md) | Anzahl Server automatisch anpassen | 3 | 17 |
 | [Elastic Load Balancing](Anleitungen/elb/README.md) | Last auf mehrere Ziele verteilen | 2 | 16 |
-| [Lambda](Anleitungen/lambda/README.md) | Code ohne Server ausführen | 2 | 17 |
+| [Lambda](Anleitungen/lambda/README.md) | Code ohne Server ausführen | 4 | 18 |
 | [ECS (Fargate)](Anleitungen/ecs/README.md) | Container laufen lassen | 3 | 16 |
 | [ECR](Anleitungen/ecr/README.md) | Container-Images ablegen | 1 | 16 |
 
