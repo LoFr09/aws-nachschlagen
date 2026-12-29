@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECS (Fargate)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Service auf Fargate Spot laufen lassen
-
-**Dienst:** ECS · **Stichwörter:** ecs, fargate spot, FARGATE_SPOT, capacity provider, capacity provider strategy, base, weight, kosten sparen, SpotInterruption, Your Spot Task was interrupted, stopTimeout
 
 ## Ziel
 Fargate Spot ist günstiger, aber AWS darf die Tasks (laufende Container) mit 2 Minuten Vorwarnung stoppen. Hier laufen 2 Tasks normal und 3 auf Spot.
@@ -45,3 +41,7 @@ Desired tasks `2`, nur `FARGATE` mit Weight `1`, **Force new deployment** → **
 
 ## Mehr dazu
 [ECS einfach erklärt](einfach-erklaert.md) · [Auto Scaling](service-auto-scaling-cpu.md) · [AWS: Fargate Spot](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html)
+
+---
+
+**Dienst:** ECS · **Stichwörter:** ecs, fargate spot, FARGATE_SPOT, capacity provider, capacity provider strategy, base, weight, kosten sparen, SpotInterruption, Your Spot Task was interrupted, stopTimeout

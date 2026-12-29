@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [IAM](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Nur eine Region erlauben
-
-**Dienst:** IAM · **Stichwörter:** aws:RequestedRegion, region sperren, deny, NotAction, nur eu-central-1, us-east-1, explicit deny, globale dienste, region einschränken
 
 ## Ziel
 Eine Gruppe darf nur in `eu-central-1` arbeiten. Dienste ohne Region, z. B. IAM, gehen weiter.
@@ -55,3 +51,7 @@ Policy zuerst von der Gruppe nehmen, dann löschen.
 
 ## Mehr dazu
 [IAM einfach erklärt](einfach-erklaert.md) · [Policy-Vorlage](../../Policy/iam/nur-eine-region.md) · [AWS: Region sperren](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_deny-requested-region.html)
+
+---
+
+**Dienst:** IAM · **Stichwörter:** aws:RequestedRegion, region sperren, deny, NotAction, nur eu-central-1, us-east-1, explicit deny, globale dienste, region einschränken

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Route 53](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Health Check anlegen und Failover-Routing (Primary/Secondary) einrichten
-
-**Dienst:** Route 53 · **Stichwörter:** route53, health check, failover, failover routing, primary, secondary, active-passive, set identifier, healthcheckid, evaluate target health, dns failover, zweite region, ausfallsicherheit, route53_healthchecks
 
 ## Ziel
 Ein Health Check fragt regelmässig: «Lebst du noch?» Antwortet der erste Server nicht mehr, schickt Route 53 alle zum zweiten.
@@ -42,3 +38,7 @@ Zuerst beide Einträge, dann den Health Check löschen. Er kostet laufend.
 
 ## Mehr dazu
 [Route 53 einfach erklärt](einfach-erklaert.md) · [AWS: Adressen der Prüfer](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/route-53-ip-addresses.html)
+
+---
+
+**Dienst:** Route 53 · **Stichwörter:** route53, health check, failover, failover routing, primary, secondary, active-passive, set identifier, healthcheckid, evaluate target health, dns failover, zweite region, ausfallsicherheit, route53_healthchecks

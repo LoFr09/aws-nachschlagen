@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFront](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # CloudFront Function: URLs umleiten
-
-**Dienst:** CloudFront · **Stichwörter:** cloudfront, cloudfront functions, function, redirect, umleitung, 301, 302, www, viewer request, javascript, cloudfront-js-2.0, publish, functionassociations, functioninuse
 
 ## Ziel
 Eine alte Adresse führt automatisch zur neuen. Eine CloudFront Function (kleines Programm in CloudFront) macht das ohne Server.
@@ -58,3 +54,7 @@ Im Behavior → **Edit** die Function bei Viewer request entfernen, warten, dann
 
 ## Mehr dazu
 [CloudFront einfach erklärt](einfach-erklaert.md) · [Unterordner](default-root-object-und-unterordner.md) · AWS: [Function anlegen](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/functions-tutorial.html), [Event](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/functions-event-structure.html)
+
+---
+
+**Dienst:** CloudFront · **Stichwörter:** cloudfront, cloudfront functions, function, redirect, umleitung, 301, 302, www, viewer request, javascript, cloudfront-js-2.0, publish, functionassociations, functioninuse

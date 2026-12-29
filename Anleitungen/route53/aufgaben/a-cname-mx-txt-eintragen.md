@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [Route 53](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
-
 # DNS-Einträge für eine Domain anlegen (A, CNAME, MX, TXT)
-
-**Dienst:** Route 53 · **Stichwörter:** hosted zone, a record, cname, www, mx, mailserver, priorität, txt, verifizierung, apex, zonenspitze, dig, subdomain
 
 ## Aufgabe
 
@@ -42,3 +38,7 @@ Jeden Namen und jeden Wert in der Liste mit der Aufgabe vergleichen.
 Nur die eigenen Einträge löschen. **NS und SOA bleiben**, sonst ist die Zone kaputt.
 
 Passt zur offiziellen Beispielaufgabe: <https://skills53.ch/regionals/training/example-tasks/dns-management/>
+
+---
+
+**Dienst:** Route 53 · **Stichwörter:** hosted zone, a record, cname, www, mx, mailserver, priorität, txt, verifizierung, apex, zonenspitze, dig, subdomain

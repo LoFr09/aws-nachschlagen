@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Elastic Load Balancing](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Deregistration Delay einstellen (Connection Draining)
-
-**Dienst:** Elastic Load Balancing · **Stichwörter:** deregistration delay, connection draining, draining, ziel entfernen dauert, deployment langsam, 300 sekunden, deregistration_delay.timeout_seconds, unused
 
 ## Ziel
 Nimmst du einen Server weg, wartet der Load Balancer noch auf laufende Anfragen. Normal sind das 300 Sekunden. Mit 30 geht es schneller.
@@ -41,3 +37,7 @@ Wert zurück auf `300`. Server und Load Balancer kosten weiter.
 
 ## Mehr dazu
 [Load Balancer einfach erklärt](einfach-erklaert.md) · [Instance Refresh](../auto-scaling/instance-refresh.md) · [AWS: Attribute der Target Group](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html)
+
+---
+
+**Dienst:** Elastic Load Balancing · **Stichwörter:** deregistration delay, connection draining, draining, ziel entfernen dauert, deployment langsam, 300 sekunden, deregistration_delay.timeout_seconds, unused

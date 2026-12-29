@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [DynamoDB](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Zähler hochzählen ohne vorher zu lesen
-
-**Dienst:** DynamoDB · **Stichwörter:** dynamodb, zähler, counter, atomic counter, update expression, add, set, if_not_exists, hochzählen, inkrementieren, besucherzähler, update-item, return-values, UPDATED_NEW
 
 ## Ziel
 Ein Zähler, z. B. für Besucher. Auch bei vielen Aufrufen gleichzeitig geht keiner verloren.
@@ -65,3 +61,7 @@ Lambda, Rolle und Tabelle `Zaehler` löschen.
 
 ## Mehr dazu
 [DynamoDB einfach erklärt](einfach-erklaert.md) · [Policy: Lambda auf DynamoDB](../../Policy/lambda/lambda-dynamodb.md) · [AWS: Update Expressions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.UpdateExpressions.html)
+
+---
+
+**Dienst:** DynamoDB · **Stichwörter:** dynamodb, zähler, counter, atomic counter, update expression, add, set, if_not_exists, hochzählen, inkrementieren, besucherzähler, update-item, return-values, UPDATED_NEW

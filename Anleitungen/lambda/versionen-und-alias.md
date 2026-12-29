@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Lambda](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Version veröffentlichen und Alias darauf zeigen lassen
-
-**Dienst:** Lambda · **Stichwörter:** lambda, version, alias, publish-version, create-alias, update-alias, $LATEST, qualifier, weighted alias, routing-config, canary, rollback, traffic aufteilen
 
 ## Ziel
 Eine Version ist ein eingefrorener Stand deiner Funktion. Ein Alias ist ein Name, der auf eine Version zeigt. So testest du Neues zuerst mit wenigen Aufrufen.
@@ -42,3 +38,7 @@ Zuerst den Alias löschen, dann die Versionen einzeln. Nicht die ganze Funktion 
 
 ## Mehr dazu
 [Lambda einfach erklärt](einfach-erklaert.md) · [Concurrency](reserved-und-provisioned-concurrency.md) · [AWS: Versionen](https://docs.aws.amazon.com/lambda/latest/dg/configuration-versions.html) · [AWS: Alias mit Gewichtung](https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.html)
+
+---
+
+**Dienst:** Lambda · **Stichwörter:** lambda, version, alias, publish-version, create-alias, update-alias, $LATEST, qualifier, weighted alias, routing-config, canary, rollback, traffic aufteilen

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EventBridge und Scheduler](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Event Pattern: alle Filter zum Abschreiben
-
-**Dienst:** EventBridge · **Stichwörter:** eventbridge, event pattern, filter, prefix, suffix, anything-but, numeric, exists, wildcard, equals-ignore-case, cidr, or, oder, und, test-event-pattern, InvalidEventPatternException
 
 ## Ziel
 Ein Event Pattern ist das Muster, nach dem eine Regel Ereignisse auswählt. Hier findest du jeden Filter zum Abschreiben.
@@ -65,3 +61,7 @@ Nichts.
 
 ## Mehr dazu
 [EventBridge einfach erklärt](einfach-erklaert.md) · [Regel anlegen](regel-mit-event-pattern.md) · [AWS: Operatoren](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-pattern-operators.html)
+
+---
+
+**Dienst:** EventBridge · **Stichwörter:** eventbridge, event pattern, filter, prefix, suffix, anything-but, numeric, exists, wildcard, equals-ignore-case, cidr, or, oder, und, test-event-pattern, InvalidEventPatternException

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudWatch](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Logs live mitlesen (Live Tail)
-
-**Dienst:** CloudWatch Logs · **Stichwörter:** live tail, logs tail, follow, aws logs tail, start-live-tail, filter-log-events, echtzeit, mitlesen, fehler suchen, filter pattern
 
 ## Ziel
 Live Tail zeigt neue Log-Zeilen sofort, während du testest.
@@ -41,3 +37,7 @@ Nur **Stop** drücken.
 
 ## Mehr dazu
 [CloudWatch einfach erklärt](einfach-erklaert.md) · [Policy: Logs lesen](../../Policy/cloudwatch/logs-lesen.md) · [AWS: Live Tail](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs_LiveTail.html)
+
+---
+
+**Dienst:** CloudWatch Logs · **Stichwörter:** live tail, logs tail, follow, aws logs tail, start-live-tail, filter-log-events, echtzeit, mitlesen, fehler suchen, filter pattern

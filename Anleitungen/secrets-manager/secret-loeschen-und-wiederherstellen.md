@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Secrets Manager](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Secret löschen und wiederherstellen
-
-**Dienst:** Secrets Manager · **Stichwörter:** secrets manager, delete-secret, restore-secret, recovery window, scheduled for deletion, InvalidRequestException, name schon vergeben, force-delete-without-recovery, cancel deletion
 
 ## Ziel
 Ein gelöschtes Secret liegt noch 7 bis 30 Tage im Papierkorb. So lange kannst du es zurückholen.
@@ -45,3 +41,7 @@ Nichts. Secrets im Papierkorb kosten nichts.
 
 ## Mehr dazu
 [Secrets Manager einfach erklärt](einfach-erklaert.md) · [AWS: Secret löschen](https://docs.aws.amazon.com/secretsmanager/latest/userguide/manage_delete-secret.html) · [AWS: Secret wiederherstellen](https://docs.aws.amazon.com/secretsmanager/latest/userguide/manage_restore-secret.html)
+
+---
+
+**Dienst:** Secrets Manager · **Stichwörter:** secrets manager, delete-secret, restore-secret, recovery window, scheduled for deletion, InvalidRequestException, name schon vergeben, force-delete-without-recovery, cancel deletion

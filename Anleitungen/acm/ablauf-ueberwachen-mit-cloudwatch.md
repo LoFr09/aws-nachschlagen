@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Certificate Manager (ACM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Ablauf eines Zertifikats mit CloudWatch überwachen
-
-**Dienst:** ACM, CloudWatch, SNS · **Stichwörter:** acm, ablauf, expiry, DaysToExpiry, AWS/CertificateManager, alarm, sns, mail, zertifikat läuft ab, put-metric-alarm, INSUFFICIENT_DATA
 
 ## Ziel
 Du bekommst eine Mail, wenn ein Zertifikat weniger als 30 Tage gültig ist. Der Alarm gilt für **ein** Zertifikat. Für alle: [EventBridge](ablauf-event-mit-eventbridge-melden.md).
@@ -42,3 +38,7 @@ Alarm löschen, dann das Topic.
 
 ## Mehr dazu
 [ACM einfach erklärt](einfach-erklaert.md) · [Alarm mit SNS](../cloudwatch/alarm-mit-sns.md) · AWS: [Metriken](https://docs.aws.amazon.com/acm/latest/userguide/cloudwatch-metrics.html), [Erneuerung](https://docs.aws.amazon.com/acm/latest/userguide/dns-renewal-validation.html)
+
+---
+
+**Dienst:** ACM, CloudWatch, SNS · **Stichwörter:** acm, ablauf, expiry, DaysToExpiry, AWS/CertificateManager, alarm, sns, mail, zertifikat läuft ab, put-metric-alarm, INSUFFICIENT_DATA

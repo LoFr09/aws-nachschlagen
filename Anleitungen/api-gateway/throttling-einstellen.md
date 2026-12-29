@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [API Gateway](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Throttling einstellen
-
-**Dienst:** API Gateway · **Stichwörter:** throttling, rate limit, burst, 429, Too Many Requests, drosseln, begrenzen, ThrottlingRateLimit, ThrottlingBurstLimit, stage, route, überlast
 
 ## Ziel
 Du begrenzt, wie viele Anfragen pro Sekunde durchkommen (Throttling). Der Rest bekommt `429`.
@@ -50,3 +46,7 @@ Werte am selben Ort entfernen. Throttling kostet nichts.
 
 ## Mehr dazu
 [API Gateway einfach erklärt](einfach-erklaert.md) · [AWS: HTTP API](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-throttling.html) · [AWS: REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html)
+
+---
+
+**Dienst:** API Gateway · **Stichwörter:** throttling, rate limit, burst, 429, Too Many Requests, drosseln, begrenzen, ThrottlingRateLimit, ThrottlingBurstLimit, stage, route, überlast

@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [ECR](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # ECR privat erreichen und einschränken (VPC Endpoints mit Policy)
-
-**Dienst:** ECR, VPC · **Stichwörter:** ecr, vpc endpoint, privatelink, ecr.api, ecr.dkr, s3 gateway, starport-layer-bucket, endpoint policy, docker pull timeout, private dns, conflicting DNS domain, ohne internet
 
 ## Ziel
 Ein Server ohne Internet holt Images über private Türen (VPC Endpoints). Erlaubt ist nur `webshop`. Für Container: [Fargate-Task](../ecs/task-im-privaten-subnetz-mit-endpoints.md).
@@ -75,3 +71,7 @@ Endpoints, dann `ecr-endpoint-sg`. Interface Endpoints kosten pro Stunde und Zon
 
 ## Mehr dazu
 [ECR einfach erklärt](einfach-erklaert.md) · [AWS: Endpoints für ECR](https://docs.aws.amazon.com/AmazonECR/latest/userguide/vpc-endpoints.html)
+
+---
+
+**Dienst:** ECR, VPC · **Stichwörter:** ecr, vpc endpoint, privatelink, ecr.api, ecr.dkr, s3 gateway, starport-layer-bucket, endpoint policy, docker pull timeout, private dns, conflicting DNS domain, ohne internet

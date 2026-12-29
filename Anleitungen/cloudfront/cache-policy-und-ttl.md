@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFront](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Cache Policy anlegen und TTL steuern
-
-**Dienst:** CloudFront · **Stichwörter:** cloudfront, cache policy, ttl, min ttl, default ttl, max ttl, cache-control, max-age, x-cache, hit from cloudfront, miss, cache key, query string, cachingoptimized, cachingdisabled
 
 ## Ziel
 Bestimmen, wie lange CloudFront eine Kopie behält. Diese Zeit heisst TTL und steht in Sekunden.
@@ -43,3 +39,7 @@ Im Behavior die alte Policy wählen, dann `firma-5min` löschen. Benutzte Policy
 
 ## Mehr dazu
 [CloudFront einfach erklärt](einfach-erklaert.md) · AWS: [Policy anlegen](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cache-key-create-cache-policy.html), [fertige Policys](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html), [Dauer](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html)
+
+---
+
+**Dienst:** CloudFront · **Stichwörter:** cloudfront, cache policy, ttl, min ttl, default ttl, max ttl, cache-control, max-age, x-cache, hit from cloudfront, miss, cache key, query string, cachingoptimized, cachingdisabled

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EventBridge und Scheduler](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Einmal zu einer bestimmten Zeit ausführen, mit Zeitzone
-
-**Dienst:** EventBridge Scheduler, SQS · **Stichwörter:** eventbridge scheduler, einmalig, one-time schedule, at, zeitzone, europe/zurich, action-after-completion, delete, erinnerung, sommerzeit, scheduler.amazonaws.com
 
 ## Ziel
 Der Scheduler ist ein Wecker für AWS. Hier schickt er genau einmal eine Nachricht in die Queue (Warteschlange) `erinnerung-queue` und löscht sich danach selbst.
@@ -39,3 +35,7 @@ Zeitplan (falls noch da), Queue und Rolle löschen.
 
 ## Mehr dazu
 [EventBridge einfach erklärt](einfach-erklaert.md) · [Üben](aufgaben/zeitplan-mit-scheduler.md) · [AWS: Arten von Zeitplänen](https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html) · [AWS: Löschen nach Ablauf](https://docs.aws.amazon.com/scheduler/latest/UserGuide/managing-schedule-delete.html)
+
+---
+
+**Dienst:** EventBridge Scheduler, SQS · **Stichwörter:** eventbridge scheduler, einmalig, one-time schedule, at, zeitzone, europe/zurich, action-after-completion, delete, erinnerung, sommerzeit, scheduler.amazonaws.com

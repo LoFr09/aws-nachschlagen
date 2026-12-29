@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Eigene VPC mit öffentlicher und privater Instanz
-
-**Dienst:** VPC, EC2 · **Stichwörter:** vpc, subnetz, öffentlich, privat, internet gateway, route table, routing-tabelle, ohne nat, private instanz, sg referenz, python http.server, curl intern, isoliert
 
 ## Ziel
 Vorne steht ein Server, den alle im Internet sehen. Hinten steht einer ohne Internet. Er antwortet nur dem vorderen.
@@ -58,3 +54,7 @@ Instanzen beenden (sie kosten laufend), private Sicherheitsgruppe zuerst lösche
 
 ## Mehr dazu
 [VPC einfach erklärt](../vpc/einfach-erklaert.md) · [Session Manager statt SSH](../ssm/session-manager-statt-ssh.md)
+
+---
+
+**Dienst:** VPC, EC2 · **Stichwörter:** vpc, subnetz, öffentlich, privat, internet gateway, route table, routing-tabelle, ohne nat, private instanz, sg referenz, python http.server, curl intern, isoliert

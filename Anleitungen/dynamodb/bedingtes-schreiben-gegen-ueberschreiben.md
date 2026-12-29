@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [DynamoDB](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Nur schreiben, wenn eine Bedingung stimmt
-
-**Dienst:** DynamoDB · **Stichwörter:** dynamodb, condition expression, bedingtes schreiben, conditional write, attribute_not_exists, überschreiben verhindern, optimistic locking, version, ConditionalCheckFailedException, the conditional request failed
 
 ## Ziel
 Normal überschreibt DynamoDB einen Eintrag ohne Warnung. Mit einer Bedingung schreibt es nur, wenn alles stimmt.
@@ -64,3 +60,7 @@ Eintrag unter **Explore table items** löschen. Die Tabelle kostet nach Datenmen
 
 ## Mehr dazu
 [DynamoDB einfach erklärt](einfach-erklaert.md) · [Policy: Lambda auf DynamoDB](../../Policy/lambda/lambda-dynamodb.md) · [AWS: Bedingungen](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) · [AWS: PartiQL](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.update.html)
+
+---
+
+**Dienst:** DynamoDB · **Stichwörter:** dynamodb, condition expression, bedingtes schreiben, conditional write, attribute_not_exists, überschreiben verhindern, optimistic locking, version, ConditionalCheckFailedException, the conditional request failed

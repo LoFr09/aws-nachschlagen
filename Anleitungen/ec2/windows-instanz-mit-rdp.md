@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Windows-Instanz starten und mit RDP verbinden
-
-**Dienst:** EC2 · **Stichwörter:** windows server, rdp, remote desktop, port 3389, administrator passwort, get-password-data, key pair rsa, mstsc, remmina, decrypt password
 
 ## Ziel
 Einen Windows-Server starten und dich mit RDP (Bildschirm aus der Ferne) anmelden.
@@ -45,3 +41,7 @@ Instanz beenden (sie kostet, solange sie läuft), dann Security Group und Key Pa
 
 ## Mehr dazu
 [EC2 einfach erklärt](einfach-erklaert.md) · [AWS: Mit RDP verbinden](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-rdp.html) · [AWS: RDP-Probleme](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/troubleshoot-connect-windows-instance.html)
+
+---
+
+**Dienst:** EC2 · **Stichwörter:** windows server, rdp, remote desktop, port 3389, administrator passwort, get-password-data, key pair rsa, mstsc, remmina, decrypt password

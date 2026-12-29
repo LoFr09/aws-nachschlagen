@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Step Functions](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # DynamoDB direkt schreiben und lesen, ohne Lambda
-
-**Dienst:** Step Functions, DynamoDB · **Stichwörter:** step functions, dynamodb putitem, getitem, updateitem, arn:aws:states:::dynamodb:putItem, ohne lambda, ConditionalCheckFailedException, dynamodb:PutItem, attribute_not_exists, eintrag speichern
 
 ## Ziel
 Der Ablauf speichert eine Bestellung in DynamoDB (Datenbank) und liest sie wieder. Gibt es die ID schon, endet er mit einem Fehler. Dafür brauchst du keine Lambda.
@@ -79,3 +75,7 @@ State Machine, Rolle und Tabelle löschen. Die Daten sind dann weg.
 
 ## Mehr dazu
 [Step Functions einfach erklärt](einfach-erklaert.md) · [Policy: eine Tabelle](../../Policy/dynamodb/dynamodb-voll-eine-tabelle.md) · [AWS: DynamoDB](https://docs.aws.amazon.com/step-functions/latest/dg/connect-ddb.html)
+
+---
+
+**Dienst:** Step Functions, DynamoDB · **Stichwörter:** step functions, dynamodb putitem, getitem, updateitem, arn:aws:states:::dynamodb:putItem, ohne lambda, ConditionalCheckFailedException, dynamodb:PutItem, attribute_not_exists, eintrag speichern

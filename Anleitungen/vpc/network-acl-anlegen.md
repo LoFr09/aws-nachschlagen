@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [VPC](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Network ACL für ein Subnetz anlegen
-
-**Dienst:** VPC · **Stichwörter:** network acl, nacl, acl, subnetz firewall, stateless, ephemeral ports, rule number, deny, allow, inbound, outbound, 1024-65535, ip sperren
 
 ## Ziel
 Eine Network ACL ist die Firewall für ein ganzes Subnetz. Sie kann auch sperren (**Deny**), eine Security Group nicht. Sie braucht Regeln für hin **und** zurück.
@@ -44,3 +40,7 @@ Subnetze der Standard-ACL zuordnen, dann die eigene löschen.
 
 ## Mehr dazu
 [VPC einfach erklärt](einfach-erklaert.md) · [Security Groups](security-groups-mit-sg-referenz.md) · [AWS-Doku](https://docs.aws.amazon.com/vpc/latest/userguide/create-network-acl.html)
+
+---
+
+**Dienst:** VPC · **Stichwörter:** network acl, nacl, acl, subnetz firewall, stateless, ephemeral ports, rule number, deny, allow, inbound, outbound, 1024-65535, ip sperren

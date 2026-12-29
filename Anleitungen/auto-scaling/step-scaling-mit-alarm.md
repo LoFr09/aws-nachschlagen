@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2 Auto Scaling](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Step Scaling mit eigenen CloudWatch-Alarmen
-
-**Dienst:** EC2 Auto Scaling · **Stichwörter:** step scaling, stufenweise skalieren, scaling policy, cloudwatch alarm, StepScaling, step adjustments, MetricIntervalLowerBound, execute-policy, scale out, scale in
 
 ## Ziel
 Ab 60 % CPU kommt ein Server dazu, ab 80 % zwei, bis 30 % geht einer weg. Ohne Stufen ist [Target Tracking](target-tracking-cpu.md) einfacher.
@@ -50,3 +46,7 @@ Policys löschen, dann Alarme. Zusätzliche Server kosten.
 
 ## Mehr dazu
 [Auto Scaling einfach erklärt](einfach-erklaert.md) · [AWS: Step Scaling](https://docs.aws.amazon.com/autoscaling/ec2/userguide/step-scaling-create-scale-out-policy.html)
+
+---
+
+**Dienst:** EC2 Auto Scaling · **Stichwörter:** step scaling, stufenweise skalieren, scaling policy, cloudwatch alarm, StepScaling, step adjustments, MetricIntervalLowerBound, execute-policy, scale out, scale in

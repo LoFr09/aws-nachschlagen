@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Lambda](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Lambda mit Test-Event aufrufen und Logs prüfen
-
-**Dienst:** Lambda, CloudWatch Logs · **Stichwörter:** lambda, test event, testen, invoke, payload, logs, cloudwatch logs, log group, /aws/lambda, fehler finden, logs tail, accessdenied
 
 ## Ziel
 Du startest die Funktion von Hand und liest im Log (Protokoll), was passiert ist. Das Test-Event sind die Daten, die sie dabei bekommt.
@@ -41,3 +37,7 @@ CloudWatch → **Log groups** → `/aws/lambda/report-schreiber` → **Actions**
 
 ## Mehr dazu
 [Lambda einfach erklärt](einfach-erklaert.md) · [Policy: Lambda-Logs](../../Policy/lambda/lambda-logs.md) · [Übung: defekte Funktion](aufgaben/funktion-kann-bucket-nicht-lesen.md) · [AWS: Testen](https://docs.aws.amazon.com/lambda/latest/dg/testing-functions.html)
+
+---
+
+**Dienst:** Lambda, CloudWatch Logs · **Stichwörter:** lambda, test event, testen, invoke, payload, logs, cloudwatch logs, log group, /aws/lambda, fehler finden, logs tail, accessdenied

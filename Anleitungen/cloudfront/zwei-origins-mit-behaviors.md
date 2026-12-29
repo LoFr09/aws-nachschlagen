@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFront](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Zwei Origins: Webseite aus S3, /api/* vom Load Balancer
-
-**Dienst:** CloudFront · **Stichwörter:** cloudfront, zwei origins, behavior, cache behavior, path pattern, /api/*, s3 und alb, mehrere ziele, reihenfolge, precedence, pfad, routing
 
 ## Ziel
 Eine Adresse, zwei Quellen: `/api/*` geht zum Load Balancer (ALB), alles andere kommt aus S3. Ein Behavior ist die Regel «dieser Pfad geht dorthin».
@@ -43,3 +39,7 @@ Behavior löschen, dann Origin, dann ALB.
 
 ## Mehr dazu
 [CloudFront einfach erklärt](einfach-erklaert.md) · AWS: [Behavior](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesCacheBehavior.html), [Origin](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html)
+
+---
+
+**Dienst:** CloudFront · **Stichwörter:** cloudfront, zwei origins, behavior, cache behavior, path pattern, /api/*, s3 und alb, mehrere ziele, reihenfolge, precedence, pfad, routing

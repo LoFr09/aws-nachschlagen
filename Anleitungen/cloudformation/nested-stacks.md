@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFormation](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Nested Stacks: grosse Vorlage aufteilen
-
-**Dienst:** CloudFormation, S3 · **Stichwörter:** nested stack, AWS::CloudFormation::Stack, TemplateURL, package, root stack, CAPABILITY_AUTO_EXPAND, verschachtelt, modul
 
 ## Ziel
 Ein Haupt-Stack startet Unter-Stacks. So teilst du eine grosse Vorlage auf. Hier: Netz und Security Group (Firewall).
@@ -85,3 +81,7 @@ Stack `shop` löschen, dann den Bucket leeren und löschen.
 
 ## Mehr dazu
 [CloudFormation einfach erklärt](einfach-erklaert.md) · [AWS: Nested Stacks](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-nested-stacks.html)
+
+---
+
+**Dienst:** CloudFormation, S3 · **Stichwörter:** nested stack, AWS::CloudFormation::Stack, TemplateURL, package, root stack, CAPABILITY_AUTO_EXPAND, verschachtelt, modul

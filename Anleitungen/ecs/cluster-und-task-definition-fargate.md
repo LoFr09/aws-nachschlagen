@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECS (Fargate)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Cluster und Task Definition für Fargate anlegen (Execution Role, Logs, Port Mapping)
-
-**Dienst:** ECS · **Stichwörter:** ecs, fargate, cluster, task definition, taskdefinition, execution role, ecsTaskExecutionRole, awslogs, cloudwatch logs, port mapping, containerport, awsvpc, cpu, memory, register-task-definition
 
 ## Ziel
 Die Task Definition ist das Rezept für deinen Container (verpacktes Programm). Er läuft im Cluster. Fargate heisst: ohne Server.
@@ -46,3 +42,7 @@ Services, Task Definition (**Actions** → **Deregister**), Cluster, Log-Gruppe.
 
 ## Mehr dazu
 [ECS einfach erklärt](einfach-erklaert.md) · [Danach: Service](service-hinter-alb-zwei-az.md) · [Policy: Execution Role](../../Policy/ecs/ecs-task-execution-role.md) · [AWS: Task Definition](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/create-task-definition.html)
+
+---
+
+**Dienst:** ECS · **Stichwörter:** ecs, fargate, cluster, task definition, taskdefinition, execution role, ecsTaskExecutionRole, awslogs, cloudwatch logs, port mapping, containerport, awsvpc, cpu, memory, register-task-definition

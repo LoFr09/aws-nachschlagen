@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [VPC](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Eigene VPC mit öffentlichen und privaten Subnetzen über zwei AZ anlegen
-
-**Dienst:** VPC · **Stichwörter:** vpc, eigene vpc, subnet, subnetz, public subnet, private subnet, internet gateway, igw, route table, routing, availability zone, az, dns hostnames, map public ip, 0.0.0.0/0
 
 ## Ziel
 Eine VPC ist dein eigenes Netz in AWS. Darin baust du vier Subnetze (Teilnetze): zwei mit Internet, zwei ohne, verteilt auf zwei Availability Zones (getrennte Standorte, kurz AZ).
@@ -41,3 +37,7 @@ Zuerst den Inhalt löschen, dann **Actions** → **Delete VPC**.
 
 ## Mehr dazu
 [VPC einfach erklärt](einfach-erklaert.md) · [VPC löschen](vpc-mit-cli-komplett-loeschen.md) · [AWS-Doku](https://docs.aws.amazon.com/vpc/latest/userguide/create-vpc.html)
+
+---
+
+**Dienst:** VPC · **Stichwörter:** vpc, eigene vpc, subnet, subnetz, public subnet, private subnet, internet gateway, igw, route table, routing, availability zone, az, dns hostnames, map public ip, 0.0.0.0/0

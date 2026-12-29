@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Route 53](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Weighted Routing: Verkehr nach Prozent aufteilen
-
-**Dienst:** Route 53 · **Stichwörter:** route53, weighted, weighted routing, gewichtet, gewicht, weight, setidentifier, prozent, canary, blue green, neue version testen, lastverteilung dns, invalidchangebatch, change-resource-record-sets
 
 ## Ziel
 Ein Teil der Benutzer geht auf Server A, der Rest auf Server B. Beispiel: 10 % testen die neue Version.
@@ -41,3 +37,7 @@ Beide Einträge löschen. Health Checks auch, sie kosten laufend.
 
 ## Mehr dazu
 [Route 53 einfach erklärt](einfach-erklaert.md) · [AWS: Weighted Routing](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-weighted.html)
+
+---
+
+**Dienst:** Route 53 · **Stichwörter:** route53, weighted, weighted routing, gewichtet, gewicht, weight, setidentifier, prozent, canary, blue green, neue version testen, lastverteilung dns, invalidchangebatch, change-resource-record-sets

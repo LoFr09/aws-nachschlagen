@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Lambda](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Timeout und Speicher einstellen
-
-**Dienst:** Lambda · **Stichwörter:** lambda, timeout, memory, speicher, memory-size, task timed out, Runtime.OutOfMemory, signal killed, max memory used, report zeile, langsam, cpu, 128 mb
 
 ## Ziel
 Das Timeout sagt, wann Lambda abbricht. Der Speicher bestimmt auch, wie schnell die Funktion rechnet. Mehr Speicher gibt mehr CPU.
@@ -42,3 +38,7 @@ Zurück auf `128` MB und 3 Sekunden. Mehr Speicher kostet pro Sekunde Laufzeit m
 
 ## Mehr dazu
 [Lambda einfach erklärt](einfach-erklaert.md) · [Testen und Logs](test-event-und-logs-pruefen.md) · [AWS: Timeout](https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html) · [AWS: Speicher](https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html)
+
+---
+
+**Dienst:** Lambda · **Stichwörter:** lambda, timeout, memory, speicher, memory-size, task timed out, Runtime.OutOfMemory, signal killed, max memory used, report zeile, langsam, cpu, 128 mb

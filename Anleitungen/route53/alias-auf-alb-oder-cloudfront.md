@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Route 53](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Alias-Record auf Load Balancer oder CloudFront setzen
-
-**Dienst:** Route 53 · **Stichwörter:** route53, alias, alias record, a record alias, alb, load balancer, cloudfront, distribution, zone apex, canonicalhostedzoneid, z2fdtndataqyw2, evaluate target health, cname, dns
 
 ## Ziel
 Ein Alias ist ein DNS-Eintrag auf einen AWS-Dienst. So führt `www.example.com` zum Load Balancer oder zu CloudFront. Er geht auch auf der Domain selbst, ein CNAME nicht.
@@ -45,3 +41,7 @@ Zuerst Eintrag löschen, dann Load Balancer (kostet laufend) oder Distribution.
 
 ## Mehr dazu
 [Route 53 einfach erklärt](einfach-erklaert.md) · [Policy: Einträge ändern](../../Policy/route53/route53-eintraege-aendern.md) · [AWS-Doku](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-choosing-alias-non-alias.html)
+
+---
+
+**Dienst:** Route 53 · **Stichwörter:** route53, alias, alias record, a record alias, alb, load balancer, cloudfront, distribution, zone apex, canonicalhostedzoneid, z2fdtndataqyw2, evaluate target health, cname, dns

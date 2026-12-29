@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [ECR](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Anderes Konto darf Images ziehen (Repository Policy)
-
-**Dienst:** ECR, IAM · **Stichwörter:** ecr, repository policy, cross-account, anderes konto, set-repository-policy, pull access denied, 403 forbidden, not authorized to perform ecr:BatchGetImage
 
 ## Ziel
 Konto `444455556666` darf Images aus deinem Repository holen. Dafür müssen beide Konten Ja sagen: deines am Repository, das andere an seiner Rolle.
@@ -64,3 +60,7 @@ Statement unter **Permissions** löschen, im anderen Konto die Inline Policy.
 
 ## Mehr dazu
 [ECR einfach erklärt](einfach-erklaert.md) · [Policy-Vorlage](../../Policy/ecr/ecr-repository-policy-anderes-konto.md) · [AWS: Beispiele](https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policy-examples.html)
+
+---
+
+**Dienst:** ECR, IAM · **Stichwörter:** ecr, repository policy, cross-account, anderes konto, set-repository-policy, pull access denied, 403 forbidden, not authorized to perform ecr:BatchGetImage

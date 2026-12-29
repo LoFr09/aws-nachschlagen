@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [DynamoDB](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # TTL aktivieren, damit Items von selbst ablaufen
-
-**Dienst:** DynamoDB · **Stichwörter:** dynamodb, ttl, time to live, ablauf, ablaufzeit, expiration, epoch, unix zeit, sekunden, update-time-to-live, describe-time-to-live, automatisch löschen, session
 
 ## Ziel
 TTL ist ein Ablaufdatum. Ist es vorbei, löscht DynamoDB den Eintrag von selbst.
@@ -44,3 +40,7 @@ TTL am selben Ort ausschalten. TTL selbst kostet nichts, die Tabelle schon.
 
 ## Mehr dazu
 [DynamoDB einfach erklärt](einfach-erklaert.md) · [AWS: TTL einschalten](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/time-to-live-ttl-how-to.html)
+
+---
+
+**Dienst:** DynamoDB · **Stichwörter:** dynamodb, ttl, time to live, ablauf, ablaufzeit, expiration, epoch, unix zeit, sekunden, update-time-to-live, describe-time-to-live, automatisch löschen, session

@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [Route 53](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
-
 # DNS für eine Arztpraxis: Mail bei einem Anbieter (SPF, DKIM, DMARC)
-
-**Dienst:** Route 53 · **Stichwörter:** apex, zonenspitze, mx, mailanbieter, spf include, dkim, _domainkey, dmarc, _dmarc, txt, cname, leerer name
 
 ## Aufgabe
 
@@ -51,3 +47,7 @@ Jeden Namen und jeden Wert in der Liste mit der Aufgabe vergleichen.
 ## Aufräumen
 
 Nur die eigenen Einträge löschen. NS und SOA bleiben.
+
+---
+
+**Dienst:** Route 53 · **Stichwörter:** apex, zonenspitze, mx, mailanbieter, spf include, dkim, _domainkey, dmarc, _dmarc, txt, cname, leerer name

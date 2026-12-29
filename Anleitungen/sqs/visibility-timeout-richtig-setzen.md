@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [SQS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Visibility Timeout richtig setzen
-
-**Dienst:** SQS · **Stichwörter:** sqs, visibility timeout, doppelt verarbeitet, change-message-visibility, in flight, VisibilityTimeout, lambda timeout sechsfach, nachricht verlängern, freigeben
 
 ## Ziel
 Holt jemand eine Nachricht ab, ist sie für alle anderen versteckt. Das Visibility Timeout sagt, wie lange. Es muss länger sein als die Arbeit an der Nachricht, sonst wird sie doppelt verarbeitet.
@@ -37,3 +33,7 @@ Testnachricht löschen. Testqueue: wählen → **Delete**.
 
 ## Mehr dazu
 [SQS einfach erklärt](einfach-erklaert.md) · [Lambda mit SQS-Trigger](../lambda/sqs-trigger.md) · [AWS: Visibility Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html) · [AWS: Queue für Lambda](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html)
+
+---
+
+**Dienst:** SQS · **Stichwörter:** sqs, visibility timeout, doppelt verarbeitet, change-message-visibility, in flight, VisibilityTimeout, lambda timeout sechsfach, nachricht verlängern, freigeben

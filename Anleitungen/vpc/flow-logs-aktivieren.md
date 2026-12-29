@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [VPC](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # VPC Flow Logs in eine CloudWatch Log Group schreiben
-
-**Dienst:** VPC · **Stichwörter:** flow logs, flow log, vpc flow logs, netzwerk-logs, cloudwatch logs, log group, reject, accept, traffic type, iam rolle, vpc-flow-logs.amazonaws.com, fehlersuche netzwerk
 
 ## Ziel
 Flow Logs schreiben auf, wer in deinem Netz mit wem spricht und was blockiert wurde. Die Einträge landen in CloudWatch Logs (Sammelstelle für Logs).
@@ -43,3 +39,7 @@ Flow Log, Log Group, Rolle und Policy löschen. Gespeicherte Logs kosten.
 
 ## Mehr dazu
 [VPC einfach erklärt](einfach-erklaert.md) · [Policy: Logs lesen](../../Policy/cloudwatch/logs-lesen.md) · [AWS: Flow Log anlegen](https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-cwl-create-flow-log.html)
+
+---
+
+**Dienst:** VPC · **Stichwörter:** flow logs, flow log, vpc flow logs, netzwerk-logs, cloudwatch logs, log group, reject, accept, traffic type, iam rolle, vpc-flow-logs.amazonaws.com, fehlersuche netzwerk

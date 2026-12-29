@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [API Gateway](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Stage-Variablen und Canary Release (REST API)
-
-**Dienst:** API Gateway (REST API) · **Stichwörter:** stage variable, stageVariables, canary, canary release, percentTraffic, stageVariableOverrides, promote canary, schrittweise ausrollen, neue version testen, lambda alias
 
 ## Ziel
 Canary heisst: Nur 20 % der Anfragen bekommen die neue Version. Läuft sie gut, bekommen sie alle. Geht nur mit REST API.
@@ -45,3 +41,7 @@ API löschen. Kostet nur pro Aufruf.
 
 ## Mehr dazu
 [API Gateway einfach erklärt](einfach-erklaert.md) · [AWS: Canary](https://docs.aws.amazon.com/apigateway/latest/developerguide/canary-release.html) · [AWS: Stage-Variablen](https://docs.aws.amazon.com/apigateway/latest/developerguide/stage-variables.html)
+
+---
+
+**Dienst:** API Gateway (REST API) · **Stichwörter:** stage variable, stageVariables, canary, canary release, percentTraffic, stageVariableOverrides, promote canary, schrittweise ausrollen, neue version testen, lambda alias

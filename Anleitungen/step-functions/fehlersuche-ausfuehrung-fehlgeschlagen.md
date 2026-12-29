@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Step Functions](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Der Reihe nach prüfen](#der-reihe-nach-prüfen) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Fehlersuche: Ausführung fehlgeschlagen
-
-**Dienst:** Step Functions · **Stichwörter:** step functions, fehlersuche, failed, execution failed, States.TaskFailed, States.Runtime, States.Timeout, States.Permissions, AccessDeniedException, get-execution-history, redrive, ausführung fehlgeschlagen, hängt, running
 
 ## Ziel
 Finden, welcher Schritt gescheitert ist und warum.
@@ -43,3 +39,7 @@ Nichts.
 
 ## Mehr dazu
 [Step Functions einfach erklärt](einfach-erklaert.md) · [Retry und Catch](aufgaben/fehler-abfangen-und-wiederholen.md) · [AWS: Fehlernamen](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html) · [AWS: Redrive](https://docs.aws.amazon.com/step-functions/latest/dg/redrive-executions.html)
+
+---
+
+**Dienst:** Step Functions · **Stichwörter:** step functions, fehlersuche, failed, execution failed, States.TaskFailed, States.Runtime, States.Timeout, States.Permissions, AccessDeniedException, get-execution-history, redrive, ausführung fehlgeschlagen, hängt, running

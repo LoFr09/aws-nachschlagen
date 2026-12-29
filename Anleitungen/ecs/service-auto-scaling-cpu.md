@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECS (Fargate)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Service Auto Scaling auf CPU einrichten (Target Tracking)
-
-**Dienst:** ECS · **Stichwörter:** ecs, service auto scaling, application auto scaling, target tracking, cpu, ECSServiceAverageCPUUtilization, desiredcount, min max, skalieren, register-scalable-target, put-scaling-policy
 
 ## Ziel
 Bei viel Last startet ECS mehr Tasks (laufende Container), bei wenig Last weniger. Ziel sind 50 % CPU, mit 2 bis 4 Tasks.
@@ -43,3 +39,7 @@ Bei viel Last startet ECS mehr Tasks (laufende Container), bei wenig Last wenige
 
 ## Mehr dazu
 [ECS einfach erklärt](einfach-erklaert.md) · [Policy: CloudWatch-Alarme](../../Policy/cloudwatch/cloudwatch-alarme.md) · [AWS: Target Tracking für ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/target-tracking-create-policy.html)
+
+---
+
+**Dienst:** ECS · **Stichwörter:** ecs, service auto scaling, application auto scaling, target tracking, cpu, ECSServiceAverageCPUUtilization, desiredcount, min max, skalieren, register-scalable-target, put-scaling-policy

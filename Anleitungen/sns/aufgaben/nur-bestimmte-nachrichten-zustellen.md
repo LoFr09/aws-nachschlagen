@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [SNS](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
-
 # Jeder Empfänger bekommt nur seine Nachrichten
-
-**Dienst:** SNS · **Stichwörter:** filter policy, filterrichtlinie, message attributes, messagebody, abonnement, sqs, fanout, bestellung, retoure
 
 ## Aufgabe
 Ein Shop schickt alle Meldungen an ein Topic. Die Queue `versand` soll nur Bestellungen bekommen, die Queue `retouren` nur Retouren.
@@ -41,3 +37,7 @@ Steht der Typ im Text statt als Attribut (Etikett), wähle den Scope **Message b
 
 ## Aufräumen
 Abos, Topic, Queues löschen.
+
+---
+
+**Dienst:** SNS · **Stichwörter:** filter policy, filterrichtlinie, message attributes, messagebody, abonnement, sqs, fanout, bestellung, retoure

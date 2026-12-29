@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECR](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Repository beim Push automatisch anlegen (Creation Template)
-
-**Dienst:** ECR · **Stichwörter:** ecr, repository creation template, create on push, CREATE_ON_PUSH, repository automatisch anlegen, vorlage, name unknown, repository does not exist, prefix, ROOT
 
 ## Ziel
 Du lädst ein Image nach `prod/irgendwas` hoch und ECR legt das Repository (Ablage) selbst an. Eine Vorlage bestimmt die Einstellungen.
@@ -60,3 +56,7 @@ Vorlage löschen, dann `prod/test-app` samt Images.
 
 ## Mehr dazu
 [ECR einfach erklärt](einfach-erklaert.md) · [Lifecycle Policy](lifecycle-policy-setzen.md) · [AWS: Creation Templates](https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-creation-templates.html)
+
+---
+
+**Dienst:** ECR · **Stichwörter:** ecr, repository creation template, create on push, CREATE_ON_PUSH, repository automatisch anlegen, vorlage, name unknown, repository does not exist, prefix, ROOT

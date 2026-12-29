@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Lambda](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Lambda nach Zeitplan starten (EventBridge)
-
-**Dienst:** Lambda, EventBridge · **Stichwörter:** lambda, zeitplan, schedule, cron, rate, eventbridge trigger, cloudwatch events, regelmässig, täglich, alle 5 minuten, add trigger
 
 ## Ziel
 EventBridge ist der Wecker von AWS. Er startet deine Funktion regelmässig, zum Beispiel alle 5 Minuten.
@@ -44,3 +40,7 @@ EventBridge → **Rules** → `report-alle-5-minuten` löschen. Sonst läuft und
 
 ## Mehr dazu
 [Lambda einfach erklärt](einfach-erklaert.md) · [Zeitplan in EventBridge](../eventbridge/regel-mit-zeitplan.md) · [Policy: Aufruf durch EventBridge](../../Policy/lambda/lambda-aufruf-durch-eventbridge.md) · [AWS: Zeitplan für Lambda](https://docs.aws.amazon.com/lambda/latest/dg/with-eventbridge-scheduler.html)
+
+---
+
+**Dienst:** Lambda, EventBridge · **Stichwörter:** lambda, zeitplan, schedule, cron, rate, eventbridge trigger, cloudwatch events, regelmässig, täglich, alle 5 minuten, add trigger

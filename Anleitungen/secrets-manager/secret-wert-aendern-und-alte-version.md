@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Secrets Manager](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Secret ändern und zur alten Version zurück
-
-**Dienst:** Secrets Manager · **Stichwörter:** secrets manager, version, AWSCURRENT, AWSPREVIOUS, put-secret-value, update-secret-version-stage, rollback, alter wert, zurückrollen, staging label
 
 ## Ziel
 Du änderst ein Passwort im Tresor. War es falsch, holst du das alte zurück. AWS merkt sich den letzten Wert.
@@ -49,3 +45,7 @@ Seite neu laden → **Retrieve secret value**: Der gewünschte Wert steht da.
 
 ## Mehr dazu
 [Secrets Manager einfach erklärt](einfach-erklaert.md) · [AWS: Wert ändern](https://docs.aws.amazon.com/secretsmanager/latest/userguide/manage_update-secret-value.html) · [AWS: Zurückholen](https://docs.aws.amazon.com/secretsmanager/latest/userguide/roll-back-secret.html)
+
+---
+
+**Dienst:** Secrets Manager · **Stichwörter:** secrets manager, version, AWSCURRENT, AWSPREVIOUS, put-secret-value, update-secret-version-stage, rollback, alter wert, zurückrollen, staging label

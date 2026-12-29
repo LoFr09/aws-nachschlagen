@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Secrets Manager](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Rotation für ein selbst angelegtes RDS-Secret mit Lambda einrichten
-
-**Dienst:** Secrets Manager · **Stichwörter:** rotation, secret rotieren, rotation function, lambda rotation, edit rotation, automatic rotation, single user, alternating users, rotate-secret, rotation-lambda-arn, rds secret, schedule expression, rotation fehlgeschlagen
 
 ## Ziel
 Ein Datenbank-Passwort wechselt automatisch (Rotation). Eine Lambda-Funktion ändert es in der Datenbank **und** im Secret.
@@ -45,3 +41,7 @@ Rotation ausschalten, Secret löschen, dann Lambda samt Rolle. Endpoint löschen
 
 ## Mehr dazu
 [Secrets Manager einfach erklärt](einfach-erklaert.md) · [Policy: Rotation](../../Policy/lambda/lambda-secret-rotation.md) · [AWS: Rotation einschalten](https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_turn-on-for-db.html)
+
+---
+
+**Dienst:** Secrets Manager · **Stichwörter:** rotation, secret rotieren, rotation function, lambda rotation, edit rotation, automatic rotation, single user, alternating users, rotate-secret, rotation-lambda-arn, rds secret, schedule expression, rotation fehlgeschlagen

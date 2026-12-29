@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFront](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Standard Logs nach S3 schreiben
-
-**Dienst:** CloudFront · **Stichwörter:** cloudfront, access logs, standard logging, standard logging v2, zugriffe protokollieren, s3, log delivery, put-delivery-source, put-delivery-destination, create-delivery, delivery.logs.amazonaws.com, us-east-1
 
 ## Ziel
 CloudFront schreibt jeden Besuch in eine Datei (Log) in einem S3-Bucket.
@@ -46,3 +42,7 @@ aws logs delete-delivery-source --name NAME --region us-east-1
 
 ## Mehr dazu
 [CloudFront einfach erklärt](einfach-erklaert.md) · AWS: [Standard Logging](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/standard-logging.html), [Rechte](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AWS-logs-infrastructure-V2-S3.html)
+
+---
+
+**Dienst:** CloudFront · **Stichwörter:** cloudfront, access logs, standard logging, standard logging v2, zugriffe protokollieren, s3, log delivery, put-delivery-source, put-delivery-destination, create-delivery, delivery.logs.amazonaws.com, us-east-1

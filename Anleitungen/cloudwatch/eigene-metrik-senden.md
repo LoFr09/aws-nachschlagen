@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudWatch](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Eigene Metrik an CloudWatch senden (Custom Metric)
-
-**Dienst:** CloudWatch · **Stichwörter:** cloudwatch, eigene metrik, custom metric, put-metric-data, namespace, dimension, unit, einheit, list-metrics, get-metric-statistics, boto3 put_metric_data, metriken
 
 ## Ziel
 Eine Metrik ist ein Messwert über die Zeit. Hier schickt eine Lambda-Funktion eine eigene Zahl: 7 offene Bestellungen.
@@ -58,3 +54,7 @@ Metriken kannst du nicht löschen, sie verschwinden von selbst. Funktion lösche
 
 ## Mehr dazu
 [CloudWatch einfach erklärt](einfach-erklaert.md) · [Alarm mit SNS](alarm-mit-sns.md) · [AWS: Eigene Metriken](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html)
+
+---
+
+**Dienst:** CloudWatch · **Stichwörter:** cloudwatch, eigene metrik, custom metric, put-metric-data, namespace, dimension, unit, einheit, list-metrics, get-metric-statistics, boto3 put_metric_data, metriken

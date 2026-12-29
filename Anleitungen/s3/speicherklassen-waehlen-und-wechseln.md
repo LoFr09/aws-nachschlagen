@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [S3](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Speicherklasse wählen und wechseln
-
-**Dienst:** S3 · **Stichwörter:** s3, storage class, speicherklasse, standard-ia, one zone-ia, intelligent-tiering, glacier, deep archive, archiv, restore, wiederherstellen, kosten sparen, InvalidObjectState, restore-object
 
 ## Ziel
 Dateien günstiger lagern. Selten gebrauchte Dateien kommen in eine andere Speicherklasse (Preisstufe).
@@ -49,3 +45,7 @@ Datei löschen, bei Versioning auch [alte Versionen](bucket-mit-versionen-leeren
 
 ## Mehr dazu
 [S3 einfach erklärt](einfach-erklaert.md) · [AWS: Speicherklassen](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) · [AWS: Wartezeiten](https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html)
+
+---
+
+**Dienst:** S3 · **Stichwörter:** s3, storage class, speicherklasse, standard-ia, one zone-ia, intelligent-tiering, glacier, deep archive, archiv, restore, wiederherstellen, kosten sparen, InvalidObjectState, restore-object

@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [EventBridge und Scheduler](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Events in ein anderes Konto oder eine andere Region schicken
-
-**Dienst:** EventBridge · **Stichwörter:** eventbridge, cross account, cross region, anderes konto, andere region, event bus policy, put-permission, events:PutEvents, zentraler bus, AccessDeniedException
 
 ## Ziel
 Konto A (`111122223333`) schickt seine Bestell-Events an den Bus (Kanal) `zentral-bus` in Konto B (`444455556666`).
@@ -61,3 +57,7 @@ A: Regel und Rolle. B: Regel, Bus, Log Group.
 
 ## Mehr dazu
 [EventBridge einfach erklärt](einfach-erklaert.md) · [AWS: Zwischen Konten](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cross-account.html) · [AWS: Zwischen Regionen](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cross-region.html)
+
+---
+
+**Dienst:** EventBridge · **Stichwörter:** eventbridge, cross account, cross region, anderes konto, andere region, event bus policy, put-permission, events:PutEvents, zentraler bus, AccessDeniedException

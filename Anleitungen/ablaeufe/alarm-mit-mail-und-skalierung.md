@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # CPU-Alarm, der eine Mail schickt und eine Instanz dazunimmt
-
-**Dienst:** CloudWatch, SNS, EC2 Auto Scaling · **Stichwörter:** cloudwatch alarm, cpuutilization, autoscalinggroupname, sns, mail, email, pendingconfirmation, einfache skalierung, simple scaling, plus eine instanz, alarm testen, set-alarm-state, period 300
 
 ## Ziel
 Haben deine Server zu viel zu tun, kommt eine Mail und ein Server mehr.
@@ -46,3 +42,7 @@ Alarm, Skalierungsrichtlinie, Abonnement und Thema löschen. Danach die Auto-Sca
 
 ## Mehr dazu
 [CloudWatch einfach erklärt](../cloudwatch/einfach-erklaert.md) · [Alarm mit SNS](../cloudwatch/alarm-mit-sns.md) · [Skalierung mit echter Last testen](../auto-scaling/skalierung-mit-last-testen.md)
+
+---
+
+**Dienst:** CloudWatch, SNS, EC2 Auto Scaling · **Stichwörter:** cloudwatch alarm, cpuutilization, autoscalinggroupname, sns, mail, email, pendingconfirmation, einfache skalierung, simple scaling, plus eine instanz, alarm testen, set-alarm-state, period 300

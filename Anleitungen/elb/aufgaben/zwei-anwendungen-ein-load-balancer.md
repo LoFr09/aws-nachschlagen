@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [Elastic Load Balancing](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
-
 # Zwei Anwendungen hinter einem Load Balancer (nach Pfad)
-
-**Dienst:** Elastic Load Balancing · **Stichwörter:** pfadbasiert, path based routing, listener rule, listener-regel, /api/*, zwei target groups, priorität, fixed response, host header
 
 ## Aufgabe
 Unter einer Adresse laufen zwei Anwendungen. `/api/...` geht an die Gruppe `api`, alles andere an die Gruppe `web`.
@@ -43,3 +39,7 @@ Regel, Load Balancer (kostet), Target Groups, Server.
 
 ## Mehr dazu
 [Load Balancer einfach erklärt](../einfach-erklaert.md) · [Nach Name verteilen](../host-regeln-anlegen.md) · [AWS: Bedingungen](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html)
+
+---
+
+**Dienst:** Elastic Load Balancing · **Stichwörter:** pfadbasiert, path based routing, listener rule, listener-regel, /api/*, zwei target groups, priorität, fixed response, host header

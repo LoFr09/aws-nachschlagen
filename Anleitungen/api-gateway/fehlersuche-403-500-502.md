@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [API Gateway](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Der Reihe nach prüfen](#der-reihe-nach-prüfen) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Fehlersuche: API gibt 403, 500 oder 502
-
-**Dienst:** API Gateway, Lambda · **Stichwörter:** 403 forbidden, Missing Authentication Token, 500 internal server error, 502 bad gateway, 504 endpoint request timed out, 401, 404, 429, Malformed Lambda proxy response, add-permission
 
 ## Ziel
 Die API gibt einen Fehler. Nummer und Text zeigen dir, wo du suchen musst.
@@ -52,3 +48,7 @@ Access Logs wieder ausschalten, sie kosten.
 
 ## Mehr dazu
 [API Gateway einfach erklärt](einfach-erklaert.md) · [Policy: Aufruf](../../Policy/lambda/lambda-aufruf-durch-api-gateway.md) · [AWS: Fehler mit Lambda](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-troubleshooting-lambda.html) · [AWS: Alle Antworten](https://docs.aws.amazon.com/apigateway/latest/developerguide/supported-gateway-response-types.html)
+
+---
+
+**Dienst:** API Gateway, Lambda · **Stichwörter:** 403 forbidden, Missing Authentication Token, 500 internal server error, 502 bad gateway, 504 endpoint request timed out, 401, 404, 429, Malformed Lambda proxy response, add-permission

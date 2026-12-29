@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [VPC](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # NAT Gateway für private Subnetze einrichten
-
-**Dienst:** VPC · **Stichwörter:** nat gateway, nat, private subnet, privates subnetz, elastic ip, eip, route table, 0.0.0.0/0, ausgehend internet, outbound, ssm agent, dnf install, available
 
 ## Ziel
 Ein NAT Gateway ist eine Tür, die nur nach aussen aufgeht. Private Instanzen laden damit Updates, aber niemand kommt von aussen hinein.
@@ -42,3 +38,7 @@ Route, dann NAT löschen. Nach **Deleted** die Elastic IP freigeben, sonst koste
 
 ## Mehr dazu
 [VPC einfach erklärt](einfach-erklaert.md) · [AWS-Doku](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-working-with.html)
+
+---
+
+**Dienst:** VPC · **Stichwörter:** nat gateway, nat, private subnet, privates subnetz, elastic ip, eip, route table, 0.0.0.0/0, ausgehend internet, outbound, ssm agent, dnf install, available

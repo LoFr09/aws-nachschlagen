@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [EC2 Auto Scaling](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Warm Pool: vorbereitete Instanzen für schnelles Hochskalieren
-
-**Dienst:** EC2 Auto Scaling · **Stichwörter:** warm pool, vorgewärmte instanzen, Warmed:Stopped, Warmed:Pending:Wait, put-warm-pool, langer start, bootzeit, lifecycle hook, reuse on scale in, hibernated
 
 ## Ziel
 Ein Warm Pool ist eine Reserve: fertig installierte, gestoppte Server (Instanzen). Bei viel Last müssen sie nur noch starten.
@@ -79,3 +75,7 @@ Gruppe löschen, dann Launch Template, Rolle, Policy. Auch gestoppte Server kost
 
 ## Mehr dazu
 [Auto Scaling einfach erklärt](einfach-erklaert.md) · [AWS: Warm Pools](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html)
+
+---
+
+**Dienst:** EC2 Auto Scaling · **Stichwörter:** warm pool, vorgewärmte instanzen, Warmed:Stopped, Warmed:Pending:Wait, put-warm-pool, langer start, bootzeit, lifecycle hook, reuse on scale in, hibernated

@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [Secrets Manager](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Secret auf einer EC2-Instanz lesen
-
-**Dienst:** Secrets Manager, EC2, IAM · **Stichwörter:** ec2, secret lesen, instance profile, GetSecretValue, python, boto3, Unable to locate credentials, AccessDeniedException, kein passwort im code
 
 ## Ziel
 Ein Server holt sein Passwort aus dem Tresor (Secrets Manager). Die Erlaubnis kommt von seiner Rolle, auf dem Server liegt nichts Geheimes.
@@ -60,3 +56,7 @@ Instanz beenden, Rolle löschen, Secret löschen.
 
 ## Mehr dazu
 [Secrets Manager einfach erklärt](einfach-erklaert.md) · [Rolle für EC2](../iam/rolle-fuer-ec2-mit-instance-profile.md) · [AWS: Secret mit Python lesen](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieving-secrets-python-sdk.html)
+
+---
+
+**Dienst:** Secrets Manager, EC2, IAM · **Stichwörter:** ec2, secret lesen, instance profile, GetSecretValue, python, boto3, Unable to locate credentials, AccessDeniedException, kein passwort im code

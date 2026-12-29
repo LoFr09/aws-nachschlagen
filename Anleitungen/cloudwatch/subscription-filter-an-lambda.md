@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudWatch](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Logs sofort an eine Lambda-Funktion schicken (Subscription Filter)
-
-**Dienst:** CloudWatch Logs, Lambda, IAM · **Stichwörter:** subscription filter, put-subscription-filter, log verarbeiten, awslogs, base64, gzip, logs.amazonaws.com, add-permission, Could not execute the lambda function
 
 ## Ziel
 Jede neue Log-Zeile mit `ERROR` aus `/firma/app` geht sofort an die Lambda-Funktion `fehler-melder`.
@@ -56,3 +52,7 @@ Zuerst den Filter, dann die Funktion, ihre Log Group und ihre Rolle löschen.
 
 ## Mehr dazu
 [CloudWatch einfach erklärt](einfach-erklaert.md) · [Policy: Lambda-Logs](../../Policy/lambda/lambda-logs.md) · [AWS: Subscription Filters](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/SubscriptionFilters.html)
+
+---
+
+**Dienst:** CloudWatch Logs, Lambda, IAM · **Stichwörter:** subscription filter, put-subscription-filter, log verarbeiten, awslogs, base64, gzip, logs.amazonaws.com, add-permission, Could not execute the lambda function

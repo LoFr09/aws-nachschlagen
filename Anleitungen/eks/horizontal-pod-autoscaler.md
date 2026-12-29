@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EKS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Horizontal Pod Autoscaler auf CPU einrichten (Vertiefung, Grundzüge)
-
-**Dienst:** EKS · **Stichwörter:** eks, kubernetes, hpa, horizontal pod autoscaler, autoscaling, pods skalieren, cpu, metrics server, kubectl autoscale, kubectl get hpa, averageutilization, replicas, last erzeugen
 
 ## Ziel
 Der Horizontal Pod Autoscaler (HPA) startet bei viel Last mehr Kopien deines Containers (Pods) und räumt sie danach wieder ab. Neue Server startet er nicht.
@@ -69,3 +65,7 @@ Erwartet: TARGETS steigt über 50 %, REPLICAS über 2. Ohne Last geht es nach et
 
 ## Mehr dazu
 [AWS: Horizontal Pod Autoscaler](https://docs.aws.amazon.com/eks/latest/userguide/horizontal-pod-autoscaler.html)
+
+---
+
+**Dienst:** EKS · **Stichwörter:** eks, kubernetes, hpa, horizontal pod autoscaler, autoscaling, pods skalieren, cpu, metrics server, kubectl autoscale, kubectl get hpa, averageutilization, replicas, last erzeugen

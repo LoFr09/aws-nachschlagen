@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [VPC](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Zwei VPCs mit einem Transit Gateway verbinden
-
-**Dienst:** VPC · **Stichwörter:** vpc, transit gateway, tgw, attachment, vpc verbinden, hub, route table, propagation, association, tgw-attach, incorrectstate, create-transit-gateway, create-transit-gateway-vpc-attachment
 
 ## Ziel
 Ein Transit Gateway ist ein Verkehrskreisel für Netze. Jede VPC (eigenes Netz) hängt sich einmal an und erreicht alle anderen.
@@ -43,3 +39,7 @@ Routen, dann beide Attachments, zuletzt das Transit Gateway löschen.
 
 ## Mehr dazu
 [VPC einfach erklärt](einfach-erklaert.md) · [AWS-Doku](https://docs.aws.amazon.com/vpc/latest/tgw/tgw-getting-started-console.html)
+
+---
+
+**Dienst:** VPC · **Stichwörter:** vpc, transit gateway, tgw, attachment, vpc verbinden, hub, route table, propagation, association, tgw-attach, incorrectstate, create-transit-gateway, create-transit-gateway-vpc-attachment

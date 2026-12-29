@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EventBridge und Scheduler](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler)
-
 # EventBridge einfach erklärt
-
-**Dienst:** EventBridge · **Stichwörter:** eventbridge, einfach erklärt, überblick, ereignis, event, regel, zeitplan, scheduler, automatisch reagieren, serverless, unbekannte aufgabe
 
 ## Ziel
 EventBridge ist wie ein Bewegungsmelder: Passiert etwas in AWS, startet es etwas anderes. Der Scheduler darin ist der Wecker.
@@ -48,3 +44,7 @@ Ereignis auslösen. Regel → **Monitoring**: `Invocations` steigt, und das Ziel
 - Falsche Stunde → UTC statt `Europe/Zurich`.
 - Regel löst aus, Ziel nicht → Recht fehlt.
 - Sonst → [Fehlersuche](fehlersuche-regel-loest-nicht-aus.md).
+
+---
+
+**Dienst:** EventBridge · **Stichwörter:** eventbridge, einfach erklärt, überblick, ereignis, event, regel, zeitplan, scheduler, automatisch reagieren, serverless, unbekannte aufgabe

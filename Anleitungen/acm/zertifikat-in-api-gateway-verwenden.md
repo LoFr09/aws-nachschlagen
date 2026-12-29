@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Certificate Manager (ACM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Zertifikat in API Gateway verwenden und tauschen
-
-**Dienst:** ACM, API Gateway · **Stichwörter:** acm, api gateway, custom domain name, regional, edge-optimized, region, zertifikat tauschen, update-domain-name, create-domain-name, tls 1.2, AWSServiceRoleForAPIGateway
 
 ## Ziel
 Deine API bekommt eine eigene Adresse mit HTTPS, z. B. `api.example.com`. Später kannst du das Zertifikat tauschen.
@@ -42,3 +38,7 @@ Zuerst die Domain in API Gateway löschen, dann das Zertifikat.
 
 ## Mehr dazu
 [ACM einfach erklärt](einfach-erklaert.md) · [Policy: Zertifikat](../../Policy/acm/acm-zertifikat.md) · AWS: [Zertifikate für Domains](https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-specify-certificate-for-custom-domain-name.html), [Regional](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-regional-api-custom-domain-create.html)
+
+---
+
+**Dienst:** ACM, API Gateway · **Stichwörter:** acm, api gateway, custom domain name, regional, edge-optimized, region, zertifikat tauschen, update-domain-name, create-domain-name, tls 1.2, AWSServiceRoleForAPIGateway

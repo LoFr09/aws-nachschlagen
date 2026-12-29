@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFront](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Origin Failover mit einer Origin Group
-
-**Dienst:** CloudFront · **Stichwörter:** cloudfront, origin group, origin failover, zweiter bucket, ausfallsicherheit, primary, secondary, statuscodes, 500, 502, 503, 504, hochverfügbar, zweite region
 
 ## Ziel
 Fällt der erste Bucket aus, holt CloudFront die Datei aus einem zweiten in einer anderen Region.
@@ -41,3 +37,7 @@ Behavior zurück auf den ersten Origin, dann Gruppe, zweiten Origin und zweiten 
 
 ## Mehr dazu
 [CloudFront einfach erklärt](einfach-erklaert.md) · [AWS: Origin Failover](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html)
+
+---
+
+**Dienst:** CloudFront · **Stichwörter:** cloudfront, origin group, origin failover, zweiter bucket, ausfallsicherheit, primary, secondary, statuscodes, 500, 502, 503, 504, hochverfügbar, zweite region

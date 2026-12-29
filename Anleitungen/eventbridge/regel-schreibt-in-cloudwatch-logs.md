@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EventBridge und Scheduler](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Regel schreibt Events in CloudWatch Logs
-
-**Dienst:** EventBridge, CloudWatch Logs · **Stichwörter:** eventbridge, cloudwatch logs, log group, events mitschreiben, debug, put-resource-policy, resource policy, /aws/events, ec2 state change, events ansehen
 
 ## Ziel
 Alle Events von EC2 landen in einem Log. So siehst du, wie ein Event genau aussieht, und kannst danach dein Muster schreiben.
@@ -42,3 +38,7 @@ Regel löschen, dann Log Group. Logs kosten nach Menge.
 
 ## Mehr dazu
 [EventBridge einfach erklärt](einfach-erklaert.md) · [Regel löst nicht aus](fehlersuche-regel-loest-nicht-aus.md) · [AWS: Rechte](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-use-resource-based.html) · [AWS: EC2-Events](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-instance-state-changes.html)
+
+---
+
+**Dienst:** EventBridge, CloudWatch Logs · **Stichwörter:** eventbridge, cloudwatch logs, log group, events mitschreiben, debug, put-resource-policy, resource policy, /aws/events, ec2 state change, events ansehen

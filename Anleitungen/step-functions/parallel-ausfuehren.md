@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Step Functions](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Schritte gleichzeitig ausführen mit Parallel
-
-**Dienst:** Step Functions · **Stichwörter:** step functions, parallel, branches, gleichzeitig, zweige, zusammenführen, merge, catch, States.ALL, asl
 
 ## Ziel
 Zwei verschiedene Arbeiten laufen gleichzeitig statt nacheinander. Danach fasst der Ablauf beide Ergebnisse zusammen.
@@ -71,3 +67,7 @@ State Machine und Rolle löschen.
 
 ## Mehr dazu
 [Step Functions einfach erklärt](einfach-erklaert.md) · [AWS: Parallel](https://docs.aws.amazon.com/step-functions/latest/dg/state-parallel.html)
+
+---
+
+**Dienst:** Step Functions · **Stichwörter:** step functions, parallel, branches, gleichzeitig, zweige, zusammenführen, merge, catch, States.ALL, asl

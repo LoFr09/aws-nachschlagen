@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudWatch](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Composite Alarm: nur melden, wenn zwei Alarme zutreffen
-
-**Dienst:** CloudWatch, SNS · **Stichwörter:** composite alarm, zusammengesetzter alarm, alarm rule, AND, OR, NOT, put-composite-alarm, weniger fehlalarme, actions suppressor
 
 ## Ziel
 Ein Composite Alarm schaut auf andere Alarme. Beispiel: Eine Mail kommt nur, wenn CPU **und** Netzwerk gleichzeitig hoch sind.
@@ -46,3 +42,7 @@ Zuerst `server-ueberlastet` löschen, dann `cpu-hoch` und `netz-hoch`.
 
 ## Mehr dazu
 [CloudWatch einfach erklärt](einfach-erklaert.md) · AWS: [Composite Alarm](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Create_Composite_Alarm.html), [Alarme kombinieren](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-combining.html)
+
+---
+
+**Dienst:** CloudWatch, SNS · **Stichwörter:** composite alarm, zusammengesetzter alarm, alarm rule, AND, OR, NOT, put-composite-alarm, weniger fehlalarme, actions suppressor

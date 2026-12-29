@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [RDS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Verbindung von EC2 zur RDS-Datenbank testen
-
-**Dienst:** RDS · **Stichwörter:** rds, verbindung testen, connect, ec2, psql, mysql client, endpoint, port 5432, port 3306, secrets manager, get-secret-value, session manager, timeout, security group, verification
 
 ## Ziel
 Du meldest dich von einem Server an der Datenbank an. So beweist du, dass Netzwerk und Passwort stimmen.
@@ -48,3 +44,7 @@ Sitzung schliessen. EC2-Instanz und Datenbank löschen, wenn du sie nicht mehr b
 
 ## Mehr dazu
 [RDS einfach erklärt](einfach-erklaert.md) · [Secret auf EC2 lesen](../secrets-manager/secret-auf-ec2-lesen.md) · [AWS: Mit PostgreSQL verbinden](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ConnectToPostgreSQLInstance.html)
+
+---
+
+**Dienst:** RDS · **Stichwörter:** rds, verbindung testen, connect, ec2, psql, mysql client, endpoint, port 5432, port 3306, secrets manager, get-secret-value, session manager, timeout, security group, verification

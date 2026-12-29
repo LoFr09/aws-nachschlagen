@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [SQS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler)
-
 # SQS einfach erklärt
-
-**Dienst:** SQS · **Stichwörter:** sqs, queue, warteschlange, einfach erklärt, überblick, entkoppeln, decouple, puffer, standard oder fifo, sqs oder sns, unbekannte aufgabe
 
 ## Ziel
 SQS ist ein Briefkasten zwischen zwei Programmen. Eines wirft Nachrichten ein, das andere holt sie ab, wenn es Zeit hat.
@@ -49,3 +45,7 @@ Queue → **Send and receive messages**: senden, dann **Poll for messages**.
 - Queue bleibt leer → Queue Policy fehlt.
 - Nachricht kommt wieder → Empfänger löscht sie nicht.
 - Sonst → [Fehlersuche](fehlersuche-nachrichten-verschwinden-oder-doppelt.md).
+
+---
+
+**Dienst:** SQS · **Stichwörter:** sqs, queue, warteschlange, einfach erklärt, überblick, entkoppeln, decouple, puffer, standard oder fifo, sqs oder sns, unbekannte aufgabe

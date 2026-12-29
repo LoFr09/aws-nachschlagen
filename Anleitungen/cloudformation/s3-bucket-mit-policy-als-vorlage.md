@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFormation](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # S3-Bucket mit Bucket Policy als Vorlage
-
-**Dienst:** CloudFormation, S3 · **Stichwörter:** bucket vorlage, AWS::S3::Bucket, AWS::S3::BucketPolicy, https erzwingen, versioning, lifecycle, verschlüsselung, public access block, template
 
 ## Ziel
 Eine Vorlage für einen privaten, verschlüsselten Bucket. Alte Versionen verschwinden nach 30 Tagen, und nur HTTPS ist erlaubt.
@@ -86,3 +82,7 @@ S3 → Bucket → **Empty** (löscht auch alte Versionen), dann den Stack lösch
 
 ## Mehr dazu
 [CloudFormation einfach erklärt](einfach-erklaert.md) · [Policy: nur HTTPS](../../Policy/s3/s3-bucket-policy-nur-https.md) · AWS: [Bucket](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-s3-bucket.html), [BucketPolicy](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-s3-bucketpolicy.html)
+
+---
+
+**Dienst:** CloudFormation, S3 · **Stichwörter:** bucket vorlage, AWS::S3::Bucket, AWS::S3::BucketPolicy, https erzwingen, versioning, lifecycle, verschlüsselung, public access block, template

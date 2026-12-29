@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [IAM](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # MFA für einen IAM-Benutzer aktivieren und erzwingen
-
-**Dienst:** IAM · **Stichwörter:** mfa, multi-factor authentication, zwei-faktor, virtual mfa, authenticator app, totp, enable-mfa-device, create-virtual-mfa-device, aws:multifactorauthpresent, nur mit mfa, security credentials
 
 ## Ziel
 MFA heisst: Zum Passwort braucht es noch einen Code vom Handy. Du schaltest das ein und kannst es auch erzwingen.
@@ -46,3 +42,7 @@ Policy von der Gruppe nehmen und löschen. Beim Benutzer das Gerät wählen → 
 
 ## Mehr dazu
 [IAM einfach erklärt](einfach-erklaert.md) · [Rechte testen](policy-mit-simulator-pruefen.md) · [Bedingungen in Policys](../../Policy/grundlagen/condition-operatoren.md)
+
+---
+
+**Dienst:** IAM · **Stichwörter:** mfa, multi-factor authentication, zwei-faktor, virtual mfa, authenticator app, totp, enable-mfa-device, create-virtual-mfa-device, aws:multifactorauthpresent, nur mit mfa, security credentials

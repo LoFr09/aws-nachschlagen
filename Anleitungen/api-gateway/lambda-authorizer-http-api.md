@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [API Gateway](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Lambda Authorizer für eine HTTP API
-
-**Dienst:** API Gateway (HTTP API), Lambda · **Stichwörter:** lambda authorizer, custom authorizer, token prüfen, isAuthorized, simple response, authorizer payload format 2.0, 401 unauthorized, 403 forbidden, 500, authorizerResultTtlInSeconds
 
 ## Ziel
 Eine kleine Lambda ist der Türsteher (Authorizer). Sie prüft ein Token (geheimer Text) und sagt Ja oder Nein.
@@ -55,3 +51,7 @@ Authorizer von der Route lösen und löschen, dann Lambda, Log Group und Rolle. 
 
 ## Mehr dazu
 [API Gateway einfach erklärt](einfach-erklaert.md) · [Policy: Aufruf](../../Policy/lambda/lambda-aufruf-durch-api-gateway.md) · [AWS: Lambda Authorizer](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.html)
+
+---
+
+**Dienst:** API Gateway (HTTP API), Lambda · **Stichwörter:** lambda authorizer, custom authorizer, token prüfen, isAuthorized, simple response, authorizer payload format 2.0, 401 unauthorized, 403 forbidden, 500, authorizerResultTtlInSeconds

@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [SNS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Queue in anderem Konto an ein Topic hängen
-
-**Dienst:** SNS, SQS · **Stichwörter:** sns, sqs, cross-account, anderes konto, sns:Subscribe, topic policy, PendingConfirmation, AuthorizationError, abo fremdes konto
 
 ## Ziel
 Das Topic `news-topic` in Konto A (`111122223333`) liefert in die Queue `news-queue` in Konto B (`444455556666`).
@@ -63,3 +59,7 @@ Konto B: Abo und Queue löschen. Konto A: Topic löschen.
 
 ## Mehr dazu
 [SNS einfach erklärt](einfach-erklaert.md) · [AWS: SNS an SQS in anderem Konto](https://docs.aws.amazon.com/sns/latest/dg/sns-send-message-to-sqs-cross-account.html)
+
+---
+
+**Dienst:** SNS, SQS · **Stichwörter:** sns, sqs, cross-account, anderes konto, sns:Subscribe, topic policy, PendingConfirmation, AuthorizationError, abo fremdes konto

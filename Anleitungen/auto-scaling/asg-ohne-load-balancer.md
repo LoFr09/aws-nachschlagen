@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2 Auto Scaling](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Auto Scaling Group ohne Load Balancer
-
-**Dienst:** EC2 Auto Scaling · **Stichwörter:** auto scaling group, asg, ohne load balancer, worker, selbstheilung, feste anzahl, health check ec2, create-auto-scaling-group, launch template, min max desired
 
 ## Ziel
 Es laufen immer 2 Server (Instanzen). Fällt einer aus, startet AWS einen neuen. Das passt für Server, die ihre Arbeit selbst holen (Worker).
@@ -44,3 +40,7 @@ Zuerst die Gruppe löschen (Server kosten), dann Launch Template und `worker-sg`
 
 ## Mehr dazu
 [Auto Scaling einfach erklärt](einfach-erklaert.md) · [AWS: Gruppe anlegen](https://docs.aws.amazon.com/autoscaling/ec2/userguide/create-asg-launch-template.html)
+
+---
+
+**Dienst:** EC2 Auto Scaling · **Stichwörter:** auto scaling group, asg, ohne load balancer, worker, selbstheilung, feste anzahl, health check ec2, create-auto-scaling-group, launch template, min max desired

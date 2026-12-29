@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [IAM](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # OIDC-Rolle für GitHub Actions
-
-**Dienst:** IAM, STS, GitHub Actions · **Stichwörter:** oidc, github actions, openid connect, identity provider, AssumeRoleWithWebIdentity, token.actions.githubusercontent.com, ohne access key, id-token write, sub claim, immutable subject, deployment
 
 ## Ziel
 GitHub lädt Dateien in deinen Bucket, ohne gespeicherten Schlüssel. AWS vertraut dem Ausweis (Token), den GitHub mitschickt. Das heisst OIDC.
@@ -72,3 +68,7 @@ Workflow, dann Rolle löschen. Provider nur, wenn ihn niemand sonst braucht.
 
 ## Mehr dazu
 [IAM einfach erklärt](einfach-erklaert.md) · [AWS: OIDC](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html) · [GitHub: OIDC](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)
+
+---
+
+**Dienst:** IAM, STS, GitHub Actions · **Stichwörter:** oidc, github actions, openid connect, identity provider, AssumeRoleWithWebIdentity, token.actions.githubusercontent.com, ohne access key, id-token write, sub claim, immutable subject, deployment

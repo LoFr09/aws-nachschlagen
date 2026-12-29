@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Certificate Manager (ACM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Zertifikat am ALB tauschen
-
-**Dienst:** ACM, ELB · **Stichwörter:** acm, alb, load balancer, zertifikat wechseln, change default, default certificate, modify-listener, sni, listener certificate, altes zertifikat wird noch ausgeliefert, ohne unterbruch
 
 ## Ziel
 Der Load Balancer (ALB) zeigt ein neues Zertifikat (Ausweis für HTTPS). Er läuft dabei weiter.
@@ -42,3 +38,7 @@ Läuft alles, das alte Zertifikat in ACM löschen. Der ALB kostet laufend, auch 
 
 ## Mehr dazu
 [ACM einfach erklärt](einfach-erklaert.md) · AWS: [Zertifikat wechseln](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-update-certificates.html), [Zertifikate am ALB](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/https-listener-certificates.html)
+
+---
+
+**Dienst:** ACM, ELB · **Stichwörter:** acm, alb, load balancer, zertifikat wechseln, change default, default certificate, modify-listener, sni, listener certificate, altes zertifikat wird noch ausgeliefert, ohne unterbruch

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Certificate Manager (ACM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler)
-
 # ACM einfach erklärt
-
-**Dienst:** ACM · **Stichwörter:** acm, certificate manager, zertifikat, https, einfach erklärt, überblick, was nehme ich, welche region, unbekannte aufgabe
 
 ## Ziel
 Ein Zertifikat ist wie ein Ausweis für deine Webseite. Der Browser prüft ihn und zeigt `https://` ohne Warnung. ACM stellt ihn aus.
@@ -49,3 +45,7 @@ Status **Issued**. `https://` öffnet ohne Warnung.
 - Bleibt auf Pending → [Fehlersuche](fehlersuche-pending-validation.md).
 - Fehlt in der Auswahl → falsche Region.
 - Löschen geht nicht → [noch in Verwendung](zertifikat-loeschen-trotz-in-use.md).
+
+---
+
+**Dienst:** ACM · **Stichwörter:** acm, certificate manager, zertifikat, https, einfach erklärt, überblick, was nehme ich, welche region, unbekannte aufgabe

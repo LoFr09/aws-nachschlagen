@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Elastic Load Balancing](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # ALB: Anfragen nach Hostname verteilen
-
-**Dienst:** Elastic Load Balancing · **Stichwörter:** host-header, host regel, host based routing, subdomain, mehrere domains, ein load balancer, listener rule, create-rule, wildcard
 
 ## Ziel
 Mehrere Webseiten hinter einem Load Balancer: `shop.example.com` geht an die Shop-Server, alle anderen Namen an die normalen.
@@ -45,3 +41,7 @@ Regel, dann `shop-tg` löschen. Server und Load Balancer kosten weiter.
 
 ## Mehr dazu
 [Load Balancer einfach erklärt](einfach-erklaert.md) · [AWS: Bedingungen](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html)
+
+---
+
+**Dienst:** Elastic Load Balancing · **Stichwörter:** host-header, host regel, host based routing, subdomain, mehrere domains, ein load balancer, listener rule, create-rule, wildcard

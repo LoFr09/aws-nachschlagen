@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFormation](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Vorlage mit Parameters, Conditions und Outputs schreiben
-
-**Dienst:** CloudFormation · **Stichwörter:** cloudformation template, parameters, parameter, outputs, export, importvalue, ref, getatt, sub, conditions, if, novalue, allowedvalues, aws::ec2::vpc::id, pseudo parameter, stackname
 
 ## Ziel
 Parameters sind Fragen beim Erstellen, z. B. Name und Umgebung. Outputs zeigen am Schluss die Ergebnisse. So passt eine Vorlage für vieles.
@@ -78,3 +74,7 @@ Reiter **Outputs** zeigt `BucketArn` und `SecurityGroupId`.
 
 ## Mehr dazu
 [CloudFormation einfach erklärt](einfach-erklaert.md) · [ARN-Aufbau](../../Policy/grundlagen/arn-aufbau.md) · [AWS: Parameters](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html)
+
+---
+
+**Dienst:** CloudFormation · **Stichwörter:** cloudformation template, parameters, parameter, outputs, export, importvalue, ref, getatt, sub, conditions, if, novalue, allowedvalues, aws::ec2::vpc::id, pseudo parameter, stackname

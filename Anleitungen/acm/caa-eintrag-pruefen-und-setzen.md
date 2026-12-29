@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Certificate Manager (ACM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # CAA-Eintrag prüfen und setzen
-
-**Dienst:** ACM, Route 53 · **Stichwörter:** caa, certification authority authorization, issue, issuewild, amazon.com, amazontrust.com, CAA error, one or more domain names have failed validation, dig, zertifikat failed
 
 ## Ziel
 Ein CAA-Eintrag im DNS sagt, wer Zertifikate für deine Domain ausstellen darf. Du erlaubst Amazon. **Gibt es keinen CAA-Eintrag, darf jeder. Das ist auch gut.**
@@ -49,3 +45,7 @@ Eigene Zeilen wieder entfernen. Fremde bleiben.
 
 ## Mehr dazu
 [ACM einfach erklärt](einfach-erklaert.md) · AWS: [CAA einrichten](https://docs.aws.amazon.com/acm/latest/userguide/setup.html), [Probleme](https://docs.aws.amazon.com/acm/latest/userguide/troubleshooting-caa.html), [Format](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/ResourceRecordTypes.html)
+
+---
+
+**Dienst:** ACM, Route 53 · **Stichwörter:** caa, certification authority authorization, issue, issuewild, amazon.com, amazontrust.com, CAA error, one or more domain names have failed validation, dig, zertifikat failed

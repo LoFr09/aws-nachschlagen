@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [Route 53](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
-
 # DNS für eine Bäckerei: eigene Mailserver und Telefon
-
-**Dienst:** Route 53 · **Stichwörter:** subdomain, a record, ttl, cname, mx, spf, txt, srv, mailserver, telefon, sip, udp
 
 ## Aufgabe
 
@@ -54,3 +50,7 @@ Jeden Namen und jeden Wert in der Liste mit der Aufgabe vergleichen.
 ## Aufräumen
 
 Nur die eigenen Einträge löschen. NS und SOA bleiben.
+
+---
+
+**Dienst:** Route 53 · **Stichwörter:** subdomain, a record, ttl, cname, mx, spf, txt, srv, mailserver, telefon, sip, udp

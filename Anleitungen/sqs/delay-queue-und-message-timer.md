@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [SQS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Nachrichten verzögert zustellen: Delay Queue und Message Timer
-
-**Dienst:** SQS · **Stichwörter:** sqs, delay queue, message timer, DelaySeconds, delivery delay, verzögert, später zustellen, 15 minuten, ApproximateNumberOfMessagesDelayed
 
 ## Ziel
 Eine neue Nachricht ist erst nach einer Wartezeit sichtbar. Das geht für die ganze Queue (Delay Queue) oder für eine einzelne Nachricht (Message Timer).
@@ -37,3 +33,7 @@ Queue wählen → **Delete**.
 
 ## Mehr dazu
 [SQS einfach erklärt](einfach-erklaert.md) · [AWS: Delay Queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-delay-queues.html) · [AWS: Message Timers](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-timers.html)
+
+---
+
+**Dienst:** SQS · **Stichwörter:** sqs, delay queue, message timer, DelaySeconds, delivery delay, verzögert, später zustellen, 15 minuten, ApproximateNumberOfMessagesDelayed

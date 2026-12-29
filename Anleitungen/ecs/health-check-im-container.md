@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECS (Fargate)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Health Check im Container einrichten
-
-**Dienst:** ECS · **Stichwörter:** ecs, health check, healthcheck, container health, HEALTHY, UNHEALTHY, UNKNOWN, CMD-SHELL, startPeriod, interval, retries, Task failed container health checks, wget, curl
 
 ## Ziel
 ECS fragt regelmässig im Container: Lebst du noch? Kommt keine gute Antwort, ersetzt der Service den Task (laufender Container).
@@ -48,3 +44,7 @@ Service auf die alte Revision stellen, dann die neue abmelden: **Actions** → *
 
 ## Mehr dazu
 [ECS einfach erklärt](einfach-erklaert.md) · [Circuit Breaker](deployment-circuit-breaker-rollback.md) · [Fehlersuche](fehlersuche-tasks-stoppen-sofort.md) · [AWS: Container Health Checks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/healthcheck.html)
+
+---
+
+**Dienst:** ECS · **Stichwörter:** ecs, health check, healthcheck, container health, HEALTHY, UNHEALTHY, UNKNOWN, CMD-SHELL, startPeriod, interval, retries, Task failed container health checks, wget, curl

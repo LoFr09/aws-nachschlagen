@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [Systems Manager (SSM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Automation Runbook ausführen
-
-**Dienst:** SSM Automation, EC2 · **Stichwörter:** runbook, automation, AWS-RestartEC2Instance, start-automation-execution, AutomationAssumeRole, instanz neu starten, abläufe automatisieren
 
 ## Ziel
 Ein Runbook ist ein fertiges Rezept von AWS. Dieses hier stoppt eine Instanz und startet sie wieder.
@@ -61,3 +57,7 @@ Nur die Rolle löschen, falls angelegt.
 
 ## Mehr dazu
 [Systems Manager einfach erklärt](einfach-erklaert.md) · [AWS: Automation ausführen](https://docs.aws.amazon.com/systems-manager/latest/userguide/running-simple-automations.html) · [AWS: dieses Runbook](https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-aws-restartec2instance.html)
+
+---
+
+**Dienst:** SSM Automation, EC2 · **Stichwörter:** runbook, automation, AWS-RestartEC2Instance, start-automation-execution, AutomationAssumeRole, instanz neu starten, abläufe automatisieren

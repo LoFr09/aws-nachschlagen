@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [SQS](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
-
 # Nachrichten in fester Reihenfolge und ohne Doppelte (FIFO)
-
-**Dienst:** SQS · **Stichwörter:** fifo queue, .fifo, reihenfolge, message group id, deduplication id, content based deduplication, genau einmal, doppelte nachricht
 
 ## Aufgabe
 Buchungen eines Kontos müssen in der richtigen Reihenfolge verarbeitet werden. Schickt die Anwendung dieselbe Nachricht aus Versehen zweimal, darf sie nur einmal ankommen.
@@ -36,3 +32,7 @@ Mehr dazu: [FIFO-Queue anlegen](../fifo-queue-anlegen.md)
 
 ## Aufräumen
 Queue wählen → **Delete**.
+
+---
+
+**Dienst:** SQS · **Stichwörter:** fifo queue, .fifo, reihenfolge, message group id, deduplication id, content based deduplication, genau einmal, doppelte nachricht

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [S3](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Bucket für ein anderes AWS-Konto freigeben
-
-**Dienst:** S3 · **Stichwörter:** s3, cross-account, anderes konto, fremdes konto, kontoübergreifend, bucket policy, principal, AccessDenied, kms:Decrypt, bucket owner enforced
 
 ## Ziel
 Eine Rolle (Rechte zum Ausleihen) aus Konto B liest und schreibt im Bucket von Konto A. **Beide** Konten müssen es erlauben.
@@ -87,3 +83,7 @@ Beide Policys löschen.
 
 ## Mehr dazu
 [S3 einfach erklärt](einfach-erklaert.md) · [Rolle für anderes Konto](../iam/rolle-fuer-anderes-konto.md) · [Policy](../../Policy/s3/s3-bucket-policy-anderes-konto.md) · [AWS: Beispiel](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example2.html)
+
+---
+
+**Dienst:** S3 · **Stichwörter:** s3, cross-account, anderes konto, fremdes konto, kontoübergreifend, bucket policy, principal, AccessDenied, kms:Decrypt, bucket owner enforced

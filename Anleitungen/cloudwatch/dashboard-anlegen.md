@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudWatch](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # CloudWatch-Dashboard anlegen
-
-**Dienst:** CloudWatch · **Stichwörter:** cloudwatch, dashboard, widget, put-dashboard, dashboard body, metrik widget, text widget, alarm widget, line graph, number, übersicht, get-dashboard
 
 ## Ziel
 Ein Dashboard zeigt Kurven, Zahlen und Texte auf einer Seite. Jedes Feld darauf heisst Widget. Beispiel: Aufrufe und Fehler der Funktion `report-schreiber`.
@@ -43,3 +39,7 @@ Dashboard in der Liste unter **Dashboards** löschen.
 
 ## Mehr dazu
 [CloudWatch einfach erklärt](einfach-erklaert.md) · [Eigene Metrik senden](eigene-metrik-senden.md) · [Policy: Metriken schreiben](../../Policy/cloudwatch/cloudwatch-metriken-schreiben.md)
+
+---
+
+**Dienst:** CloudWatch · **Stichwörter:** cloudwatch, dashboard, widget, put-dashboard, dashboard body, metrik widget, text widget, alarm widget, line graph, number, übersicht, get-dashboard

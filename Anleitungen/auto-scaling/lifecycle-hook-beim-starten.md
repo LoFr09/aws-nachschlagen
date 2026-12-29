@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [EC2 Auto Scaling](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Lifecycle Hook: Instanz erst nach fertigem Setup in Betrieb nehmen
-
-**Dienst:** EC2 Auto Scaling · **Stichwörter:** lifecycle hook, EC2_INSTANCE_LAUNCHING, Pending:Wait, complete-lifecycle-action, heartbeat timeout, CONTINUE, ABANDON, user data, put-lifecycle-hook, bootstrap
 
 ## Ziel
 Ein Lifecycle Hook ist ein Wartepunkt. Ein neuer Server (Instanz) bekommt erst Arbeit, wenn sein Startskript «fertig» meldet. Scheitert es, wird er ersetzt.
@@ -75,3 +71,7 @@ Gruppe löschen (Server kosten), dann Launch Template, Rolle, Policy.
 
 ## Mehr dazu
 [Auto Scaling einfach erklärt](einfach-erklaert.md) · [AWS: Hook mit User Data](https://docs.aws.amazon.com/autoscaling/ec2/userguide/tutorial-lifecycle-hook-instance-metadata.html)
+
+---
+
+**Dienst:** EC2 Auto Scaling · **Stichwörter:** lifecycle hook, EC2_INSTANCE_LAUNCHING, Pending:Wait, complete-lifecycle-action, heartbeat timeout, CONTINUE, ABANDON, user data, put-lifecycle-hook, bootstrap

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudTrail](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler)
-
 # CloudTrail einfach erklärt
-
-**Dienst:** CloudTrail · **Stichwörter:** cloudtrail, einfach erklärt, überblick, audit, protokoll, unbekannte aufgabe
 
 ## Ziel
 CloudTrail ist die Überwachungskamera im Konto. Es zeichnet auf, wer wann was gemacht hat.
@@ -47,3 +43,7 @@ Selbst etwas ändern, einige Minuten warten, in der Event History suchen.
 ## Typische Fehler
 - Nichts gefunden → falsche Region. IAM steht in `us-east-1`.
 - Datei-Zugriffe fehlen → Data Events sind aus.
+
+---
+
+**Dienst:** CloudTrail · **Stichwörter:** cloudtrail, einfach erklärt, überblick, audit, protokoll, unbekannte aufgabe

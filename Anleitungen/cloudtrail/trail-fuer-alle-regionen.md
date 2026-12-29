@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudTrail](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Trail für alle Regionen anlegen
-
-**Dienst:** CloudTrail, S3 · **Stichwörter:** trail, multi-region trail, create-trail, start-logging, audit, s3 bucket, is-multi-region-trail, include global service events, IsLogging, InsufficientS3BucketPolicyException
 
 ## Ziel
 Ein Trail speichert alle Aktionen im Konto dauerhaft in einen S3-Bucket. Er gilt für alle Regionen.
@@ -43,3 +39,7 @@ Zuerst den Trail löschen, sonst schreibt er weiter. Dann den Bucket leeren und 
 
 ## Mehr dazu
 [CloudTrail einfach erklärt](einfach-erklaert.md) · [Policy: Bucket für CloudTrail](../../Policy/s3/s3-bucket-policy-cloudtrail.md) · AWS: [Trail anlegen](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-create-a-trail-using-the-console-first-time.html), [Alle Regionen](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-multi-region-trails.html)
+
+---
+
+**Dienst:** CloudTrail, S3 · **Stichwörter:** trail, multi-region trail, create-trail, start-logging, audit, s3 bucket, is-multi-region-trail, include global service events, IsLogging, InsufficientS3BucketPolicyException

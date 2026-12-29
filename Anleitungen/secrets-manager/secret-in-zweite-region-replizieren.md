@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Secrets Manager](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Secret in eine zweite Region replizieren
-
-**Dienst:** Secrets Manager · **Stichwörter:** secrets manager, replikation, replica, replicate-secret-to-regions, zweite region, disaster recovery, remove-regions-from-replication, stop-replication-to-replica, promote
 
 ## Ziel
 Dasselbe Secret (Passwort im Tresor) gibt es auch in einer zweiten Region. Änderst du das Original, ändert sich die Kopie mit.
@@ -40,3 +36,7 @@ Jede Kopie kostet wie ein eigenes Secret. Selbständig gemachte Kopien löschst 
 
 ## Mehr dazu
 [Secrets Manager einfach erklärt](einfach-erklaert.md) · [AWS: Secrets replizieren](https://docs.aws.amazon.com/secretsmanager/latest/userguide/replicate-secrets.html) · [AWS: Kopie selbständig machen](https://docs.aws.amazon.com/secretsmanager/latest/userguide/standalone-secret.html)
+
+---
+
+**Dienst:** Secrets Manager · **Stichwörter:** secrets manager, replikation, replica, replicate-secret-to-regions, zweite region, disaster recovery, remove-regions-from-replication, stop-replication-to-replica, promote

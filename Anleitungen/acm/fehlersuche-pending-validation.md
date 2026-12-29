@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Certificate Manager (ACM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Der Reihe nach prüfen](#der-reihe-nach-prüfen) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Fehlersuche: Zertifikat bleibt auf Pending validation
-
-**Dienst:** ACM · **Stichwörter:** acm, pending validation, validation timed out, failed, hängt, wartet, cname, ns, delegation, private hosted zone, caa, 72 stunden, create records in route 53 fehlt
 
 ## Ziel
 Herausfinden, warum das Zertifikat nicht **Issued** (ausgestellt) wird. Bis zu 30 Minuten Warten ist normal.
@@ -36,3 +32,7 @@ Gescheiterte Anfragen löschen.
 
 ## Mehr dazu
 [ACM einfach erklärt](einfach-erklaert.md) · [Fehlersuche DNS](../route53/fehlersuche-dns-loest-nicht-auf.md) · AWS: [DNS validation](https://docs.aws.amazon.com/acm/latest/userguide/troubleshooting-DNS-validation.html), [Anfrage scheitert](https://docs.aws.amazon.com/acm/latest/userguide/troubleshooting-cert-requests.html)
+
+---
+
+**Dienst:** ACM · **Stichwörter:** acm, pending validation, validation timed out, failed, hängt, wartet, cname, ns, delegation, private hosted zone, caa, 72 stunden, create records in route 53 fehlt

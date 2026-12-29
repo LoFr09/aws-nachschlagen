@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [KMS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Eigenen KMS-Key mit Alias und automatischer Rotation anlegen
-
-**Dienst:** KMS · **Stichwörter:** kms, customer managed key, kundenverwalteter schlüssel, cmk, create-key, alias, create-alias, key rotation, schlüsselrotation, enable-key-rotation, symmetric, schedule-key-deletion
 
 ## Ziel
 Ein KMS-Key ist ein Schlüssel, mit dem AWS deine Daten verschlüsselt. Ein Alias ist sein Name, Rotation heisst: AWS erneuert ihn jedes Jahr.
@@ -38,3 +34,7 @@ Der Key kostet laufend. Ankreuzen → **Key actions** → **Schedule key deletio
 
 ## Mehr dazu
 [Secrets und Keys einfach erklärt](../secrets-manager/einfach-erklaert.md) · [Policy: Key benutzen](../../Policy/secrets-ssm-kms/kms-key-nutzen.md) · [AWS: Rotation](https://docs.aws.amazon.com/kms/latest/developerguide/rotating-keys-enable.html)
+
+---
+
+**Dienst:** KMS · **Stichwörter:** kms, customer managed key, kundenverwalteter schlüssel, cmk, create-key, alias, create-alias, key rotation, schlüsselrotation, enable-key-rotation, symmetric, schedule-key-deletion

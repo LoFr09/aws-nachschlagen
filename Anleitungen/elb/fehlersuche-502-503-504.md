@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Elastic Load Balancing](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Der Reihe nach prüfen](#der-reihe-nach-prüfen) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Fehlersuche: ALB meldet 502, 503 oder 504
-
-**Dienst:** Elastic Load Balancing · **Stichwörter:** 502 bad gateway, 503 service unavailable, 504 gateway timeout, alb fehler, target health, idle timeout, HTTPCode_ELB_5XX_Count, HTTPCode_Target_5XX_Count, Target.Timeout
 
 ## Ziel
 Die Zahl sagt dir, wo du suchen musst.
@@ -48,3 +44,7 @@ Seite 10-mal laden: kein Fehler. Alle Ziele sind `healthy`.
 
 ## Mehr dazu
 [Load Balancer einfach erklärt](einfach-erklaert.md) · [Access Logs](access-logs-nach-s3.md) · [AWS: ALB-Fehler](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html)
+
+---
+
+**Dienst:** Elastic Load Balancing · **Stichwörter:** 502 bad gateway, 503 service unavailable, 504 gateway timeout, alb fehler, target health, idle timeout, HTTPCode_ELB_5XX_Count, HTTPCode_Target_5XX_Count, Target.Timeout

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EventBridge und Scheduler](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Eigenen Event Bus anlegen und Events senden
-
-**Dienst:** EventBridge · **Stichwörter:** eventbridge, event bus, custom event bus, eigener bus, put-events, event senden, source, detail-type, detail, regel auf bus, event-bus-name, FailedEntryCount, custom event
 
 ## Ziel
 Ein Event Bus ist ein Kanal für Ereignisse. AWS-Dienste nutzen den Bus `default`. Für dein eigenes Programm legst du einen eigenen an, hier `webshop-bus`. Bei einer Bestellung startet die Funktion `report-schreiber`.
@@ -54,3 +50,7 @@ Zuerst Regel, dann Bus löschen.
 
 ## Mehr dazu
 [EventBridge einfach erklärt](einfach-erklaert.md) · [In anderes Konto senden](events-in-anderes-konto-oder-region.md) · [Lambda-Recht](../../Policy/lambda/lambda-aufruf-durch-eventbridge.md) · [AWS: Event Bus anlegen](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-event-bus.html)
+
+---
+
+**Dienst:** EventBridge · **Stichwörter:** eventbridge, event bus, custom event bus, eigener bus, put-events, event senden, source, detail-type, detail, regel auf bus, event-bus-name, FailedEntryCount, custom event

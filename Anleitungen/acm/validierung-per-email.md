@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Certificate Manager (ACM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Validierung per E-Mail (wird eingestellt) und Wechsel auf DNS
-
-**Dienst:** ACM · **Stichwörter:** acm, email validation, e-mail validierung, eingestellt, deprecated, admin@, postmaster@, wechsel auf dns, update-certificate-options, list-certificate-domain-validations, resend-validation-email, No Available Contacts
 
 ## Ziel
 **AWS STELLT DIE E-MAIL-VALIDIERUNG EIN. Neue Zertifikate nur noch mit DNS anfordern.**
@@ -43,3 +39,7 @@ Nichts. Die CNAMEs **stehen lassen**, ACM braucht sie zum Erneuern.
 
 ## Mehr dazu
 [ACM einfach erklärt](einfach-erklaert.md) · AWS: [Umstellen](https://docs.aws.amazon.com/acm/latest/userguide/email-to-dns-migrate.html), [Termine](https://aws.amazon.com/blogs/security/aws-certificate-manager-will-discontinue-email-validation-to-prove-domain-validation-for-certificates/), [Email validation](https://docs.aws.amazon.com/acm/latest/userguide/email-validation.html)
+
+---
+
+**Dienst:** ACM · **Stichwörter:** acm, email validation, e-mail validierung, eingestellt, deprecated, admin@, postmaster@, wechsel auf dns, update-certificate-options, list-certificate-domain-validations, resend-validation-email, No Available Contacts

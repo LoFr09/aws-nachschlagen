@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [SNS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Pro Protokoll einen anderen Text senden
-
-**Dienst:** SNS · **Stichwörter:** sns, message-structure json, message structure, default, sms kurz, email lang, sqs json, verschiedene texte, InvalidParameter, No default entry in JSON message body
 
 ## Ziel
 Einmal senden, verschiedene Texte: Die Mail ist ausführlich, die SMS kurz, die Queue bekommt JSON.
@@ -49,3 +45,7 @@ Nichts. Testabos und Topic löschen.
 
 ## Mehr dazu
 [SNS einfach erklärt](einfach-erklaert.md) · [AWS: Texte pro Plattform](https://docs.aws.amazon.com/sns/latest/dg/sns-send-custom-platform-specific-payloads-mobile-devices.html)
+
+---
+
+**Dienst:** SNS · **Stichwörter:** sns, message-structure json, message structure, default, sms kurz, email lang, sqs json, verschiedene texte, InvalidParameter, No default entry in JSON message body

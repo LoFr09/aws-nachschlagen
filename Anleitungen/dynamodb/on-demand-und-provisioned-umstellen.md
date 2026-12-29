@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [DynamoDB](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Zwischen On-demand und Provisioned umstellen
-
-**Dienst:** DynamoDB · **Stichwörter:** dynamodb, kapazität, capacity mode, on-demand, provisioned, billing mode, PAY_PER_REQUEST, rcu, wcu, auto scaling, throttling, ProvisionedThroughputExceededException, application-autoscaling
 
 ## Ziel
 Du wählst, wie du bezahlst: pro Zugriff (On-demand) oder eine feste Menge (Provisioned).
@@ -42,3 +38,7 @@ Zurück auf **On-demand**. Provisioned kostet laufend, auch ohne Zugriffe.
 
 ## Mehr dazu
 [DynamoDB einfach erklärt](einfach-erklaert.md) · [AWS: Modus wechseln](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-switching-capacity-modes.html) · [AWS: Auto Scaling in der Konsole](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.Console.html)
+
+---
+
+**Dienst:** DynamoDB · **Stichwörter:** dynamodb, kapazität, capacity mode, on-demand, provisioned, billing mode, PAY_PER_REQUEST, rcu, wcu, auto scaling, throttling, ProvisionedThroughputExceededException, application-autoscaling

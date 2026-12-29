@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [SNS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # SMS senden und SMS-Sandbox
-
-**Dienst:** SNS · **Stichwörter:** sns, sms, sandbox, telefonnummer, otp, verify phone number, E.164, transactional, promotional, spend limit, create-sms-sandbox-phone-number
 
 ## Ziel
 Eine SMS senden. Neue Konten sind in der **SMS-Sandbox** (Testbereich): Du kannst nur an geprüfte Nummern senden, höchstens 10. Das gilt pro Region.
@@ -40,3 +36,7 @@ Nummer in der Sandbox löschen. Das geht erst 24 Stunden nach der Prüfung.
 
 ## Mehr dazu
 [SNS einfach erklärt](einfach-erklaert.md) · [AWS: SMS-Sandbox](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html) · [AWS: Nummern prüfen](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox-verifying-phone-numbers.html) · [AWS: Einstellungen](https://docs.aws.amazon.com/sns/latest/dg/sms_preferences.html)
+
+---
+
+**Dienst:** SNS · **Stichwörter:** sns, sms, sandbox, telefonnummer, otp, verify phone number, E.164, transactional, promotional, spend limit, create-sms-sandbox-phone-number

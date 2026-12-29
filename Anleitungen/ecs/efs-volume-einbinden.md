@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECS (Fargate)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # EFS-Volume in einen Fargate-Task einbinden
-
-**Dienst:** ECS, EFS · **Stichwörter:** ecs, fargate, efs, volume, mountpoints, efsVolumeConfiguration, mount target, nfs, port 2049, persistente daten, gemeinsamer speicher, ResourceInitializationError, failed to invoke EFS utils
 
 ## Ziel
 EFS ist ein Netzlaufwerk. Der Container sieht es unter `/daten`. Die Dateien bleiben nach seinem Ende.
@@ -44,3 +40,7 @@ Service, dann EFS (**Delete**, löscht alle Daten), `efs-sg`, `efs-task-sg`. EFS
 
 ## Mehr dazu
 [ECS einfach erklärt](einfach-erklaert.md) · [AWS: EFS in der Task Definition](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/specify-efs-config.html)
+
+---
+
+**Dienst:** ECS, EFS · **Stichwörter:** ecs, fargate, efs, volume, mountpoints, efsVolumeConfiguration, mount target, nfs, port 2049, persistente daten, gemeinsamer speicher, ResourceInitializationError, failed to invoke EFS utils

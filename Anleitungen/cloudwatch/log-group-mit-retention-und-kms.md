@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [CloudWatch](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Log Group mit Aufbewahrung und KMS-Key anlegen
-
-**Dienst:** CloudWatch Logs, KMS · **Stichwörter:** log group, retention, aufbewahrung, never expire, kms, verschlüsselung, associate-kms-key, put-retention-policy, key policy, logs.eu-central-1.amazonaws.com
 
 ## Ziel
 Eine Log Group ist ein Ordner für Logs. `/firma/app` löscht Logs nach 30 Tagen und verschlüsselt sie mit einem eigenen Schlüssel (KMS-Key).
@@ -56,3 +52,7 @@ Zuerst die Log Group löschen, dann den Key zum Löschen vormerken. Er kostet la
 
 ## Mehr dazu
 [CloudWatch einfach erklärt](einfach-erklaert.md) · [Eigener KMS-Key](../kms/eigenen-key-mit-alias-und-rotation.md) · [AWS: Logs verschlüsseln](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/encrypt-log-data-kms.html)
+
+---
+
+**Dienst:** CloudWatch Logs, KMS · **Stichwörter:** log group, retention, aufbewahrung, never expire, kms, verschlüsselung, associate-kms-key, put-retention-policy, key policy, logs.eu-central-1.amazonaws.com

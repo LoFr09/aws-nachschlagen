@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [VPC](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # VPC Endpoints: Gateway Endpoint für S3 und Interface Endpoints für Session Manager
-
-**Dienst:** VPC · **Stichwörter:** vpc endpoint, gateway endpoint, interface endpoint, privatelink, s3 endpoint, ssm, ssmmessages, ec2messages, session manager, private dns, ohne internet, kein nat, endpoint sg, port 443
 
 ## Ziel
 Ein VPC Endpoint ist ein privater Seiteneingang zu AWS-Diensten. Instanzen ohne Internet erreichen so S3 und den Session Manager (Zugang ohne SSH).
@@ -51,3 +47,7 @@ Zuerst Endpoints, dann `firma-vpce-sg` löschen.
 
 ## Mehr dazu
 [VPC einfach erklärt](einfach-erklaert.md) · [AWS-Doku](https://docs.aws.amazon.com/systems-manager/latest/userguide/setup-create-vpc.html)
+
+---
+
+**Dienst:** VPC · **Stichwörter:** vpc endpoint, gateway endpoint, interface endpoint, privatelink, s3 endpoint, ssm, ssmmessages, ec2messages, session manager, private dns, ohne internet, kein nat, endpoint sg, port 443

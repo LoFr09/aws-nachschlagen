@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [IAM](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Rolle für EC2 anlegen und als Instance Profile an die Instanz hängen
-
-**Dienst:** IAM · **Stichwörter:** iam role, rolle, instance profile, instanzprofil, trust policy, assume role, ec2 rolle, ssm core, amazonssmmanagedinstancecore, associate-iam-instance-profile, unable to locate credentials, service role
 
 ## Ziel
 Eine Rolle gibt einem Server Rechte, ohne Passwort oder Schlüssel. Das Instance Profile verbindet die Rolle mit der Instanz.
@@ -44,3 +40,7 @@ Zuerst die Instanz beenden (sie kostet laufend). Dann **Roles** → Rolle ankreu
 
 ## Mehr dazu
 [IAM einfach erklärt](einfach-erklaert.md) · [Trust Policy für EC2](../../Policy/vertrauen/trust-ec2.md) · [Policy: S3 lesen](../../Policy/ec2/ec2-rolle-s3-lesen.md)
+
+---
+
+**Dienst:** IAM · **Stichwörter:** iam role, rolle, instance profile, instanzprofil, trust policy, assume role, ec2 rolle, ssm core, amazonssmmanagedinstancecore, associate-iam-instance-profile, unable to locate credentials, service role

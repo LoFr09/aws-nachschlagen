@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Route 53](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Der Reihe nach prüfen](#der-reihe-nach-prüfen) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Fehlersuche: DNS-Name löst nicht auf
-
-**Dienst:** Route 53 · **Stichwörter:** route53, fehlersuche, dns, nxdomain, servfail, name or service not known, could not resolve host, falsche ip, alte ip, dig, nslookup, name server, private hosted zone, ttl, cache
 
 ## Ziel
 Finden, warum ein Name nicht zur richtigen Adresse führt.
@@ -45,3 +41,7 @@ Nichts.
 
 ## Mehr dazu
 [Route 53 einfach erklärt](einfach-erklaert.md) · [AWS-Doku](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/troubleshooting-domain-unavailable.html)
+
+---
+
+**Dienst:** Route 53 · **Stichwörter:** route53, fehlersuche, dns, nxdomain, servfail, name or service not known, could not resolve host, falsche ip, alte ip, dig, nslookup, name server, private hosted zone, ttl, cache

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Route 53](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Latency Routing: Benutzer zur schnellsten Region
-
-**Dienst:** Route 53 · **Stichwörter:** route53, latency, latency routing, latenz, region, schnellste region, multi region, setidentifier, zwei regionen, alb, alias, evaluatetargethealth, invalidchangebatch
 
 ## Ziel
 Deine Anwendung läuft in zwei Regionen (AWS-Standorten). Jeder Benutzer kommt automatisch zur schnelleren.
@@ -42,3 +38,7 @@ Beide Einträge löschen, dann die Load Balancer in **beiden** Regionen. Sie kos
 
 ## Mehr dazu
 [Route 53 einfach erklärt](einfach-erklaert.md) · [AWS: Latency Routing](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html)
+
+---
+
+**Dienst:** Route 53 · **Stichwörter:** route53, latency, latency routing, latenz, region, schnellste region, multi region, setidentifier, zwei regionen, alb, alias, evaluatetargethealth, invalidchangebatch

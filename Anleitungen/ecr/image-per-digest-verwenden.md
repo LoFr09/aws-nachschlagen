@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECR](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Image per Digest statt per Tag verwenden
-
-**Dienst:** ECR, ECS · **Stichwörter:** ecr, digest, sha256, image pinnen, tag kann sich ändern, imageDigest, docker pull digest, task definition, reproduzierbar
 
 ## Ziel
 Ein Tag wie `v1` ist ein Etikett und kann wandern. Der Digest ist der Fingerabdruck und ändert sich nie. Dein Service nutzt damit immer genau dieses Image.
@@ -46,3 +42,7 @@ Service auf die alte Revision stellen, dann die neue abmelden: **Actions** → *
 
 ## Mehr dazu
 [ECR einfach erklärt](einfach-erklaert.md) · [AWS: Image ziehen](https://docs.aws.amazon.com/AmazonECR/latest/userguide/docker-pull-ecr-image.html)
+
+---
+
+**Dienst:** ECR, ECS · **Stichwörter:** ecr, digest, sha256, image pinnen, tag kann sich ändern, imageDigest, docker pull digest, task definition, reproduzierbar

@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [CloudTrail](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Bestehenden Bucket für einen Trail freigeben
-
-**Dienst:** CloudTrail, S3 · **Stichwörter:** bucket policy, InsufficientS3BucketPolicyException, aws:SourceArn, bucket-owner-full-control, prefix, s3-key-prefix, bestehender bucket, policy ergänzen
 
 ## Ziel
 Ein Trail (dauerhafte Aufzeichnung) soll in einen Bucket schreiben, den es schon gibt. Dafür braucht der Bucket eine Erlaubnis.
@@ -70,3 +66,7 @@ Zuerst den Trail löschen, dann den Ordner `audit/` und die zwei Blöcke.
 
 ## Mehr dazu
 [CloudTrail einfach erklärt](einfach-erklaert.md) · [Policy: Bucket für CloudTrail](../../Policy/s3/s3-bucket-policy-cloudtrail.md) · [AWS: Bucket Policy](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-s3-bucket-policy-for-cloudtrail.html)
+
+---
+
+**Dienst:** CloudTrail, S3 · **Stichwörter:** bucket policy, InsufficientS3BucketPolicyException, aws:SourceArn, bucket-owner-full-control, prefix, s3-key-prefix, bestehender bucket, policy ergänzen

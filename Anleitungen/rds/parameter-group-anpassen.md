@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [RDS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Parameter Group anlegen und Werte ändern
-
-**Dienst:** RDS · **Stichwörter:** rds, parameter group, db parameter group, datenbank einstellung, max_connections, log_min_duration_statement, statisch, dynamisch, static, dynamic, pending-reboot, neustart, family, modify-db-parameter-group
 
 ## Ziel
 Eine Parameter Group ist die Liste mit den Einstellungen der Datenbank. Die Standardliste kannst du nicht ändern, darum legst du eine eigene an.
@@ -42,3 +38,7 @@ Bei der Datenbank wieder die Default-Gruppe wählen, neu starten, dann `webshop-
 
 ## Mehr dazu
 [RDS einfach erklärt](einfach-erklaert.md) · [Logs nach CloudWatch](logs-nach-cloudwatch-exportieren.md) · [AWS: Parameter ändern](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithParamGroups.Modifying.html) · [AWS: Gruppe anhängen](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithParamGroups.Associating.html)
+
+---
+
+**Dienst:** RDS · **Stichwörter:** rds, parameter group, db parameter group, datenbank einstellung, max_connections, log_min_duration_statement, statisch, dynamisch, static, dynamic, pending-reboot, neustart, family, modify-db-parameter-group

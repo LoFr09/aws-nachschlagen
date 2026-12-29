@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2 Auto Scaling](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Instanz vor Scale-in schützen oder auf Standby setzen
-
-**Dienst:** EC2 Auto Scaling · **Stichwörter:** scale-in protection, instance protection, standby, enter-standby, exit-standby, wartung, instanz aus gruppe nehmen, set-instance-protection, ProtectedFromScaleIn
 
 ## Ziel
 - **Schutz:** Die Gruppe beendet diesen Server (Instanz) nicht, wenn sie kleiner wird (Scale-in).
@@ -46,3 +42,7 @@ Instanz → **Actions** → **Remove scale-in protection**. Server im Standby ko
 
 ## Mehr dazu
 [Auto Scaling einfach erklärt](einfach-erklaert.md) · [AWS: Schutz](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-instance-protection.html) · [AWS: Standby](https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-enter-exit-standby.html)
+
+---
+
+**Dienst:** EC2 Auto Scaling · **Stichwörter:** scale-in protection, instance protection, standby, enter-standby, exit-standby, wartung, instanz aus gruppe nehmen, set-instance-protection, ProtectedFromScaleIn

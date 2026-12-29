@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [SNS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # FIFO-Topic mit FIFO-Queue
-
-**Dienst:** SNS, SQS · **Stichwörter:** sns, sqs, fifo topic, .fifo, reihenfolge, message group id, deduplication, FifoTopic, ContentBasedDeduplication, InvalidParameter
 
 ## Ziel
 Nachrichten kommen in der richtigen Reihenfolge und ohne Doppelte an. Dafür müssen Topic (Verteiler) und Queue (Warteschlange) beide vom Typ FIFO sein.
@@ -40,3 +36,7 @@ Abo, Topic und Queue löschen.
 
 ## Mehr dazu
 [SNS einfach erklärt](einfach-erklaert.md) · [FIFO-Queue anlegen](../sqs/fifo-queue-anlegen.md) · [AWS: Zustellung bei FIFO](https://docs.aws.amazon.com/sns/latest/dg/fifo-message-delivery.html) · [AWS: Deduplizierung](https://docs.aws.amazon.com/sns/latest/dg/fifo-message-dedup.html)
+
+---
+
+**Dienst:** SNS, SQS · **Stichwörter:** sns, sqs, fifo topic, .fifo, reihenfolge, message group id, deduplication, FifoTopic, ContentBasedDeduplication, InvalidParameter

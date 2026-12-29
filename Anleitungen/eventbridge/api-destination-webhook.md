@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EventBridge und Scheduler](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Webhook aufrufen mit einer API Destination
-
-**Dienst:** EventBridge · **Stichwörter:** eventbridge, api destination, webhook, http endpunkt, connection, api key, x-api-key, events:InvokeApiDestination, externer dienst, post, slack, https aufrufen
 
 ## Ziel
 Bei jeder Bestellung ruft EventBridge eine fremde Webadresse auf (Webhook). Den Schlüssel dafür (API Key) speichert eine Connection.
@@ -43,3 +39,7 @@ Regel, API destination, Connection, Rolle und Testfunktion löschen.
 
 ## Mehr dazu
 [EventBridge einfach erklärt](einfach-erklaert.md) · [AWS: API Destinations](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-api-destinations.html) · [AWS: Connection anlegen](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-target-connection-create.html)
+
+---
+
+**Dienst:** EventBridge · **Stichwörter:** eventbridge, api destination, webhook, http endpunkt, connection, api key, x-api-key, events:InvokeApiDestination, externer dienst, post, slack, https aufrufen

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Lambda](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Lambda-Funktion in Python mit eigener Ausführungsrolle erstellen
-
-**Dienst:** Lambda · **Stichwörter:** lambda, funktion erstellen, create function, python, execution role, ausführungsrolle, trust policy, zip, deployment, handler, lambda_function, AWSLambdaBasicExecutionRole
 
 ## Ziel
 Eine Funktion ist Code, der ohne eigenen Server läuft. Ihre Rolle bestimmt, was sie in AWS darf.
@@ -55,3 +51,7 @@ Funktion löschen, dann Rolle, dann Log Group `/aws/lambda/report-schreiber` in 
 
 ## Mehr dazu
 [Lambda einfach erklärt](einfach-erklaert.md) · [Testen und Logs](test-event-und-logs-pruefen.md) · [Trust Policy für Lambda](../../Policy/vertrauen/trust-lambda.md) · [AWS: Erste Funktion](https://docs.aws.amazon.com/lambda/latest/dg/getting-started.html)
+
+---
+
+**Dienst:** Lambda · **Stichwörter:** lambda, funktion erstellen, create function, python, execution role, ausführungsrolle, trust policy, zip, deployment, handler, lambda_function, AWSLambdaBasicExecutionRole

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Route 53](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Aufräumen](#aufräumen)
-
 # DNS-Einträge eintragen, ganz einfach (A, CNAME, MX, TXT, SPF, SRV)
-
-**Dienst:** Route 53 · **Stichwörter:** route53, dns, a record, cname, mx, txt, spf, srv, datensatzname, datensatz erstellen, subdomain, changeresourcerecordsets, not authorized, nicht berechtigt, mail1, mail2, sip, www
 
 ## Ziel
 Einträge für die Domain `gym.example.com` in der Zone `example.com`.
@@ -35,3 +31,7 @@ SRV heisst: Priorität, Gewicht, Port, Server.
 Nur eigene Einträge löschen. NS und SOA bleiben.
 
 **Üben:** [Bäckerei](aufgaben/b-eintraege-unter-einer-subdomain.md) · [Arztpraxis](aufgaben/c-mail-beim-anbieter-spf-dkim-dmarc.md) · [Festival](aufgaben/d-ipv6-wildcard-caa.md) · [Fehler finden](aufgaben/e-fehler-in-dns-eintraegen-finden.md)
+
+---
+
+**Dienst:** Route 53 · **Stichwörter:** route53, dns, a record, cname, mx, txt, spf, srv, datensatzname, datensatz erstellen, subdomain, changeresourcerecordsets, not authorized, nicht berechtigt, mail1, mail2, sip, www

@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [Lambda](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Lambda-Funktion aus einem Container-Image
-
-**Dienst:** Lambda, ECR · **Stichwörter:** lambda, container image, docker, ecr, package-type image, ImageUri, dockerfile, public.ecr.aws/lambda/python, provenance, InvalidParameterValueException, image manifest not supported
 
 ## Ziel
 Ein Image ist ein fertiges Paket mit Code und allem, was er braucht. Die Funktion `image-funktion` startet daraus.
@@ -71,3 +67,7 @@ Funktion löschen, dann ECR-Repository, Rolle und Log Group.
 
 ## Mehr dazu
 [Lambda einfach erklärt](einfach-erklaert.md) · [Image pushen](../ecr/repository-anlegen-image-pushen.md) · [AWS: Python als Image](https://docs.aws.amazon.com/lambda/latest/dg/python-image.html) · [AWS: Anforderungen](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html)
+
+---
+
+**Dienst:** Lambda, ECR · **Stichwörter:** lambda, container image, docker, ecr, package-type image, ImageUri, dockerfile, public.ecr.aws/lambda/python, provenance, InvalidParameterValueException, image manifest not supported

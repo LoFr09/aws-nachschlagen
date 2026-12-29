@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [VPC](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Bastion Host einrichten (SSH-Sprung in private Subnetze)
-
-**Dienst:** VPC · **Stichwörter:** vpc, bastion, bastion host, jump host, sprungserver, ssh, proxyjump, privates subnetz, private instanz, key pair, security group, port 22, permission denied publickey, connection timed out
 
 ## Ziel
 Ein Bastion Host ist ein kleiner Sprungserver im öffentlichen Subnetz. Über ihn kommst du mit SSH (Fernzugriff auf Linux) auf private Instanzen.
@@ -48,3 +44,7 @@ Beide Instanzen beenden (sie kosten laufend). Dann `privat-sg`, `bastion-sg` und
 
 ## Mehr dazu
 [VPC einfach erklärt](einfach-erklaert.md) · [Instanz nicht erreichbar](fehlersuche-instanz-nicht-erreichbar.md) · [AWS: Mit SSH verbinden](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-ssh.html)
+
+---
+
+**Dienst:** VPC · **Stichwörter:** vpc, bastion, bastion host, jump host, sprungserver, ssh, proxyjump, privates subnetz, private instanz, key pair, security group, port 22, permission denied publickey, connection timed out

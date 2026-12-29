@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECR](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Lifecycle Policy setzen, damit alte Images automatisch gelöscht werden
-
-**Dienst:** ECR · **Stichwörter:** ecr, lifecycle policy, lebenszyklus, alte images löschen, untagged, expire, imagecountmorethan, sinceimagepushed, rulepriority, aufräumen, cleanup
 
 ## Ziel
 ECR räumt selbst auf. Images (Programm-Pakete) ohne Tag verschwinden nach 14 Tagen. Von `v1`, `v2` und so weiter bleiben höchstens 10.
@@ -45,3 +41,7 @@ Unter **Lifecycle policies** stehen beide Regeln. Gelöscht wird innerhalb von 2
 
 ## Mehr dazu
 [ECR einfach erklärt](einfach-erklaert.md) · [Von Hand löschen](image-loeschen-und-aufraeumen.md) · [Vorlage als JSON](../../Policy/ecr/ecr-lifecycle-policy.md) · [AWS: Lifecycle Policy](https://docs.aws.amazon.com/AmazonECR/latest/userguide/lp_creation.html)
+
+---
+
+**Dienst:** ECR · **Stichwörter:** ecr, lifecycle policy, lebenszyklus, alte images löschen, untagged, expire, imagecountmorethan, sinceimagepushed, rulepriority, aufräumen, cleanup

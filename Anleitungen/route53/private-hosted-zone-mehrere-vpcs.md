@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Route 53](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Private Hosted Zone in mehreren VPCs nutzen
-
-**Dienst:** Route 53 · **Stichwörter:** route53, private hosted zone, privat gehostete zone, mehrere vpcs, vpc verknüpfen, associate-vpc-with-hosted-zone, anderes konto, cross account, create-vpc-association-authorization, notauthorizedexception, interner name, nxdomain
 
 ## Ziel
 Eine private Zone ist ein internes Telefonbuch. Hier gilt `firma.internal` in zwei VPCs (eigenen Netzen).
@@ -53,3 +49,7 @@ Einträge, dann Zone löschen. Sie kostet pro Monat.
 
 ## Mehr dazu
 [Route 53 einfach erklärt](einfach-erklaert.md) · [Ganzer Ablauf](../ablaeufe/interne-dns-namen-route53.md) · [AWS-Doku](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-associate-vpcs.html)
+
+---
+
+**Dienst:** Route 53 · **Stichwörter:** route53, private hosted zone, privat gehostete zone, mehrere vpcs, vpc verknüpfen, associate-vpc-with-hosted-zone, anderes konto, cross account, create-vpc-association-authorization, notauthorizedexception, interner name, nxdomain

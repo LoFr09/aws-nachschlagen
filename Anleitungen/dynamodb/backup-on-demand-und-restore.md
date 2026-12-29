@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [DynamoDB](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Tabelle von Hand sichern und wiederherstellen
-
-**Dienst:** DynamoDB · **Stichwörter:** dynamodb, backup, on-demand backup, sicherung, restore, wiederherstellen, create-backup, restore-table-from-backup, TableAlreadyExistsException, BackupInUseException
 
 ## Ziel
 Du sicherst die Tabelle einmal von Hand, z. B. vor einem Update. Aus dem Backup machst du eine neue Tabelle.
@@ -43,3 +39,7 @@ Neue Tabelle löschen, dann das Backup. Es bleibt sonst für immer und kostet na
 
 ## Mehr dazu
 [DynamoDB einfach erklärt](einfach-erklaert.md) · [Policy: Backup](../../Policy/dynamodb/dynamodb-backup.md) · [AWS: Backup](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Backup.Tutorial.html) · [AWS: Restore](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Restore.Tutorial.html)
+
+---
+
+**Dienst:** DynamoDB · **Stichwörter:** dynamodb, backup, on-demand backup, sicherung, restore, wiederherstellen, create-backup, restore-table-from-backup, TableAlreadyExistsException, BackupInUseException

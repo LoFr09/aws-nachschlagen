@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [SQS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Nachrichten aus der Dead-Letter Queue zurückschieben (Redrive)
-
-**Dienst:** SQS · **Stichwörter:** sqs, dlq, redrive, start dlq redrive, start-message-move-task, list-message-move-tasks, zurückschieben, dead-letter queue leeren, StartMessageMoveTask
 
 ## Ziel
 In der Dead-Letter Queue (DLQ) liegen Nachrichten, die mehrmals gescheitert sind. Ist der Fehler behoben, schiebst du sie zurück in die Haupt-Queue. Das heisst Redrive.
@@ -64,3 +60,7 @@ Nichts, es wurde nichts angelegt.
 
 ## Mehr dazu
 [SQS einfach erklärt](einfach-erklaert.md) · [Queue mit DLQ](queue-mit-dead-letter-queue.md) · [Alarm auf die DLQ](alarm-auf-queue-laenge.md) · [AWS: DLQ-Redrive](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-dead-letter-queue-redrive.html)
+
+---
+
+**Dienst:** SQS · **Stichwörter:** sqs, dlq, redrive, start dlq redrive, start-message-move-task, list-message-move-tasks, zurückschieben, dead-letter queue leeren, StartMessageMoveTask

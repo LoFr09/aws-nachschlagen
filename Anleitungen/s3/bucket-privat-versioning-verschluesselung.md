@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [S3](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Bucket privat anlegen, Versioning und SSE-KMS einschalten
-
-**Dienst:** S3 · **Stichwörter:** s3, bucket, privat, block public access, versioning, versionierung, default encryption, sse-kms, kms, bucket key, verschlüsselung, create-bucket
 
 ## Ziel
 Ein Bucket (Ablage für Dateien), den niemand von aussen lesen kann. Er behält alte Versionen und verschlüsselt mit deinem eigenen KMS-Key (Schlüssel von AWS).
@@ -40,3 +36,7 @@ Bucket → **Empty**, dann **Delete**. Danach beim Key **Schedule key deletion**
 
 ## Mehr dazu
 [S3 einfach erklärt](einfach-erklaert.md) · [Nur HTTPS](bucket-policy-nur-https.md) · [Policy: Bucket verwalten](../../Policy/s3/s3-bucket-einstellungen-verwalten.md) · [Policy: Löschen verbieten](../../Policy/s3/s3-loeschen-verbieten.md) · [Key Policy](../../Policy/secrets-ssm-kms/kms-key-policy-standard.md)
+
+---
+
+**Dienst:** S3 · **Stichwörter:** s3, bucket, privat, block public access, versioning, versionierung, default encryption, sse-kms, kms, bucket key, verschlüsselung, create-bucket

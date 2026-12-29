@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECS (Fargate)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Service Connect: ein Service ruft den anderen per Name auf
-
-**Dienst:** ECS · **Stichwörter:** ecs, service connect, service discovery, namespace, cloud map, clientAliases, portName, dnsName, microservices, interner aufruf, bad address, could not resolve host
 
 ## Ziel
 Service `aufrufer` erreicht Service `web` über `http://web`, ohne Load Balancer.
@@ -42,3 +38,7 @@ Beide Services, Cluster, dann in AWS Cloud Map den Namespace `intern` (zuerst se
 
 ## Mehr dazu
 [ECS einfach erklärt](einfach-erklaert.md) · [AWS: Bestandteile](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-connect-concepts-deploy.html) · [AWS: Beispiel](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/create-service-connect.html)
+
+---
+
+**Dienst:** ECS · **Stichwörter:** ecs, service connect, service discovery, namespace, cloud map, clientAliases, portName, dnsName, microservices, interner aufruf, bad address, could not resolve host

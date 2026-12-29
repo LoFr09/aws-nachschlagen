@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFront](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Startseite und index.html in Unterordnern
-
-**Dienst:** CloudFront · **Stichwörter:** cloudfront, default root object, index.html, unterordner, subdirectory, accessdenied, 403 auf startseite, ordner, url rewrite, cloudfront function, invaliddefaultrootobject
 
 ## Ziel
 `/` zeigt `index.html`, und `/hilfe/` zeigt `hilfe/index.html`. Die Einstellung «Default root object» gilt nur für `/`. Für Ordner braucht es ein kleines Programm.
@@ -57,3 +53,7 @@ Im Behavior → **Edit** die Function bei Viewer request entfernen, warten, dann
 
 ## Mehr dazu
 [CloudFront einfach erklärt](einfach-erklaert.md) · [Umleiten](cloudfront-function-umleitung.md) · AWS: [Default root object](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DefaultRootObject.html), [Function verbinden](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/associate-function.html)
+
+---
+
+**Dienst:** CloudFront · **Stichwörter:** cloudfront, default root object, index.html, unterordner, subdirectory, accessdenied, 403 auf startseite, ordner, url rewrite, cloudfront function, invaliddefaultrootobject

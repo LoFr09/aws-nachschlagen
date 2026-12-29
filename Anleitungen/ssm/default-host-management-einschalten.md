@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Systems Manager (SSM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # SSM für alle Instanzen ohne eigenes Instance Profile
-
-**Dienst:** SSM, EC2, IAM · **Stichwörter:** default host management configuration, dhmc, ohne instance profile, fleet manager, update-service-setting, AWSSystemsManagerDefaultEC2InstanceManagementRole, imdsv2, managed instance
 
 ## Ziel
 Ein Schalter für die ganze Region: Alle EC2-Instanzen erscheinen in Systems Manager, auch ohne eigene Rolle (Rechte für den Server).
@@ -42,3 +38,7 @@ Gleicher Weg: Schalter ausschalten → **Configure**. Danach in IAM die Rolle `A
 
 ## Mehr dazu
 [Systems Manager einfach erklärt](einfach-erklaert.md) · [Fehlersuche](fehlersuche-instanz-erscheint-nicht.md) · [AWS: Default Host Management](https://docs.aws.amazon.com/systems-manager/latest/userguide/fleet-manager-default-host-management-configuration.html)
+
+---
+
+**Dienst:** SSM, EC2, IAM · **Stichwörter:** default host management configuration, dhmc, ohne instance profile, fleet manager, update-service-setting, AWSSystemsManagerDefaultEC2InstanceManagementRole, imdsv2, managed instance

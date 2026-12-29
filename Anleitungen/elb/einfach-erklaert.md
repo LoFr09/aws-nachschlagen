@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Elastic Load Balancing](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler)
-
 # Load Balancer einfach erklärt
-
-**Dienst:** Elastic Load Balancing · **Stichwörter:** elb, load balancer, alb, nlb, einfach erklärt, überblick, welcher load balancer, unbekannte aufgabe
 
 ## Ziel
 Wie der Empfang in einem Büro: Alle kommen zur gleichen Tür und werden auf die Mitarbeiter verteilt.
@@ -48,3 +44,7 @@ Target Group → Tab **Targets**: alle `healthy`. Dann den DNS name öffnen.
 - `unhealthy` → [Grund nachschlagen](health-check-einstellen-und-fehler-finden.md).
 - `502`, `503`, `504` → [Fehlersuche](fehlersuche-502-503-504.md).
 - Anlegen geht nicht → Ein ALB braucht zwei Subnetze in zwei Zonen.
+
+---
+
+**Dienst:** Elastic Load Balancing · **Stichwörter:** elb, load balancer, alb, nlb, einfach erklärt, überblick, welcher load balancer, unbekannte aufgabe

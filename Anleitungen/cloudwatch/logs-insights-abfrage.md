@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudWatch](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # CloudWatch Logs Insights: Logs abfragen
-
-**Dienst:** CloudWatch Logs · **Stichwörter:** cloudwatch, logs insights, abfrage, query, fields, filter, stats, sort, limit, bin, @message, @timestamp, lambda report, fehler zählen, start-query, get-query-results
 
 ## Ziel
 Logs Insights ist die Suche für Logs. Du findest Fehler und zählst sie.
@@ -59,3 +55,7 @@ Nichts, es wurde nur gelesen. Jede Abfrage kostet nach durchsuchter Menge.
 
 ## Mehr dazu
 [CloudWatch einfach erklärt](einfach-erklaert.md) · [Policy: Logs lesen](../../Policy/cloudwatch/logs-lesen.md) · [AWS: Beispiele](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-examples.html)
+
+---
+
+**Dienst:** CloudWatch Logs · **Stichwörter:** cloudwatch, logs insights, abfrage, query, fields, filter, stats, sort, limit, bin, @message, @timestamp, lambda report, fehler zählen, start-query, get-query-results

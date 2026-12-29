@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [SNS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Raw Message Delivery: nur der reine Text kommt an
-
-**Dienst:** SNS, SQS · **Stichwörter:** sns, raw message delivery, RawMessageDelivery, json hülle, envelope, Message feld, sqs body, KeyError, message attributes
 
 ## Ziel
 SNS packt deine Nachricht normal in einen JSON-Umschlag mit Betreff, Zeit und mehr. Mit Raw Message Delivery kommt nur der reine Text an.
@@ -40,3 +36,7 @@ Nichts. Zum Zurückstellen den Haken entfernen.
 
 ## Mehr dazu
 [SNS einfach erklärt](einfach-erklaert.md) · [Fan-out](fanout-an-zwei-queues.md) · [Message Attributes](../sqs/message-attributes-verwenden.md) · [AWS: Raw Message Delivery](https://docs.aws.amazon.com/sns/latest/dg/sns-large-payload-raw-message-delivery.html)
+
+---
+
+**Dienst:** SNS, SQS · **Stichwörter:** sns, raw message delivery, RawMessageDelivery, json hülle, envelope, Message feld, sqs body, KeyError, message attributes

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [IAM](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Credential Report und letzte Nutzung
-
-**Dienst:** IAM · **Stichwörter:** credential report, audit, letzte nutzung, last accessed, unbenutzte benutzer, mfa fehlt, alter schlüssel, password_last_used, access_key_1_last_used_date, get-service-last-accessed-details, zu viele rechte
 
 ## Ziel
 Eine Liste aller Benutzer zeigt dir, wer kein MFA (Code vom Handy) hat und welche Schlüssel alt sind. **Last Accessed** zeigt, welche Rechte niemand braucht.
@@ -41,3 +37,7 @@ Die CSV-Datei vom PC löschen. In AWS hast du nur gelesen.
 
 ## Mehr dazu
 [IAM einfach erklärt](einfach-erklaert.md) · [AWS: Credential Report](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html) · [AWS: Last accessed](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_last-accessed.html)
+
+---
+
+**Dienst:** IAM · **Stichwörter:** credential report, audit, letzte nutzung, last accessed, unbenutzte benutzer, mfa fehlt, alter schlüssel, password_last_used, access_key_1_last_used_date, get-service-last-accessed-details, zu viele rechte

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2 Auto Scaling](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Worker nach Länge der SQS-Queue skalieren
-
-**Dienst:** EC2 Auto Scaling · **Stichwörter:** sqs, queue länge, backlog per instance, worker skalieren, ApproximateNumberOfMessagesVisible, GroupInServiceInstances, metric math, customized metric, target tracking
 
 ## Ziel
 In einer Queue (Warteschlange) liegen Aufträge. Stauen sie sich, kommen mehr Server dazu. Ziel: etwa 10 wartende Nachrichten pro Server.
@@ -61,3 +57,7 @@ Policy und Testnachrichten löschen, Desired zurückstellen (Server kosten).
 
 ## Mehr dazu
 [Auto Scaling einfach erklärt](einfach-erklaert.md) · [AWS: Skalieren nach SQS](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-target-tracking-metric-math.html)
+
+---
+
+**Dienst:** EC2 Auto Scaling · **Stichwörter:** sqs, queue länge, backlog per instance, worker skalieren, ApproximateNumberOfMessagesVisible, GroupInServiceInstances, metric math, customized metric, target tracking

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [SSM Parameter Store](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Parameter als String und SecureString anlegen und lesen
-
-**Dienst:** SSM Parameter Store · **Stichwörter:** parameter store, ssm parameter, put-parameter, get-parameter, securestring, string, stringlist, with-decryption, aws/ssm, kms key-id, konfiguration speichern, systems manager
 
 ## Ziel
 Der Parameter Store ist ein Zettelkasten für Einstellungen, z. B. Namen und Adressen. Geheimes kommt als `SecureString` (verschlüsselt) hinein.
@@ -45,3 +41,7 @@ Parameter ankreuzen → **Delete** → **Delete parameters**. Das löscht alle V
 
 ## Mehr dazu
 [Systems Manager einfach erklärt](../ssm/einfach-erklaert.md) · [In CloudFormation und ECS](../ssm/parameter-in-cloudformation-und-ecs.md) · [AWS: Parameter anlegen](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-create-console.html)
+
+---
+
+**Dienst:** SSM Parameter Store · **Stichwörter:** parameter store, ssm parameter, put-parameter, get-parameter, securestring, string, stringlist, with-decryption, aws/ssm, kms key-id, konfiguration speichern, systems manager

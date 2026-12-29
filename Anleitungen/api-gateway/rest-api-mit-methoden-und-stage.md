@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [API Gateway](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # REST API mit Ressource, Methoden GET/POST, Lambda-Proxy und Stage
-
-**Dienst:** API Gateway (REST API), Lambda · **Stichwörter:** api gateway, rest api, resource, ressource, method, methode, lambda proxy, AWS_PROXY, deployment, stage, prod, invoke url, 502 bad gateway, enable cors, test-invoke-method
 
 ## Ziel
 Eine Webadresse vor einer Lambda (Code ohne Server). REST kann mehr als HTTP API, z. B. API Keys.
@@ -55,3 +51,7 @@ API löschen, dann Lambda und Rolle. Kosten entstehen nur pro Aufruf.
 
 ## Mehr dazu
 [API Gateway einfach erklärt](einfach-erklaert.md) · [Policy: Aufruf durch API Gateway](../../Policy/lambda/lambda-aufruf-durch-api-gateway.md) · [Python: Antwort](../../Policy/lambda/python-api-antwort.md) · [AWS: REST API mit Lambda](https://docs.aws.amazon.com/apigateway/latest/developerguide/getting-started-rest-new-console.html)
+
+---
+
+**Dienst:** API Gateway (REST API), Lambda · **Stichwörter:** api gateway, rest api, resource, ressource, method, methode, lambda proxy, AWS_PROXY, deployment, stage, prod, invoke url, 502 bad gateway, enable cors, test-invoke-method

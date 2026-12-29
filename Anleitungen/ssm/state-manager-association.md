@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Systems Manager (SSM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Zustand immer wieder herstellen (State Manager)
-
-**Dienst:** SSM State Manager · **Stichwörter:** association, state manager, regelmässig ausführen, zeitplan, create-association, cron, rate, tag target, soll-zustand, AWS-RunShellScript, start-associations-once
 
 ## Ziel
 Der State Manager sorgt dafür, dass ein Zustand bleibt. Hier: Der Webserver Apache ist auf allen Test-Servern installiert und läuft. Alle 30 Minuten wird das geprüft, auch bei neuen Servern.
@@ -48,3 +44,7 @@ Association löschen. Apache bleibt auf den Servern installiert.
 
 ## Mehr dazu
 [Systems Manager einfach erklärt](einfach-erklaert.md) · [AWS: Association anlegen](https://docs.aws.amazon.com/systems-manager/latest/userguide/state-manager-associations-creating.html) · [AWS: Cron und Rate](https://docs.aws.amazon.com/systems-manager/latest/userguide/reference-cron-and-rate-expressions.html)
+
+---
+
+**Dienst:** SSM State Manager · **Stichwörter:** association, state manager, regelmässig ausführen, zeitplan, create-association, cron, rate, tag target, soll-zustand, AWS-RunShellScript, start-associations-once

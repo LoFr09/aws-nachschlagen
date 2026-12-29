@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [DynamoDB](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Viele Items aus einer JSON-Datei schreiben
-
-**Dienst:** DynamoDB · **Stichwörter:** dynamodb, batch-write-item, batch write, viele items, json datei, daten laden, testdaten, seed, UnprocessedItems, batch_writer, boto3, 25 items, float types are not supported
 
 ## Ziel
 Viele Einträge auf einmal laden, statt jeden von Hand einzutippen.
@@ -61,3 +57,7 @@ Einträge ankreuzen → **Actions** → **Delete items**. In CloudShell `rm date
 
 ## Mehr dazu
 [DynamoDB einfach erklärt](einfach-erklaert.md) · [AWS: batch-write-item](https://docs.aws.amazon.com/cli/latest/reference/dynamodb/batch-write-item.html)
+
+---
+
+**Dienst:** DynamoDB · **Stichwörter:** dynamodb, batch-write-item, batch write, viele items, json datei, daten laden, testdaten, seed, UnprocessedItems, batch_writer, boto3, 25 items, float types are not supported

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFormation](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Werte zwischen Stacks weitergeben (Export und ImportValue)
-
-**Dienst:** CloudFormation · **Stichwörter:** export, Fn::ImportValue, outputs, cross stack reference, list-exports, list-imports, cannot be deleted as it is in use, netzwerk stack
 
 ## Ziel
 Stack `netz` baut ein Netz und gibt dessen ID weiter (Export). Stack `app` benutzt sie (Import).
@@ -64,3 +60,7 @@ Zuerst `app` löschen, dann `netz`.
 
 ## Mehr dazu
 [CloudFormation einfach erklärt](einfach-erklaert.md) · [VPC als Vorlage](vpc-als-vorlage.md) · [AWS: Exports](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-exports.html)
+
+---
+
+**Dienst:** CloudFormation · **Stichwörter:** export, Fn::ImportValue, outputs, cross stack reference, list-exports, list-imports, cannot be deleted as it is in use, netzwerk stack

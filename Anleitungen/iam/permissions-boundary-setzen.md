@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [IAM](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Permissions Boundary setzen
-
-**Dienst:** IAM · **Stichwörter:** permissions boundary, grenze, maximale rechte, delegieren, put-role-permissions-boundary, put-user-permissions-boundary, iam:PermissionsBoundary, implicit deny, no permissions boundary allows
 
 ## Ziel
 Eine Boundary ist ein Zaun um die Rechte. Auch mit `AdministratorAccess` geht nur, was innerhalb des Zauns liegt.
@@ -48,3 +44,7 @@ Zuerst die Rolle löschen, dann `Grenze`. Nie zuerst die Boundary entfernen, son
 
 ## Mehr dazu
 [IAM einfach erklärt](einfach-erklaert.md) · [Policy Simulator](policy-mit-simulator-pruefen.md) · [AWS: Permissions Boundaries](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html)
+
+---
+
+**Dienst:** IAM · **Stichwörter:** permissions boundary, grenze, maximale rechte, delegieren, put-role-permissions-boundary, put-user-permissions-boundary, iam:PermissionsBoundary, implicit deny, no permissions boundary allows

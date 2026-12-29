@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [SQS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Der Reihe nach prüfen](#der-reihe-nach-prüfen) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Fehlersuche: Nachrichten verschwinden oder kommen doppelt
-
-**Dienst:** SQS · **Stichwörter:** sqs, fehlersuche, nachricht weg, nachricht verschwindet, doppelt, leere antwort, in flight, retention, duplikat, receive count, queue leer, AccessDenied
 
 ## Ziel
 Herausfinden, warum Nachrichten fehlen oder doppelt verarbeitet werden.
@@ -40,3 +36,7 @@ Nichts.
 
 ## Mehr dazu
 [SQS einfach erklärt](einfach-erklaert.md) · [AWS: Nachrichten kommen nicht](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/troubleshooting-messages-not-returned-ReceiveMessage.html) · [AWS: AccessDenied](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/troubleshooting-access-denied.html)
+
+---
+
+**Dienst:** SQS · **Stichwörter:** sqs, fehlersuche, nachricht weg, nachricht verschwindet, doppelt, leere antwort, in flight, retention, duplikat, receive count, queue leer, AccessDenied

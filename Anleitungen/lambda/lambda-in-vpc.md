@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Lambda](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Lambda-Funktion in eine VPC hängen
-
-**Dienst:** Lambda, VPC · **Stichwörter:** lambda, vpc, private subnetze, security group, vpc-config, AWSLambdaVPCAccessExecutionRole, eni, rds aus lambda, nat gateway, internetzugriff, vpc endpoint, timeout
 
 ## Ziel
 Die Funktion kommt in dein privates Netz (VPC). So erreicht sie zum Beispiel eine Datenbank.
@@ -50,3 +46,7 @@ aws lambda update-function-configuration --function-name report-schreiber \
 
 ## Mehr dazu
 [Lambda einfach erklärt](einfach-erklaert.md) · [Policy: Lambda in VPC](../../Policy/lambda/lambda-vpc.md) · [AWS: Lambda in der VPC](https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html)
+
+---
+
+**Dienst:** Lambda, VPC · **Stichwörter:** lambda, vpc, private subnetze, security group, vpc-config, AWSLambdaVPCAccessExecutionRole, eni, rds aus lambda, nat gateway, internetzugriff, vpc endpoint, timeout

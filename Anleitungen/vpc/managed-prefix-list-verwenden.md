@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [VPC](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Managed Prefix List in Security Group und Route Table verwenden
-
-**Dienst:** VPC · **Stichwörter:** vpc, prefix list, managed prefix list, pl-, ip-liste, security group, cloudfront origin-facing, com.amazonaws.global.cloudfront.origin-facing, max entries, rulespersecuritygrouplimitexceeded, create-managed-prefix-list
 
 ## Ziel
 Eine Prefix List ist eine Liste mit IP-Bereichen. Die Security Group (Firewall der Instanz) zeigt auf die Liste. Änderst du die Liste, gilt das überall.
@@ -42,3 +38,7 @@ Zuerst Regeln und Routen mit der Liste entfernen, dann die Liste löschen. Liste
 
 ## Mehr dazu
 [VPC einfach erklärt](einfach-erklaert.md) · [CloudFront vor dem Load Balancer](../cloudfront/distribution-vor-alb.md) · [AWS: Eigene Prefix Lists](https://docs.aws.amazon.com/vpc/latest/userguide/work-with-cust-managed-prefix-lists.html)
+
+---
+
+**Dienst:** VPC · **Stichwörter:** vpc, prefix list, managed prefix list, pl-, ip-liste, security group, cloudfront origin-facing, com.amazonaws.global.cloudfront.origin-facing, max entries, rulespersecuritygrouplimitexceeded, create-managed-prefix-list

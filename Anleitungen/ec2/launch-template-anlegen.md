@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Launch Template für einen Webserver anlegen und neue Version erstellen
-
-**Dienst:** EC2 · **Stichwörter:** launch template, startvorlage, version, default version, $latest, user data base64, auto scaling, security group im template, imdsv2, create-launch-template
 
 ## Ziel
 Ein Launch Template ist eine Vorlage, aus der gleiche Server entstehen. Auto Scaling braucht sie.
@@ -49,3 +45,7 @@ Zuerst die Auto Scaling Group löschen (ihre Server kosten), dann Template → *
 
 ## Mehr dazu
 [EC2 einfach erklärt](einfach-erklaert.md) · [Policy: PassRole](../../Policy/iam/iam-passrole.md) · [AWS: Launch Template](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-launch-template.html)
+
+---
+
+**Dienst:** EC2 · **Stichwörter:** launch template, startvorlage, version, default version, $latest, user data base64, auto scaling, security group im template, imdsv2, create-launch-template

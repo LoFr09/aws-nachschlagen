@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EBS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # EBS-Volume vergrössern und Dateisystem erweitern
-
-**Dienst:** EBS · **Stichwörter:** ebs, volume vergrössern, resize, modify-volume, elastic volumes, growpart, xfs_growfs, resize2fs, partition, optimizing, speicher voll, root volume
 
 ## Ziel
 Eine Festplatte (Volume) grösser machen, während der Server läuft. Das sind zwei Teile: zuerst in AWS, dann auf dem Server.
@@ -52,3 +48,7 @@ Das grössere Volume kostet mehr und lässt sich nicht verkleinern. Den Snapshot
 
 ## Mehr dazu
 [EC2 einfach erklärt](../ec2/einfach-erklaert.md) · [Policy: EBS](../../Policy/ec2/ec2-ebs-snapshot.md) · [AWS: Dateisystem vergrössern](https://docs.aws.amazon.com/ebs/latest/userguide/recognize-expanded-volume-linux.html)
+
+---
+
+**Dienst:** EBS · **Stichwörter:** ebs, volume vergrössern, resize, modify-volume, elastic volumes, growpart, xfs_growfs, resize2fs, partition, optimizing, speicher voll, root volume

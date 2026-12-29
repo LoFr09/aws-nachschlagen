@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Status Checks lesen und Instanz automatisch wiederherstellen
-
-**Dienst:** EC2 · **Stichwörter:** status check, system status, instance status, StatusCheckFailed_System, auto recovery, recover, ec2:recover, impaired, cloudwatch alarm, selbstheilung, einzelne instanz
 
 ## Ziel
 AWS prüft jeden Server (Instanz) laufend. Fällt die Hardware aus, zieht ein Alarm ihn um (Recovery) und schickt eine Mail.
@@ -48,3 +44,7 @@ Alarm löschen. Die Instanz kostet, solange sie läuft.
 
 ## Mehr dazu
 [EC2 einfach erklärt](einfach-erklaert.md) · [AWS: Status Checks](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html) · [AWS: Recovery](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/cloudwatch-recovery.html)
+
+---
+
+**Dienst:** EC2 · **Stichwörter:** status check, system status, instance status, StatusCheckFailed_System, auto recovery, recover, ec2:recover, impaired, cloudwatch alarm, selbstheilung, einzelne instanz

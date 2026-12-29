@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [CloudTrail](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
-
 # Alle Änderungen im Konto dauerhaft aufzeichnen (Trail)
-
-**Dienst:** CloudTrail · **Stichwörter:** cloudtrail, trail, audit, protokoll, s3, multi-region, alle regionen, log file validation, protokolldateiprüfung, management events, verwaltungsereignisse
 
 ## Aufgabe
 
@@ -37,3 +33,7 @@ In der Liste der Trails steht der Status auf «Protokollierung». Nach einigen M
 ## Aufräumen
 
 Trail löschen, dann den Bucket leeren und löschen.
+
+---
+
+**Dienst:** CloudTrail · **Stichwörter:** cloudtrail, trail, audit, protokoll, s3, multi-region, alle regionen, log file validation, protokolldateiprüfung, management events, verwaltungsereignisse

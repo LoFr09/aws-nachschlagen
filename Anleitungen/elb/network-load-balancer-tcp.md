@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Elastic Load Balancing](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Network Load Balancer für TCP anlegen
-
-**Dienst:** Elastic Load Balancing · **Stichwörter:** network load balancer, nlb, tcp, layer 4, feste ip, elastic ip, cross-zone, client ip, create-load-balancer type network, target group tcp
 
 ## Ziel
 Ein Network Load Balancer (NLB) verteilt Verbindungen. Nimm ihn für feste IPs oder für alles, was keine Webseite ist (TCP, UDP).
@@ -44,3 +40,7 @@ NLB und Elastic IPs (kosten), Target Group, Regel in `web-sg`, `nlb-sg`.
 
 ## Mehr dazu
 [Load Balancer einfach erklärt](einfach-erklaert.md) · [AWS: NLB anlegen](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/create-network-load-balancer.html)
+
+---
+
+**Dienst:** Elastic Load Balancing · **Stichwörter:** network load balancer, nlb, tcp, layer 4, feste ip, elastic ip, cross-zone, client ip, create-load-balancer type network, target group tcp

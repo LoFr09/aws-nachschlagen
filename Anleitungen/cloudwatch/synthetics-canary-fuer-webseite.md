@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudWatch](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Webseite automatisch testen (Synthetics Canary)
-
-**Dienst:** CloudWatch Synthetics, IAM, S3 · **Stichwörter:** canary, synthetics, webseite überwachen, heartbeat, uptime, SuccessPercent, selenium, create-canary, start-canary, erreichbarkeit
 
 ## Ziel
 Ein Canary ist ein Roboter, der alle 5 Minuten deine Webseite öffnet. Klappt es nicht, kommt ein Alarm.
@@ -47,3 +43,7 @@ Nach dem ersten Lauf steht der Canary auf **Passed**. Öffne ihn: Du siehst ein 
 
 ## Mehr dazu
 [CloudWatch einfach erklärt](einfach-erklaert.md) · AWS: [Canary anlegen](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries_Create.html), [Canary löschen](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/synthetics_canaries_deletion.html)
+
+---
+
+**Dienst:** CloudWatch Synthetics, IAM, S3 · **Stichwörter:** canary, synthetics, webseite überwachen, heartbeat, uptime, SuccessPercent, selenium, create-canary, start-canary, erreichbarkeit

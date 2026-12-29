@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Route 53](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Geolocation Routing: Antwort nach Land oder Kontinent
-
-**Dienst:** Route 53 · **Stichwörter:** route53, geolocation, geo routing, land, kontinent, countrycode, continentcode, default record, schweiz, ch, eu, sprache, test-dns-answer, edns0, noerror ohne antwort
 
 ## Ziel
 Benutzer bekommen je nach Land eine andere Adresse. Beispiel: Schweiz, übriges Europa, alle anderen.
@@ -46,3 +42,7 @@ Alle drei Einträge löschen.
 
 ## Mehr dazu
 [Route 53 einfach erklärt](einfach-erklaert.md) · [AWS: Geolocation Routing](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-geo.html)
+
+---
+
+**Dienst:** Route 53 · **Stichwörter:** route53, geolocation, geo routing, land, kontinent, countrycode, continentcode, default record, schweiz, ch, eu, sprache, test-dns-answer, edns0, noerror ohne antwort

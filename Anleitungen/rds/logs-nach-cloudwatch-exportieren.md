@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [RDS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Datenbank-Logs nach CloudWatch schicken
-
-**Dienst:** RDS · **Stichwörter:** rds, logs, cloudwatch logs, log exports, postgresql log, slow query log, slowquery, langsame abfragen, error log, enable-log-types, log_min_duration_statement, cloudwatch-logs-export-configuration
 
 ## Ziel
 Die Logs (Protokolle) der Datenbank stehen in CloudWatch. Auch Abfragen, die länger als 1 Sekunde dauern.
@@ -41,3 +37,7 @@ Bei der Datenbank **Log exports** abwählen, Parameter zurücksetzen (**Edit** �
 
 ## Mehr dazu
 [RDS einfach erklärt](einfach-erklaert.md) · [Logs durchsuchen](../cloudwatch/logs-insights-abfrage.md) · [AWS: Logs nach CloudWatch](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_LogAccess.Procedural.UploadtoCloudWatch.html) · [AWS: MySQL](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_LogAccess.MySQLDB.PublishtoCloudWatchLogs.html) · [AWS: PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_LogAccess.Concepts.PostgreSQL.Query_Logging.html)
+
+---
+
+**Dienst:** RDS · **Stichwörter:** rds, logs, cloudwatch logs, log exports, postgresql log, slow query log, slowquery, langsame abfragen, error log, enable-log-types, log_min_duration_statement, cloudwatch-logs-export-configuration

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Elastic Load Balancing](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # ALB: feste Antwort und Umleitung ohne Server
-
-**Dienst:** Elastic Load Balancing · **Stichwörter:** fixed-response, feste antwort, wartungsseite, 503, redirect, umleitung, 301, 302, pfad sperren, 403, listener rule
 
 ## Ziel
 Der Load Balancer antwortet selbst, ohne Server. Hier sperrt er `/admin` und leitet `/alt/` nach `/neu/` um.
@@ -48,3 +44,7 @@ Beide Regeln löschen. Der Load Balancer kostet weiter.
 
 ## Mehr dazu
 [Load Balancer einfach erklärt](einfach-erklaert.md) · [AWS: Aktionen für Regeln](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-action-types.html)
+
+---
+
+**Dienst:** Elastic Load Balancing · **Stichwörter:** fixed-response, feste antwort, wartungsseite, 503, redirect, umleitung, 301, 302, pfad sperren, 403, listener rule

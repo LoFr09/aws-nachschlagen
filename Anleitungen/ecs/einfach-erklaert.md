@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECS (Fargate)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler)
-
 # ECS einfach erklärt
-
-**Dienst:** ECS · **Stichwörter:** ecs, fargate, container, einfach erklärt, überblick, cluster, service, task, task definition, unbekannte aufgabe
 
 ## Ziel
 ECS startet Container (verpackte Programme). Wie im Restaurant: Das Rezept beschreibt das Gericht, der Kellner sorgt für Nachschub.
@@ -50,3 +46,7 @@ Service: Running gleich Desired, keine Fehler unter **Events**.
 - Image nicht ladbar → öffentliche IP oder NAT fehlt.
 - `AccessDenied` im Code → Recht gehört an die Task Role.
 - Änderung wirkt nicht → Service auf neue Revision umstellen.
+
+---
+
+**Dienst:** ECS · **Stichwörter:** ecs, fargate, container, einfach erklärt, überblick, cluster, service, task, task definition, unbekannte aufgabe

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Certificate Manager (ACM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Wildcard-Zertifikat mit mehreren Namen
-
-**Dienst:** ACM · **Stichwörter:** acm, wildcard, stern, *.example.com, san, subject alternative name, mehrere domains, apex, request-certificate, dns validierung, cname, InvalidChangeBatch
 
 ## Ziel
 Ein Zertifikat (Ausweis für HTTPS) für mehrere Namen. Der Stern `*` steht für jeden Namen auf **einer** Stufe.
@@ -41,3 +37,7 @@ Zertifikat vom Dienst lösen, dann **Delete**. DNS-Einträge nur löschen, wenn 
 
 ## Mehr dazu
 [ACM einfach erklärt](einfach-erklaert.md) · [Policy: Route 53](../../Policy/route53/route53-eintraege-aendern.md) · AWS: [Eigenschaften](https://docs.aws.amazon.com/acm/latest/userguide/acm-certificate-characteristics.html), [DNS validation](https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.html)
+
+---
+
+**Dienst:** ACM · **Stichwörter:** acm, wildcard, stern, *.example.com, san, subject alternative name, mehrere domains, apex, request-certificate, dns validierung, cname, InvalidChangeBatch

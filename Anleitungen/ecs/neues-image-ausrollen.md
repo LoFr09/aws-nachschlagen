@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECS (Fargate)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Neues Image in einen laufenden Service ausrollen
-
-**Dienst:** ECS · **Stichwörter:** ecs, deployment, neues image, update-service, neue revision, task definition revision, rolling update, force-new-deployment, v2, rollout, image tauschen, ausrollen
 
 ## Ziel
 Der Service läuft danach mit `webshop:v2` statt `v1`. Die Seite bleibt dabei erreichbar.
@@ -42,3 +38,7 @@ Alte Revision: **Task definitions** → markieren → **Actions** → **Deregist
 
 ## Mehr dazu
 [ECS einfach erklärt](einfach-erklaert.md) · [Policy: Service deployen](../../Policy/ecs/ecs-service-deployen.md) · [Policy: iam:PassRole](../../Policy/iam/iam-passrole.md) · [AWS: Service ändern](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/update-service-console-v2.html)
+
+---
+
+**Dienst:** ECS · **Stichwörter:** ecs, deployment, neues image, update-service, neue revision, task definition revision, rolling update, force-new-deployment, v2, rollout, image tauschen, ausrollen

@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [SQS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Queue Policy: SNS und S3 dürfen senden
-
-**Dienst:** SQS, SNS, S3 · **Stichwörter:** sqs, queue policy, access policy, sqs:SendMessage, aws:SourceArn, aws:SourceAccount, s3 event notification, sns subscription, Unable to validate the following destination configurations
 
 ## Ziel
 Die Queue Policy ist die Türliste der Queue: Sie sagt, wer hineinschreiben darf. Hier dürfen genau ein SNS-Topic und ein S3-Bucket.
@@ -71,3 +67,7 @@ Event notification am Bucket löschen, dann Abo, Topic und Queue.
 
 ## Mehr dazu
 [SQS einfach erklärt](einfach-erklaert.md) · [Fan-out](../sns/fanout-an-zwei-queues.md) · [AWS: Rechte für S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/grant-destinations-permissions-to-s3.html)
+
+---
+
+**Dienst:** SQS, SNS, S3 · **Stichwörter:** sqs, queue policy, access policy, sqs:SendMessage, aws:SourceArn, aws:SourceAccount, s3 event notification, sns subscription, Unable to validate the following destination configurations

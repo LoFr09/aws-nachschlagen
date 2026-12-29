@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudWatch](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Alarm startet eine hängende Instanz neu
-
-**Dienst:** CloudWatch, EC2 · **Stichwörter:** reboot, recover, neu starten, status check, StatusCheckFailed_Instance, StatusCheckFailed_System, arn:aws:automate, alarm action, ec2 aktion, selbstheilung
 
 ## Ziel
 AWS prüft jede Instanz laufend (Status Check). Hängt sie 3 Minuten, startet ein Alarm sie neu.
@@ -42,3 +38,7 @@ CloudWatch → Alarm anhaken → **Actions** → **Delete**. Die Instanz kostet 
 
 ## Mehr dazu
 [CloudWatch einfach erklärt](einfach-erklaert.md) · [Alarm mit SNS](alarm-mit-sns.md) · AWS: [EC2-Aktion](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UsingAlarmActions.html), [Wiederherstellen](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html)
+
+---
+
+**Dienst:** CloudWatch, EC2 · **Stichwörter:** reboot, recover, neu starten, status check, StatusCheckFailed_Instance, StatusCheckFailed_System, arn:aws:automate, alarm action, ec2 aktion, selbstheilung

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [SSM Parameter Store](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Parameter nach Pfad lesen, Versionen und Verlauf ansehen
-
-**Dienst:** SSM Parameter Store · **Stichwörter:** parameter hierarchie, pfad, path, get-parameters-by-path, recursive, get-parameters, get-parameter-history, version, label, label-parameter-version, getparametersbypath accessdenied
 
 ## Ziel
 Namen mit `/` funktionieren wie Ordner: `/firma/reports/bucket`. So liest eine Anwendung alle ihre Einstellungen auf einmal. Alte Werte bleiben als Versionen erhalten.
@@ -49,3 +45,7 @@ Parameter ankreuzen → **Delete** → **Delete parameters**. Alle Versionen sin
 
 ## Mehr dazu
 [Systems Manager einfach erklärt](../ssm/einfach-erklaert.md) · [AWS: Labels](https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-paramstore-labels.html)
+
+---
+
+**Dienst:** SSM Parameter Store · **Stichwörter:** parameter hierarchie, pfad, path, get-parameters-by-path, recursive, get-parameters, get-parameter-history, version, label, label-parameter-version, getparametersbypath accessdenied

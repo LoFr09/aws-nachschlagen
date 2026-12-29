@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [Step Functions](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Lambda aus Step Functions aufrufen
-
-**Dienst:** Step Functions, Lambda · **Stichwörter:** step functions, lambda invoke, task, payload, arn:aws:states:::lambda:invoke, retry, lambda:InvokeFunction, States.TaskFailed, AccessDeniedException, funktion aufrufen
 
 ## Ziel
 Der Ablauf `preis-ablauf` ruft die Funktion `preis-rechner` auf und gibt ihr Ergebnis zurück.
@@ -70,3 +66,7 @@ State Machine, Funktion, Log Group und beide Rollen löschen.
 
 ## Mehr dazu
 [Step Functions einfach erklärt](einfach-erklaert.md) · [Policy: Lambda aufrufen](../../Policy/lambda/lambda-aufrufen-duerfen.md) · [AWS: Lambda aus Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/connect-lambda.html)
+
+---
+
+**Dienst:** Step Functions, Lambda · **Stichwörter:** step functions, lambda invoke, task, payload, arn:aws:states:::lambda:invoke, retry, lambda:InvokeFunction, States.TaskFailed, AccessDeniedException, funktion aufrufen

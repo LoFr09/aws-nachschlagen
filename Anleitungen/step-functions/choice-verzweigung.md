@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Step Functions](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Verzweigen mit Choice
-
-**Dienst:** Step Functions · **Stichwörter:** step functions, choice, verzweigung, bedingung, condition, if else, entscheidung, default, exists, und, oder, jsonata, States.NoChoiceMatched, fail
 
 ## Ziel
 Choice ist die Weiche im Ablauf: wenn dies, dann dorthin. Hier entscheiden Betrag, Land und Typ einer Bestellung über den Weg.
@@ -73,3 +69,7 @@ State Machine und Rolle löschen.
 
 ## Mehr dazu
 [Step Functions einfach erklärt](einfach-erklaert.md) · [Üben](aufgaben/ablauf-mit-entscheidung.md) · [AWS: Choice](https://docs.aws.amazon.com/step-functions/latest/dg/state-choice.html)
+
+---
+
+**Dienst:** Step Functions · **Stichwörter:** step functions, choice, verzweigung, bedingung, condition, if else, entscheidung, default, exists, und, oder, jsonata, States.NoChoiceMatched, fail

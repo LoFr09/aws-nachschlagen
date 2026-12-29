@@ -1,12 +1,8 @@
 [Startseite](../../../README.md) · [Step Functions](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Ablauf mit Entscheidung bauen (Step Functions)
-
-**Dienst:** Step Functions · **Stichwörter:** step functions, state machine, zustandsautomat, workflow, choice, task, lambda invoke, pass, succeed, fail, asl, jsonpath, bestellung prüfen
 
 ## Aufgabe
 Eine Funktion prüft eine Bestellung. Ist sie gültig, wird sie gespeichert, sonst endet der Ablauf mit einem Fehler. Man soll sehen, bei welchem Schritt eine Bestellung steht.
@@ -90,3 +86,7 @@ Das ist die ältere Schreibweise JSONPath. `.$` am Namen heisst «Wert aus den D
 State Machine, Funktionen, Log Groups, Rollen.
 
 Weiter mit: [Fehler abfangen und wiederholen](fehler-abfangen-und-wiederholen.md)
+
+---
+
+**Dienst:** Step Functions · **Stichwörter:** step functions, state machine, zustandsautomat, workflow, choice, task, lambda invoke, pass, succeed, fail, asl, jsonpath, bestellung prüfen

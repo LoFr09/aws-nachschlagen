@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2 Auto Scaling](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Instance Refresh: laufende Instanzen auf neue Launch-Template-Version bringen
-
-**Dienst:** EC2 Auto Scaling · **Stichwörter:** instance refresh, rolling update, neue version, launch template version, start-instance-refresh, min healthy percentage, instance warmup, skip matching, rollback, instanzen ersetzen
 
 ## Ziel
 Eine neue Version der Server-Vorlage (Launch Template) ändert laufende Server nicht. Ein Instance Refresh ersetzt sie nacheinander, und die Webseite bleibt erreichbar.
@@ -43,3 +39,7 @@ Nichts angelegt. Die Server kosten weiter wie vorher.
 
 ## Mehr dazu
 [Auto Scaling einfach erklärt](einfach-erklaert.md) · [Version wechseln](launch-template-version-wechseln.md) · [AWS: Instance Refresh starten](https://docs.aws.amazon.com/autoscaling/ec2/userguide/start-instance-refresh.html)
+
+---
+
+**Dienst:** EC2 Auto Scaling · **Stichwörter:** instance refresh, rolling update, neue version, launch template version, start-instance-refresh, min healthy percentage, instance warmup, skip matching, rollback, instanzen ersetzen

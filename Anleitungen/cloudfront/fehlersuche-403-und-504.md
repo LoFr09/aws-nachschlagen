@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFront](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Der Reihe nach prüfen](#der-reihe-nach-prüfen) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Fehlersuche: CloudFront meldet 403, 502 oder 504
-
-**Dienst:** CloudFront · **Stichwörter:** cloudfront, 403, 502, 504, accessdenied, access denied, bad gateway, gateway timeout, the request could not be satisfied, error from cloudfront, oac, signed url, nons3origindnserror, fehlersuche
 
 ## Ziel
 Finden, wer den Fehler macht: CloudFront oder der Origin (Quelle: S3 oder Load Balancer).
@@ -38,3 +34,7 @@ Zum Suchen entfernte Einstellungen wieder setzen.
 
 ## Mehr dazu
 [CloudFront einfach erklärt](einfach-erklaert.md) · AWS: [403](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/http-403-permission-denied.html), [502](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/http-502-bad-gateway.html), [504](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/http-504-gateway-timeout.html)
+
+---
+
+**Dienst:** CloudFront · **Stichwörter:** cloudfront, 403, 502, 504, accessdenied, access denied, bad gateway, gateway timeout, the request could not be satisfied, error from cloudfront, oac, signed url, nons3origindnserror, fehlersuche

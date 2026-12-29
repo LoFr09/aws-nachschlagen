@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [SQS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Alarm, wenn die Queue zu voll wird
-
-**Dienst:** SQS, CloudWatch, SNS · **Stichwörter:** sqs, cloudwatch alarm, queue länge, backlog, ApproximateNumberOfMessagesVisible, ApproximateAgeOfOldestMessage, dlq alarm, QueueName, INSUFFICIENT_DATA
 
 ## Ziel
 Du bekommst eine Mail, wenn mehr als 100 Nachrichten in der Queue warten. Dann kommt der Empfänger nicht nach.
@@ -41,3 +37,7 @@ Alarm löschen, dann Topic und Testqueues.
 
 ## Mehr dazu
 [SQS einfach erklärt](einfach-erklaert.md) · [Alarm mit SNS](../cloudwatch/alarm-mit-sns.md) · [AWS: Metriken von SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html)
+
+---
+
+**Dienst:** SQS, CloudWatch, SNS · **Stichwörter:** sqs, cloudwatch alarm, queue länge, backlog, ApproximateNumberOfMessagesVisible, ApproximateAgeOfOldestMessage, dlq alarm, QueueName, INSUFFICIENT_DATA

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Systems Manager (SSM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Mit Session Manager auf eine Instanz statt SSH
-
-**Dienst:** SSM · **Stichwörter:** session manager, ssm, kein ssh, port 22 zu, start-session, managed node, ssm agent, AmazonSSMManagedInstanceCore, ping status online, vpc endpoint, ssmmessages, ec2messages
 
 ## Ziel
 Du öffnest eine Befehlszeile auf dem Server direkt im Browser. Kein offener Port, kein Schlüssel, keine öffentliche Adresse nötig.
@@ -45,3 +41,7 @@ Sitzung beenden. NAT Gateway und Endpoints kosten laufend.
 
 ## Mehr dazu
 [Systems Manager einfach erklärt](einfach-erklaert.md) · [AWS: Sitzung starten](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html)
+
+---
+
+**Dienst:** SSM · **Stichwörter:** session manager, ssm, kein ssh, port 22 zu, start-session, managed node, ssm agent, AmazonSSMManagedInstanceCore, ping status online, vpc endpoint, ssmmessages, ec2messages

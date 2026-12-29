@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [RDS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # DB Subnet Group und Security Group für RDS anlegen
-
-**Dienst:** RDS · **Stichwörter:** rds, db subnet group, subnetzgruppe, private subnetze, zwei az, security group, sg-referenz, nur von app-sg, port 5432, port 3306, postgresql, mysql, datenbank netzwerk
 
 ## Ziel
 Die Datenbank steht nur in privaten Subnetzen (ohne Weg ins Internet). Nur die App darf sie erreichen.
@@ -42,3 +38,7 @@ Zuerst die Datenbank löschen, dann `db-subnets`, dann `db-sg`. Beides kostet ni
 
 ## Mehr dazu
 [RDS einfach erklärt](einfach-erklaert.md) · [Datenbank anlegen](datenbank-multi-az-mit-secrets-manager.md) · [Policy: Security Groups](../../Policy/ec2/ec2-security-groups-in-einer-vpc.md)
+
+---
+
+**Dienst:** RDS · **Stichwörter:** rds, db subnet group, subnetzgruppe, private subnetze, zwei az, security group, sg-referenz, nur von app-sg, port 5432, port 3306, postgresql, mysql, datenbank netzwerk

@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [Systems Manager (SSM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Session-Manager-Sitzungen aufzeichnen (S3 und CloudWatch Logs)
-
-**Dienst:** SSM Session Manager, S3, CloudWatch Logs · **Stichwörter:** session logging, sitzung protokollieren, SSM-SessionManagerRunShell, preferences, audit, s3 logging, cloudwatch logging, wer hat was getippt
 
 ## Ziel
 Alles, was jemand im Session Manager tippt, wird aufgezeichnet.
@@ -64,3 +60,7 @@ Alte Werte unter **Preferences** zurückstellen. Dann Policy, Log Group und Buck
 
 ## Mehr dazu
 [Systems Manager einfach erklärt](einfach-erklaert.md) · [AWS: Logs nach S3](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-logging-s3.html) · [nach CloudWatch](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-logging-cloudwatch-logs.html)
+
+---
+
+**Dienst:** SSM Session Manager, S3, CloudWatch Logs · **Stichwörter:** session logging, sitzung protokollieren, SSM-SessionManagerRunShell, preferences, audit, s3 logging, cloudwatch logging, wer hat was getippt

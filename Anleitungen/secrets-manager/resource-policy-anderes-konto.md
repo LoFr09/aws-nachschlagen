@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [Secrets Manager](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Secret aus einem anderen Konto lesen (Resource Policy)
-
-**Dienst:** Secrets Manager, KMS, IAM · **Stichwörter:** secrets manager, cross-account, resource policy, put-resource-policy, kms key policy, anderes konto, AccessDeniedException, aws/secretsmanager
 
 ## Ziel
 Ein Server in Konto **B** (`444455556666`) liest ein Secret (Passwort im Tresor) aus Konto **A** (`111122223333`). Drei Stellen müssen Ja sagen: Secret, Schlüssel und Rolle.
@@ -76,3 +72,7 @@ Secret, dann Key, dann Rolle löschen. Secret und Key kosten laufend.
 
 ## Mehr dazu
 [Secrets Manager einfach erklärt](einfach-erklaert.md) · [AWS: Zugriff aus anderem Konto](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_examples_cross.html)
+
+---
+
+**Dienst:** Secrets Manager, KMS, IAM · **Stichwörter:** secrets manager, cross-account, resource policy, put-resource-policy, kms key policy, anderes konto, AccessDeniedException, aws/secretsmanager

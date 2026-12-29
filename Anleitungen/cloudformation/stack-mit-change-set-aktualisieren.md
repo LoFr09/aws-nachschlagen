@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFormation](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Stack mit einem Change Set aktualisieren
-
-**Dienst:** CloudFormation · **Stichwörter:** change set, änderungssatz, create-change-set, execute-change-set, describe-change-set, stack update, aktualisieren, replacement, use-previous-template, usepreviousvalue, vorschau, update_complete
 
 ## Ziel
 Ein Change Set ist eine Vorschau. Du siehst, was sich am Stack ändert, bevor es passiert.
@@ -55,3 +51,7 @@ Nicht ausgeführte Change Sets im Reiter **Change sets** löschen.
 
 ## Mehr dazu
 [CloudFormation einfach erklärt](einfach-erklaert.md) · [Policy: Lifecycle](../../Policy/s3/s3-lifecycle-regel.md) · [AWS: Change Set](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets-create.html)
+
+---
+
+**Dienst:** CloudFormation · **Stichwörter:** change set, änderungssatz, create-change-set, execute-change-set, describe-change-set, stack update, aktualisieren, replacement, use-previous-template, usepreviousvalue, vorschau, update_complete

@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [Elastic Load Balancing](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Access Logs des ALB nach S3 schreiben
-
-**Dienst:** Elastic Load Balancing · **Stichwörter:** access logs, zugriffsprotokoll, s3, bucket policy, logdelivery.elasticloadbalancing.amazonaws.com, access_logs.s3.enabled, Access Denied for bucket, ELBAccessLogTestFile
 
 ## Ziel
 Der Load Balancer schreibt jede Anfrage auf: wer, wann, welche Seite, welche Antwort. Die Dateien liegen in einem S3-Bucket (Speicher).
@@ -62,3 +58,7 @@ Zuerst Access logs ausschalten, dann Bucket leeren und löschen. Speicher und Lo
 
 ## Mehr dazu
 [Load Balancer einfach erklärt](einfach-erklaert.md) · [AWS: Access Logs einschalten](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/enable-access-logging.html) · [AWS: Felder](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html)
+
+---
+
+**Dienst:** Elastic Load Balancing · **Stichwörter:** access logs, zugriffsprotokoll, s3, bucket policy, logdelivery.elasticloadbalancing.amazonaws.com, access_logs.s3.enabled, Access Denied for bucket, ELBAccessLogTestFile

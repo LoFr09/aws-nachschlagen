@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECS (Fargate)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Fehlerhaftes Deployment automatisch zurückrollen (Circuit Breaker)
-
-**Dienst:** ECS · **Stichwörter:** ecs, deployment circuit breaker, rollback, automatisch zurückrollen, rolloutState, FAILED, ROLLBACK_SUCCESSFUL, deploymentConfiguration, rolling update, kaputtes image
 
 ## Ziel
 Der Circuit Breaker ist eine Sicherung. Startet die neue Fassung nicht, geht der Service von selbst auf die letzte gute zurück.
@@ -45,3 +41,7 @@ Kaputte Revision: **Actions** → **Deregister**. Die Sicherung selbst kann eing
 
 ## Mehr dazu
 [ECS einfach erklärt](einfach-erklaert.md) · [Fehlersuche](fehlersuche-tasks-stoppen-sofort.md) · [AWS: Circuit Breaker](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html)
+
+---
+
+**Dienst:** ECS · **Stichwörter:** ecs, deployment circuit breaker, rollback, automatisch zurückrollen, rolloutState, FAILED, ROLLBACK_SUCCESSFUL, deploymentConfiguration, rolling update, kaputtes image

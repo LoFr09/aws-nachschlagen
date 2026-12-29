@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Step Functions](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Erste State Machine anlegen und starten
-
-**Dienst:** Step Functions · **Stichwörter:** step functions, state machine, zustandsautomat, workflow, asl, amazon states language, pass, succeed, start-execution, create-state-machine, workflow studio, standard, querylanguage, jsonata, erste schritte
 
 ## Ziel
 Eine State Machine ist ein Ablauf mit mehreren Schritten, geschrieben als JSON. Diese hier macht aus einem Namen eine Begrüssung.
@@ -52,3 +48,7 @@ State Machine löschen, dann ihre Rolle in IAM.
 
 ## Mehr dazu
 [Step Functions einfach erklärt](einfach-erklaert.md) · [Rolle selbst anlegen](../../Policy/vertrauen/trust-step-functions.md) · [AWS: Erste State Machine](https://docs.aws.amazon.com/step-functions/latest/dg/tutorial-creating-lambda-state-machine.html)
+
+---
+
+**Dienst:** Step Functions · **Stichwörter:** step functions, state machine, zustandsautomat, workflow, asl, amazon states language, pass, succeed, start-execution, create-state-machine, workflow studio, standard, querylanguage, jsonata, erste schritte

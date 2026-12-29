@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [VPC](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Zwei VPCs mit VPC Peering verbinden
-
-**Dienst:** VPC · **Stichwörter:** vpc peering, peering connection, pcx, zwei vpcs verbinden, accept, route table, peer vpc, cidr überlappung, nicht transitiv, security group peer, private ip
 
 ## Ziel
 VPC Peering ist ein direktes Kabel zwischen zwei VPCs (eigenen Netzen). Instanzen erreichen sich über private IPs.
@@ -41,3 +37,7 @@ Routen auf beiden Seiten löschen, dann **Actions** → **Delete peering connect
 
 ## Mehr dazu
 [VPC einfach erklärt](einfach-erklaert.md) · [AWS-Doku](https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html)
+
+---
+
+**Dienst:** VPC · **Stichwörter:** vpc peering, peering connection, pcx, zwei vpcs verbinden, accept, route table, peer vpc, cidr überlappung, nicht transitiv, security group peer, private ip

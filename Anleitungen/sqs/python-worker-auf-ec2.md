@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [SQS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Python-Worker auf EC2, der eine Queue abarbeitet
-
-**Dienst:** SQS, EC2, IAM · **Stichwörter:** sqs, ec2, worker, python, boto3, systemd, user data, consumer, instance profile, long polling, Unable to locate credentials
 
 ## Ziel
 Ein Programm auf einer EC2-Instanz (virtueller Server) holt laufend Nachrichten aus `worker-queue`, verarbeitet sie und löscht sie.
@@ -91,3 +87,7 @@ Instanz beenden (**Terminate**), dann Queue und Rolle löschen.
 
 ## Mehr dazu
 [SQS einfach erklärt](einfach-erklaert.md) · [AWS: Empfangen und löschen](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/step-receive-delete-message.html)
+
+---
+
+**Dienst:** SQS, EC2, IAM · **Stichwörter:** sqs, ec2, worker, python, boto3, systemd, user data, consumer, instance profile, long polling, Unable to locate credentials

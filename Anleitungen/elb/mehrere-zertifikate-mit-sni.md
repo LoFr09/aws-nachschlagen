@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Elastic Load Balancing](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Mehrere Zertifikate auf einem HTTPS-Listener (SNI)
-
-**Dienst:** Elastic Load Balancing · **Stichwörter:** sni, mehrere zertifikate, mehrere domains, https, acm, add-listener-certificates, zertifikatswarnung, NET::ERR_CERT_COMMON_NAME_INVALID, server name indication
 
 ## Ziel
 Zwei Domains mit HTTPS hinter einem Load Balancer. Er wählt das Zertifikat (Ausweis der Webseite) selbst nach dem Namen. Das heisst SNI.
@@ -42,3 +38,7 @@ Tab **Certificates** → Zertifikat markieren → **Remove**. Danach in ACM lös
 
 ## Mehr dazu
 [Load Balancer einfach erklärt](einfach-erklaert.md) · [AWS: Zertifikate](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/https-listener-certificates.html) · [AWS: Zertifikat ersetzen](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-update-certificates.html)
+
+---
+
+**Dienst:** Elastic Load Balancing · **Stichwörter:** sni, mehrere zertifikate, mehrere domains, https, acm, add-listener-certificates, zertifikatswarnung, NET::ERR_CERT_COMMON_NAME_INVALID, server name indication

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Route 53](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler)
-
 # Route 53 einfach erklärt
-
-**Dienst:** Route 53 · **Stichwörter:** route53, dns, einfach erklärt, überblick, welcher eintrag, welches routing, hosted zone, unbekannte aufgabe
 
 ## Ziel
 Route 53 ist ein Telefonbuch: Name rein, Adresse raus.
@@ -45,3 +41,7 @@ Zone öffnen → **Datensatz testen**. Antwort mit der Aufgabe vergleichen.
 - Name steht doppelt (`www.example.com.example.com`) → beim Namen nur den vorderen Teil schreiben.
 - CNAME auf der Domain selbst geht nicht → A oder Alias nehmen.
 - Alte Antwort → TTL abwarten.
+
+---
+
+**Dienst:** Route 53 · **Stichwörter:** route53, dns, einfach erklärt, überblick, welcher eintrag, welches routing, hosted zone, unbekannte aufgabe

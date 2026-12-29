@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [S3](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler)
-
 # S3 einfach erklärt
-
-**Dienst:** S3 · **Stichwörter:** s3, einfach erklärt, überblick, bucket, speicher, dateien ablegen, was nehme ich, unbekannte aufgabe
 
 ## Ziel
 S3 ist ein grosser Lagerraum für Dateien. Ein Bucket ist ein Regal darin. Du bestimmst, wer hineindarf.
@@ -49,3 +45,7 @@ Datei hochladen und so öffnen, wie es die Aufgabe verlangt.
 - `AccessDenied` → Policy, Rolle, Sperre, KMS-Key ansehen.
 - Rechte auf Dateien brauchen `/*` am Ende, `s3:ListBucket` nicht.
 - Name vergeben → Kürzel anhängen.
+
+---
+
+**Dienst:** S3 · **Stichwörter:** s3, einfach erklärt, überblick, bucket, speicher, dateien ablegen, was nehme ich, unbekannte aufgabe

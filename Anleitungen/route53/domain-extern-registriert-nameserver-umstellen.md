@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Route 53](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Domain bei einem anderen Registrar: Name Server auf Route 53 umstellen
-
-**Dienst:** Route 53 · **Stichwörter:** route53, registrar, domain extern, name server, nameserver umstellen, ns, zonendatei importieren, zone file, bind, dnssec, ds record, servfail, dns umzug, whois
 
 ## Ziel
 Die Domain bleibt beim Registrar (Firma, die sie verkauft hat). Die Einträge verwaltet neu Route 53.
@@ -43,3 +39,7 @@ Zuerst beim Registrar die alten Name Server eintragen und zwei Tage warten. Dann
 
 ## Mehr dazu
 [Route 53 einfach erklärt](einfach-erklaert.md) · [DNS löst nicht auf](fehlersuche-dns-loest-nicht-auf.md) · [AWS: DNS umziehen](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/migrate-dns-domain-in-use.html)
+
+---
+
+**Dienst:** Route 53 · **Stichwörter:** route53, registrar, domain extern, name server, nameserver umstellen, ns, zonendatei importieren, zone file, bind, dnssec, ds record, servfail, dns umzug, whois

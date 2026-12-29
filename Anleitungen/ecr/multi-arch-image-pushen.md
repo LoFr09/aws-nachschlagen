@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [ECR](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Image für x86 und ARM unter einem Tag pushen
-
-**Dienst:** ECR · **Stichwörter:** ecr, multi-arch, multi-platform, arm64, amd64, graviton, buildx, manifest list, image index, exec format error
 
 ## Ziel
 Es gibt zwei CPU-Arten: x86 (amd64) und ARM (arm64, bei AWS Graviton). `webshop:multi` läuft auf beiden. Docker und ECS nehmen selbst die passende Variante.
@@ -46,3 +42,7 @@ Zuerst `multi` löschen, dann die zwei Images ohne Tag: [Images löschen](image-
 
 ## Mehr dazu
 [ECR einfach erklärt](einfach-erklaert.md) · [AWS: Multi-Arch](https://docs.aws.amazon.com/AmazonECR/latest/userguide/docker-push-multi-architecture-image.html) · [Docker: Multi-platform](https://docs.docker.com/build/building/multi-platform/)
+
+---
+
+**Dienst:** ECR · **Stichwörter:** ecr, multi-arch, multi-platform, arm64, amd64, graviton, buildx, manifest list, image index, exec format error

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Certificate Manager (ACM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Zertifikat validieren, wenn das DNS nicht bei Route 53 liegt
-
-**Dienst:** ACM · **Stichwörter:** acm, cname, fremder dns, externer provider, registrar, godaddy, infomaniak, cloudflare, dns validierung, export to csv, doppelter domainname, unterstrich, pending validation
 
 ## Ziel
 Die Domain liegt nicht in Route 53. Du trägst den Beweis für das Zertifikat beim Anbieter von Hand ein.
@@ -45,3 +41,7 @@ Zertifikat löschen, dann den CNAME. Bleibt das Zertifikat, muss der CNAME bleib
 
 ## Mehr dazu
 [ACM einfach erklärt](einfach-erklaert.md) · [Fehlersuche](fehlersuche-pending-validation.md) · AWS: [DNS validation](https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.html), [Probleme](https://docs.aws.amazon.com/acm/latest/userguide/troubleshooting-DNS-validation.html)
+
+---
+
+**Dienst:** ACM · **Stichwörter:** acm, cname, fremder dns, externer provider, registrar, godaddy, infomaniak, cloudflare, dns validierung, export to csv, doppelter domainname, unterstrich, pending validation

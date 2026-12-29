@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [CloudFront](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Distribution vor privatem S3-Bucket mit OAC
-
-**Dienst:** CloudFront · **Stichwörter:** cloudfront, distribution, cdn, oac, origin access control, s3 origin, privat, bucket policy, aws:sourcearn, default root object, index.html, cache policy, redirect-to-https, custom error response
 
 ## Ziel
 Eine Webseite weltweit mit HTTPS zeigen. Der Bucket bleibt privat, nur CloudFront darf lesen. Das heisst OAC.
@@ -61,3 +57,7 @@ Distribution anhaken → **Disable**, warten, **Delete**. Hat sie einen Pricing 
 
 ## Mehr dazu
 [CloudFront einfach erklärt](einfach-erklaert.md) · [AWS: Erste Distribution](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/GettingStarted.SimpleDistribution.html) · [AWS: OAC](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html)
+
+---
+
+**Dienst:** CloudFront · **Stichwörter:** cloudfront, distribution, cdn, oac, origin access control, s3 origin, privat, bucket policy, aws:sourcearn, default root object, index.html, cache policy, redirect-to-https, custom error response

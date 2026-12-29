@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [API Gateway](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
-
 # API zum Speichern, Lesen und Löschen (API Gateway, Lambda, DynamoDB)
-
-**Dienst:** API Gateway · **Stichwörter:** api, crud, http api, routen, put, get, delete, items, lambda, dynamodb, serverless, routekey, internal server error
 
 ## Aufgabe
 Eine App will Einträge über das Internet speichern (`PUT /items`), einzeln lesen (`GET /items/{id}`) und löschen (`DELETE /items/{id}`). Ohne Server, Daten in DynamoDB.
@@ -70,3 +66,7 @@ API, Lambda, Log Group, Rolle, Tabelle.
 
 ## Mehr dazu
 [API Gateway einfach erklärt](../einfach-erklaert.md) · [HTTP API mit Lambda](../http-api-mit-lambda.md) · [AWS: Gleiche Aufgabe als Tutorial](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-dynamo-db.html)
+
+---
+
+**Dienst:** API Gateway · **Stichwörter:** api, crud, http api, routen, put, get, delete, items, lambda, dynamodb, serverless, routekey, internal server error

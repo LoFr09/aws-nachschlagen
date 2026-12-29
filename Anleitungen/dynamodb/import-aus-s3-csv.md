@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [DynamoDB](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # CSV aus S3 in eine neue Tabelle importieren
-
-**Dienst:** DynamoDB · **Stichwörter:** dynamodb, import from s3, csv, import-table, daten importieren, migration, neue tabelle, ItemValidationError, /aws-dynamodb/imports, header, trennzeichen
 
 ## Ziel
 Aus einer CSV-Datei (Tabelle als Text) in S3 wird eine **neue** DynamoDB-Tabelle. In eine bestehende geht es nur per [Batch](batch-schreiben-aus-json-datei.md).
@@ -73,3 +69,7 @@ Tabelle, CSV und Log Group löschen. Tabelle und Datei kosten nach Grösse.
 
 ## Mehr dazu
 [DynamoDB einfach erklärt](einfach-erklaert.md) · [AWS: Import](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataImport.Requesting.html) · [AWS: Formate](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataImport.Format.html)
+
+---
+
+**Dienst:** DynamoDB · **Stichwörter:** dynamodb, import from s3, csv, import-table, daten importieren, migration, neue tabelle, ItemValidationError, /aws-dynamodb/imports, header, trennzeichen

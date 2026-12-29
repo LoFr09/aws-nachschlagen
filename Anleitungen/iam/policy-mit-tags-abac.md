@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [IAM](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Rechte über Tags geben (ABAC)
-
-**Dienst:** IAM, EC2 · **Stichwörter:** abac, tags, aws:PrincipalTag, aws:ResourceTag, attribute based access control, team, nur eigene instanzen, start stop nach tag, dry-run, UnauthorizedOperation
 
 ## Ziel
 Tags sind Etiketten, z. B. `Team=web`. Wer das Etikett `web` trägt, darf nur Instanzen mit demselben Etikett starten und stoppen. Eine Policy reicht für alle Teams.
@@ -57,3 +53,7 @@ Rolle, dann Policy löschen. Testinstanzen beenden, sie kosten.
 
 ## Mehr dazu
 [IAM einfach erklärt](einfach-erklaert.md) · [Policy: ABAC](../../Policy/iam/abac-tags.md) · [AWS: Tutorial](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_attribute-based-access-control.html)
+
+---
+
+**Dienst:** IAM, EC2 · **Stichwörter:** abac, tags, aws:PrincipalTag, aws:ResourceTag, attribute based access control, team, nur eigene instanzen, start stop nach tag, dry-run, UnauthorizedOperation

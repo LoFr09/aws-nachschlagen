@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Statische Webseite auf S3 mit eigener Fehlerseite
-
-**Dienst:** S3 · **Stichwörter:** s3, static website hosting, statische webseite, index.html, error.html, fehlerseite, 404, 403, bucket policy, öffentlich, block public access, acl gesperrt, website endpoint
 
 ## Ziel
 S3 zeigt deine Webseite ohne Server. Wer eine falsche Adresse eintippt, sieht deine eigene Fehlerseite. Der Bucket ist die Ablage für deine Dateien.
@@ -41,3 +37,7 @@ Dateien löschen, dann den Bucket. Gespeicherte Dateien kosten.
 
 ## Mehr dazu
 [S3 einfach erklärt](../s3/einfach-erklaert.md) · [Static Website Hosting](../s3/static-website-hosting.md)
+
+---
+
+**Dienst:** S3 · **Stichwörter:** s3, static website hosting, statische webseite, index.html, error.html, fehlerseite, 404, 403, bucket policy, öffentlich, block public access, acl gesperrt, website endpoint

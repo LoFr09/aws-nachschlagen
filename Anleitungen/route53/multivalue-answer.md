@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Route 53](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Multivalue Answer: mehrere IPs, nur gesunde
-
-**Dienst:** Route 53 · **Stichwörter:** route53, multivalue, multivalue answer, mehrere ips, health check, dns round robin, lastverteilung ohne load balancer, multivalueanswer, setidentifier, acht records
 
 ## Ziel
 Ein Name liefert die IPs mehrerer Webserver. Fällt einer aus, verschwindet seine IP aus der Antwort.
@@ -45,3 +41,7 @@ Zuerst die Einträge, dann die Health Checks löschen. Diese kosten laufend.
 
 ## Mehr dazu
 [Route 53 einfach erklärt](einfach-erklaert.md) · [AWS: Multivalue Answer](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-multivalue.html)
+
+---
+
+**Dienst:** Route 53 · **Stichwörter:** route53, multivalue, multivalue answer, mehrere ips, health check, dns round robin, lastverteilung ohne load balancer, multivalueanswer, setidentifier, acht records

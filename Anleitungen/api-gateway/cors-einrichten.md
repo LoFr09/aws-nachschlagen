@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [API Gateway](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # CORS einrichten (HTTP API und REST API)
-
-**Dienst:** API Gateway · **Stichwörter:** cors, Access-Control-Allow-Origin, preflight, options, blocked by cors policy, Cross-Origin Request Blocked, enable cors, mock, gateway response, browser fehler
 
 ## Ziel
 Ein Browser blockiert Aufrufe zu einer fremden Adresse. Mit CORS erlaubst du sie für deine Webseite.
@@ -61,3 +57,7 @@ HTTP API: Einträge unter **CORS** löschen. REST API: Methode `OPTIONS` lösche
 
 ## Mehr dazu
 [API Gateway einfach erklärt](einfach-erklaert.md) · [AWS: CORS HTTP API](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-cors.html) · [AWS: CORS REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-cors.html)
+
+---
+
+**Dienst:** API Gateway · **Stichwörter:** cors, Access-Control-Allow-Origin, preflight, options, blocked by cors policy, Cross-Origin Request Blocked, enable cors, mock, gateway response, browser fehler

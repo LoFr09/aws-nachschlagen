@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Systems Manager (SSM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Der Reihe nach prüfen](#der-reihe-nach-prüfen) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Fehlersuche: Instanz erscheint nicht in Systems Manager
-
-**Dienst:** SSM, EC2, IAM, VPC · **Stichwörter:** managed node, instanz fehlt, TargetNotConnected, connection lost, ssm agent offline, AmazonSSMManagedInstanceCore, ssmmessages, vpc endpoint, ssm-cli get-diagnostics
 
 ## Ziel
 Ein Server fehlt im **Fleet Manager**, oder Session Manager meldet `TargetNotConnected`. Meist fehlt die Rolle oder der Weg ins Netz.
@@ -45,3 +41,7 @@ Nichts. Endpoints nur zum Testen wieder löschen, sie kosten laufend.
 
 ## Mehr dazu
 [Systems Manager einfach erklärt](einfach-erklaert.md) · [Session Manager](session-manager-statt-ssh.md) · [AWS: Fehlersuche](https://docs.aws.amazon.com/systems-manager/latest/userguide/fleet-manager-troubleshooting-managed-nodes.html)
+
+---
+
+**Dienst:** SSM, EC2, IAM, VPC · **Stichwörter:** managed node, instanz fehlt, TargetNotConnected, connection lost, ssm agent offline, AmazonSSMManagedInstanceCore, ssmmessages, vpc endpoint, ssm-cli get-diagnostics

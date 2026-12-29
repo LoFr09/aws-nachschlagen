@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Der Reihe nach prüfen](#der-reihe-nach-prüfen) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # User Data läuft nicht: Fehler im Startskript finden
-
-**Dienst:** EC2 · **Stichwörter:** user data, benutzerdaten, startskript, cloud-init, cloud-init-output.log, cloud-init status, skript läuft nicht, get-console-output, system log, dnf fehlgeschlagen, base64
 
 ## Ziel
 User Data ist das Startskript einer Instanz (virtueller Server). Hier findest du heraus, warum es nicht geklappt hat.
@@ -41,3 +37,7 @@ Die kaputte Instanz beenden: **Instance state** → **Terminate (delete) instanc
 
 ## Mehr dazu
 [EC2 einfach erklärt](einfach-erklaert.md) · [AWS: User Data](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html) · [AWS: System-Log](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/troubleshoot-unreachable-instance.html)
+
+---
+
+**Dienst:** EC2 · **Stichwörter:** user data, benutzerdaten, startskript, cloud-init, cloud-init-output.log, cloud-init status, skript läuft nicht, get-console-output, system log, dnf fehlgeschlagen, base64

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudTrail](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Data Events für S3: wer hat welche Datei gelesen oder gelöscht?
-
-**Dienst:** CloudTrail, S3 · **Stichwörter:** data events, datenereignisse, GetObject, PutObject, DeleteObject, put-event-selectors, advanced event selectors, objektzugriff, resources.ARN, wer hat datei gelöscht
 
 ## Ziel
 Data Events zeigen Zugriffe auf Daten. Hier: wer im Bucket `firma-reports` welche Datei liest, hochlädt oder löscht.
@@ -45,3 +41,7 @@ Bei **Data events** auf **Edit**, Eintrag entfernen, speichern. Sonst kostet es 
 
 ## Mehr dazu
 [CloudTrail einfach erklärt](einfach-erklaert.md) · [Athena](logs-mit-athena-abfragen.md) · [AWS: Data Events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html)
+
+---
+
+**Dienst:** CloudTrail, S3 · **Stichwörter:** data events, datenereignisse, GetObject, PutObject, DeleteObject, put-event-selectors, advanced event selectors, objektzugriff, resources.ARN, wer hat datei gelöscht

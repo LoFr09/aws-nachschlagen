@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Elastic Load Balancing](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Health Check der Target Group einstellen und unhealthy Ziele finden
-
-**Dienst:** Elastic Load Balancing · **Stichwörter:** health check, unhealthy, healthy, target health, describe-target-health, matcher, 403, 502, 503, timeout, reason code, health check path, target.timeout, responsecodemismatch
 
 ## Ziel
 Der Load Balancer ruft bei jedem Server (Ziel) regelmässig eine Seite auf. Klappt das nicht, ist das Ziel `unhealthy` und bekommt keine Besucher.
@@ -49,3 +45,7 @@ Nichts angelegt. Der Load Balancer kostet weiter.
 
 ## Mehr dazu
 [Load Balancer einfach erklärt](einfach-erklaert.md) · [AWS: Health Checks](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html)
+
+---
+
+**Dienst:** Elastic Load Balancing · **Stichwörter:** health check, unhealthy, healthy, target health, describe-target-health, matcher, 403, 502, 503, timeout, reason code, health check path, target.timeout, responsecodemismatch

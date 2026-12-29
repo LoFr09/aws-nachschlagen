@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CodeBuild](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # CodeBuild-Projekt anlegen, das ein Docker-Image baut und nach ECR pusht (Privileged Mode)
-
-**Dienst:** CodeBuild · **Stichwörter:** codebuild, build projekt, create-project, privileged mode, privilegiert, docker, ecr push, service role, s3 quelle, source.zip, start-build, build log, managed image
 
 ## Ziel
 CodeBuild ist ein Computer, der nur zum Bauen angeht. Er holt deinen Code aus S3, baut ein Docker-Image und legt es in ECR (Lager für Images).
@@ -45,3 +41,7 @@ Projekt, Log Group, Rolle, Images und Bucket löschen. Builds kosten nur, solang
 
 ## Mehr dazu
 [Policy: CodeBuild](../../Policy/codebuild/codebuild-grundrechte.md) · [Policy: PassRole](../../Policy/iam/iam-passrole.md)
+
+---
+
+**Dienst:** CodeBuild · **Stichwörter:** codebuild, build projekt, create-project, privileged mode, privilegiert, docker, ecr push, service role, s3 quelle, source.zip, start-build, build log, managed image

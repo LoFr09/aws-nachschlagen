@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFormation](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Eine Vorlage für Test und Produktion (Conditions und Mappings)
-
-**Dienst:** CloudFormation, EC2 · **Stichwörter:** conditions, mappings, Fn::If, Fn::FindInMap, Fn::Equals, AWS::NoValue, umgebung, test, prod, parameter, instanztyp
 
 ## Ziel
 Eine Vorlage für zwei Umgebungen: `test` bekommt eine kleine Instanz, `prod` eine grössere und einen Alarm.
@@ -76,3 +72,7 @@ Beide Stacks löschen.
 
 ## Mehr dazu
 [CloudFormation einfach erklärt](einfach-erklaert.md) · AWS: [Conditions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/conditions-section-structure.html), [Mappings](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/mappings-section-structure.html)
+
+---
+
+**Dienst:** CloudFormation, EC2 · **Stichwörter:** conditions, mappings, Fn::If, Fn::FindInMap, Fn::Equals, AWS::NoValue, umgebung, test, prod, parameter, instanztyp

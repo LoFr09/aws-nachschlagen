@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [SNS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # HTTPS-Endpunkt an ein SNS-Topic hängen
-
-**Dienst:** SNS, Lambda · **Stichwörter:** sns, https, webhook, endpoint, SubscriptionConfirmation, SubscribeURL, PendingConfirmation, confirm-subscription, function url, x-amz-sns-message-type
 
 ## Ziel
 SNS schickt jede Nachricht an eine Webadresse (Webhook). Diese Adresse muss das Abo zuerst bestätigen.
@@ -59,3 +55,7 @@ Abo, Topic, Funktion, Log Group und Rolle löschen.
 
 ## Mehr dazu
 [SNS einfach erklärt](einfach-erklaert.md) · [Function URL](../lambda/function-url.md) · [AWS: Endpunkt vorbereiten](https://docs.aws.amazon.com/sns/latest/dg/SendMessageToHttp.prepare.html)
+
+---
+
+**Dienst:** SNS, Lambda · **Stichwörter:** sns, https, webhook, endpoint, SubscriptionConfirmation, SubscribeURL, PendingConfirmation, confirm-subscription, function url, x-amz-sns-message-type

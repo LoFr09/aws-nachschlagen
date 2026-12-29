@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Lambda](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Umgebungsvariablen einer Lambda-Funktion setzen
-
-**Dienst:** Lambda · **Stichwörter:** lambda, umgebungsvariablen, environment variables, env, os.environ, konfiguration, tabellenname, bucketname, update function configuration, variables
 
 ## Ziel
 Eine Umgebungsvariable ist ein Wert neben dem Code, zum Beispiel ein Bucket-Name. Du änderst ihn, ohne den Code anzufassen.
@@ -50,3 +46,7 @@ Tab **Test** → **Test**. Die Antwort zeigt `firma-reports`.
 
 ## Mehr dazu
 [Lambda einfach erklärt](einfach-erklaert.md) · [Policy: Secret lesen](../../Policy/lambda/lambda-secrets.md) · [Policy: Parameter lesen](../../Policy/secrets-ssm-kms/ssm-parameter-lesen.md) · [AWS: Umgebungsvariablen](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html)
+
+---
+
+**Dienst:** Lambda · **Stichwörter:** lambda, umgebungsvariablen, environment variables, env, os.environ, konfiguration, tabellenname, bucketname, update function configuration, variables

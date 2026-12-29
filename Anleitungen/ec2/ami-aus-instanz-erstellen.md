@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Eigenes AMI aus einer Instanz erstellen und davon starten
-
-**Dienst:** EC2 · **Stichwörter:** ami, image, golden image, create-image, eigenes abbild, no-reboot, deregister, snapshot, owners self, vorlage, launch template ami
 
 ## Ziel
 Ein AMI ist ein Abbild eines Servers. Neue Server daraus haben schon alles installiert.
@@ -43,3 +39,7 @@ Die neue Instanz zeigt die Webseite, ohne dass du etwas installiert hast.
 
 ## Mehr dazu
 [EC2 einfach erklärt](einfach-erklaert.md) · [Policy: Snapshots](../../Policy/ec2/ec2-ebs-snapshot.md) · [AWS: AMI erstellen](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html) · [AWS: AMI löschen](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/deregister-ami.html)
+
+---
+
+**Dienst:** EC2 · **Stichwörter:** ami, image, golden image, create-image, eigenes abbild, no-reboot, deregister, snapshot, owners self, vorlage, launch template ami

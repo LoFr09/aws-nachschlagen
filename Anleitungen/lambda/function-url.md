@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Lambda](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Lambda über eine Function URL erreichbar machen
-
-**Dienst:** Lambda · **Stichwörter:** lambda, function url, url, https, öffentlich, auth type, NONE, AWS_IAM, InvokeFunctionUrl, cors, curl, 403 forbidden, ohne api gateway
 
 ## Ziel
 Die Funktion bekommt eine eigene Webadresse mit HTTPS. Du brauchst dafür kein API Gateway.
@@ -53,3 +49,7 @@ Adresse im Browser öffnen. Es erscheint `{"nachricht": "hallo"}`.
 
 ## Mehr dazu
 [Lambda einfach erklärt](einfach-erklaert.md) · [Python: API-Antwort](../../Policy/lambda/python-api-antwort.md) · [Policy: Lambda aufrufen](../../Policy/lambda/lambda-aufrufen-duerfen.md) · [AWS: Zugriff auf Function URLs](https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html)
+
+---
+
+**Dienst:** Lambda · **Stichwörter:** lambda, function url, url, https, öffentlich, auth type, NONE, AWS_IAM, InvokeFunctionUrl, cors, curl, 403 forbidden, ohne api gateway

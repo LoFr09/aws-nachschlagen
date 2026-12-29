@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [Step Functions](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # ECS-Task auf Fargate starten und auf das Ende warten
-
-**Dienst:** Step Functions, ECS · **Stichwörter:** step functions, ecs runtask, runTask.sync, fargate, container job, batch, iam:PassRole, StepFunctionsGetEventsForECSTaskRule, events:PutRule, ecs:RunTask, auf task warten
 
 ## Ziel
 Der Ablauf startet einen Container (verpacktes Programm) auf Fargate, also ohne eigenen Server. Er geht erst weiter, wenn der Container fertig ist.
@@ -129,3 +125,7 @@ State Machine, Rolle, Task Definition (**Deregister**), Cluster, Log Group. Der 
 
 ## Mehr dazu
 [Step Functions einfach erklärt](einfach-erklaert.md) · [iam:PassRole](../../Policy/iam/iam-passrole.md) · [AWS: ECS](https://docs.aws.amazon.com/step-functions/latest/dg/connect-ecs.html)
+
+---
+
+**Dienst:** Step Functions, ECS · **Stichwörter:** step functions, ecs runtask, runTask.sync, fargate, container job, batch, iam:PassRole, StepFunctionsGetEventsForECSTaskRule, events:PutRule, ecs:RunTask, auf task warten

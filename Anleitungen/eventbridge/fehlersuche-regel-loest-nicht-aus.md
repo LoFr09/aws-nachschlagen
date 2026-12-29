@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EventBridge und Scheduler](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Der Reihe nach prüfen](#der-reihe-nach-prüfen) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Fehlersuche: Regel löst nicht aus
-
-**Dienst:** EventBridge · **Stichwörter:** eventbridge, fehlersuche, regel löst nicht aus, rule not triggered, failedinvocations, matchedevents, triggeredrules, target wird nicht aufgerufen, event kommt nicht an, disabled, test-event-pattern
 
 ## Ziel
 Finden, was klemmt: das Event, das Muster oder das Recht am Ziel.
@@ -42,3 +38,7 @@ Zweite Regel und Log Group aus Schritt 3 löschen.
 
 ## Mehr dazu
 [EventBridge einfach erklärt](einfach-erklaert.md) · [Lambda-Recht](../../Policy/lambda/lambda-aufruf-durch-eventbridge.md) · [AWS: Fehlersuche](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-troubleshooting.html) · [AWS: Metriken](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-monitoring.html)
+
+---
+
+**Dienst:** EventBridge · **Stichwörter:** eventbridge, fehlersuche, regel löst nicht aus, rule not triggered, failedinvocations, matchedevents, triggeredrules, target wird nicht aufgerufen, event kommt nicht an, disabled, test-event-pattern

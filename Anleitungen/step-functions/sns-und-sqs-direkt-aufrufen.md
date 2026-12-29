@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [Step Functions](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # SNS und SQS direkt aufrufen, ohne Lambda
-
-**Dienst:** Step Functions, SNS, SQS · **Stichwörter:** step functions, sns publish, sqs sendmessage, arn:aws:states:::sns:publish, arn:aws:states:::sqs:sendMessage, ohne lambda, direkte integration, sns:Publish, sqs:SendMessage, mail senden
 
 ## Ziel
 Der Ablauf legt eine Bestellung in eine Queue (Warteschlange) und schickt danach eine Mail. Dafür brauchst du keine Lambda.
@@ -71,3 +67,7 @@ State Machine, Rolle, Queue und Topic löschen.
 
 ## Mehr dazu
 [Step Functions einfach erklärt](einfach-erklaert.md) · [Policy: SNS](../../Policy/sqs-sns/sns-veroeffentlichen.md) · [AWS: SNS](https://docs.aws.amazon.com/step-functions/latest/dg/connect-sns.html) · [AWS: SQS](https://docs.aws.amazon.com/step-functions/latest/dg/connect-sqs.html)
+
+---
+
+**Dienst:** Step Functions, SNS, SQS · **Stichwörter:** step functions, sns publish, sqs sendmessage, arn:aws:states:::sns:publish, arn:aws:states:::sqs:sendMessage, ohne lambda, direkte integration, sns:Publish, sqs:SendMessage, mail senden

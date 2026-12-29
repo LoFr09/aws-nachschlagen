@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Certificate Manager (ACM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Importiertes Zertifikat erneuern
-
-**Dienst:** ACM · **Stichwörter:** acm, reimport, import-certificate, importiert, imported, ablauf, erneuern, gleiche arn, openssl, pem, private key, zertifikatskette, chain, fileb
 
 ## Ziel
 Ein importiertes Zertifikat durch ein neues ersetzen. ACM erneuert importierte **nie** selbst. Am Load Balancer oder bei CloudFront änderst du nichts.
@@ -44,3 +40,7 @@ In der CloudShell `rm neu-key.pem neu.pem`. Den Schlüssel nie in ein Repo legen
 
 ## Mehr dazu
 [ACM einfach erklärt](einfach-erklaert.md) · [Ablauf überwachen](ablauf-ueberwachen-mit-cloudwatch.md) · AWS: [Reimport](https://docs.aws.amazon.com/acm/latest/userguide/import-reimport.html), [Voraussetzungen](https://docs.aws.amazon.com/acm/latest/userguide/import-certificate-prerequisites.html)
+
+---
+
+**Dienst:** ACM · **Stichwörter:** acm, reimport, import-certificate, importiert, imported, ablauf, erneuern, gleiche arn, openssl, pem, private key, zertifikatskette, chain, fileb

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudWatch](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler)
-
 # CloudWatch einfach erklärt
-
-**Dienst:** CloudWatch · **Stichwörter:** cloudwatch, einfach erklärt, überblick, welcher alarm, monitoring, unbekannte aufgabe
 
 ## Ziel
 CloudWatch ist das Armaturenbrett im Auto. Es zeigt Messwerte, schreibt mit und warnt dich.
@@ -47,3 +43,7 @@ CloudWatch ist das Armaturenbrett im Auto. Es zeigt Messwerte, schreibt mit und 
 ## Typische Fehler
 - `Insufficient data` → falsche Dimension oder noch keine Werte.
 - Keine Mail → Link in der Bestätigungsmail anklicken.
+
+---
+
+**Dienst:** CloudWatch · **Stichwörter:** cloudwatch, einfach erklärt, überblick, welcher alarm, monitoring, unbekannte aufgabe

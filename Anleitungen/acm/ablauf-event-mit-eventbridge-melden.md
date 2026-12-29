@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Certificate Manager (ACM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Ablauf aller Zertifikate mit EventBridge melden
-
-**Dienst:** ACM, EventBridge, SNS · **Stichwörter:** acm, eventbridge, ACM Certificate Approaching Expiration, ACM Certificate Expired, Renewal Action Required, aws.acm, DaysBeforeExpiry, put-account-configuration, sns, mail, ablauf
 
 ## Ziel
 Du bekommst eine Mail für **jedes** Zertifikat der Region, das bald abläuft. ACM meldet das täglich: importierte ab 45 Tagen vorher, öffentliche ab 30.
@@ -52,3 +48,7 @@ Testzertifikat, Regel und Topic löschen. Geänderte Tage zurückstellen.
 
 ## Mehr dazu
 [ACM einfach erklärt](einfach-erklaert.md) · [Regel mit Event Pattern](../eventbridge/regel-mit-event-pattern.md) · [AWS: ACM-Events](https://docs.aws.amazon.com/acm/latest/userguide/supported-events.html)
+
+---
+
+**Dienst:** ACM, EventBridge, SNS · **Stichwörter:** acm, eventbridge, ACM Certificate Approaching Expiration, ACM Certificate Expired, Renewal Action Required, aws.acm, DaysBeforeExpiry, put-account-configuration, sns, mail, ablauf

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECR](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Enhanced Scanning mit Amazon Inspector einschalten
-
-**Dienst:** ECR, Inspector · **Stichwörter:** ecr, enhanced scanning, inspector, schwachstellen, vulnerability, cve, continuous scan, scan on push, SCAN_ELIGIBILITY_EXPIRED, put-registry-scanning-configuration
 
 ## Ziel
 Images (Programm-Pakete) werden laufend auf Schwachstellen geprüft. Der Dienst Inspector schaut dabei ins Betriebssystem und in Programmpakete.
@@ -41,3 +37,7 @@ Gleicher Weg: **Scan type** auf **Basic scanning**, alte Einstellung eintragen. 
 
 ## Mehr dazu
 [ECR einfach erklärt](einfach-erklaert.md) · [AWS: Einschalten](https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning-enhanced-enabling.html) · [AWS: Rechte](https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning-enhanced-iam.html)
+
+---
+
+**Dienst:** ECR, Inspector · **Stichwörter:** ecr, enhanced scanning, inspector, schwachstellen, vulnerability, cve, continuous scan, scan on push, SCAN_ELIGIBILITY_EXPIRED, put-registry-scanning-configuration

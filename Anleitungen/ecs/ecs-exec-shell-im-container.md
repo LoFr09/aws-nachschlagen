@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECS (Fargate)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # ECS Exec: Shell in einem laufenden Fargate-Container öffnen
-
-**Dienst:** ECS · **Stichwörter:** ecs exec, execute-command, enable-execute-command, shell im container, ssm, session manager plugin, ssmmessages, task role, debuggen, ExecuteCommandAgent, /bin/sh
 
 ## Ziel
 Du öffnest eine Befehlszeile im laufenden Container. Ohne SSH und ohne offenen Port.
@@ -60,3 +56,7 @@ Service: ECS Exec ausschalten, neu ausrollen. Danach Rolle löschen, wenn sie ni
 
 ## Mehr dazu
 [ECS einfach erklärt](einfach-erklaert.md) · [Policy: ECS Exec](../../Policy/ecs/ecs-exec.md) · [AWS: ECS Exec](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-exec.html)
+
+---
+
+**Dienst:** ECS · **Stichwörter:** ecs exec, execute-command, enable-execute-command, shell im container, ssm, session manager plugin, ssmmessages, task role, debuggen, ExecuteCommandAgent, /bin/sh

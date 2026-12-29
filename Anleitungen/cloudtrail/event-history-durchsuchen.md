@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudTrail](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Event History durchsuchen: wer hat was gemacht?
-
-**Dienst:** CloudTrail · **Stichwörter:** event history, ereignisverlauf, lookup-events, 90 tage, wer hat, username, eventname, resourcename, read only, zeitraum, csv, throttling
 
 ## Ziel
 Herausfinden, wer etwas gemacht hat, wann und von welcher IP. Die Event History ist immer an und zeigt die letzten 90 Tage.
@@ -40,3 +36,7 @@ Nichts, es wurde nur gelesen.
 
 ## Mehr dazu
 [CloudTrail einfach erklärt](einfach-erklaert.md) · [Aufgabe: Wer hat das gelöscht?](aufgaben/wer-hat-das-geloescht.md) · [AWS: Event history](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events-console.html)
+
+---
+
+**Dienst:** CloudTrail · **Stichwörter:** event history, ereignisverlauf, lookup-events, 90 tage, wer hat, username, eventname, resourcename, read only, zeitraum, csv, throttling

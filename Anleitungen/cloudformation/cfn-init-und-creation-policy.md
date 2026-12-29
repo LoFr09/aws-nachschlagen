@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFormation](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Stack wartet, bis der Webserver wirklich läuft (cfn-init, CreationPolicy)
-
-**Dienst:** CloudFormation, EC2 · **Stichwörter:** cfn-init, cfn-signal, CreationPolicy, ResourceSignal, user data, AWS::CloudFormation::Init, Failed to receive 1 resource signal(s), timeout, webserver
 
 ## Ziel
 Normal ist ein Stack fertig, sobald die Instanz startet. Hier wartet er, bis der Webserver wirklich läuft. `cfn-init` richtet ein, `cfn-signal` meldet «fertig».
@@ -93,3 +89,7 @@ Stack löschen, alles darin geht mit.
 
 ## Mehr dazu
 [CloudFormation einfach erklärt](einfach-erklaert.md) · [Fehlersuche](fehlersuche-rollback.md) · AWS: [cfn-init](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/deploying.applications.html), [CreationPolicy](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-creationpolicy.html)
+
+---
+
+**Dienst:** CloudFormation, EC2 · **Stichwörter:** cfn-init, cfn-signal, CreationPolicy, ResourceSignal, user data, AWS::CloudFormation::Init, Failed to receive 1 resource signal(s), timeout, webserver

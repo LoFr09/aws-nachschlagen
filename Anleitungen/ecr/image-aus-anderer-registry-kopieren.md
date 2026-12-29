@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [ECR](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Image aus Docker Hub oder anderer Registry nach ECR kopieren
-
-**Dienst:** ECR · **Stichwörter:** ecr, image kopieren, docker hub, public ecr, docker tag, docker push, imagetools create, crane, toomanyrequests, rate limit, exec format error, mirror
 
 ## Ziel
 Ein fremdes Image, hier `nginx:alpine`, liegt danach in deinem eigenen ECR. Tasks ohne Internet können es von dort holen.
@@ -55,3 +51,7 @@ ECR → `nginx-kopie`: Tag `alpine` mit heutigem Datum.
 
 ## Mehr dazu
 [ECR einfach erklärt](einfach-erklaert.md) · [Task ohne Internet](../ecs/task-im-privaten-subnetz-mit-endpoints.md) · [AWS: Image pushen](https://docs.aws.amazon.com/AmazonECR/latest/userguide/docker-push-ecr-image.html) · [Docker: imagetools](https://docs.docker.com/reference/cli/docker/buildx/imagetools/create/)
+
+---
+
+**Dienst:** ECR · **Stichwörter:** ecr, image kopieren, docker hub, public ecr, docker tag, docker push, imagetools create, crane, toomanyrequests, rate limit, exec format error, mirror

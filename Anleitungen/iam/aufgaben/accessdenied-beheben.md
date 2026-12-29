@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [IAM](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen)
-
 # «AccessDenied» beheben, ohne zu viel zu erlauben
-
-**Dienst:** IAM · **Stichwörter:** accessdenied, not authorized to perform, fehlersuche, explicit deny, implicit deny, bucket arn, objekt arn, least privilege, simulator, passrole
 
 ## Aufgabe
 Eine Anwendung meldet `AccessDenied` (Zugriff verboten). Gib genau das fehlende Recht, nicht `*`.
@@ -52,3 +48,7 @@ s3:ListBucket on resource: "arn:aws:s3:::firma-reports" because no identity-base
 2. Die Anwendung selbst testen. Neue Rechte brauchen manchmal ein paar Sekunden.
 
 Mehr: [IAM einfach erklärt](../einfach-erklaert.md) · [Policy Simulator](../policy-mit-simulator-pruefen.md)
+
+---
+
+**Dienst:** IAM · **Stichwörter:** accessdenied, not authorized to perform, fehlersuche, explicit deny, implicit deny, bucket arn, objekt arn, least privilege, simulator, passrole

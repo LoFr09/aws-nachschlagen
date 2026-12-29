@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [IAM](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Policy mit dem Access Analyzer prüfen
-
-**Dienst:** IAM Access Analyzer · **Stichwörter:** access analyzer, validate-policy, policy prüfen, findings, SECURITY_WARNING, ERROR, INVALID_ACTION, PASS_ROLE_WITH_STAR_IN_RESOURCE, tippfehler in policy, zu viele rechte
 
 ## Ziel
 AWS prüft deine Policy (Liste von Rechten) auf Tippfehler und zu weite Rechte, bevor du sie benutzt.
@@ -50,3 +46,7 @@ Bei der Übung: je ein Eintrag unter **Errors** und **Security**. Nach der Korre
 
 ## Mehr dazu
 [IAM einfach erklärt](einfach-erklaert.md) · [Aufbau einer Policy](../../Policy/grundlagen/policy-aufbau.md) · [AWS: Alle Meldungen](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html)
+
+---
+
+**Dienst:** IAM Access Analyzer · **Stichwörter:** access analyzer, validate-policy, policy prüfen, findings, SECURITY_WARNING, ERROR, INVALID_ACTION, PASS_ROLE_WITH_STAR_IN_RESOURCE, tippfehler in policy, zu viele rechte

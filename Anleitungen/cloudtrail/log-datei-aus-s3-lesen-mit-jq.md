@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudTrail](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Trail-Logs aus S3 laden und mit jq lesen
-
-**Dienst:** CloudTrail, S3 · **Stichwörter:** json.gz, zcat, jq, log datei lesen, Records, AWSLogs, s3 sync, userIdentity, sourceIPAddress, eventName, digest
 
 ## Ziel
 Eine Log-Datei des Trails (dauerhafte Aufzeichnung) herunterladen und lesbar machen. `jq` ist ein Werkzeug, das JSON-Text ordnet.
@@ -47,3 +43,7 @@ In der CloudShell `rm *.json.gz`.
 
 ## Mehr dazu
 [CloudTrail einfach erklärt](einfach-erklaert.md) · AWS: [Log-Dateien finden](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/get-and-view-cloudtrail-log-files.html), [Felder](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html)
+
+---
+
+**Dienst:** CloudTrail, S3 · **Stichwörter:** json.gz, zcat, jq, log datei lesen, Records, AWSLogs, s3 sync, userIdentity, sourceIPAddress, eventName, digest

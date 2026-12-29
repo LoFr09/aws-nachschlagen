@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2 Auto Scaling](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Auto Scaling Group auf andere Launch-Template-Version stellen
-
-**Dienst:** EC2 Auto Scaling · **Stichwörter:** launch template version, $Latest, $Default, neue version, version wechseln, zurück zur alten version, rollback, update-auto-scaling-group, modify-launch-template
 
 ## Ziel
 Ein Launch Template ist die Vorlage für neue Server. Du stellst die Gruppe auf eine neue Version um oder zurück auf eine alte.
@@ -45,3 +41,7 @@ Launch Template → **Actions** → **Delete template version**, nie die benutzt
 
 ## Mehr dazu
 [Auto Scaling einfach erklärt](einfach-erklaert.md) · [Launch Template anlegen](../ec2/launch-template-anlegen.md) · [AWS: Gruppe ändern](https://docs.aws.amazon.com/autoscaling/ec2/userguide/update-auto-scaling-group.html)
+
+---
+
+**Dienst:** EC2 Auto Scaling · **Stichwörter:** launch template version, $Latest, $Default, neue version, version wechseln, zurück zur alten version, rollback, update-auto-scaling-group, modify-launch-template

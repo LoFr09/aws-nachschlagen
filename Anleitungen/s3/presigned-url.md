@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [S3](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Presigned URL für ein privates Objekt erzeugen
-
-**Dienst:** S3 · **Stichwörter:** s3, presigned url, presign, vorsigniert, temporärer link, download link, teilen, share, expires-in, ablaufzeit, privat, getobject
 
 ## Ziel
 Ein Link, mit dem jemand eine private Datei für kurze Zeit herunterladen kann. Der Bucket bleibt privat.
@@ -46,3 +42,7 @@ Nichts. Der Link läuft ab.
 
 ## Mehr dazu
 [S3 einfach erklärt](einfach-erklaert.md) · [AWS: Presigned URL](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html)
+
+---
+
+**Dienst:** S3 · **Stichwörter:** s3, presigned url, presign, vorsigniert, temporärer link, download link, teilen, share, expires-in, ablaufzeit, privat, getobject

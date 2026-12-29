@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [DynamoDB](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Tabelle in eine zweite Region replizieren (Global Table)
-
-**Dienst:** DynamoDB · **Stichwörter:** dynamodb, global table, globale tabelle, replica, zweite region, multi-region, replikation, disaster recovery, replica-updates, AWSServiceRoleForDynamoDBReplication, last writer wins
 
 ## Ziel
 Dieselbe Tabelle in zwei Regionen (Standorten von AWS). Schreiben und lesen geht an beiden Orten, AWS gleicht ab.
@@ -44,3 +40,7 @@ Reiter **Global tables** → Kopie wählen → löschen. Die erste Tabelle nach 
 
 ## Mehr dazu
 [DynamoDB einfach erklärt](einfach-erklaert.md) · [AWS: Global Tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html) · [AWS: Anleitung](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables.tutorial.html) · [AWS: Rechte](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables-security.html)
+
+---
+
+**Dienst:** DynamoDB · **Stichwörter:** dynamodb, global table, globale tabelle, replica, zweite region, multi-region, replikation, disaster recovery, replica-updates, AWSServiceRoleForDynamoDBReplication, last writer wins

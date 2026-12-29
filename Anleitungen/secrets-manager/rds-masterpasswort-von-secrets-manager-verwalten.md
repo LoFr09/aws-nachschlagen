@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Secrets Manager](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # RDS-Masterpasswort von Secrets Manager verwalten und rotieren lassen
-
-**Dienst:** Secrets Manager, RDS · **Stichwörter:** rds, masterpasswort, master user password, manage master credentials in aws secrets manager, manage-master-user-password, managed rotation, rotation rds, rotate-master-user-password, secret kms key, rds!db, rotationsplan, schedule expression
 
 ## Ziel
 RDS erfindet das Datenbank-Passwort selbst, legt es in den Tresor (Secrets Manager) und wechselt es automatisch.
@@ -42,3 +38,7 @@ Datenbank löschen, sie kostet laufend. Das Secret geht mit weg. Key zuletzt.
 
 ## Mehr dazu
 [Secrets Manager einfach erklärt](einfach-erklaert.md) · [Policy: Secret lesen](../../Policy/secrets-ssm-kms/secret-lesen.md) · [AWS: RDS und Secrets Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html)
+
+---
+
+**Dienst:** Secrets Manager, RDS · **Stichwörter:** rds, masterpasswort, master user password, manage master credentials in aws secrets manager, manage-master-user-password, managed rotation, rotation rds, rotate-master-user-password, secret kms key, rds!db, rotationsplan, schedule expression

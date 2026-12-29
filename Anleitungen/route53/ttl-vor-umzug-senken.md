@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Route 53](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # TTL vor einem Umzug senken
-
-**Dienst:** Route 53 · **Stichwörter:** route53, ttl, time to live, umzug, migration, dns cache, neue ip, schnell umschalten, alte ip bleibt, 300, 60, 172800, ns ttl
 
 ## Ziel
 Die TTL sagt, wie viele Sekunden andere die alte Antwort behalten. Senkst du sie **vor** dem Wechsel, gilt die neue IP nach einer Minute überall.
@@ -39,3 +35,7 @@ Alten Server erst abschalten, wenn ihn niemand mehr benutzt. Bis dahin kostet er
 
 ## Mehr dazu
 [Route 53 einfach erklärt](einfach-erklaert.md) · [Name Server umstellen](domain-extern-registriert-nameserver-umstellen.md) · [AWS: DNS umziehen](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/migrate-dns-domain-in-use.html)
+
+---
+
+**Dienst:** Route 53 · **Stichwörter:** route53, ttl, time to live, umzug, migration, dns cache, neue ip, schnell umschalten, alte ip bleibt, 300, 60, 172800, ns ttl

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudTrail](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # CloudTrail Insights einschalten (ungewöhnliche Aktivität)
-
-**Dienst:** CloudTrail · **Stichwörter:** insights, anomalie, ApiCallRateInsight, ApiErrorRateInsight, put-insight-selectors, ungewöhnliche aktivität, InsightNotEnabledException, CloudTrail-Insight
 
 ## Ziel
 Insights meldet, wenn plötzlich viel mehr Aufrufe oder Fehler vorkommen als üblich.
@@ -42,3 +38,7 @@ Bei **Insights events** auf **Edit**, Häkchen entfernen, speichern. Sonst koste
 
 ## Mehr dazu
 [CloudTrail einfach erklärt](einfach-erklaert.md) · [Abgelehnte Zugriffe](fehlgeschlagene-zugriffe-finden.md) · [AWS: Insights](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/insights-events-enable.html)
+
+---
+
+**Dienst:** CloudTrail · **Stichwörter:** insights, anomalie, ApiCallRateInsight, ApiErrorRateInsight, put-insight-selectors, ungewöhnliche aktivität, InsightNotEnabledException, CloudTrail-Insight

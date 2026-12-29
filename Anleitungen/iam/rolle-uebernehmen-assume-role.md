@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [IAM](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Rolle übernehmen (Assume Role)
-
-**Dienst:** IAM, STS · **Stichwörter:** assume role, sts, switch role, rolle wechseln, trust policy, temporäre zugangsdaten, profil, source_profile, get-caller-identity, AccessDenied sts:AssumeRole, MaxSessionDuration
 
 ## Ziel
 Eine Rolle ist wie eine Jacke mit Rechten: anziehen, arbeiten, ausziehen. `anna` darf selbst wenig und wechselt in die Rolle `s3-leser-rolle`, um S3 zu lesen.
@@ -57,3 +53,7 @@ Inline Policy bei `anna` entfernen, dann die Rolle löschen.
 
 ## Mehr dazu
 [IAM einfach erklärt](einfach-erklaert.md) · [Policy: Rolle übernehmen](../../Policy/iam/rolle-uebernehmen-duerfen.md) · [AWS: Rolle wechseln](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-console.html)
+
+---
+
+**Dienst:** IAM, STS · **Stichwörter:** assume role, sts, switch role, rolle wechseln, trust policy, temporäre zugangsdaten, profil, source_profile, get-caller-identity, AccessDenied sts:AssumeRole, MaxSessionDuration

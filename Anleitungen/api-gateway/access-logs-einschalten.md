@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [API Gateway](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Access Logs einschalten
-
-**Dienst:** API Gateway, CloudWatch Logs · **Stichwörter:** access log, logging, cloudwatch logs, log group, $context, integrationErrorMessage, cloudwatchRoleArn, CloudWatch Logs role ARN must be set, execution logging, wer hat aufgerufen
 
 ## Ziel
 Jeder Aufruf der API steht als Zeile in CloudWatch (Protokolle von AWS).
@@ -52,3 +48,7 @@ Logging ausschalten, Log Group löschen (kostet nach Menge). Die Rolle gilt für
 
 ## Mehr dazu
 [API Gateway einfach erklärt](einfach-erklaert.md) · [Fehlersuche](fehlersuche-403-500-502.md) · [AWS: HTTP API](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-logging.html) · [AWS: REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-access-logging.html)
+
+---
+
+**Dienst:** API Gateway, CloudWatch Logs · **Stichwörter:** access log, logging, cloudwatch logs, log group, $context, integrationErrorMessage, cloudwatchRoleArn, CloudWatch Logs role ARN must be set, execution logging, wer hat aufgerufen

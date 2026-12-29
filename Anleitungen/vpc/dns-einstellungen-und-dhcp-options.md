@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [VPC](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # DNS-Einstellungen der VPC und DHCP Option Set
-
-**Dienst:** VPC · **Stichwörter:** vpc, dns, enablednssupport, enablednshostnames, dns hostnames, dns resolution, dhcp, dhcp option set, domain-name, domain-name-servers, amazonprovideddns, resolv.conf, suchdomain, ntp, associate-dhcp-options
 
 ## Ziel
 DNS macht aus Namen IP-Adressen. Hier schaltest du es in der VPC ein. Mit einem DHCP Option Set (Netz-Einstellungen für alle Instanzen) genügt danach `db` statt `db.firma.internal`.
@@ -48,3 +44,7 @@ Zuerst der VPC das alte Set zuweisen, dann `firma-dhcp` löschen.
 
 ## Mehr dazu
 [VPC einfach erklärt](einfach-erklaert.md) · [DNS löst nicht auf](../route53/fehlersuche-dns-loest-nicht-auf.md) · [AWS: DHCP Option Sets](https://docs.aws.amazon.com/vpc/latest/userguide/DHCPOptionSet.html)
+
+---
+
+**Dienst:** VPC · **Stichwörter:** vpc, dns, enablednssupport, enablednshostnames, dns hostnames, dns resolution, dhcp, dhcp option set, domain-name, domain-name-servers, amazonprovideddns, resolv.conf, suchdomain, ntp, associate-dhcp-options

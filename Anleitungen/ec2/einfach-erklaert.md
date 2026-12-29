@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler)
-
 # EC2 einfach erklärt
-
-**Dienst:** EC2 · **Stichwörter:** ec2, ebs, einfach erklärt, überblick, server, instanz, festplatte, welcher weg, unbekannte aufgabe
 
 ## Ziel
 EC2 ist wie ein gemieteter Computer, der bei AWS steht. Du wählst Grösse, Programme und wer hinein darf.
@@ -50,3 +46,7 @@ Instanz ist `Running`, Status Checks sind bestanden, die Seite öffnet sich.
 - Skript geändert, nichts passiert → Neue Instanz starten.
 - SSH geht nicht → [Der Reihe nach prüfen](aufgaben/ssh-geht-nicht.md).
 - Webserver fehlt → [Skript prüfen](user-data-fehler-finden.md).
+
+---
+
+**Dienst:** EC2 · **Stichwörter:** ec2, ebs, einfach erklärt, überblick, server, instanz, festplatte, welcher weg, unbekannte aufgabe

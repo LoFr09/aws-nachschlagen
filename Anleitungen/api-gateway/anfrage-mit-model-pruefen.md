@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [API Gateway](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Anfrage mit einem Model prüfen (REST API)
-
-**Dienst:** API Gateway (REST API) · **Stichwörter:** request validation, request validator, model, json schema, 400 bad request, Invalid request body, Missing required request parameters, pflichtfeld, eingabe prüfen
 
 ## Ziel
 Die API prüft die Eingabe selbst. Falsche Daten bekommen `400`, die Lambda läuft gar nicht. Geht nur mit REST API.
@@ -54,3 +50,7 @@ Bei `POST` Validator und Model entfernen → **Save**, dann das Model löschen, 
 
 ## Mehr dazu
 [API Gateway einfach erklärt](einfach-erklaert.md) · [AWS: Prüfung](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html) · [AWS: Schritt für Schritt](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-validation-set-up.html)
+
+---
+
+**Dienst:** API Gateway (REST API) · **Stichwörter:** request validation, request validator, model, json schema, 400 bad request, Invalid request body, Missing required request parameters, pflichtfeld, eingabe prüfen

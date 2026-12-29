@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Elastic Load Balancing](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # HTTPS-Listener mit ACM-Zertifikat und Umleitung von HTTP auf HTTPS
-
-**Dienst:** Elastic Load Balancing · **Stichwörter:** https, port 443, acm, zertifikat, certificate, tls, ssl, redirect, umleitung, http auf https, 301, dns validierung, cname, route 53, ssl policy, selbstsigniert
 
 ## Ziel
 Die Webseite läuft verschlüsselt (HTTPS). `http://` wird automatisch umgeleitet.
@@ -58,3 +54,7 @@ HTTPS-Listener, Zertifikat, CNAME löschen. Der ALB kostet.
 
 ## Mehr dazu
 [Load Balancer einfach erklärt](einfach-erklaert.md) · [AWS: HTTPS-Listener](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html)
+
+---
+
+**Dienst:** Elastic Load Balancing · **Stichwörter:** https, port 443, acm, zertifikat, certificate, tls, ssl, redirect, umleitung, http auf https, 301, dns validierung, cname, route 53, ssl policy, selbstsigniert

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EventBridge und Scheduler](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Regel mit Dead-Letter-Queue und Retry
-
-**Dienst:** EventBridge, SQS · **Stichwörter:** eventbridge, dlq, dead letter queue, retry, wiederholen, maximumretryattempts, maximumeventageinseconds, NO_PERMISSIONS, verlorene events, failedinvocations, zustellung fehlgeschlagen
 
 ## Ziel
 Kann eine Regel ihr Ziel nicht erreichen, versucht sie es nochmals (Retry). Klappt es nie, landet das Event in der Dead-Letter Queue (DLQ), statt verloren zu gehen.
@@ -41,3 +37,7 @@ Regel löschen, dann beide Queues.
 
 ## Mehr dazu
 [EventBridge einfach erklärt](einfach-erklaert.md) · [AWS: DLQ für Regeln](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-dlq.html) · [AWS: Retry](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-retry-policy.html)
+
+---
+
+**Dienst:** EventBridge, SQS · **Stichwörter:** eventbridge, dlq, dead letter queue, retry, wiederholen, maximumretryattempts, maximumeventageinseconds, NO_PERMISSIONS, verlorene events, failedinvocations, zustellung fehlgeschlagen

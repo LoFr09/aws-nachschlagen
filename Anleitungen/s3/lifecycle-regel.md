@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [S3](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Lifecycle-Regel anlegen (Übergang, Ablauf, alte Versionen)
-
-**Dienst:** S3 · **Stichwörter:** s3, lifecycle, lebenszyklus, transition, glacier, standard-ia, expiration, ablauf, noncurrent version, alte versionen, multipart, präfix, kosten
 
 ## Ziel
 Dateien wandern nach einigen Tagen in einen günstigeren Speicher und werden später gelöscht. S3 macht das selbst.
@@ -48,3 +44,7 @@ Regel markieren → **Delete**.
 
 ## Mehr dazu
 [S3 einfach erklärt](einfach-erklaert.md) · [Policy: Lifecycle](../../Policy/s3/s3-lifecycle-regel.md) · [AWS: Lifecycle-Regel](https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-set-lifecycle-configuration-intro.html)
+
+---
+
+**Dienst:** S3 · **Stichwörter:** s3, lifecycle, lebenszyklus, transition, glacier, standard-ia, expiration, ablauf, noncurrent version, alte versionen, multipart, präfix, kosten

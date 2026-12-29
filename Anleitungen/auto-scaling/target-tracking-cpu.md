@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2 Auto Scaling](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Target Tracking Scaling Policy auf CPU-Auslastung
-
-**Dienst:** EC2 Auto Scaling · **Stichwörter:** target tracking, scaling policy, skalierungsrichtlinie, cpu, ASGAverageCPUUtilization, zielwert 50, put-scaling-policy, alarmhigh, alarmlow, scale out, scale in, cloudwatch alarm
 
 ## Ziel
 Du gibst einen Zielwert an, zum Beispiel 50 % CPU. AWS startet oder beendet Server (Instanzen), damit der Durchschnitt dort bleibt. Es funktioniert wie ein Thermostat.
@@ -44,3 +40,7 @@ Policy markieren → **Actions** → **Delete**. Die zwei Alarme sollten verschw
 
 ## Mehr dazu
 [Auto Scaling einfach erklärt](einfach-erklaert.md) · [Policy: Alarme](../../Policy/cloudwatch/cloudwatch-alarme.md) · [AWS: Target Tracking](https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html)
+
+---
+
+**Dienst:** EC2 Auto Scaling · **Stichwörter:** target tracking, scaling policy, skalierungsrichtlinie, cpu, ASGAverageCPUUtilization, zielwert 50, put-scaling-policy, alarmhigh, alarmlow, scale out, scale in, cloudwatch alarm

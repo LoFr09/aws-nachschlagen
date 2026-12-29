@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [SNS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Lambda startet bei jeder SNS-Nachricht
-
-**Dienst:** SNS, Lambda · **Stichwörter:** sns, lambda, trigger, abo, subscription, protocol lambda, add-permission, lambda:InvokeFunction, sns.amazonaws.com, resource policy
 
 ## Ziel
 Jede Nachricht an das Topic (Verteiler) `bestellungen-topic` startet die Funktion `sns-leser`.
@@ -43,3 +39,7 @@ Topic mit Abo, Funktion, Log Group und Rolle löschen.
 
 ## Mehr dazu
 [SNS einfach erklärt](einfach-erklaert.md) · [Policy: Lambda sendet an SNS](../../Policy/lambda/lambda-sns-senden.md) · [AWS: Lambda mit SNS](https://docs.aws.amazon.com/lambda/latest/dg/with-sns.html)
+
+---
+
+**Dienst:** SNS, Lambda · **Stichwörter:** sns, lambda, trigger, abo, subscription, protocol lambda, add-permission, lambda:InvokeFunction, sns.amazonaws.com, resource policy

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [SNS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Der Reihe nach prüfen](#der-reihe-nach-prüfen) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Fehlersuche: Mail oder Nachricht von SNS kommt nicht an
-
-**Dienst:** SNS · **Stichwörter:** sns, fehlersuche, mail kommt nicht, PendingConfirmation, alarm ohne mail, NumberOfNotificationsFailed, NumberOfNotificationsFilteredOut, queue leer, lambda startet nicht, kms, AuthorizationError
 
 ## Ziel
 Die Stelle finden, an der die Nachricht hängen bleibt: beim Absender, im Topic oder beim Empfänger.
@@ -39,3 +35,7 @@ Nichts.
 
 ## Mehr dazu
 [SNS einfach erklärt](einfach-erklaert.md) · [AWS: E-Mail-Abos](https://docs.aws.amazon.com/sns/latest/dg/sns-email-notifications.html) · [AWS: Metriken](https://docs.aws.amazon.com/sns/latest/dg/sns-monitoring-using-cloudwatch.html) · [AWS: Fehlerarten](https://docs.aws.amazon.com/sns/latest/dg/sns-dead-letter-queues.html)
+
+---
+
+**Dienst:** SNS · **Stichwörter:** sns, fehlersuche, mail kommt nicht, PendingConfirmation, alarm ohne mail, NumberOfNotificationsFailed, NumberOfNotificationsFilteredOut, queue leer, lambda startet nicht, kms, AuthorizationError

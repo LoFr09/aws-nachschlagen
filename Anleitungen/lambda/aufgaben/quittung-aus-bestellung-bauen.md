@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [Lambda](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Aufräumen](#aufräumen)
-
 # Lambda baut aus einer Bestellung eine Quittung
-
-**Dienst:** Lambda · **Stichwörter:** lambda, python, event, liste, schleife, summe, rabatt, text formatieren, übung code schreiben, ohne api
 
 ## Aufgabe
 Die Kasse eines Kiosks schickt eine Bestellung. Alle Daten sind schon im Event, es braucht keine API.
@@ -70,3 +66,7 @@ Test mit dem Event oben, einmal ohne `kunde`, einmal mit `"artikel": []` und ein
 
 ## Aufräumen
 Funktion löschen.
+
+---
+
+**Dienst:** Lambda · **Stichwörter:** lambda, python, event, liste, schleife, summe, rabatt, text formatieren, übung code schreiben, ohne api

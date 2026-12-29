@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudWatch](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # CloudWatch Agent auf EC2 installieren (RAM, Disk, Logdateien)
-
-**Dienst:** CloudWatch, EC2 · **Stichwörter:** cloudwatch agent, amazon-cloudwatch-agent, ec2, arbeitsspeicher, ram, memory, mem_used_percent, disk_used_percent, logdatei an cloudwatch, CWAgent, CloudWatchAgentServerPolicy, fetch-config, amazon linux 2023
 
 ## Ziel
 AWS zeigt von sich aus keinen Arbeitsspeicher (RAM) und keine Disk-Belegung. Der Agent ist ein Programm auf der Instanz, das diese Werte und Logdateien an CloudWatch schickt.
@@ -61,3 +57,7 @@ Instanz, dann Rolle und Log Group löschen. Die Instanz kostet laufend.
 
 ## Mehr dazu
 [CloudWatch einfach erklärt](einfach-erklaert.md) · AWS: [Installation](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/manual-installation.html), [Fehler](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/troubleshooting-CloudWatch-Agent.html)
+
+---
+
+**Dienst:** CloudWatch, EC2 · **Stichwörter:** cloudwatch agent, amazon-cloudwatch-agent, ec2, arbeitsspeicher, ram, memory, mem_used_percent, disk_used_percent, logdatei an cloudwatch, CWAgent, CloudWatchAgentServerPolicy, fetch-config, amazon linux 2023

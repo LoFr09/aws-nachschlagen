@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [DynamoDB](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
-
 # Bestellungen eines Kunden finden, ohne die ganze Tabelle zu lesen
-
-**Dienst:** DynamoDB · **Stichwörter:** query statt scan, gsi, global secondary index, partition key, sort key, bestellungen, kunde, status, begins_with, projection
 
 ## Aufgabe
 Ein Shop speichert Bestellungen. Zwei Abfragen müssen schnell sein:
@@ -48,3 +44,7 @@ Tabelle löschen, der Index geht mit.
 
 ## Mehr dazu
 [DynamoDB einfach erklärt](../einfach-erklaert.md) · [Tabelle mit GSI](../tabelle-mit-partition-sort-key-und-gsi.md) · [Einträge suchen](../items-schreiben-lesen-abfragen.md)
+
+---
+
+**Dienst:** DynamoDB · **Stichwörter:** query statt scan, gsi, global secondary index, partition key, sort key, bestellungen, kunde, status, begins_with, projection

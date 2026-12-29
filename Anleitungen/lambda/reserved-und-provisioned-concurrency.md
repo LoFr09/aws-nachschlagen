@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Lambda](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Reserved und Provisioned Concurrency setzen
-
-**Dienst:** Lambda · **Stichwörter:** lambda, concurrency, reserved concurrency, provisioned concurrency, throttling, TooManyRequestsException, Rate Exceeded, 429, cold start, kaltstart, gleichzeitige aufrufe, UnreservedConcurrentExecution
 
 ## Ziel
 Concurrency heisst: So viele Aufrufe laufen gleichzeitig. Reserved setzt eine Obergrenze. Provisioned hält die Funktion vorgewärmt, damit der erste Aufruf schnell ist (kein Cold Start).
@@ -46,3 +42,7 @@ Provisioned zuerst löschen, es kostet auch ohne Aufrufe. Dann Reserved, Alias u
 
 ## Mehr dazu
 [Lambda einfach erklärt](einfach-erklaert.md) · [Versionen und Alias](versionen-und-alias.md) · [AWS: Reserved](https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html) · [AWS: Provisioned](https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html)
+
+---
+
+**Dienst:** Lambda · **Stichwörter:** lambda, concurrency, reserved concurrency, provisioned concurrency, throttling, TooManyRequestsException, Rate Exceeded, 429, cold start, kaltstart, gleichzeitige aufrufe, UnreservedConcurrentExecution

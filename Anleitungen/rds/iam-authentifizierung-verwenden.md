@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [RDS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Mit IAM statt Passwort an der Datenbank anmelden
-
-**Dienst:** RDS · **Stichwörter:** rds, iam authentication, iam db auth, ohne passwort, token, rds-db:connect, rds_iam, AWSAuthenticationPlugin, generate-db-auth-token, PAM authentication failed
 
 ## Ziel
 Ein Server meldet sich ohne festes Passwort an. Seine IAM-Rolle (Rechte in AWS) holt ein Token, das 15 Minuten gilt.
@@ -68,3 +64,7 @@ Policy `rds-connect` löschen, `DROP USER app_user;`, in RDS wieder **Password a
 
 ## Mehr dazu
 [RDS einfach erklärt](einfach-erklaert.md) · [Policy: rds-db:connect](../../Policy/rds/rds-iam-auth.md) · [AWS: Einschalten](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.Enabling.html) · [AWS: Benutzer anlegen](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.DBAccounts.html)
+
+---
+
+**Dienst:** RDS · **Stichwörter:** rds, iam authentication, iam db auth, ohne passwort, token, rds-db:connect, rds_iam, AWSAuthenticationPlugin, generate-db-auth-token, PAM authentication failed

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Elastic Load Balancing](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Blue/Green mit gewichteten Target Groups
-
-**Dienst:** Elastic Load Balancing · **Stichwörter:** blue green deployment, canary, weighted target groups, gewichtung, forward config, neue version ausrollen, rollback, modify-listener, AWSALBTG
 
 ## Ziel
 Die neue Version bekommt zuerst nur 10 % der Besucher. Klappt es, schaltest du ganz um.
@@ -43,3 +39,7 @@ Regel auf eine Gruppe stellen, dann die andere samt Servern löschen (kosten).
 
 ## Mehr dazu
 [Load Balancer einfach erklärt](einfach-erklaert.md) · [AWS: Gewichtete Gruppen](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-action-types.html)
+
+---
+
+**Dienst:** Elastic Load Balancing · **Stichwörter:** blue green deployment, canary, weighted target groups, gewichtung, forward config, neue version ausrollen, rollback, modify-listener, AWSALBTG

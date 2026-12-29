@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [Secrets Manager](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Secret als Umgebungsvariable in einem ECS-Task
-
-**Dienst:** Secrets Manager, ECS, IAM · **Stichwörter:** ecs, fargate, secrets, valueFrom, execution role, task definition, umgebungsvariable, ResourceInitializationError, unable to pull secrets, json key
 
 ## Ziel
 Ein Container bekommt das Passwort beim Start aus dem Tresor (Secrets Manager).
@@ -57,3 +53,7 @@ Service auf alte Revision, dann Policy und Secret löschen.
 
 ## Mehr dazu
 [Secrets Manager einfach erklärt](einfach-erklaert.md) · [Tasks stoppen sofort](../ecs/fehlersuche-tasks-stoppen-sofort.md) · [AWS: Secrets in ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-envvar-secrets-manager.html)
+
+---
+
+**Dienst:** Secrets Manager, ECS, IAM · **Stichwörter:** ecs, fargate, secrets, valueFrom, execution role, task definition, umgebungsvariable, ResourceInitializationError, unable to pull secrets, json key

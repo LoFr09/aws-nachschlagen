@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [EventBridge und Scheduler](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # EC2 abends stoppen und morgens starten, ohne Lambda
-
-**Dienst:** EventBridge Scheduler, EC2 · **Stichwörter:** eventbridge scheduler, ec2 stoppen, ec2 starten, stopinstances, startinstances, kosten sparen, feierabend, cron, universal target, aws-sdk:ec2:stopInstances, automatisch ausschalten
 
 ## Ziel
 Eine Instanz (virtueller Server) stoppt Montag bis Freitag um 19:00 und startet um 07:00. Das spart Kosten.
@@ -66,3 +62,7 @@ Beide Zeitpläne, dann die Rolle löschen.
 
 ## Mehr dazu
 [EventBridge einfach erklärt](einfach-erklaert.md) · [Starten und stoppen nach Tag](../../Policy/ec2/ec2-start-stop-nach-tag.md) · [AWS: Universal Targets](https://docs.aws.amazon.com/scheduler/latest/UserGuide/managing-targets-universal.html)
+
+---
+
+**Dienst:** EventBridge Scheduler, EC2 · **Stichwörter:** eventbridge scheduler, ec2 stoppen, ec2 starten, stopinstances, startinstances, kosten sparen, feierabend, cron, universal target, aws-sdk:ec2:stopInstances, automatisch ausschalten

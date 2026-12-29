@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Step Functions](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # State Machine per Ereignis und per Zeitplan starten
-
-**Dienst:** Step Functions, EventBridge · **Stichwörter:** step functions, eventbridge, regel, rule, scheduler, zeitplan, cron, automatisch starten, states:StartExecution, trigger, events.amazonaws.com, scheduler.amazonaws.com
 
 ## Ziel
 Ein Ablauf startet von selbst: bei jedem Ereignis «Bestellung erstellt» und täglich um 06:00.
@@ -51,3 +47,7 @@ Zeitplan, Regel und beide Rollen löschen, dann die State Machine.
 
 ## Mehr dazu
 [Step Functions einfach erklärt](einfach-erklaert.md) · [Regel löst nicht aus](../eventbridge/fehlersuche-regel-loest-nicht-aus.md) · [AWS: Start durch Ereignis](https://docs.aws.amazon.com/step-functions/latest/dg/tutorial-cloudwatch-events-s3.html) · [AWS: Ziele im Scheduler](https://docs.aws.amazon.com/scheduler/latest/UserGuide/managing-targets-templated.html)
+
+---
+
+**Dienst:** Step Functions, EventBridge · **Stichwörter:** step functions, eventbridge, regel, rule, scheduler, zeitplan, cron, automatisch starten, states:StartExecution, trigger, events.amazonaws.com, scheduler.amazonaws.com

@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [Lambda](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
-
 # Defekte Lambda-Funktion: S3-Dateien werden nicht aufgelistet
-
-**Dienst:** Lambda · **Stichwörter:** troubleshooting, fehlersuche, lambda, s3, listbucket, getobject, accessdenied, umgebungsvariable, bucket_name, timeout, handler, logs, statuscode 500
 
 ## Aufgabe
 
@@ -59,3 +55,7 @@ Eine vorhandene Funktion soll die Dateien eines Buckets (Dateiablage) auflisten.
 Nichts, du hast nur Bestehendes repariert.
 
 Passt zur offiziellen Beispielaufgabe: <https://skills53.ch/regionals/training/example-tasks/lambda-troubleshooting/>
+
+---
+
+**Dienst:** Lambda · **Stichwörter:** troubleshooting, fehlersuche, lambda, s3, listbucket, getobject, accessdenied, umgebungsvariable, bucket_name, timeout, handler, logs, statuscode 500

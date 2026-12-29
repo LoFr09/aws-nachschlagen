@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [S3](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Server Access Logs einschalten
-
-**Dienst:** S3 · **Stichwörter:** s3, server access logging, access logs, zugriffsprotokoll, wer hat zugegriffen, logging.s3.amazonaws.com, target bucket, put-bucket-logging, InvalidTargetBucketForLogging
 
 ## Ziel
 S3 schreibt auf, wer auf den Bucket zugreift. Die Protokolle (Logs) landen in einem zweiten Bucket.
@@ -39,3 +35,7 @@ Logging auf **Disable**, dann den Log-Bucket leeren und löschen. Bis zu einer S
 
 ## Mehr dazu
 [S3 einfach erklärt](einfach-erklaert.md) · [AWS: Server Access Logging](https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-server-access-logging.html)
+
+---
+
+**Dienst:** S3 · **Stichwörter:** s3, server access logging, access logs, zugriffsprotokoll, wer hat zugegriffen, logging.s3.amazonaws.com, target bucket, put-bucket-logging, InvalidTargetBucketForLogging

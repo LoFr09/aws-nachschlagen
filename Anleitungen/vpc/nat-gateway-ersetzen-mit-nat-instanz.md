@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [VPC](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # NAT-Instanz statt NAT Gateway
-
-**Dienst:** VPC · **Stichwörter:** vpc, nat, nat instance, nat-instanz, nat gateway ersetzen, source destination check, sourcedestcheck, iptables, masquerade, ip_forward, privates subnetz, internet, kosten sparen, modify-instance-attribute, replace-route
 
 ## Ziel
 NAT lässt private Instanzen ins Internet, aber niemanden hinein. Hier macht das eine EC2-Instanz statt des teureren NAT Gateways. Fällt sie aus, ist das Internet weg.
@@ -52,3 +48,7 @@ Route löschen oder zurück auf das NAT Gateway stellen. Dann Instanz (kostet la
 
 ## Mehr dazu
 [VPC einfach erklärt](einfach-erklaert.md) · [AWS: NAT-Instanz](https://docs.aws.amazon.com/vpc/latest/userguide/work-with-nat-instances.html)
+
+---
+
+**Dienst:** VPC · **Stichwörter:** vpc, nat, nat instance, nat-instanz, nat gateway ersetzen, source destination check, sourcedestcheck, iptables, masquerade, ip_forward, privates subnetz, internet, kosten sparen, modify-instance-attribute, replace-route

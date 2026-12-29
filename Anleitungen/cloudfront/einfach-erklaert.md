@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFront](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler)
-
 # CloudFront einfach erklärt
-
-**Dienst:** CloudFront · **Stichwörter:** cloudfront, cdn, einfach erklärt, überblick, distribution, origin, behavior, was nehme ich, unbekannte aufgabe
 
 ## Ziel
 CloudFront ist wie ein Kiosk in jeder Stadt. Er hat Kopien deiner Seite, darum geht es überall schnell.
@@ -51,3 +47,7 @@ Auch da: [Security Headers](response-headers-policy-sicherheit.md), [Logs](stand
 - 403, 502, 504 → [Fehlersuche](fehlersuche-403-und-504.md).
 - Zertifikat fehlt → es muss in **us-east-1** liegen.
 - Änderung unsichtbar → warten, dann Invalidation.
+
+---
+
+**Dienst:** CloudFront · **Stichwörter:** cloudfront, cdn, einfach erklärt, überblick, distribution, origin, behavior, was nehme ich, unbekannte aufgabe

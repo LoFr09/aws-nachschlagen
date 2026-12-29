@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [SNS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler)
-
 # SNS einfach erklärt
-
-**Dienst:** SNS · **Stichwörter:** sns, topic, verteiler, einfach erklärt, überblick, benachrichtigung, publish subscribe, pub/sub, fan-out, mail, sms, sns oder sqs, unbekannte aufgabe
 
 ## Ziel
 SNS ist ein Verteiler wie ein Gruppenchat. Einer schreibt hinein, alle Mitglieder bekommen es sofort. SNS hebt nichts auf, SQS schon.
@@ -48,3 +44,7 @@ Topic → **Publish message**. Jeder Empfänger hat die Nachricht.
 - Von Hand geht es, vom Dienst nicht → Topic Policy fehlt.
 - Queue leer → Abo in der SQS-Konsole anlegen, sie setzt das Recht.
 - Sonst → [Fehlersuche](fehlersuche-mail-oder-nachricht-kommt-nicht.md).
+
+---
+
+**Dienst:** SNS · **Stichwörter:** sns, topic, verteiler, einfach erklärt, überblick, benachrichtigung, publish subscribe, pub/sub, fan-out, mail, sms, sns oder sqs, unbekannte aufgabe

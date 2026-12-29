@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [Systems Manager (SSM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Parameter Store in CloudFormation und ECS verwenden
-
-**Dienst:** SSM Parameter Store, CloudFormation, ECS · **Stichwörter:** resolve:ssm, ssm-secure, dynamic reference, AWS::SSM::Parameter::Value, ecs secrets, valueFrom, umgebungsvariable, execution role, ResourceInitializationError
 
 ## Ziel
 Ein Wert steht nur einmal im Parameter Store (Zettelkasten für Einstellungen). Eine Vorlage und ein Container lesen ihn dort.
@@ -76,3 +72,7 @@ Service auf alte Revision, dann Stack, Policy und Parameter löschen.
 
 ## Mehr dazu
 [Systems Manager einfach erklärt](einfach-erklaert.md) · [AWS: in CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references-ssm.html) · [in ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-envvar-ssm-paramstore.html)
+
+---
+
+**Dienst:** SSM Parameter Store, CloudFormation, ECS · **Stichwörter:** resolve:ssm, ssm-secure, dynamic reference, AWS::SSM::Parameter::Value, ecs secrets, valueFrom, umgebungsvariable, execution role, ResourceInitializationError

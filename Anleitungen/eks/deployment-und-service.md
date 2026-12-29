@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EKS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Deployment und Service in EKS ausrollen (Vertiefung, Grundzüge)
-
-**Dienst:** EKS · **Stichwörter:** eks, kubernetes, kubectl, deployment, service, clusterip, replicas, pod, manifest, yaml, kubectl apply, rollout status, namespace, ecr image
 
 ## Ziel
 Ein Deployment sagt: «Es laufen immer 2 Kopien meines Containers.» Ein Service gibt ihnen eine gemeinsame Adresse im Cluster. Eine Kopie heisst Pod.
@@ -90,3 +86,7 @@ Erwartet: 2 Pods `Running` und deine Seite. Von aussen ist sie nicht erreichbar.
 
 ## Mehr dazu
 [Automatisch skalieren](horizontal-pod-autoscaler.md) · [Policy: ECR Pull](../../Policy/ecr/ecr-pull.md)
+
+---
+
+**Dienst:** EKS · **Stichwörter:** eks, kubernetes, kubectl, deployment, service, clusterip, replicas, pod, manifest, yaml, kubectl apply, rollout status, namespace, ecr image

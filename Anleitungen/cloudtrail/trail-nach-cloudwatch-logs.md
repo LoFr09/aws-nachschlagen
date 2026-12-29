@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudTrail](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Trail an CloudWatch Logs senden
-
-**Dienst:** CloudTrail, CloudWatch Logs, IAM · **Stichwörter:** cloudtrail, cloudwatch logs, log group, rolle, CloudTrail_CloudWatchLogs_Role, update-trail, cloud-watch-logs-log-group-arn, InvalidCloudWatchLogsRoleArnException, logs insights
 
 ## Ziel
 Der Trail (dauerhafte Aufzeichnung) schreibt zusätzlich in CloudWatch Logs. Dort kannst du schnell suchen und Alarme setzen.
@@ -43,3 +39,7 @@ Bei **CloudWatch Logs** auf **Edit**, **Enabled** ausschalten. Dann Log Group un
 
 ## Mehr dazu
 [CloudTrail einfach erklärt](einfach-erklaert.md) · [Abgelehnte Zugriffe](fehlgeschlagene-zugriffe-finden.md) · [AWS: CloudWatch Logs](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/send-cloudtrail-events-to-cloudwatch-logs.html)
+
+---
+
+**Dienst:** CloudTrail, CloudWatch Logs, IAM · **Stichwörter:** cloudtrail, cloudwatch logs, log group, rolle, CloudTrail_CloudWatchLogs_Role, update-trail, cloud-watch-logs-log-group-arn, InvalidCloudWatchLogsRoleArnException, logs insights

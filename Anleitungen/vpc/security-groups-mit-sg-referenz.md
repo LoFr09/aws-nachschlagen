@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [VPC](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Security Groups für Web- und Datenbankschicht, mit Verweis auf andere Security Group
-
-**Dienst:** VPC · **Stichwörter:** security group, sg, firewall, inbound rule, eingehend, source security group, sg referenz, sg-chaining, alb sg, web sg, db sg, port 80, port 443, port 3306, port 5432, least privilege
 
 ## Ziel
 Eine Security Group ist die Firewall einer Instanz. Hier darf jeder nur mit dem Nachbarn reden: Internet → Load Balancer → Webserver → Datenbank. Als Quelle steht die Gruppe des Nachbarn, keine IP.
@@ -45,3 +41,7 @@ Zuerst Instanzen, Load Balancer, Datenbank, dann `firma-db-sg`, `firma-web-sg`, 
 
 ## Mehr dazu
 [VPC einfach erklärt](einfach-erklaert.md) · [Policy: Security Groups verwalten](../../Policy/ec2/ec2-security-groups-in-einer-vpc.md)
+
+---
+
+**Dienst:** VPC · **Stichwörter:** security group, sg, firewall, inbound rule, eingehend, source security group, sg referenz, sg-chaining, alb sg, web sg, db sg, port 80, port 443, port 3306, port 5432, least privilege

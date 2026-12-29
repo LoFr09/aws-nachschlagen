@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudTrail](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Alarm, wenn sich der Root-Benutzer anmeldet
-
-**Dienst:** CloudTrail, CloudWatch, SNS · **Stichwörter:** root login, root user, ConsoleLogin, metric filter, alarm, sicherheit, userIdentity.type, signin, sns mail, test-metric-filter
 
 ## Ziel
 Root ist der mächtigste Benutzer im Konto. Bei jeder Anmeldung mit Root kommt eine Mail.
@@ -50,3 +46,7 @@ Alarm, Filter und Topic löschen. Der Trail kostet weiter.
 
 ## Mehr dazu
 [CloudTrail einfach erklärt](einfach-erklaert.md) · [Metric Filter](../cloudwatch/metric-filter-aus-logs.md) · [AWS: Alarme für CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html)
+
+---
+
+**Dienst:** CloudTrail, CloudWatch, SNS · **Stichwörter:** root login, root user, ConsoleLogin, metric filter, alarm, sicherheit, userIdentity.type, signin, sns mail, test-metric-filter

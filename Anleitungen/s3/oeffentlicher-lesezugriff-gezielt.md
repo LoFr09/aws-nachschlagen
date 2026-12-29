@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [S3](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Nur einen Ordner im Bucket öffentlich lesbar machen
-
-**Dienst:** S3 · **Stichwörter:** s3, öffentlich, public read, public access, block public access, bucket policy, präfix, ordner freigeben, anonym lesen, AccessDenied, 403, BlockPublicPolicy, RestrictPublicBuckets
 
 ## Ziel
 Alles im Ordner `public/` kann jeder lesen. Der Rest bleibt privat.
@@ -55,3 +51,7 @@ Policy löschen, dann **Block all public access** wieder einschalten.
 
 ## Mehr dazu
 [S3 einfach erklärt](einfach-erklaert.md) · [Website im Bucket](static-website-hosting.md) · [Policy: öffentlich lesen](../../Policy/s3/s3-bucket-policy-oeffentlich-lesen.md) · [AWS: Block Public Access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html)
+
+---
+
+**Dienst:** S3 · **Stichwörter:** s3, öffentlich, public read, public access, block public access, bucket policy, präfix, ordner freigeben, anonym lesen, AccessDenied, 403, BlockPublicPolicy, RestrictPublicBuckets

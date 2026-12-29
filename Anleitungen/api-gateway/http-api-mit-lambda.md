@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [API Gateway](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # HTTP API mit Lambda-Integration, Routen GET/POST und CORS
-
-**Dienst:** API Gateway (HTTP API), Lambda · **Stichwörter:** api gateway, http api, apigatewayv2, lambda integration, route, GET, POST, cors, $default stage, auto deploy, invoke url, payload format 2.0, routeKey, 403, 500
 
 ## Ziel
 Eine Webadresse, die deine Lambda (Code ohne Server) startet. HTTP API ist die einfache, günstige Art.
@@ -61,3 +57,7 @@ API löschen, dann Lambda und Rolle. Kosten entstehen nur pro Aufruf.
 
 ## Mehr dazu
 [API Gateway einfach erklärt](einfach-erklaert.md) · [Policy: Aufruf durch API Gateway](../../Policy/lambda/lambda-aufruf-durch-api-gateway.md) · [AWS: HTTP API erstellen](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop.html)
+
+---
+
+**Dienst:** API Gateway (HTTP API), Lambda · **Stichwörter:** api gateway, http api, apigatewayv2, lambda integration, route, GET, POST, cors, $default stage, auto deploy, invoke url, payload format 2.0, routeKey, 403, 500

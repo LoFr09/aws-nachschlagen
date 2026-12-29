@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [CloudTrail](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
-
 # Herausfinden, wer etwas geändert oder gelöscht hat
-
-**Dienst:** CloudTrail · **Stichwörter:** event history, ereignisverlauf, wer hat gelöscht, lookup-events, terminateinstances, deletebucket, username, source ip, 90 tage, untersuchung
 
 ## Aufgabe
 
@@ -49,3 +45,7 @@ Du kannst drei Dinge nennen: Benutzer, Zeit und IP. Die Instance-ID im Ereignis 
 Nichts, es wurde nur gelesen.
 
 Quelle: <https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html>
+
+---
+
+**Dienst:** CloudTrail · **Stichwörter:** event history, ereignisverlauf, wer hat gelöscht, lookup-events, terminateinstances, deletebucket, username, source ip, 90 tage, untersuchung

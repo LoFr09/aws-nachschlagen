@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudWatch](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Alarm mit Metric Math (z. B. Fehlerquote in Prozent)
-
-**Dienst:** CloudWatch, Lambda, SNS · **Stichwörter:** metric math, expression, fehlerquote, error rate, prozent, put-metric-alarm, metrics, ReturnData, errors / invocations
 
 ## Ziel
 Metric Math rechnet mit Messwerten. Beispiel: Alarm, wenn über 5 % der Aufrufe von `report-schreiber` (Lambda) fehlschlagen.
@@ -46,3 +42,7 @@ Alarm anhaken → **Actions** → **Delete**.
 
 ## Mehr dazu
 [CloudWatch einfach erklärt](einfach-erklaert.md) · [Composite Alarm](composite-alarm.md) · [AWS: Metric Math](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Create-alarm-on-metric-math-expression.html)
+
+---
+
+**Dienst:** CloudWatch, Lambda, SNS · **Stichwörter:** metric math, expression, fehlerquote, error rate, prozent, put-metric-alarm, metrics, ReturnData, errors / invocations

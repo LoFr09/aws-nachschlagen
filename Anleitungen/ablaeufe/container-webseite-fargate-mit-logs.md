@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Container-Webseite auf Fargate mit Logs in CloudWatch
-
-**Dienst:** ECS, VPC, CloudWatch · **Stichwörter:** ecs, fargate, container, webseite, öffentliches image, httpd, task definition, aufgabendefinition, einstiegspunkt, entrypoint, befehl, command, awslogs, protokollgruppe, log group, öffentliche ip, service, ohne load balancer
 
 ## Ziel
 Ein Container (fertig verpacktes Programm) zeigt im Internet eine Seite mit deinem Text. Fargate startet ihn ohne eigene Server. Seine Logs landen in CloudWatch.
@@ -64,3 +60,7 @@ Service auf 0 setzen und löschen (er kostet laufend). Dann Cluster, Aufgabendef
 
 ## Mehr dazu
 [Aufgaben stoppen sofort](../ecs/fehlersuche-tasks-stoppen-sofort.md) · [Aufgabendefinition im Detail](../ecs/cluster-und-task-definition-fargate.md) · [Policy der Ausführungsrolle](../../Policy/ecs/ecs-task-execution-role.md)
+
+---
+
+**Dienst:** ECS, VPC, CloudWatch · **Stichwörter:** ecs, fargate, container, webseite, öffentliches image, httpd, task definition, aufgabendefinition, einstiegspunkt, entrypoint, befehl, command, awslogs, protokollgruppe, log group, öffentliche ip, service, ohne load balancer

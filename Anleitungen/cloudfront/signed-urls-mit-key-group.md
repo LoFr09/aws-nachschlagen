@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFront](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Signed URLs mit Key Group
-
-**Dienst:** CloudFront · **Stichwörter:** cloudfront, signed url, signierte url, key group, public key, trusted key group, ablaufzeit, privater download, accessdenied, key-pair-id, aws cloudfront sign, openssl
 
 ## Ziel
 Dateien in `/privat/` öffnen nur mit einem unterschriebenen Link, der abläuft. Der Rest bleibt offen. Ohne CloudFront ist die [Presigned URL](../s3/presigned-url.md) einfacher.
@@ -52,3 +48,7 @@ Behavior, Key Group, Public Key, in dieser Reihenfolge. `private_key.pem` lösch
 
 ## Mehr dazu
 [CloudFront einfach erklärt](einfach-erklaert.md) · AWS: [Key Groups](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-trusted-signers.html), [Signed URLs](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html)
+
+---
+
+**Dienst:** CloudFront · **Stichwörter:** cloudfront, signed url, signierte url, key group, public key, trusted key group, ablaufzeit, privater download, accessdenied, key-pair-id, aws cloudfront sign, openssl

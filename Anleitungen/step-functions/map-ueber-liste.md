@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Step Functions](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Jeden Eintrag einer Liste verarbeiten mit Map
-
-**Dienst:** Step Functions · **Stichwörter:** step functions, map, inline map, liste, array, schleife, for each, items, itemprocessor, itemselector, maxconcurrency, iteration
 
 ## Ziel
 Map macht denselben Schritt für jeden Eintrag einer Liste. Hier rechnet der Ablauf für jede Position einer Bestellung den Betrag und dann die Summe.
@@ -72,3 +68,7 @@ State Machine und Rolle löschen.
 
 ## Mehr dazu
 [Step Functions einfach erklärt](einfach-erklaert.md) · [Verschiedenes gleichzeitig](parallel-ausfuehren.md) · [AWS: Map](https://docs.aws.amazon.com/step-functions/latest/dg/state-map-inline.html)
+
+---
+
+**Dienst:** Step Functions · **Stichwörter:** step functions, map, inline map, liste, array, schleife, for each, items, itemprocessor, itemselector, maxconcurrency, iteration

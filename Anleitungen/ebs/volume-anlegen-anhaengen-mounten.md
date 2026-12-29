@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EBS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # EBS-Volume anlegen, anhängen, formatieren und mounten
-
-**Dienst:** EBS · **Stichwörter:** ebs, volume, datenträger, attach-volume, mkfs, xfs, mount, fstab, uuid, nofail, lsblk, nvme, /data, gleiche az
 
 ## Ziel
 Ein Volume ist eine Festplatte für einen Server (Instanz). Du machst sie unter `/data` benutzbar (mounten), auch nach einem Neustart.
@@ -58,3 +54,7 @@ sudo mount -a
 
 ## Mehr dazu
 [EC2 einfach erklärt](../ec2/einfach-erklaert.md) · [Policy: EBS](../../Policy/ec2/ec2-ebs-snapshot.md) · [AWS: Volume benutzbar machen](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-using-volumes.html)
+
+---
+
+**Dienst:** EBS · **Stichwörter:** ebs, volume, datenträger, attach-volume, mkfs, xfs, mount, fstab, uuid, nofail, lsblk, nvme, /data, gleiche az

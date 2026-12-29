@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [VPC](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # VPC komplett löschen (richtige Reihenfolge)
-
-**Dienst:** VPC · **Stichwörter:** vpc, löschen, aufräumen, delete-vpc, dependencyviolation, has dependencies and cannot be deleted, netzwerkkarte, eni, subnet, route table, internet gateway, skript, cleanup
 
 ## Ziel
 Eine Übungs-VPC (eigenes Netz) mit allem darin löschen. In der Konsole geht es am einfachsten.
@@ -43,3 +39,7 @@ Nichts mehr.
 
 ## Mehr dazu
 [VPC einfach erklärt](einfach-erklaert.md) · [Eigene VPC anlegen](eigene-vpc-mit-subnetzen-anlegen.md) · [AWS: VPC löschen](https://docs.aws.amazon.com/vpc/latest/userguide/delete-vpc.html)
+
+---
+
+**Dienst:** VPC · **Stichwörter:** vpc, löschen, aufräumen, delete-vpc, dependencyviolation, has dependencies and cannot be deleted, netzwerkkarte, eni, subnet, route table, internet gateway, skript, cleanup

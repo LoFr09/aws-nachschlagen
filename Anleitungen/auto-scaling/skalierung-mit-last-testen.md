@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2 Auto Scaling](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Skalierung mit künstlicher CPU-Last testen
-
-**Dienst:** EC2 Auto Scaling · **Stichwörter:** lasttest, cpu last, stress, yes, scale out testen, scale in, run command, scaling activities, cpuutilization, detailed monitoring, skaliert nicht
 
 ## Ziel
 Du lässt die Server (Instanzen) absichtlich viel rechnen und siehst zu, wie neue dazukommen.
@@ -45,3 +41,7 @@ Warten, bis Desired wieder unten ist, oder im Tab **Details** → **Group detail
 
 ## Mehr dazu
 [Auto Scaling einfach erklärt](einfach-erklaert.md) · [Policy: Run Command](../../Policy/secrets-ssm-kms/ssm-run-command.md) · [AWS: Detailed Monitoring](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/manage-detailed-monitoring.html)
+
+---
+
+**Dienst:** EC2 Auto Scaling · **Stichwörter:** lasttest, cpu last, stress, yes, scale out testen, scale in, run command, scaling activities, cpuutilization, detailed monitoring, skaliert nicht

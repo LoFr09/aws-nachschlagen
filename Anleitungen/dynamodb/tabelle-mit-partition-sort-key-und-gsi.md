@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [DynamoDB](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Tabelle mit Partition Key, Sort Key und GSI anlegen
-
-**Dienst:** DynamoDB · **Stichwörter:** dynamodb, tabelle, create-table, partition key, sort key, hash, range, gsi, global secondary index, projection, on-demand, pay_per_request, attribute definitions, key schema
 
 ## Ziel
 Eine Tabelle für Bestellungen, suchbar nach Kunde und über einen zweiten Weg (GSI) nach Status.
@@ -42,3 +38,7 @@ Tabelle ankreuzen → **Delete**. Der Index und alle Daten gehen mit. Geht es ni
 
 ## Mehr dazu
 [DynamoDB einfach erklärt](einfach-erklaert.md) · [Einträge schreiben und suchen](items-schreiben-lesen-abfragen.md) · [Policy: eine Tabelle](../../Policy/dynamodb/dynamodb-voll-eine-tabelle.md) · [AWS: GSI](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html)
+
+---
+
+**Dienst:** DynamoDB · **Stichwörter:** dynamodb, tabelle, create-table, partition key, sort key, hash, range, gsi, global secondary index, projection, on-demand, pay_per_request, attribute definitions, key schema

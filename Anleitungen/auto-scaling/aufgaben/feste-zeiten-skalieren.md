@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [EC2 Auto Scaling](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
-
 # Zu festen Zeiten mehr Instanzen laufen lassen
-
-**Dienst:** EC2 Auto Scaling · **Stichwörter:** geplante aktion, scheduled action, scheduled scaling, uhrzeit, büroöffnungszeiten, nachts herunterfahren, cron, zeitzone, kosten sparen
 
 ## Aufgabe
 Eine Anwendung braucht werktags ab 07:00 vier Server (Instanzen), ab 19:00 reicht einer. Die Zeiten gelten in Schweizer Zeit, auch nach der Zeitumstellung.
@@ -44,3 +40,7 @@ Geplante Aktionen löschen. Laufende Server kosten weiter.
 
 ## Mehr dazu
 [Auto Scaling einfach erklärt](../einfach-erklaert.md) · [AWS: Geplante Skalierung](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html)
+
+---
+
+**Dienst:** EC2 Auto Scaling · **Stichwörter:** geplante aktion, scheduled action, scheduled scaling, uhrzeit, büroöffnungszeiten, nachts herunterfahren, cron, zeitzone, kosten sparen

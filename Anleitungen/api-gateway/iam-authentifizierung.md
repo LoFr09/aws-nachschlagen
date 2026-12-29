@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [API Gateway](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # API mit IAM schützen (AWS_IAM, SigV4)
-
-**Dienst:** API Gateway (HTTP API, REST API), IAM · **Stichwörter:** iam authorization, AWS_IAM, sigv4, signieren, execute-api:Invoke, 403 forbidden, Missing Authentication Token, curl aws-sigv4, rolle darf api aufrufen
 
 ## Ziel
 Nur wer das passende Recht in AWS hat, darf die API aufrufen. Gut für Server und Lambdas, nicht für Kunden im Browser.
@@ -62,3 +58,7 @@ Authorizer von der Route lösen, Policy von der Rolle lösen und löschen. IAM k
 
 ## Mehr dazu
 [API Gateway einfach erklärt](einfach-erklaert.md) · [Rolle übernehmen](../iam/rolle-uebernehmen-assume-role.md) · [AWS: IAM bei HTTP API](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-access-control-iam.html) · [AWS: Policy](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-control-access-using-iam-policies-to-invoke-api.html)
+
+---
+
+**Dienst:** API Gateway (HTTP API, REST API), IAM · **Stichwörter:** iam authorization, AWS_IAM, sigv4, signieren, execute-api:Invoke, 403 forbidden, Missing Authentication Token, curl aws-sigv4, rolle darf api aufrufen

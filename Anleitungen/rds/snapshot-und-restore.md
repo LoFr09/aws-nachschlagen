@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [RDS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Manuellen Snapshot erstellen und daraus wiederherstellen
-
-**Dienst:** RDS · **Stichwörter:** rds, snapshot, db snapshot, backup, sicherung, restore, wiederherstellen, restore from snapshot, neue instanz, create-db-snapshot, restore-db-instance-from-db-snapshot
 
 ## Ziel
 Ein Snapshot ist ein Foto der Datenbank. Daraus machst du eine **neue** Datenbank. Die alte bleibt, wie sie ist.
@@ -45,3 +41,7 @@ Zuerst `webshop-db-restore` löschen, dann den Snapshot. Ein Snapshot von Hand l
 
 ## Mehr dazu
 [RDS einfach erklärt](einfach-erklaert.md) · [Policy: Snapshot](../../Policy/rds/rds-snapshot.md) · [AWS: Aus Snapshot wiederherstellen](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RestoreFromSnapshot.html)
+
+---
+
+**Dienst:** RDS · **Stichwörter:** rds, snapshot, db snapshot, backup, sicherung, restore, wiederherstellen, restore from snapshot, neue instanz, create-db-snapshot, restore-db-instance-from-db-snapshot

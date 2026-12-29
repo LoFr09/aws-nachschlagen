@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [SNS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # SNS-Topic mit E-Mail-Abo anlegen
-
-**Dienst:** SNS · **Stichwörter:** sns, topic, subscription, abo, e-mail, email, benachrichtigung, publish, pending confirmation, bestätigen, alarm benachrichtigung, notification
 
 ## Ziel
 Ein Topic ist ein Verteiler: Eine Meldung geht hinein, alle Abonnenten bekommen sie. Hier bekommt eine Mailadresse alles, was an `bestellungen-alarm` geht.
@@ -41,3 +37,7 @@ Zuerst das Abo löschen, dann das Topic.
 
 ## Mehr dazu
 [SNS einfach erklärt](einfach-erklaert.md) · [Policy: veröffentlichen](../../Policy/sqs-sns/sns-veroeffentlichen.md) · [Fehlersuche](fehlersuche-mail-oder-nachricht-kommt-nicht.md)
+
+---
+
+**Dienst:** SNS · **Stichwörter:** sns, topic, subscription, abo, e-mail, email, benachrichtigung, publish, pending confirmation, bestätigen, alarm benachrichtigung, notification

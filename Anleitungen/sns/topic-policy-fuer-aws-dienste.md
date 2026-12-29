@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [SNS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Topic Policy: CloudWatch, EventBridge und S3 dürfen veröffentlichen
-
-**Dienst:** SNS · **Stichwörter:** sns, topic policy, access policy, sns:Publish, cloudwatch.amazonaws.com, events.amazonaws.com, s3.amazonaws.com, aws:SourceAccount, set-topic-attributes, AuthorizationError
 
 ## Ziel
 Die Topic Policy ist die Türliste des Topics: Sie sagt, welcher AWS-Dienst hineinschreiben darf. Hier sind es CloudWatch, EventBridge und ein S3-Bucket.
@@ -70,3 +66,7 @@ Nicht mehr gebrauchte Blöcke entfernen oder Topic löschen.
 
 ## Mehr dazu
 [SNS einfach erklärt](einfach-erklaert.md) · [Policy: EventBridge](../../Policy/sqs-sns/sns-topic-policy-eventbridge.md) · [Policy: S3](../../Policy/sqs-sns/sns-topic-policy-s3.md) · [AWS: Beispiele](https://docs.aws.amazon.com/sns/latest/dg/sns-access-policy-use-cases.html)
+
+---
+
+**Dienst:** SNS · **Stichwörter:** sns, topic policy, access policy, sns:Publish, cloudwatch.amazonaws.com, events.amazonaws.com, s3.amazonaws.com, aws:SourceAccount, set-topic-attributes, AuthorizationError

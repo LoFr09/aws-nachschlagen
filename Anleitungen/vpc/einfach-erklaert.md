@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [VPC](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler)
-
 # VPC einfach erklärt
-
-**Dienst:** VPC · **Stichwörter:** vpc, netzwerk, einfach erklärt, überblick, subnetz, firewall, was nehme ich, vpn, unbekannte aufgabe
 
 ## Ziel
 Eine VPC ist wie ein eigenes Haus mit Zimmern. Du bestimmst, welche Türen offen sind.
@@ -48,3 +44,7 @@ VPC → **Resource map**: Nur öffentliche Subnetze führen zum Internet Gateway
 - Öffentliches Subnetz ohne Internet → Route **und** öffentliche IP prüfen.
 - Timeout → meist Security Group.
 - Hohe Kosten → NAT Gateway und Interface Endpoints löschen.
+
+---
+
+**Dienst:** VPC · **Stichwörter:** vpc, netzwerk, einfach erklärt, überblick, subnetz, firewall, was nehme ich, vpn, unbekannte aufgabe

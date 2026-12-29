@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Secrets Manager](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Secrets Manager über VPC Endpoint erreichen
-
-**Dienst:** Secrets Manager, VPC · **Stichwörter:** secrets manager, vpc endpoint, interface endpoint, privatelink, private dns, kein internet, timeout, privates subnetz, com.amazonaws.eu-central-1.secretsmanager, endpoint policy
 
 ## Ziel
 Ein Endpoint ist eine private Tür von deinem Netz zu AWS. Server ohne Internet können damit Secrets lesen.
@@ -44,3 +40,7 @@ Endpoint löschen, er kostet laufend und pro Zone. Warten, bis er weg ist, dann 
 
 ## Mehr dazu
 [Secrets Manager einfach erklärt](einfach-erklaert.md) · [AWS: Endpoint für Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/vpc-endpoint-overview.html)
+
+---
+
+**Dienst:** Secrets Manager, VPC · **Stichwörter:** secrets manager, vpc endpoint, interface endpoint, privatelink, private dns, kein internet, timeout, privates subnetz, com.amazonaws.eu-central-1.secretsmanager, endpoint policy

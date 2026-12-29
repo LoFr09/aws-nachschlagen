@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [DynamoDB](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Items schreiben, lesen, abfragen, ändern und löschen
-
-**Dienst:** DynamoDB · **Stichwörter:** dynamodb, item, put-item, get-item, query, scan, update-item, delete-item, batch-write-item, key-condition-expression, begins_with, gsi abfragen, expression-attribute-names, reserved word, condition-expression
 
 ## Ziel
 Du schreibst Einträge (Items) in eine Tabelle, suchst sie, änderst und löschst sie. Alles geht in der Konsole.
@@ -48,3 +44,7 @@ Einträge oder die ganze Tabelle löschen. Gespeicherte Daten kosten.
 
 ## Mehr dazu
 [DynamoDB einfach erklärt](einfach-erklaert.md) · [Python: schreiben](../../Policy/lambda/python-dynamodb-put.md) · [Python: lesen](../../Policy/lambda/python-dynamodb-get.md) · [Policy: nur lesen](../../Policy/dynamodb/dynamodb-nur-lesen.md) · [Policy: nur eigene Einträge](../../Policy/dynamodb/dynamodb-nur-eigene-eintraege.md)
+
+---
+
+**Dienst:** DynamoDB · **Stichwörter:** dynamodb, item, put-item, get-item, query, scan, update-item, delete-item, batch-write-item, key-condition-expression, begins_with, gsi abfragen, expression-attribute-names, reserved word, condition-expression

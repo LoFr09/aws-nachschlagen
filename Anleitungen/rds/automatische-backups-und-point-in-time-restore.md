@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [RDS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Automatische Backups und Point-in-Time-Restore
-
-**Dienst:** RDS · **Stichwörter:** rds, automated backups, automatische sicherung, backup retention period, aufbewahrung, pitr, point-in-time, zeitpunkt wiederherstellen, LatestRestorableTime, restore-db-instance-to-point-in-time
 
 ## Ziel
 AWS sichert die Datenbank jeden Tag. Du kannst auf eine bestimmte Uhrzeit zurück. Dabei entsteht immer eine **neue** Datenbank.
@@ -47,3 +43,7 @@ AWS sichert die Datenbank jeden Tag. Du kannst auf eine bestimmte Uhrzeit zurüc
 
 ## Mehr dazu
 [RDS einfach erklärt](einfach-erklaert.md) · [AWS: Point-in-Time-Restore](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html) · [AWS: Aufbewahrung](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html)
+
+---
+
+**Dienst:** RDS · **Stichwörter:** rds, automated backups, automatische sicherung, backup retention period, aufbewahrung, pitr, point-in-time, zeitpunkt wiederherstellen, LatestRestorableTime, restore-db-instance-to-point-in-time

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [DynamoDB](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # DynamoDB Streams aktivieren und an Lambda hängen
-
-**Dienst:** DynamoDB · **Stichwörter:** dynamodb, streams, stream, change data capture, new and old images, stream view type, latest stream arn, shard, get-records, lambda trigger, event source mapping, starting position
 
 ## Ziel
 Ein Stream ist die Liste aller Änderungen an der Tabelle. Bei jeder Änderung startet eine Lambda (Code ohne Server).
@@ -51,3 +47,7 @@ Zuerst den Trigger löschen, dann den Stream ausschalten, dann Lambda und Tabell
 
 ## Mehr dazu
 [DynamoDB einfach erklärt](einfach-erklaert.md) · [Trigger mit Fehlerbehandlung](../lambda/dynamodb-streams-trigger.md) · [Policy: Stream lesen](../../Policy/lambda/lambda-dynamodb-stream.md) · [AWS: Streams](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html)
+
+---
+
+**Dienst:** DynamoDB · **Stichwörter:** dynamodb, streams, stream, change data capture, new and old images, stream view type, latest stream arn, shard, get-records, lambda trigger, event source mapping, starting position

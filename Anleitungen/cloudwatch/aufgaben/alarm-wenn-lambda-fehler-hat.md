@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [CloudWatch](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
-
 # Mail bekommen, wenn eine Lambda-Funktion Fehler hat
-
-**Dienst:** CloudWatch · **Stichwörter:** alarm, lambda errors, fehler, sns, mail, metrik, summe, treat missing data, fehlende daten, insufficient data, überwachung
 
 ## Aufgabe
 
@@ -37,3 +33,7 @@ Im Code kurz `raise Exception("Test")` einbauen und die Funktion testen. Nach ei
 ## Aufräumen
 
 Alarm, Abo, Thema löschen.
+
+---
+
+**Dienst:** CloudWatch · **Stichwörter:** alarm, lambda errors, fehler, sns, mail, metrik, summe, treat missing data, fehlende daten, insufficient data, überwachung

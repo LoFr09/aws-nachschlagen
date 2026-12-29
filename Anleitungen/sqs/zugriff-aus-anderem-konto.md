@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [SQS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Queue aus einem anderen Konto benutzen
-
-**Dienst:** SQS, IAM · **Stichwörter:** sqs, cross-account, anderes konto, queue policy, principal, AccessDenied, sqs:SendMessage, get-queue-url, queue-owner-aws-account-id
 
 ## Ziel
 Eine Lambda-Funktion in Konto B (`444455556666`) sendet in die Queue `partner-queue` in Konto A (`111122223333`).
@@ -74,3 +70,7 @@ Konto A: Queue löschen. Konto B: Funktion, Rolle und Log Group löschen.
 
 ## Mehr dazu
 [SQS einfach erklärt](einfach-erklaert.md) · [Rolle für anderes Konto](../iam/rolle-fuer-anderes-konto.md) · [AWS: Beispiele für Policys](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-basic-examples-of-sqs-policies.html)
+
+---
+
+**Dienst:** SQS, IAM · **Stichwörter:** sqs, cross-account, anderes konto, queue policy, principal, AccessDenied, sqs:SendMessage, get-queue-url, queue-owner-aws-account-id

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Secrets Manager](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Secret in CloudFormation erzeugen und verwenden
-
-**Dienst:** Secrets Manager, CloudFormation, RDS · **Stichwörter:** cloudformation, dynamic reference, resolve:secretsmanager, GenerateSecretString, SecretTargetAttachment, passwort in vorlage, rds, MasterUserPassword
 
 ## Ziel
 CloudFormation baut Dinge nach einer Vorlage. Diese Vorlage erfindet ein Passwort, legt es in den Tresor (Secrets Manager) und startet damit eine MySQL-Datenbank. Im Text steht nie ein Passwort.
@@ -72,3 +68,7 @@ Stack → **Delete**. Das löscht auch die Datenbank samt Daten. Sie kostet lauf
 
 ## Mehr dazu
 [Secrets Manager einfach erklärt](einfach-erklaert.md) · [Stack erstellen](../cloudformation/stack-aus-vorlage-erstellen.md) · [AWS: Secret in Vorlagen](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references-secretsmanager.html)
+
+---
+
+**Dienst:** Secrets Manager, CloudFormation, RDS · **Stichwörter:** cloudformation, dynamic reference, resolve:secretsmanager, GenerateSecretString, SecretTargetAttachment, passwort in vorlage, rds, MasterUserPassword

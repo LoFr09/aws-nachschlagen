@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [SQS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Message Attributes mitsenden und lesen
-
-**Dienst:** SQS · **Stichwörter:** sqs, message attributes, metadaten, DataType, StringValue, message-attribute-names, messageAttributes, stringValue, attribut fehlt
 
 ## Ziel
 Message Attributes sind Etiketten an der Nachricht, z. B. `typ` = `bestellung`. Der Empfänger muss dafür den Text nicht öffnen.
@@ -45,3 +41,7 @@ Testnachricht löschen.
 
 ## Mehr dazu
 [SQS einfach erklärt](einfach-erklaert.md) · [Lambda mit SQS-Trigger](../lambda/sqs-trigger.md) · [AWS: Message Metadata](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-metadata.html)
+
+---
+
+**Dienst:** SQS · **Stichwörter:** sqs, message attributes, metadaten, DataType, StringValue, message-attribute-names, messageAttributes, stringValue, attribut fehlt

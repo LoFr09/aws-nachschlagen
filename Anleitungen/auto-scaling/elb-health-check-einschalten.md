@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2 Auto Scaling](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # ELB Health Check in der Auto Scaling Group einschalten
-
-**Dienst:** EC2 Auto Scaling · **Stichwörter:** health check type, elb health check, health-check-type ELB, grace period, unhealthy instanz ersetzen, webserver abgestürzt, selbstheilung
 
 ## Ziel
 Normal ersetzt die Gruppe einen Server (Instanz) nur, wenn er selbst ausfällt. Mit dieser Einstellung auch dann, wenn nur die Webseite nicht mehr antwortet.
@@ -41,3 +37,7 @@ Häkchen bei Schritt 4 entfernen. Die Server kosten weiter, solange die Gruppe d
 
 ## Mehr dazu
 [Auto Scaling einfach erklärt](einfach-erklaert.md) · [AWS: Load Balancer und Health Checks](https://docs.aws.amazon.com/autoscaling/ec2/userguide/attach-load-balancer-asg.html)
+
+---
+
+**Dienst:** EC2 Auto Scaling · **Stichwörter:** health check type, elb health check, health-check-type ELB, grace period, unhealthy instanz ersetzen, webserver abgestürzt, selbstheilung

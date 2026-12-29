@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFormation](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Von Hand angelegte Ressource in einen Stack übernehmen
-
-**Dienst:** CloudFormation, S3 · **Stichwörter:** resource import, importieren, change set type import, resources-to-import, bestehende ressource, IMPORT_COMPLETE, already exists, DeletionPolicy
 
 ## Ziel
 Ein Bucket wurde von Hand angelegt. Danach gehört er zu einem Stack. Er wird nicht neu gebaut und nicht geleert.
@@ -51,3 +47,7 @@ Stack löschen. Der Bucket bleibt wegen `Retain` stehen und kostet weiter.
 
 ## Mehr dazu
 [CloudFormation einfach erklärt](einfach-erklaert.md) · [DeletionPolicy](deletion-policy-daten-behalten.md) · AWS: [Importieren](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/import-resources-manually.html), [in bestehenden Stack](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resource-import-existing-stack.html)
+
+---
+
+**Dienst:** CloudFormation, S3 · **Stichwörter:** resource import, importieren, change set type import, resources-to-import, bestehende ressource, IMPORT_COMPLETE, already exists, DeletionPolicy

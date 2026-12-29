@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Certificate Manager (ACM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Zertifikat löschen, wenn es noch in Verwendung ist
-
-**Dienst:** ACM · **Stichwörter:** acm, löschen, ResourceInUseException, in use, InUseBy, delete-certificate, listener, distribution, custom domain, zertifikat lässt sich nicht löschen
 
 ## Ziel
 Ein Zertifikat lässt sich nicht löschen, weil es noch benutzt wird (`ResourceInUseException`). Du löst es zuerst überall.
@@ -38,3 +34,7 @@ Den CNAME (DNS-Eintrag mit `_` am Anfang) in Route 53 löschen, wenn kein andere
 
 ## Mehr dazu
 [ACM einfach erklärt](einfach-erklaert.md) · [Verwendung anzeigen](zertifikat-finden-und-verwendung-anzeigen.md) · [AWS: Zertifikat löschen](https://docs.aws.amazon.com/acm/latest/userguide/gs-acm-delete.html)
+
+---
+
+**Dienst:** ACM · **Stichwörter:** acm, löschen, ResourceInUseException, in use, InUseBy, delete-certificate, listener, distribution, custom domain, zertifikat lässt sich nicht löschen

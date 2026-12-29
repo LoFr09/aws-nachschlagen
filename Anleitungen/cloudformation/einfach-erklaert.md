@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFormation](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler)
-
 # CloudFormation einfach erklärt
-
-**Dienst:** CloudFormation · **Stichwörter:** cloudformation, einfach erklärt, überblick, infrastructure as code, vorlage lesen, unbekannte aufgabe
 
 ## Ziel
 CloudFormation ist wie ein Bauplan. Du schreibst auf, was du willst, und AWS baut alles in einem Zug.
@@ -49,3 +45,7 @@ Der Stack steht auf `CREATE_COMPLETE`.
 - Vorlage abgelehnt → Einrückung. Nur Leerzeichen, keine Tabs.
 - `ROLLBACK_COMPLETE` → Stack löschen und neu erstellen.
 - Name schon vergeben → festen Namen weglassen.
+
+---
+
+**Dienst:** CloudFormation · **Stichwörter:** cloudformation, einfach erklärt, überblick, infrastructure as code, vorlage lesen, unbekannte aufgabe

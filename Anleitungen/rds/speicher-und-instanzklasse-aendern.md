@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [RDS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Speicher vergrössern und Instanzklasse ändern
-
-**Dienst:** RDS · **Stichwörter:** rds, scale up, instance class, instanzklasse, grösser machen, speicher vergrössern, allocated storage, storage autoscaling, max-allocated-storage, gp3, storage-optimization, storage-full, PendingModifiedValues
 
 ## Ziel
 Die Datenbank ist zu langsam oder fast voll. Du gibst ihr mehr Leistung (Klasse) oder mehr Speicher.
@@ -43,3 +39,7 @@ Wieder die kleine Klasse wählen (nochmals Ausfall). Der grosse Speicher bleibt 
 
 ## Mehr dazu
 [RDS einfach erklärt](einfach-erklaert.md) · [AWS: Instanz ändern](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.DBInstance.Modifying.html) · [AWS: Storage Autoscaling](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.Autoscaling.html) · [AWS: Was löst einen Ausfall aus](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ModifyInstance.Settings.html)
+
+---
+
+**Dienst:** RDS · **Stichwörter:** rds, scale up, instance class, instanzklasse, grösser machen, speicher vergrössern, allocated storage, storage autoscaling, max-allocated-storage, gp3, storage-optimization, storage-full, PendingModifiedValues

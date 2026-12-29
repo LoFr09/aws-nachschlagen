@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Interne Namen in der VPC mit Route 53 (A-Record und CNAME)
-
-**Dienst:** Route 53, VPC · **Stichwörter:** route 53, private hosted zone, privat gehostete zone, interner name, a record, cname, zweiter name, ttl, dig, nslookup, enablednshostnames, enablednssupport, vpc dns, nxdomain
 
 ## Ziel
 Server in deiner VPC (eigenes Netz) finden sich über Namen statt IPs. `web.intern.example` zeigt auf eine Instanz, `app.intern.example` ist ein zweiter Name dafür. Von aussen gibt es beide nicht.
@@ -46,3 +42,7 @@ Eigene Einträge löschen (NS und SOA bleiben), dann Zone, dann Instanz. Eine Zo
 
 ## Mehr dazu
 [Route 53 einfach erklärt](../route53/einfach-erklaert.md) · [DNS löst nicht auf](../route53/fehlersuche-dns-loest-nicht-auf.md)
+
+---
+
+**Dienst:** Route 53, VPC · **Stichwörter:** route 53, private hosted zone, privat gehostete zone, interner name, a record, cname, zweiter name, ttl, dig, nslookup, enablednshostnames, enablednssupport, vpc dns, nxdomain

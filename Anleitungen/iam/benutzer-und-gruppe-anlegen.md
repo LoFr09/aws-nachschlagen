@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [IAM](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # IAM-Benutzer und Gruppe anlegen, Rechte über die Gruppe geben
-
-**Dienst:** IAM · **Stichwörter:** iam user, benutzer, gruppe, user group, add-user-to-group, attach-group-policy, konsolenzugang, login profile, passwort, readonlyaccess, least privilege
 
 ## Ziel
 Eine Person kann sich in der Konsole anmelden. Die Rechte bekommt sie über eine Gruppe, nicht direkt.
@@ -41,3 +37,7 @@ Aktive Access Keys zuerst deaktivieren. Dann Benutzer ankreuzen → **Delete**, 
 
 ## Mehr dazu
 [IAM einfach erklärt](einfach-erklaert.md) · [Fertige AWS-Policys](../../Policy/grundlagen/verwaltete-policys.md) · [Policy: eigenes Passwort ändern](../../Policy/iam/iam-eigenes-passwort.md)
+
+---
+
+**Dienst:** IAM · **Stichwörter:** iam user, benutzer, gruppe, user group, add-user-to-group, attach-group-policy, konsolenzugang, login profile, passwort, readonlyaccess, least privilege

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Lambda](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Lambda bei S3-Upload starten (S3-Trigger)
-
-**Dienst:** Lambda, S3 · **Stichwörter:** lambda, s3 trigger, s3 event, upload, objectcreated, event notification, bucket notification, add-permission, resource-based policy, prefix, suffix, unquote_plus
 
 ## Ziel
 Wird eine Datei in den Bucket (Dateiablage) `firma-reports` geladen, startet die Funktion von selbst.
@@ -55,3 +51,7 @@ def lambda_handler(event, context):
 
 ## Mehr dazu
 [Lambda einfach erklärt](einfach-erklaert.md) · [Python: S3 lesen](../../Policy/lambda/python-s3-get.md) · [Python: S3 schreiben](../../Policy/lambda/python-s3-put.md) · [AWS: S3-Trigger](https://docs.aws.amazon.com/lambda/latest/dg/with-s3-example.html)
+
+---
+
+**Dienst:** Lambda, S3 · **Stichwörter:** lambda, s3 trigger, s3 event, upload, objectcreated, event notification, bucket notification, add-permission, resource-based policy, prefix, suffix, unquote_plus

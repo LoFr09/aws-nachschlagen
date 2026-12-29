@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [VPC](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # VPC planen, wenn nur die Anzahl Hosts gegeben ist
-
-**Dienst:** VPC · **Stichwörter:** cidr berechnen, subnetting, subnetzmaske, anzahl hosts, nutzbare adressen, 5 reservierte, /26, /25, /24, main route table, haupt-routing-tabelle, network acl, http https
 
 ## Aufgabe
 Baue drei Subnetze (Teilnetze) in drei Zonen für mindestens 40, 100 und 200 Hosts. Die Bereiche wählst du selbst und verschwendest wenig. Alle haben Internet über die Haupt-Route-Table. Eine Network ACL (Firewall des Subnetzes) lässt nur HTTP, HTTPS und Antworten herein.
@@ -55,3 +51,7 @@ VPC: `10.0.0.0/23`, denn 256 + 128 + 64 = 448 passt in 512.
 Instanzen beenden, dann VPC löschen. Der Rest geht mit.
 
 Passt zur offiziellen Beispielaufgabe: <https://skills53.ch/regionals/training/example-tasks/cloud-networking/>
+
+---
+
+**Dienst:** VPC · **Stichwörter:** cidr berechnen, subnetting, subnetzmaske, anzahl hosts, nutzbare adressen, 5 reservierte, /26, /25, /24, main route table, haupt-routing-tabelle, network acl, http https

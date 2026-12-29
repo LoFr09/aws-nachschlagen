@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [RDS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # RDS Proxy zwischen Lambda und Datenbank
-
-**Dienst:** RDS · **Stichwörter:** rds proxy, lambda, connection pool, verbindungen, too many connections, remaining connection slots, create-db-proxy, register-db-proxy-targets, iam auth, PENDING_PROXY_CAPACITY, rds-db:connect, pg8000
 
 ## Ziel
 Viele Lambdas öffnen zu viele Verbindungen. Der Proxy (Vermittler) teilt wenige auf.
@@ -73,3 +69,7 @@ Lambda, Proxy (kostet laufend), Regel in `db-sg`, `proxy-sg`. `lambda-sg` geht e
 
 ## Mehr dazu
 [RDS einfach erklärt](einfach-erklaert.md) · [Lambda in der VPC](../lambda/lambda-in-vpc.md) · [AWS: Proxy anlegen](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-creating.html) · [Verbinden](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-connecting.html)
+
+---
+
+**Dienst:** RDS · **Stichwörter:** rds proxy, lambda, connection pool, verbindungen, too many connections, remaining connection slots, create-db-proxy, register-db-proxy-targets, iam auth, PENDING_PROXY_CAPACITY, rds-db:connect, pg8000

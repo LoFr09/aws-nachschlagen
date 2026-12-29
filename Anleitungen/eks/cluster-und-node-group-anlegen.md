@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EKS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # EKS-Cluster und Managed Node Group anlegen, kubectl verbinden (Vertiefung, Grundzüge)
-
-**Dienst:** EKS · **Stichwörter:** eks, kubernetes, k8s, cluster, node group, managed node group, kubectl, update-kubeconfig, cluster role, node role, AmazonEKSClusterPolicy, AmazonEKSWorkerNodePolicy, access entry, worker nodes
 
 ## Ziel
 Kubernetes verteilt Container auf viele Server. EKS ist Kubernetes bei AWS. Du baust das Gehirn (Cluster) und zwei Server (Nodes).
@@ -48,3 +44,7 @@ Cluster und Nodes kosten pro Stunde.
 
 ## Mehr dazu
 [Container ausrollen](deployment-und-service.md) · [Policy: PassRole](../../Policy/iam/iam-passrole.md) · [AWS-Doku](https://docs.aws.amazon.com/eks/latest/userguide/create-cluster.html)
+
+---
+
+**Dienst:** EKS · **Stichwörter:** eks, kubernetes, k8s, cluster, node group, managed node group, kubectl, update-kubeconfig, cluster role, node role, AmazonEKSClusterPolicy, AmazonEKSWorkerNodePolicy, access entry, worker nodes

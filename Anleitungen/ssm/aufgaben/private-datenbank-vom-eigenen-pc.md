@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [Systems Manager (SSM)](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
-
 # Private Datenbank vom eigenen PC erreichen, ohne offenen Port
-
-**Dienst:** Systems Manager · **Stichwörter:** session manager, port forwarding, portweiterleitung, tunnel, rds, private datenbank, bastion, aws-startportforwardingsessiontoremotehost, session manager plugin
 
 ## Aufgabe
 Eine Datenbank liegt in privaten Subnetzen. Du sollst sie von deinem PC aus erreichen. Sie darf nicht öffentlich werden, und kein SSH-Port darf offen sein.
@@ -46,3 +42,7 @@ Bei MySQL: Port `3306` im Tunnel, danach ein MySQL-Programm auf `localhost`, Por
 
 ## Aufräumen
 Tunnel mit Ctrl+C beenden. Instanz beenden (sie kostet laufend), dann die Regel aus der Security Group nehmen.
+
+---
+
+**Dienst:** Systems Manager · **Stichwörter:** session manager, port forwarding, portweiterleitung, tunnel, rds, private datenbank, bastion, aws-startportforwardingsessiontoremotehost, session manager plugin

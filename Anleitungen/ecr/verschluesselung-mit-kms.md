@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECR](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Repository mit eigenem KMS-Key verschlüsseln
-
-**Dienst:** ECR, KMS · **Stichwörter:** ecr, kms, verschlüsselung, encryption at rest, customer managed key, encryptionConfiguration, encryptionType, AES256, alias/aws/ecr, KmsException
 
 ## Ziel
 KMS verwaltet Schlüssel. Ein neues Repository `webshop-kms` wird mit deinem eigenen Schlüssel verschlüsselt.
@@ -41,3 +37,7 @@ Zuerst das Repository löschen, dann den Key (**Schedule key deletion**). Danach
 
 ## Mehr dazu
 [ECR einfach erklärt](einfach-erklaert.md) · [AWS: Verschlüsselung in ECR](https://docs.aws.amazon.com/AmazonECR/latest/userguide/encryption-at-rest.html)
+
+---
+
+**Dienst:** ECR, KMS · **Stichwörter:** ecr, kms, verschlüsselung, encryption at rest, customer managed key, encryptionConfiguration, encryptionType, AES256, alias/aws/ecr, KmsException

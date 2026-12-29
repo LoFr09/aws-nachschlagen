@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECR](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Der Reihe nach prüfen](#der-reihe-nach-prüfen) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Fehlersuche: docker push oder pull mit ECR geht nicht
-
-**Dienst:** ECR · **Stichwörter:** ecr, no basic auth credentials, 403 forbidden, denied, name unknown, repository does not exist, not found, pull access denied, token expired, timeout, CannotPullContainerError, ImageTagAlreadyExistsException, exec format error
 
 ## Ziel
 Du findest heraus, warum das Hochladen (Push) oder Holen (Pull) eines Images scheitert.
@@ -37,3 +33,7 @@ Nichts.
 
 ## Mehr dazu
 [ECR einfach erklärt](einfach-erklaert.md) · [AWS: Docker-Fehler](https://docs.aws.amazon.com/AmazonECR/latest/userguide/common-errors-docker.html) · [AWS: Rechte für Push](https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-push-iam.html)
+
+---
+
+**Dienst:** ECR · **Stichwörter:** ecr, no basic auth credentials, 403 forbidden, denied, name unknown, repository does not exist, not found, pull access denied, token expired, timeout, CannotPullContainerError, ImageTagAlreadyExistsException, exec format error

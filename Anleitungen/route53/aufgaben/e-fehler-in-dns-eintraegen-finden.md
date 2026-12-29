@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [Route 53](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
-
 # DNS-Fehlersuche beim Velokurier: sieben Fehler finden
-
-**Dienst:** Route 53 · **Stichwörter:** fehlersuche, cname falsch, mx reihenfolge, spf doppelt, softfail, srv name, ttl, datensatzname, nicht berechtigt
 
 ## Aufgabe
 
@@ -64,3 +60,7 @@ Mehr Hilfe: [DNS-Einträge verstehen](../dns-eintraege-verstehen-und-eintragen.m
 ## Aufräumen
 
 Nichts, es wurde nur gelesen.
+
+---
+
+**Dienst:** Route 53 · **Stichwörter:** fehlersuche, cname falsch, mx reihenfolge, spf doppelt, softfail, srv name, ttl, datensatzname, nicht berechtigt

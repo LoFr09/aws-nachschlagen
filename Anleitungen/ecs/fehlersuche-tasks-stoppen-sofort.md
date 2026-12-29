@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECS (Fargate)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Der Reihe nach prüfen](#der-reihe-nach-prüfen) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Fehlersuche: Tasks starten und stoppen sofort wieder
-
-**Dienst:** ECS · **Stichwörter:** ecs, fargate, task stoppt, stopped task, stoppedreason, stopcode, CannotPullContainerError, ResourceInitializationError, essential container exited, exit code, health check, unhealthy, service events, fehlersuche, troubleshooting
 
 ## Ziel
 Du findest heraus, warum ein Task (laufender Container) nicht am Leben bleibt.
@@ -42,3 +38,7 @@ Nichts. Gestoppte Tasks verschwinden von selbst.
 
 ## Mehr dazu
 [ECS einfach erklärt](einfach-erklaert.md) · [Policy: Execution Role](../../Policy/ecs/ecs-task-execution-role.md) · [AWS: Meldungen gestoppter Tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/stopped-task-error-codes.html)
+
+---
+
+**Dienst:** ECS · **Stichwörter:** ecs, fargate, task stoppt, stopped task, stoppedreason, stopcode, CannotPullContainerError, ResourceInitializationError, essential container exited, exit code, health check, unhealthy, service events, fehlersuche, troubleshooting

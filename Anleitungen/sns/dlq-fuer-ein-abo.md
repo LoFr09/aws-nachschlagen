@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [SNS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Dead-Letter Queue für ein SNS-Abo
-
-**Dienst:** SNS, SQS · **Stichwörter:** sns, dlq, dead-letter queue, abo, redrive policy, RedrivePolicy, deadLetterTargetArn, zustellung fehlgeschlagen, NumberOfNotificationsFailed
 
 ## Ziel
 Kann SNS eine Nachricht nicht zustellen, geht sie normal verloren. Mit einer Dead-Letter Queue (DLQ, Kasten für gescheiterte Nachrichten) bleibt sie erhalten.
@@ -60,3 +56,7 @@ Am Abo die DLQ ausschalten, dann `abo-dlq` löschen.
 
 ## Mehr dazu
 [SNS einfach erklärt](einfach-erklaert.md) · [AWS: DLQ einrichten](https://docs.aws.amazon.com/sns/latest/dg/sns-configure-dead-letter-queue.html) · [AWS: Wiederholungen](https://docs.aws.amazon.com/sns/latest/dg/sns-message-delivery-retries.html)
+
+---
+
+**Dienst:** SNS, SQS · **Stichwörter:** sns, dlq, dead-letter queue, abo, redrive policy, RedrivePolicy, deadLetterTargetArn, zustellung fehlgeschlagen, NumberOfNotificationsFailed

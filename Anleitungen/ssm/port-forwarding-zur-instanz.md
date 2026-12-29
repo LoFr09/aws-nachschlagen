@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Systems Manager (SSM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Port einer Instanz auf den eigenen PC holen (Port Forwarding)
-
-**Dienst:** SSM Session Manager, EC2 · **Stichwörter:** port forwarding, tunnel, AWS-StartPortForwardingSession, localhost, private instanz, rdp, webserver ohne öffentliche ip, start-session, SessionManagerPlugin is not found
 
 ## Ziel
 Ein privater Server hat eine Webseite, die niemand von aussen sieht. Ein Tunnel holt sie auf deinen PC, unter `http://localhost:8080`.
@@ -53,3 +49,7 @@ Tunnel mit Ctrl+C beenden.
 
 ## Mehr dazu
 [Systems Manager einfach erklärt](einfach-erklaert.md) · [Policy für Benutzer](../../Policy/ec2/ssm-session-manager-benutzer.md) · [AWS: Port Forwarding](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html)
+
+---
+
+**Dienst:** SSM Session Manager, EC2 · **Stichwörter:** port forwarding, tunnel, AWS-StartPortForwardingSession, localhost, private instanz, rdp, webserver ohne öffentliche ip, start-session, SessionManagerPlugin is not found

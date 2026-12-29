@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [RDS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Datenbank nur mit TLS erlauben
-
-**Dienst:** RDS · **Stichwörter:** rds, tls, ssl, verschlüsselte verbindung, encryption in transit, rds.force_ssl, require_secure_transport, sslmode, verify-full, global-bundle.pem, zertifikat, no pg_hba.conf entry, error 3159
 
 ## Ziel
 TLS verschlüsselt den Weg zur Datenbank. Danach lehnt `webshop-db` jede unverschlüsselte Verbindung ab.
@@ -52,3 +48,7 @@ Parameter Group → **Edit** → `rds.force_ssl` wählen → **Reset**. Datenban
 
 ## Mehr dazu
 [RDS einfach erklärt](einfach-erklaert.md) · [AWS: TLS mit RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html) · [AWS: PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/PostgreSQL.Concepts.General.SSL.html) · [AWS: MySQL](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/mysql-ssl-connections.require-ssl.html)
+
+---
+
+**Dienst:** RDS · **Stichwörter:** rds, tls, ssl, verschlüsselte verbindung, encryption in transit, rds.force_ssl, require_secure_transport, sslmode, verify-full, global-bundle.pem, zertifikat, no pg_hba.conf entry, error 3159

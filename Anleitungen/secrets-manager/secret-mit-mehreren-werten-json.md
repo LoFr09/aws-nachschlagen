@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Secrets Manager](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Ein Secret mit mehreren Werten (JSON)
-
-**Dienst:** Secrets Manager · **Stichwörter:** secrets manager, json, key value, mehrere werte, SecretString, einzelner wert, jq, json.loads, get-random-password, zugangsdaten
 
 ## Ziel
 Benutzer, Passwort und Adresse liegen zusammen in **einem** Secret (Tresorfach). Das spart Kosten und ist übersichtlich.
@@ -48,3 +44,7 @@ Secret öffnen → **Retrieve secret value**: Alle vier Zeilen sind da.
 
 ## Mehr dazu
 [Secrets Manager einfach erklärt](einfach-erklaert.md) · [Python: Secret in Lambda lesen](../../Policy/lambda/python-secret-lesen.md) · [AWS: Was in einem Secret steckt](https://docs.aws.amazon.com/secretsmanager/latest/userguide/whats-in-a-secret.html)
+
+---
+
+**Dienst:** Secrets Manager · **Stichwörter:** secrets manager, json, key value, mehrere werte, SecretString, einzelner wert, jq, json.loads, get-random-password, zugangsdaten

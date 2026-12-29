@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [API Gateway](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler)
-
 # API Gateway einfach erklärt
-
-**Dienst:** API Gateway · **Stichwörter:** api gateway, api, einfach erklärt, überblick, http api oder rest api, route, stage, welcher schutz, unbekannte aufgabe
 
 ## Ziel
 API Gateway ist der Empfang im Haus. Es nimmt Anfragen an und schickt sie weiter, meist zu einer Lambda.
@@ -50,3 +46,7 @@ Invoke URL plus Pfad im Browser öffnen.
 - `403`, `500`, `502` → [Fehlersuche](fehlersuche-403-500-502.md).
 - `Not Found` → Pfad, Methode oder Stage falsch.
 - Änderung wirkt nicht → nicht deployt.
+
+---
+
+**Dienst:** API Gateway · **Stichwörter:** api gateway, api, einfach erklärt, überblick, http api oder rest api, route, stage, welcher schutz, unbekannte aufgabe

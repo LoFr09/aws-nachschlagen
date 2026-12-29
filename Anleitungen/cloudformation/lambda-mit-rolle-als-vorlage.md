@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFormation](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Lambda-Funktion mit eigener Rolle als Vorlage
-
-**Dienst:** CloudFormation, Lambda, IAM · **Stichwörter:** lambda vorlage, AWS::Lambda::Function, AWS::IAM::Role, ZipFile, inline code, CAPABILITY_IAM, InsufficientCapabilitiesException, umgebungsvariable, log group
 
 ## Ziel
 Eine Vorlage baut eine Lambda-Funktion (Code ohne Server), ihre Rolle (Rechte), einen Bucket und die Log Group. Die Funktion listet die Dateien im Bucket auf.
@@ -103,3 +99,7 @@ Zuerst den Bucket leeren, dann den Stack löschen.
 
 ## Mehr dazu
 [CloudFormation einfach erklärt](einfach-erklaert.md) · [Policy: Trust für Lambda](../../Policy/vertrauen/trust-lambda.md) · AWS: [Code in der Vorlage](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-lambda-function-code.html), [Runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)
+
+---
+
+**Dienst:** CloudFormation, Lambda, IAM · **Stichwörter:** lambda vorlage, AWS::Lambda::Function, AWS::IAM::Role, ZipFile, inline code, CAPABILITY_IAM, InsufficientCapabilitiesException, umgebungsvariable, log group

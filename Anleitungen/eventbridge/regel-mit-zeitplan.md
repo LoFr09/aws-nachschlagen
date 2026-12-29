@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EventBridge und Scheduler](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # EventBridge: Zeitplan anlegen (Regel oder Scheduler)
-
-**Dienst:** EventBridge · **Stichwörter:** eventbridge, zeitplan, schedule, cron, rate, scheduled rule, eventbridge scheduler, put-rule, put-targets, create-schedule, täglich, alle 5 minuten, utc, zeitzone
 
 ## Ziel
 Regelmässig starten, hier die Funktion `report-schreiber`. Nimm den **Scheduler**. Verlangt die Aufgabe eine «Regel», nimm die alte Art (legacy).
@@ -44,3 +40,7 @@ Zeitplan und Rolle löschen, oder die Regel.
 
 ## Mehr dazu
 [EventBridge einfach erklärt](einfach-erklaert.md) · [Einmal ausführen](scheduler-einmal-mit-zeitzone.md) · [AWS: Regel (legacy)](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-rule-schedule.html)
+
+---
+
+**Dienst:** EventBridge · **Stichwörter:** eventbridge, zeitplan, schedule, cron, rate, scheduled rule, eventbridge scheduler, put-rule, put-targets, create-schedule, täglich, alle 5 minuten, utc, zeitzone

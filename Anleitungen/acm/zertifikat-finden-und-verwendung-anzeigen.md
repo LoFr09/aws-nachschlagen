@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Certificate Manager (ACM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Zertifikat finden und anzeigen, wo es verwendet wird
-
-**Dienst:** ACM · **Stichwörter:** acm, suchen, liste, InUseBy, in use, verwendung, search-certificates, list-certificates, zertifikat fehlt, alle regionen, unbenutzt, ecdsa wird nicht angezeigt
 
 ## Ziel
 Ein Zertifikat finden und sehen, wer es benutzt.
@@ -46,3 +42,7 @@ Nichts, du hast nur gelesen.
 
 ## Mehr dazu
 [ACM einfach erklärt](einfach-erklaert.md) · AWS: [Suchen](https://docs.aws.amazon.com/acm/latest/userguide/gs-acm-list.html), [Details](https://docs.aws.amazon.com/acm/latest/userguide/gs-acm-describe.html)
+
+---
+
+**Dienst:** ACM · **Stichwörter:** acm, suchen, liste, InUseBy, in use, verwendung, search-certificates, list-certificates, zertifikat fehlt, alle regionen, unbenutzt, ecdsa wird nicht angezeigt

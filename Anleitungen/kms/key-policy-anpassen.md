@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [KMS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Key Policy eines KMS-Keys anpassen
-
-**Dienst:** KMS · **Stichwörter:** key policy, schlüsselrichtlinie, put-key-policy, get-key-policy, key users, key administrators, kms:decrypt, kms:viaservice, policy view, lockout, root, accessdenied kms
 
 ## Ziel
 Die Key Policy steht am Schlüssel und sagt, wer ihn benutzen darf. Du gibst einer Rolle Zugriff.
@@ -72,3 +68,7 @@ Den gesicherten Text wieder einfügen → **Save changes**.
 
 ## Mehr dazu
 [Secrets und Keys einfach erklärt](../secrets-manager/einfach-erklaert.md) · [Standard-Key-Policy](../../Policy/secrets-ssm-kms/kms-key-policy-standard.md) · [AWS: Key Policy ändern](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying.html)
+
+---
+
+**Dienst:** KMS · **Stichwörter:** key policy, schlüsselrichtlinie, put-key-policy, get-key-policy, key users, key administrators, kms:decrypt, kms:viaservice, policy view, lockout, root, accessdenied kms

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [S3](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Object Lock: Dateien gegen Löschen sperren
-
-**Dienst:** S3 · **Stichwörter:** s3, object lock, worm, retention, aufbewahrung, governance, compliance, legal hold, löschschutz, ransomware, unveränderbar, bypass-governance-retention, put-object-lock-configuration, AccessDenied
 
 ## Ziel
 Neue Dateien sind 1 Tag lang gegen Löschen und Überschreiben gesperrt.
@@ -40,3 +36,7 @@ Legal Hold auf **Disable**. Mit **Show versions** alle Versionen löschen (nur b
 
 ## Mehr dazu
 [S3 einfach erklärt](einfach-erklaert.md) · [Policy: Löschen verbieten](../../Policy/s3/s3-loeschen-verbieten.md) · [AWS: Object Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html) · [AWS: einrichten](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html)
+
+---
+
+**Dienst:** S3 · **Stichwörter:** s3, object lock, worm, retention, aufbewahrung, governance, compliance, legal hold, löschschutz, ransomware, unveränderbar, bypass-governance-retention, put-object-lock-configuration, AccessDenied

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CodePipeline](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Pipeline Quelle → Build → Deploy auf ECS (mit imagedefinitions.json)
-
-**Dienst:** CodePipeline · **Stichwörter:** codepipeline, pipeline, ci/cd, source stage, build stage, deploy stage, s3 quelle, codebuild, ecs deploy, imagedefinitions.json, artefakt, artifact store, versioning, automatisch ausrollen
 
 ## Ziel
 Eine Pipeline ist ein Fliessband. Neue Datei in S3 → CodeBuild baut das Image → ECS (Container-Dienst) startet damit neue Container.
@@ -38,3 +34,7 @@ Pipeline, CodeBuild-Projekt, EventBridge-Regel, beide Buckets (mit allen Version
 
 ## Mehr dazu
 [Pipeline: Fehler finden](pipeline-starten-und-fehler-finden.md) · [Policy: ECS deployen](../../Policy/ecs/ecs-service-deployen.md) · [Policy: Build starten](../../Policy/codebuild/codepipeline-build-starten.md)
+
+---
+
+**Dienst:** CodePipeline · **Stichwörter:** codepipeline, pipeline, ci/cd, source stage, build stage, deploy stage, s3 quelle, codebuild, ecs deploy, imagedefinitions.json, artefakt, artifact store, versioning, automatisch ausrollen

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Route 53](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Hosted Zone anlegen und A-Record eintragen (öffentlich und privat)
-
-**Dienst:** Route 53 · **Stichwörter:** route53, route 53, hosted zone, public hosted zone, private hosted zone, a record, a-eintrag, dns, record, ttl, change-resource-record-sets, upsert, name server, ns, vpc dns
 
 ## Ziel
 Eine Hosted Zone ist das Telefonbuch einer Domain. Ein A-Record darin sagt: Dieser Name hat diese IP. Öffentlich gilt für alle, privat nur in deiner VPC (eigenes Netz).
@@ -46,3 +42,7 @@ Zuerst eigene Einträge, dann die Zone löschen. Sie kostet pro Monat.
 
 ## Mehr dazu
 [Route 53 einfach erklärt](einfach-erklaert.md) · [Policy: Einträge ändern](../../Policy/route53/route53-eintraege-aendern.md) · [AWS-Doku](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/CreatingHostedZone.html)
+
+---
+
+**Dienst:** Route 53 · **Stichwörter:** route53, route 53, hosted zone, public hosted zone, private hosted zone, a record, a-eintrag, dns, record, ttl, change-resource-record-sets, upsert, name server, ns, vpc dns

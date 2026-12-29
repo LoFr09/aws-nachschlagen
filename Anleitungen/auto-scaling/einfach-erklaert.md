@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2 Auto Scaling](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler)
-
 # Auto Scaling einfach erklärt
-
-**Dienst:** EC2 Auto Scaling · **Stichwörter:** auto scaling, asg, einfach erklärt, überblick, skalieren, welche skalierung, mehr server, unbekannte aufgabe
 
 ## Ziel
 Wie im Supermarkt: Kommen viele Kunden, gehen mehr Kassen auf. Fällt eine aus, öffnet eine neue.
@@ -48,3 +44,7 @@ Tab **Instance management**: alle `InService` und `Healthy`.
 - Keine Server → [Fehlersuche](fehlersuche-instanzen-starten-nicht.md).
 - Es werden nicht mehr → Max erhöhen.
 - Gelöschte Server kommen wieder → Die Gruppe löschen.
+
+---
+
+**Dienst:** EC2 Auto Scaling · **Stichwörter:** auto scaling, asg, einfach erklärt, überblick, skalieren, welche skalierung, mehr server, unbekannte aufgabe

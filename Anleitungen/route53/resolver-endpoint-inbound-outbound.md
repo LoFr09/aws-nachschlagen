@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Route 53](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Resolver Endpoints: DNS zwischen VPC und Firmennetz
-
-**Dienst:** Route 53 · **Stichwörter:** route53, resolver, vpc resolver, inbound endpoint, outbound endpoint, forwarding rule, hybrid dns, on-premises, firmennetz, vpn, weiterleitung, port 53, create-resolver-endpoint, create-resolver-rule
 
 ## Ziel
 Firmennetz und VPC (AWS-Netz) fragen sich gegenseitig nach Namen.
@@ -46,3 +42,7 @@ Regel von der VPC lösen, Regel löschen, Endpoints löschen, dann `resolver-sg`
 
 ## Mehr dazu
 [Route 53 einfach erklärt](einfach-erklaert.md) · [AWS: Erste Schritte](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-getting-started.html)
+
+---
+
+**Dienst:** Route 53 · **Stichwörter:** route53, resolver, vpc resolver, inbound endpoint, outbound endpoint, forwarding rule, hybrid dns, on-premises, firmennetz, vpn, weiterleitung, port 53, create-resolver-endpoint, create-resolver-rule

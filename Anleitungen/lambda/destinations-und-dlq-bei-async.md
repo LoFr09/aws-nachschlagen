@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [Lambda](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Fehlgeschlagene asynchrone Aufrufe auffangen (Destination oder DLQ)
-
-**Dienst:** Lambda, SQS · **Stichwörter:** lambda, destination, on failure, on success, dead-letter queue, dlq, asynchron, invocation-type event, retry, put-function-event-invoke-config, sqs:SendMessage, RetriesExhausted, DestinationDeliveryFailures
 
 ## Ziel
 Asynchron heisst: Der Aufrufer wartet nicht auf die Antwort (S3, SNS, EventBridge). Scheitert so ein Aufruf, landet er in der Queue `lambda-fehler`.
@@ -63,3 +59,7 @@ Destination löschen, Policy `fehler-queue`, dann die Queue.
 
 ## Mehr dazu
 [Lambda einfach erklärt](einfach-erklaert.md) · [AWS: Destinations und DLQ](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html) · [AWS: Wiederholungen](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-configuring.html)
+
+---
+
+**Dienst:** Lambda, SQS · **Stichwörter:** lambda, destination, on failure, on success, dead-letter queue, dlq, asynchron, invocation-type event, retry, put-function-event-invoke-config, sqs:SendMessage, RetriesExhausted, DestinationDeliveryFailures

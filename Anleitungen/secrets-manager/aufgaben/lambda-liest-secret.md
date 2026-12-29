@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [Secrets Manager](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
-
 # Lambda liest ein Passwort aus Secrets Manager
-
-**Dienst:** Secrets Manager · **Stichwörter:** secret, get_secret_value, lambda, umgebungsvariable, passwort nicht im code, getsecretvalue, arn mit zufallszeichen, sechs zeichen
 
 ## Aufgabe
 Eine Funktion hat ein Passwort fest im Code. Es soll in Secrets Manager liegen (Tresor für Passwörter). Die Funktion darf nur dieses eine Secret lesen.
@@ -45,3 +41,7 @@ def lambda_handler(event, context):
 
 ## Aufräumen
 Secret → **Actions** → **Delete secret** → `7` Tage. Der Name bleibt so lange besetzt. Sofort weg: [siehe hier](../secret-loeschen-und-wiederherstellen.md).
+
+---
+
+**Dienst:** Secrets Manager · **Stichwörter:** secret, get_secret_value, lambda, umgebungsvariable, passwort nicht im code, getsecretvalue, arn mit zufallszeichen, sechs zeichen

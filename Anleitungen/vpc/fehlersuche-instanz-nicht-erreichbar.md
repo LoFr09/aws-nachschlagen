@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [VPC](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Der Reihe nach prüfen](#der-reihe-nach-prüfen) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Fehlersuche: Instanz nicht erreichbar (Prüfreihenfolge)
-
-**Dienst:** VPC · **Stichwörter:** fehlersuche, troubleshooting, nicht erreichbar, timeout, connection refused, verbindung verweigert, 403, security group, nacl, route table, internet gateway, öffentliche ip, ssm offline, reachability analyzer
 
 ## Ziel
 Finden, warum eine Instanz nicht antwortet, von aussen nach innen.
@@ -41,3 +37,7 @@ Testregeln wieder entfernen.
 
 ## Mehr dazu
 [VPC einfach erklärt](einfach-erklaert.md) · [Policy: Session Manager](../../Policy/ec2/ec2-ssm-session-manager.md)
+
+---
+
+**Dienst:** VPC · **Stichwörter:** fehlersuche, troubleshooting, nicht erreichbar, timeout, connection refused, verbindung verweigert, 403, security group, nacl, route table, internet gateway, öffentliche ip, ssm offline, reachability analyzer

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Lambda](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Lambda bei Änderungen in einer DynamoDB-Tabelle auslösen
-
-**Dienst:** Lambda, DynamoDB · **Stichwörter:** lambda, dynamodb streams, trigger, event source mapping, AWSLambdaDynamoDBExecutionRole, NEW_AND_OLD_IMAGES, TRIM_HORIZON, LATEST, insert, modify, remove, GetRecords, batchItemFailures
 
 ## Ziel
 Ein Stream ist die Liste aller Änderungen an einer Tabelle. Jede Änderung startet deine Funktion.
@@ -55,3 +51,7 @@ def lambda_handler(event, context):
 
 ## Mehr dazu
 [Lambda einfach erklärt](einfach-erklaert.md) · [Policy: DynamoDB Stream](../../Policy/lambda/lambda-dynamodb-stream.md) · [AWS: DynamoDB-Trigger](https://docs.aws.amazon.com/lambda/latest/dg/services-dynamodb-eventsourcemapping.html) · [AWS: Standardwerte](https://docs.aws.amazon.com/lambda/latest/dg/services-ddb-params.html)
+
+---
+
+**Dienst:** Lambda, DynamoDB · **Stichwörter:** lambda, dynamodb streams, trigger, event source mapping, AWSLambdaDynamoDBExecutionRole, NEW_AND_OLD_IMAGES, TRIM_HORIZON, LATEST, insert, modify, remove, GetRecords, batchItemFailures

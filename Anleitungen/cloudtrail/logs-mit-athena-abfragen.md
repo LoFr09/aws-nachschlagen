@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudTrail](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # CloudTrail-Logs mit Athena abfragen (SQL)
-
-**Dienst:** Athena, CloudTrail, S3 · **Stichwörter:** athena, sql, create external table, partition projection, cloudtrail logs, useridentity, start-query-execution, abfrage, query result location, cloudtrail lake
 
 ## Ziel
 Athena durchsucht Dateien in S3 mit SQL. So findest du auch Aktionen, die älter als 90 Tage sind.
@@ -135,3 +131,7 @@ Unten stehen Zeilen mit Zeit, Benutzer und Aktion.
 
 ## Mehr dazu
 [CloudTrail einfach erklärt](einfach-erklaert.md) · AWS: [Tabelle](https://docs.aws.amazon.com/athena/latest/ug/create-cloudtrail-table-partition-projection.html), [Beispiele](https://docs.aws.amazon.com/athena/latest/ug/query-examples-cloudtrail-logs.html), [Lake geschlossen](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html)
+
+---
+
+**Dienst:** Athena, CloudTrail, S3 · **Stichwörter:** athena, sql, create external table, partition projection, cloudtrail logs, useridentity, start-query-execution, abfrage, query result location, cloudtrail lake

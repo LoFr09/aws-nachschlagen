@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2 Auto Scaling](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Auto Scaling Group mit Launch Template hinter einem ALB
-
-**Dienst:** EC2 Auto Scaling · **Stichwörter:** auto scaling group, asg, launch template, alb, target group, min max desired, zwei az, health check type elb, grace period, gruppenmetriken, enable-metrics-collection, selbstheilung
 
 ## Ziel
 Immer genug Server (Instanzen) laufen, kaputte werden ersetzt. Der Load Balancer (ALB) verteilt die Besucher.
@@ -46,3 +42,7 @@ Gruppe (samt Instanzen), ALB, Target Group, Launch Template, Firewalls. Instanze
 
 ## Mehr dazu
 [Auto Scaling einfach erklärt](einfach-erklaert.md) · [AWS: Gruppe anlegen](https://docs.aws.amazon.com/autoscaling/ec2/userguide/create-asg-launch-template.html)
+
+---
+
+**Dienst:** EC2 Auto Scaling · **Stichwörter:** auto scaling group, asg, launch template, alb, target group, min max desired, zwei az, health check type elb, grace period, gruppenmetriken, enable-metrics-collection, selbstheilung

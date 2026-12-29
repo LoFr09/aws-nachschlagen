@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Lambda](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler)
-
 # Lambda einfach erklärt
-
-**Dienst:** Lambda · **Stichwörter:** lambda, serverless, einfach erklärt, überblick, welcher trigger, welche einstellung, funktion ohne server, unbekannte aufgabe
 
 ## Ziel
 Wie ein Licht mit Bewegungsmelder: Passiert etwas, läuft dein Code.
@@ -22,7 +18,7 @@ Wie ein Licht mit Bewegungsmelder: Passiert etwas, läuft dein Code.
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| Funktion selber schreiben | [Python-Baukasten](code-selber-schreiben.md) |
+| Daten von einer Adresse holen | [Code zum Kopieren](code-selber-schreiben.md) |
 | Zugriff auf einen Dienst | [Funktion mit eigener Rolle](funktion-mit-eigener-rolle-erstellen.md) |
 | Datei wird hochgeladen | [S3-Trigger](s3-trigger.md) |
 | Nachrichten in Queue | [SQS-Trigger](sqs-trigger.md) |
@@ -44,10 +40,14 @@ Wie ein Licht mit Bewegungsmelder: Passiert etwas, läuft dein Code.
 3. Funktion testen, dann den Trigger dazu.
 
 ## Prüfen
-Tab **Test** → **Test**, dann **Monitor** → **View CloudWatch logs**: kein Fehler.
+**Test** klicken, dann **Monitor** → **View CloudWatch logs**.
 
 ## Typische Fehler
 - Alter Code → **Deploy** klicken.
 - `AccessDenied` → Recht an die Execution Role hängen.
 - `Task timed out` → Timeout oder Netz prüfen.
 - Kein Log → Rolle braucht `AWSLambdaBasicExecutionRole`.
+
+---
+
+**Dienst:** Lambda · **Stichwörter:** lambda, serverless, einfach erklärt, überblick, welcher trigger, welche einstellung, funktion ohne server, unbekannte aufgabe

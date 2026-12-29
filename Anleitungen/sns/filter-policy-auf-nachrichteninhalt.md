@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [SNS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Filter Policy: Abo bekommt nur passende Nachrichten
-
-**Dienst:** SNS, SQS · **Stichwörter:** sns, filter policy, FilterPolicy, FilterPolicyScope, MessageBody, MessageAttributes, nachricht filtern, numeric, NumberOfNotificationsFilteredOut
 
 ## Ziel
 Ein Filter am Abo: Der Empfänger bekommt nur Nachrichten, die passen. Hier nur Bestellungen ab 100 Franken.
@@ -54,3 +50,7 @@ Am Abo die Filter Policy ausschalten, oder Abo, Topic und Queue löschen.
 
 ## Mehr dazu
 [SNS einfach erklärt](einfach-erklaert.md) · [Üben](aufgaben/nur-bestimmte-nachrichten-zustellen.md) · [AWS: Filter Policys](https://docs.aws.amazon.com/sns/latest/dg/sns-subscription-filter-policies.html) · [AWS: Zahlen vergleichen](https://docs.aws.amazon.com/sns/latest/dg/numeric-value-matching.html)
+
+---
+
+**Dienst:** SNS, SQS · **Stichwörter:** sns, filter policy, FilterPolicy, FilterPolicyScope, MessageBody, MessageAttributes, nachricht filtern, numeric, NumberOfNotificationsFilteredOut

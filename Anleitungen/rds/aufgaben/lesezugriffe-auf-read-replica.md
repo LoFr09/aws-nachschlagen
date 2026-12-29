@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [RDS](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
-
 # Datenbank entlasten mit einer Read Replica
-
-**Dienst:** RDS · **Stichwörter:** read replica, lesereplikat, leselast, nur lesen, replikation, multi-az unterschied, backup retention, replica lag, promote
 
 ## Aufgabe
 Berichte bremsen die produktive Datenbank `webshop-db`. Sie sollen auf einer Kopie laufen. Die Kopie wird laufend nachgeführt und erlaubt nur Lesen.
@@ -44,3 +40,7 @@ Zuerst die Replica löschen, dann `webshop-db`. Beide kosten pro Stunde. Bleibt 
 
 ## Mehr dazu
 [RDS einfach erklärt](../einfach-erklaert.md) · [AWS: Einschränkungen Secrets Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html) · [AWS: Read Replica erstellen](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.Create.html)
+
+---
+
+**Dienst:** RDS · **Stichwörter:** read replica, lesereplikat, leselast, nur lesen, replikation, multi-az unterschied, backup retention, replica lag, promote

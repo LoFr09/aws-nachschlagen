@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Elastic Load Balancing](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Lambda-Funktion als Ziel hinter dem ALB
-
-**Dienst:** Elastic Load Balancing · **Stichwörter:** lambda target group, target-type lambda, alb lambda, add-permission, elasticloadbalancing.amazonaws.com, 502 bad gateway, statusCode, isBase64Encoded, serverless
 
 ## Ziel
 Eine Lambda-Funktion (Code ohne Server) beantwortet Anfragen an `/hallo`. Der Load Balancer leitet sie weiter.
@@ -57,3 +53,7 @@ Regel, Target Group, Funktion, Log Group, Rolle löschen. Der Load Balancer kost
 
 ## Mehr dazu
 [Load Balancer einfach erklärt](einfach-erklaert.md) · [AWS: Lambda als Ziel](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/lambda-functions.html)
+
+---
+
+**Dienst:** Elastic Load Balancing · **Stichwörter:** lambda target group, target-type lambda, alb lambda, add-permission, elasticloadbalancing.amazonaws.com, 502 bad gateway, statusCode, isBase64Encoded, serverless

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [IAM](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Zugriffsschlüssel (Access Key) wechseln
-
-**Dienst:** IAM · **Stichwörter:** access key, zugriffsschlüssel, rotieren, rotation, wechseln, deaktivieren, LimitExceeded, last used, schlüssel geleakt, create-access-key, update-access-key, delete-access-key
 
 ## Ziel
 Ein Access Key ist Benutzername und Passwort für Programme. Du ersetzt einen alten Schlüssel, ohne dass das Programm ausfällt.
@@ -39,3 +35,7 @@ Nicht mehr nötige Schlüssel deaktivieren und löschen. Den geheimen Teil nie i
 
 ## Mehr dazu
 [IAM einfach erklärt](einfach-erklaert.md) · [AWS: Access Keys erneuern](https://docs.aws.amazon.com/IAM/latest/UserGuide/id-credentials-access-keys-update.html)
+
+---
+
+**Dienst:** IAM · **Stichwörter:** access key, zugriffsschlüssel, rotieren, rotation, wechseln, deaktivieren, LimitExceeded, last used, schlüssel geleakt, create-access-key, update-access-key, delete-access-key

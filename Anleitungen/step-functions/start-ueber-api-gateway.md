@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [Step Functions](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # State Machine über API Gateway starten, ohne Lambda
-
-**Dienst:** Step Functions, API Gateway · **Stichwörter:** step functions, api gateway, http api, rest api, startexecution, StepFunctions-StartExecution, StartSyncExecution, first-class integration, post, curl, states:StartExecution, apigateway.amazonaws.com
 
 ## Ziel
 Ein Aufruf aus dem Web (`POST /bestellung`) startet den Ablauf `api-ablauf`.
@@ -72,3 +68,7 @@ API, State Machine und beide Rollen löschen.
 
 ## Mehr dazu
 [Step Functions einfach erklärt](einfach-erklaert.md) · [AWS: Step Functions über API Gateway](https://docs.aws.amazon.com/step-functions/latest/dg/tutorial-api-gateway.html)
+
+---
+
+**Dienst:** Step Functions, API Gateway · **Stichwörter:** step functions, api gateway, http api, rest api, startexecution, StepFunctions-StartExecution, StartSyncExecution, first-class integration, post, curl, states:StartExecution, apigateway.amazonaws.com

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFormation](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Stack löschen, auch wenn es hängt (DELETE_FAILED)
-
-**Dienst:** CloudFormation · **Stichwörter:** delete-stack, stack löschen, delete_failed, retain resources, force delete, deletionpolicy, retain, termination protection, bucket nicht leer, aufräumen, teardown, delete_complete
 
 ## Ziel
 Einen Stack (alles, was eine Vorlage gebaut hat) löschen, auch wenn es hängt.
@@ -44,3 +40,7 @@ Ressourcen mit `Retain` oder `DELETE_SKIPPED` von Hand löschen. Sie kosten weit
 
 ## Mehr dazu
 [CloudFormation einfach erklärt](einfach-erklaert.md) · [Policy: Löschen verbieten](../../Policy/s3/s3-loeschen-verbieten.md) · [AWS: Stack löschen](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-delete-stack.html)
+
+---
+
+**Dienst:** CloudFormation · **Stichwörter:** delete-stack, stack löschen, delete_failed, retain resources, force delete, deletionpolicy, retain, termination protection, bucket nicht leer, aufräumen, teardown, delete_complete

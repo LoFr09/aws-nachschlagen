@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2 Auto Scaling](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Mail, wenn die Auto Scaling Group Instanzen startet oder beendet
-
-**Dienst:** EC2 Auto Scaling · **Stichwörter:** benachrichtigung, notification, sns, mail, EC2_INSTANCE_LAUNCH, EC2_INSTANCE_TERMINATE, EC2_INSTANCE_LAUNCH_ERROR, activity notifications, put-notification-configuration
 
 ## Ziel
 Du bekommst eine Mail, wenn die Gruppe einen Server (Instanz) startet, beendet oder nicht starten kann.
@@ -41,3 +37,7 @@ Desired zurückstellen (der zusätzliche Server kostet). Dann Notification und T
 
 ## Mehr dazu
 [Auto Scaling einfach erklärt](einfach-erklaert.md) · [AWS: Meldungen von Auto Scaling](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-sns-notifications.html)
+
+---
+
+**Dienst:** EC2 Auto Scaling · **Stichwörter:** benachrichtigung, notification, sns, mail, EC2_INSTANCE_LAUNCH, EC2_INSTANCE_TERMINATE, EC2_INSTANCE_LAUNCH_ERROR, activity notifications, put-notification-configuration

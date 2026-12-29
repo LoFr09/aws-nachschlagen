@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [SQS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Bis zu 10 Nachrichten auf einmal senden und löschen
-
-**Dienst:** SQS · **Stichwörter:** sqs, batch, send-message-batch, delete-message-batch, SendMessageBatch, 10 nachrichten, durchsatz, weniger aufrufe, BatchRequestTooLong, TooManyEntriesInBatchRequest
 
 ## Ziel
 Ein Batch ist ein Paket: bis zu 10 Nachrichten mit einem Aufruf senden oder löschen. Das spart Aufrufe und Geld.
@@ -48,3 +44,7 @@ Queue wählen → **Delete**.
 
 ## Mehr dazu
 [SQS einfach erklärt](einfach-erklaert.md) · [Policy: senden und empfangen](../../Policy/sqs-sns/sqs-senden-empfangen.md) · [AWS: Batch-Aktionen](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-batch-api-actions.html)
+
+---
+
+**Dienst:** SQS · **Stichwörter:** sqs, batch, send-message-batch, delete-message-batch, SendMessageBatch, 10 nachrichten, durchsatz, weniger aufrufe, BatchRequestTooLong, TooManyEntriesInBatchRequest

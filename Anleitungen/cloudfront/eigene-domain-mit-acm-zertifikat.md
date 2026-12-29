@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFront](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Eigene Domain mit ACM-Zertifikat an die Distribution hängen
-
-**Dienst:** CloudFront · **Stichwörter:** cloudfront, eigene domain, custom domain, alternate domain name, cname, alias, acm, zertifikat, us-east-1, sni-only, route 53, alias record, a record, aaaa, Z2FDTNDATAQYW2, https
 
 ## Ziel
 Deine Seite öffnet unter `https://shop.example.com` statt unter `dxxxx.cloudfront.net`.
@@ -45,3 +41,7 @@ Einträge in Route 53 löschen. Dann bei CloudFront unter **General** → **Edit
 
 ## Mehr dazu
 [CloudFront einfach erklärt](einfach-erklaert.md) · [Policy: Zertifikat](../../Policy/acm/acm-zertifikat.md) · [Policy: Route 53](../../Policy/route53/route53-eintraege-aendern.md) · [AWS: Eigene Domain](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CNAMEs.html)
+
+---
+
+**Dienst:** CloudFront · **Stichwörter:** cloudfront, eigene domain, custom domain, alternate domain name, cname, alias, acm, zertifikat, us-east-1, sni-only, route 53, alias record, a record, aaaa, Z2FDTNDATAQYW2, https

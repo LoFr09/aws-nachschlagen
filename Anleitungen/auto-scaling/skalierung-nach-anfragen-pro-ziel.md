@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2 Auto Scaling](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Skalieren nach Anfragen pro Instanz (ALBRequestCountPerTarget)
-
-**Dienst:** EC2 Auto Scaling · **Stichwörter:** ALBRequestCountPerTarget, request count per target, anfragen pro ziel, target tracking, ResourceLabel, load balancer, scaling policy
 
 ## Ziel
 Jeder Server (Instanz) soll etwa 100 Anfragen pro Minute bekommen. Kommen mehr, startet AWS neue Server. Das passt, wenn viele Besucher kommen, die CPU aber wenig zu tun hat.
@@ -47,3 +43,7 @@ Policy löschen. Zusätzliche Server kosten, bis Desired wieder unten ist.
 
 ## Mehr dazu
 [Auto Scaling einfach erklärt](einfach-erklaert.md) · [AWS: Target Tracking](https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html)
+
+---
+
+**Dienst:** EC2 Auto Scaling · **Stichwörter:** ALBRequestCountPerTarget, request count per target, anfragen pro ziel, target tracking, ResourceLabel, load balancer, scaling policy

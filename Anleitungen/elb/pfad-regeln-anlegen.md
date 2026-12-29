@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Elastic Load Balancing](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # ALB: Anfragen nach Pfad verteilen
-
-**Dienst:** Elastic Load Balancing · **Stichwörter:** path-pattern, pfad regel, path based routing, listener rule, create-rule, priority, url rewrite, /api, PriorityInUse, 404
 
 ## Ziel
 Eine Adresse, zwei Anwendungen: `/api` geht an andere Server als der Rest.
@@ -45,3 +41,7 @@ Regel, dann `api-tg` löschen. Server und Load Balancer kosten weiter.
 
 ## Mehr dazu
 [Load Balancer einfach erklärt](einfach-erklaert.md) · [Übung](aufgaben/zwei-anwendungen-ein-load-balancer.md) · [AWS: Bedingungen](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html) · [AWS: Pfad umschreiben](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-transforms.html)
+
+---
+
+**Dienst:** Elastic Load Balancing · **Stichwörter:** path-pattern, pfad regel, path based routing, listener rule, create-rule, priority, url rewrite, /api, PriorityInUse, 404

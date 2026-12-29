@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudTrail](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Data Events für Lambda und DynamoDB
-
-**Dienst:** CloudTrail, Lambda, DynamoDB · **Stichwörter:** data events, Invoke, PutItem, GetItem, DeleteItem, put-event-selectors, advanced event selectors, AWS::Lambda::Function, AWS::DynamoDB::Table, wer hat aufgerufen
 
 ## Ziel
 Data Events zeigen Zugriffe auf Daten. Hier: wer die Funktion `report-schreiber` aufruft und wer Einträge in der Tabelle `bestellungen` liest oder ändert.
@@ -45,3 +41,7 @@ Bei **Data events** auf **Edit**, beide Einträge entfernen, speichern. Sonst ko
 
 ## Mehr dazu
 [CloudTrail einfach erklärt](einfach-erklaert.md) · AWS: [Data Events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html), [Filtern](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/filtering-data-events.html)
+
+---
+
+**Dienst:** CloudTrail, Lambda, DynamoDB · **Stichwörter:** data events, Invoke, PutItem, GetItem, DeleteItem, put-event-selectors, advanced event selectors, AWS::Lambda::Function, AWS::DynamoDB::Table, wer hat aufgerufen

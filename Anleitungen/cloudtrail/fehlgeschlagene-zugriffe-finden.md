@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudTrail](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Abgelehnte Zugriffe finden (AccessDenied)
-
-**Dienst:** CloudTrail, CloudWatch Logs · **Stichwörter:** access denied, AccessDenied, UnauthorizedOperation, errorCode, errorMessage, decode-authorization-message, encoded authorization failure message, fehlende berechtigung, failed authentication
 
 ## Ziel
 Herausfinden, welcher Aufruf abgelehnt wurde, von wem und welches Recht fehlt.
@@ -51,3 +47,7 @@ Nichts, es wurde nur gelesen.
 
 ## Mehr dazu
 [CloudTrail einfach erklärt](einfach-erklaert.md) · [Policy-Simulator](../iam/policy-mit-simulator-pruefen.md) · [AWS: Felder im Event](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html)
+
+---
+
+**Dienst:** CloudTrail, CloudWatch Logs · **Stichwörter:** access denied, AccessDenied, UnauthorizedOperation, errorCode, errorMessage, decode-authorization-message, encoded authorization failure message, fehlende berechtigung, failed authentication

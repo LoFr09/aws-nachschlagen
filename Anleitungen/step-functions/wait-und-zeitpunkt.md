@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Step Functions](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Warten: Sekunden oder bis zu einem Zeitpunkt
-
-**Dienst:** Step Functions · **Stichwörter:** step functions, wait, warten, pause, seconds, timestamp, zeitpunkt, verzögerung, delay, utc, iso 8601
 
 ## Ziel
 Der Ablauf macht eine Pause: zuerst einige Sekunden, dann bis zu einem bestimmten Zeitpunkt. Beide Werte kommen aus dem Input.
@@ -62,3 +58,7 @@ State Machine und Rolle löschen.
 
 ## Mehr dazu
 [Step Functions einfach erklärt](einfach-erklaert.md) · [AWS: Wait](https://docs.aws.amazon.com/step-functions/latest/dg/state-wait.html)
+
+---
+
+**Dienst:** Step Functions · **Stichwörter:** step functions, wait, warten, pause, seconds, timestamp, zeitpunkt, verzögerung, delay, utc, iso 8601

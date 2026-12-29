@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudWatch](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # CloudWatch-Alarm mit SNS-Benachrichtigung
-
-**Dienst:** CloudWatch, SNS · **Stichwörter:** cloudwatch, alarm, put-metric-alarm, sns, benachrichtigung, threshold, schwellwert, statistic, sum, average, period, evaluation periods, cpu alarm, lambda errors, treat missing data, set-alarm-state
 
 ## Ziel
 Ein Alarm überwacht einen Messwert (Metrik). Ist er zu hoch, schickt SNS (Dienst für Nachrichten) eine Mail. Beispiel: CPU über 70 %.
@@ -43,3 +39,7 @@ Alarm anhaken → **Actions** → **Delete**. Dann das Topic.
 
 ## Mehr dazu
 [CloudWatch einfach erklärt](einfach-erklaert.md) · [Policy: Alarme](../../Policy/cloudwatch/cloudwatch-alarme.md) · [Policy: SNS](../../Policy/sqs-sns/sns-veroeffentlichen.md)
+
+---
+
+**Dienst:** CloudWatch, SNS · **Stichwörter:** cloudwatch, alarm, put-metric-alarm, sns, benachrichtigung, threshold, schwellwert, statistic, sum, average, period, evaluation periods, cpu alarm, lambda errors, treat missing data, set-alarm-state

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFormation](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Drift eines Stacks erkennen
-
-**Dienst:** CloudFormation · **Stichwörter:** drift, drift detection, detect-stack-drift, drifted, in_sync, modified, deleted, view drift results, describe-stack-resource-drifts, von hand geändert, abweichung, stack actions
 
 ## Ziel
 Drift heisst: Jemand hat etwas von Hand geändert, und die Vorlage stimmt nicht mehr. CloudFormation zeigt dir die Unterschiede.
@@ -41,3 +37,7 @@ Nichts zu löschen. Übungsänderung zurückstellen.
 
 ## Mehr dazu
 [CloudFormation einfach erklärt](einfach-erklaert.md) · [Stack löschen](stack-loeschen.md) · [AWS: Drift](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html)
+
+---
+
+**Dienst:** CloudFormation · **Stichwörter:** drift, drift detection, detect-stack-drift, drifted, in_sync, modified, deleted, view drift results, describe-stack-resource-drifts, von hand geändert, abweichung, stack actions

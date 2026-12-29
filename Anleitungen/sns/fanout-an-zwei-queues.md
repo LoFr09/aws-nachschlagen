@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [SNS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # SNS Fan-out: ein Topic an zwei SQS-Queues
-
-**Dienst:** SNS, SQS · **Stichwörter:** sns, sqs, fan-out, fanout, topic an queue, subscription sqs, queue policy, sqs:SendMessage, aws:SourceArn, raw message delivery, zwei queues, publish
 
 ## Ziel
 Eine Nachricht geht an ein Topic (Verteiler) und landet in **beiden** Queues `lager-queue` und `rechnung-queue`. Das heisst Fan-out.
@@ -40,3 +36,7 @@ Abos löschen, dann Topic, dann beide Queues.
 
 ## Mehr dazu
 [SNS einfach erklärt](einfach-erklaert.md) · [Policy: veröffentlichen](../../Policy/sqs-sns/sns-veroeffentlichen.md) · [Policy: Queue lesen](../../Policy/sqs-sns/sqs-senden-empfangen.md)
+
+---
+
+**Dienst:** SNS, SQS · **Stichwörter:** sns, sqs, fan-out, fanout, topic an queue, subscription sqs, queue policy, sqs:SendMessage, aws:SourceArn, raw message delivery, zwei queues, publish

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECS (Fargate)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Task Role: Container darf auf AWS-Dienste zugreifen
-
-**Dienst:** ECS, IAM · **Stichwörter:** ecs, fargate, task role, taskRoleArn, execution role, AccessDenied, Unable to locate credentials, ecs-tasks.amazonaws.com, s3 aus container, iam:PassRole
 
 ## Ziel
 Dein Code im Container soll einen S3-Bucket (Dateiablage) lesen. Das Recht kommt aus der **Task Role**. Die Execution Role braucht nur ECS selbst, für Image, Logs und Secrets.
@@ -54,3 +50,7 @@ Service zurück auf die alte Revision, dann Rolle und Policy löschen.
 
 ## Mehr dazu
 [ECS einfach erklärt](einfach-erklaert.md) · [Policy: Task Role S3](../../Policy/ecs/ecs-task-role-s3.md) · [AWS: Task Role](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html)
+
+---
+
+**Dienst:** ECS, IAM · **Stichwörter:** ecs, fargate, task role, taskRoleArn, execution role, AccessDenied, Unable to locate credentials, ecs-tasks.amazonaws.com, s3 aus container, iam:PassRole

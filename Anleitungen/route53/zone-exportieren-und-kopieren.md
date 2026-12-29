@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Route 53](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Hosted Zone exportieren und in eine neue Zone kopieren
-
-**Dienst:** Route 53 · **Stichwörter:** route53, export, backup, sichern, zone kopieren, zone migrieren, anderes konto, jq, list-resource-record-sets, change-batch, import, zonendatei
 
 ## Ziel
 Alle Einträge einer Zone (Verzeichnis der DNS-Einträge) sichern und in eine zweite Zone kopieren, z. B. in ein anderes Konto.
@@ -50,3 +46,7 @@ Alte Zone erst zwei Tage nach dem Umstellen löschen. Jede Zone kostet pro Monat
 
 ## Mehr dazu
 [Route 53 einfach erklärt](einfach-erklaert.md) · [AWS: Zone umziehen](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zones-migrating.html)
+
+---
+
+**Dienst:** Route 53 · **Stichwörter:** route53, export, backup, sichern, zone kopieren, zone migrieren, anderes konto, jq, list-resource-record-sets, change-batch, import, zonendatei

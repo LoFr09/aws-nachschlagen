@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [DynamoDB](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Point-in-time Recovery einschalten und Tabelle wiederherstellen
-
-**Dienst:** DynamoDB · **Stichwörter:** dynamodb, pitr, point-in-time recovery, continuous backups, backup, restore, wiederherstellen, update-continuous-backups, restore-table-to-point-in-time, recovery period, latest restorable time, neue tabelle
 
 ## Ziel
 PITR ist wie «Rückgängig» für die Tabelle. Du holst den Stand von einer bestimmten Uhrzeit zurück, immer in eine **neue** Tabelle.
@@ -45,3 +41,7 @@ PITR ist wie «Rückgängig» für die Tabelle. Du holst den Stand von einer bes
 
 ## Mehr dazu
 [DynamoDB einfach erklärt](einfach-erklaert.md) · [Policy: Backup](../../Policy/dynamodb/dynamodb-backup.md) · [AWS: Wiederherstellen](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery.Tutorial.html)
+
+---
+
+**Dienst:** DynamoDB · **Stichwörter:** dynamodb, pitr, point-in-time recovery, continuous backups, backup, restore, wiederherstellen, update-continuous-backups, restore-table-to-point-in-time, recovery period, latest restorable time, neue tabelle

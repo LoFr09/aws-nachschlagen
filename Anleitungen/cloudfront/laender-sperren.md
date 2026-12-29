@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFront](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Länder sperren oder erlauben (Geographic Restrictions)
-
-**Dienst:** CloudFront · **Stichwörter:** cloudfront, geo restriction, geoblocking, geographic restrictions, land sperren, whitelist, blacklist, allow list, block list, 403, country, schweiz, ch
 
 ## Ziel
 Nur Besucher aus bestimmten Ländern sehen die Seite. Alle anderen bekommen den Fehler 403.
@@ -40,3 +36,7 @@ Eine [Distribution](distribution-vor-privatem-s3-mit-oac.md). Die Sperre gilt im
 
 ## Mehr dazu
 [CloudFront einfach erklärt](einfach-erklaert.md) · [AWS: Länder einschränken](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/georestrictions.html)
+
+---
+
+**Dienst:** CloudFront · **Stichwörter:** cloudfront, geo restriction, geoblocking, geographic restrictions, land sperren, whitelist, blacklist, allow list, block list, 403, country, schweiz, ch

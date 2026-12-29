@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [S3](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Bucket mit Versionen leeren und löschen
-
-**Dienst:** S3 · **Stichwörter:** s3, bucket löschen, bucket leeren, empty bucket, BucketNotEmpty, versionen löschen, delete marker, versioning, list-object-versions, delete-objects, rb force, multipart
 
 ## Ziel
 Einen Bucket mit allen alten Versionen leeren und löschen. **Das lässt sich nicht rückgängig machen.**
@@ -40,3 +36,7 @@ Nichts mehr zu tun.
 
 ## Mehr dazu
 [S3 einfach erklärt](einfach-erklaert.md) · [AWS: Bucket leeren](https://docs.aws.amazon.com/AmazonS3/latest/userguide/empty-bucket.html) · [AWS: Bucket löschen](https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-bucket.html)
+
+---
+
+**Dienst:** S3 · **Stichwörter:** s3, bucket löschen, bucket leeren, empty bucket, BucketNotEmpty, versionen löschen, delete marker, versioning, list-object-versions, delete-objects, rb force, multipart

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [VPC](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Reachability Analyzer: finden, was die Verbindung blockiert
-
-**Dienst:** VPC · **Stichwörter:** vpc, reachability analyzer, network insights, erreichbarkeit, verbindung prüfen, security group blockiert, route fehlt, nacl, eni_sg_rules_mismatch, no_route_to_destination, subnet_acl_restriction, start-network-insights-analysis
 
 ## Ziel
 Der Reachability Analyzer ist wie ein Navi. Er prüft den Weg von A nach B und sagt, wo er blockiert ist. Er liest nur Einstellungen.
@@ -51,3 +47,7 @@ Pfad markieren → **Actions** → **Delete path**.
 
 ## Mehr dazu
 [VPC einfach erklärt](einfach-erklaert.md) · [Flow Logs](flow-logs-aktivieren.md) · [AWS-Codes](https://docs.aws.amazon.com/vpc/latest/reachability/explanation-codes.html)
+
+---
+
+**Dienst:** VPC · **Stichwörter:** vpc, reachability analyzer, network insights, erreichbarkeit, verbindung prüfen, security group blockiert, route fehlt, nacl, eni_sg_rules_mismatch, no_route_to_destination, subnet_acl_restriction, start-network-insights-analysis

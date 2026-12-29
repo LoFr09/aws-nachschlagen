@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [DynamoDB](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler)
-
 # DynamoDB einfach erklärt
-
-**Dienst:** DynamoDB · **Stichwörter:** dynamodb, nosql, tabelle, einfach erklärt, überblick, partition key, sort key, query oder scan, welche einstellung, unbekannte aufgabe
 
 ## Ziel
 DynamoDB ist ein Karteikasten ohne Server. Du findest jede Karte über ihren Schlüssel.
@@ -50,3 +46,7 @@ Tabelle ist **Active**. **Explore table items** zeigt die Einträge.
 - Falscher Schlüssel → nicht änderbar, Tabelle neu anlegen.
 - Nichts gefunden → Gross und klein zählt.
 - `AccessDenied` → der Rolle fehlt die Tabelle. Für den GSI auch `/index/*`.
+
+---
+
+**Dienst:** DynamoDB · **Stichwörter:** dynamodb, nosql, tabelle, einfach erklärt, überblick, partition key, sort key, query oder scan, welche einstellung, unbekannte aufgabe

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECR](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler)
-
 # ECR einfach erklärt
-
-**Dienst:** ECR · **Stichwörter:** ecr, registry, docker, image, einfach erklärt, überblick, repository, tag, push, pull, unbekannte aufgabe
 
 ## Ziel
 ECR ist wie ein Lagerhaus für fertig gepackte Programme (Images). Du legst sie hinein, ECS oder Lambda holt sie ab.
@@ -48,3 +44,7 @@ Repository öffnen: Dein Tag steht in der Liste.
 - `name unknown` → Repository fehlt oder falsche Region.
 - `exec format error` → für die falsche Architektur (CPU-Art) gebaut.
 - Mehr: [Fehlersuche Push und Pull](fehlersuche-push-und-pull.md).
+
+---
+
+**Dienst:** ECR · **Stichwörter:** ecr, registry, docker, image, einfach erklärt, überblick, repository, tag, push, pull, unbekannte aufgabe

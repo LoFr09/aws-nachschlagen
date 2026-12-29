@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CodePipeline](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Der Reihe nach prüfen](#der-reihe-nach-prüfen) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Pipeline von Hand starten, Fehler finden, Stage wiederholen
-
-**Dienst:** CodePipeline · **Stichwörter:** codepipeline, release change, start-pipeline-execution, pipeline fehlgeschlagen, failed, get-pipeline-state, errordetails, stage wiederholen, retry, build log, fehlersuche, troubleshooting
 
 ## Ziel
 Eine Pipeline (Fliessband für neuen Code) von Hand starten und bei Rot schnell die Ursache finden.
@@ -41,3 +37,7 @@ Nichts Eigenes. Pipeline löschen: [siehe dort](pipeline-s3-build-ecs-deploy.md#
 
 ## Mehr dazu
 [Policy: Logs lesen](../../Policy/cloudwatch/logs-lesen.md) · [Policy: Build starten](../../Policy/codebuild/codepipeline-build-starten.md)
+
+---
+
+**Dienst:** CodePipeline · **Stichwörter:** codepipeline, release change, start-pipeline-execution, pipeline fehlgeschlagen, failed, get-pipeline-state, errordetails, stage wiederholen, retry, build log, fehlersuche, troubleshooting

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Step Functions](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler)
-
 # Step Functions einfach erklärt
-
-**Dienst:** Step Functions · **Stichwörter:** step functions, einfach erklärt, überblick, state machine, ablauf, workflow, mehrere schritte, orchestrierung, standard oder express, serverless, unbekannte aufgabe
 
 ## Ziel
 Step Functions ist wie ein Kochrezept: zuerst dies, dann das, und wenn etwas schiefgeht, jenes. Es ruft Dienste der Reihe nach auf.
@@ -50,3 +46,7 @@ Step Functions ist wie ein Kochrezept: zuerst dies, dann das, und wenn etwas sch
 - Feld nicht gefunden → Input des roten Schritts ansehen.
 - Speichern geht nicht → `Next` oder `End` falsch.
 - Sonst → [Fehlersuche](fehlersuche-ausfuehrung-fehlgeschlagen.md).
+
+---
+
+**Dienst:** Step Functions · **Stichwörter:** step functions, einfach erklärt, überblick, state machine, ablauf, workflow, mehrere schritte, orchestrierung, standard oder express, serverless, unbekannte aufgabe

@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [DynamoDB](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Tabelle nach S3 exportieren
-
-**Dienst:** DynamoDB · **Stichwörter:** dynamodb, export to s3, export-table-to-point-in-time, daten exportieren, sicherung nach s3, json.gz, athena, incremental export, PointInTimeRecoveryUnavailableException, pitr
 
 ## Ziel
 Eine Kopie aller Einträge liegt als Datei in S3, z. B. für Auswertungen. Die Tabelle läuft normal weiter.
@@ -64,3 +60,7 @@ Ordner `export` im Bucket löschen. PITR ausschalten, wenn die Aufgabe es nicht 
 
 ## Mehr dazu
 [DynamoDB einfach erklärt](einfach-erklaert.md) · [PITR](point-in-time-recovery.md) · [AWS: Export](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport_Requesting.html) · [AWS: Aufbau der Dateien](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport.Output.html)
+
+---
+
+**Dienst:** DynamoDB · **Stichwörter:** dynamodb, export to s3, export-table-to-point-in-time, daten exportieren, sicherung nach s3, json.gz, athena, incremental export, PointInTimeRecoveryUnavailableException, pitr

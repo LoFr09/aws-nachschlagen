@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [API Gateway](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # JWT Authorizer mit Cognito
-
-**Dienst:** API Gateway (HTTP API), Cognito · **Stichwörter:** jwt, cognito, user pool, app client, access token, bearer, issuer, audience, 401 unauthorized, www-authenticate, invalid_token, login, initiate-auth
 
 ## Ziel
 Benutzer melden sich bei Cognito (Benutzerverwaltung) an und bekommen einen Ausweis (Token, JWT). Nur damit geht die API.
@@ -57,3 +53,7 @@ Authorizer von der Route lösen und löschen, dann den User Pool.
 
 ## Mehr dazu
 [API Gateway einfach erklärt](einfach-erklaert.md) · [AWS: JWT Authorizer](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html) · [AWS: Fehlersuche](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-troubleshooting-jwt.html)
+
+---
+
+**Dienst:** API Gateway (HTTP API), Cognito · **Stichwörter:** jwt, cognito, user pool, app client, access token, bearer, issuer, audience, 401 unauthorized, www-authenticate, invalid_token, login, initiate-auth

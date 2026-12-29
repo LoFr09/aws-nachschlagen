@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [S3](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Static Website Hosting direkt aus S3
-
-**Dienst:** S3 · **Stichwörter:** s3, static website hosting, statische webseite, website endpoint, index document, index.html, error document, öffentlich, public read, bucket policy, block public access, s3-website
 
 ## Ziel
 Eine einfache Webseite direkt aus dem Bucket zeigen, öffentlich und nur über `http://`.
@@ -52,3 +48,7 @@ Policy löschen, Hosting auf **Disable**, **Block all public access** einschalte
 
 ## Mehr dazu
 [S3 einfach erklärt](einfach-erklaert.md) · [Policy: öffentlich lesen](../../Policy/s3/s3-bucket-policy-oeffentlich-lesen.md) · [AWS: Website](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html)
+
+---
+
+**Dienst:** S3 · **Stichwörter:** s3, static website hosting, statische webseite, website endpoint, index document, index.html, error document, öffentlich, public read, bucket policy, block public access, s3-website

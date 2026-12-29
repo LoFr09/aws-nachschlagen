@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudWatch](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Metric Filter: aus Log-Zeilen eine Metrik machen
-
-**Dienst:** CloudWatch Logs, CloudWatch · **Stichwörter:** metric filter, metrikfilter, logs, filter pattern, fehler zählen, ERROR, put-metric-filter, metric transformation, default value, alarm auf log, log group, put-log-events
 
 ## Ziel
 Ein Metric Filter zählt Wörter im Log. Jede Zeile mit `ERROR` gibt 1. Auf diese Zahl (Metrik) kannst du einen Alarm setzen.
@@ -43,3 +39,7 @@ Zuerst den Alarm, dann den Filter löschen. Die Metrik verschwindet von selbst.
 
 ## Mehr dazu
 [CloudWatch einfach erklärt](einfach-erklaert.md) · [Policy: Alarme](../../Policy/cloudwatch/cloudwatch-alarme.md) · [AWS: Metric Filter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html)
+
+---
+
+**Dienst:** CloudWatch Logs, CloudWatch · **Stichwörter:** metric filter, metrikfilter, logs, filter pattern, fehler zählen, ERROR, put-metric-filter, metric transformation, default value, alarm auf log, log group, put-log-events

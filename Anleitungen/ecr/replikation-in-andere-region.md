@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECR](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Images automatisch in eine andere Region kopieren
-
-**Dienst:** ECR · **Stichwörter:** ecr, replication, replikation, cross-region, cross-account, andere region, disaster recovery, put-replication-configuration, repositoryFilters, PREFIX_MATCH
 
 ## Ziel
 Jedes neue Image (Programm-Paket) in `webshop` erscheint automatisch auch in der Region `eu-west-1`.
@@ -44,3 +40,7 @@ Regel löschen, dann das Repository in `eu-west-1`. Beide Kopien kosten Speicher
 
 ## Mehr dazu
 [ECR einfach erklärt](einfach-erklaert.md) · [AWS: Replikation](https://docs.aws.amazon.com/AmazonECR/latest/userguide/replication.html) · [AWS: Einrichten](https://docs.aws.amazon.com/AmazonECR/latest/userguide/registry-settings-configure.html)
+
+---
+
+**Dienst:** ECR · **Stichwörter:** ecr, replication, replikation, cross-region, cross-account, andere region, disaster recovery, put-replication-configuration, repositoryFilters, PREFIX_MATCH

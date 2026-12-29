@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [ECS (Fargate)](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
-
 # Container-Service mit zwei Tasks hinter einem Load Balancer
-
-**Dienst:** ECS · **Stichwörter:** fargate, service, zwei tasks, desired count 2, alb, target group ip, zwei az, hochverfügbar, whoami, health check 404
 
 ## Aufgabe
 
@@ -46,3 +42,7 @@ Jeder Klick einzeln: [Task Definition](../cluster-und-task-definition-fargate.md
 Service auf 0 und löschen, Load Balancer, Target Group, Cluster, Task Definition, Log Group, Security Groups. Tasks und Load Balancer kosten laufend.
 
 Passt zur offiziellen Beispielaufgabe: <https://skills53.ch/regionals/training/example-tasks/container-orchestration/>
+
+---
+
+**Dienst:** ECS · **Stichwörter:** fargate, service, zwei tasks, desired count 2, alb, target group ip, zwei az, hochverfügbar, whoami, health check 404

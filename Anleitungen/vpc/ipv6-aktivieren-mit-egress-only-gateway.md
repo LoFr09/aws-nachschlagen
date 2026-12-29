@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [VPC](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # IPv6 in der VPC einschalten, privat mit Egress-only Internet Gateway
-
-**Dienst:** VPC · **Stichwörter:** vpc, ipv6, dual stack, egress-only internet gateway, eigw, ::/0, /56, /64, ipv6 cidr, privates subnetz ipv6, create-egress-only-internet-gateway, associate-vpc-cidr-block, there are existing ipv6 routes
 
 ## Ziel
 IPv6 sind die langen IP-Adressen. Das öffentliche Subnetz wird damit erreichbar. Das private kommt nur hinaus, dank Egress-only Internet Gateway (Tor nur nach aussen).
@@ -42,3 +38,7 @@ Testinstanz, `::/0`-Routen und Egress-only Gateway löschen.
 
 ## Mehr dazu
 [VPC einfach erklärt](einfach-erklaert.md) · [AWS-Doku](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-migrate-ipv6-add.html)
+
+---
+
+**Dienst:** VPC · **Stichwörter:** vpc, ipv6, dual stack, egress-only internet gateway, eigw, ::/0, /56, /64, ipv6 cidr, privates subnetz ipv6, create-egress-only-internet-gateway, associate-vpc-cidr-block, there are existing ipv6 routes

@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [EventBridge und Scheduler](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
-
 # Funktion zu einer festen Zeit starten (EventBridge Scheduler)
-
-**Dienst:** EventBridge · **Stichwörter:** eventbridge scheduler, zeitplan, schedule, einmalig, at, cron, rate, zeitzone, europe/zurich, scheduler.amazonaws.com, flexible time window
 
 ## Aufgabe
 Die Funktion `report-schreiber` soll jeden Werktag um 06:30 Schweizer Zeit laufen. Dazu kommt ein einmaliger Lauf an einem bestimmten Tag.
@@ -39,3 +35,7 @@ Zeitplan auf `rate(1 minute)` stellen. Nach zwei Minuten steht im Log der Funkti
 Zeitpläne und Rolle löschen.
 
 Quelle: [AWS: Arten von Zeitplänen](https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html)
+
+---
+
+**Dienst:** EventBridge · **Stichwörter:** eventbridge scheduler, zeitplan, schedule, einmalig, at, cron, rate, zeitzone, europe/zurich, scheduler.amazonaws.com, flexible time window

@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [CloudFormation](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
-
 # Webserver mit einer Vorlage aufbauen (CloudFormation)
-
-**Dienst:** CloudFormation · **Stichwörter:** template, vorlage, yaml, stack, ec2, security group, user data, fn::base64, sub, parameter, outputs, ami ssm parameter
 
 ## Aufgabe
 
@@ -92,3 +88,7 @@ Warten auf `CREATE_COMPLETE`. Im Reiter **Ausgaben** die Adresse öffnen. Der We
 ## Aufräumen
 
 Stack löschen, alles darin geht mit. Die Instanz kostet, solange sie läuft.
+
+---
+
+**Dienst:** CloudFormation · **Stichwörter:** template, vorlage, yaml, stack, ec2, security group, user data, fn::base64, sub, parameter, outputs, ami ssm parameter

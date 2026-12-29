@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [RDS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Unverschlüsselte Datenbank nachträglich verschlüsseln
-
-**Dienst:** RDS · **Stichwörter:** rds, verschlüsselung, encryption at rest, storage encrypted, kms, unverschlüsselt, nachträglich, snapshot, kms key wechseln, restore-db-instance-from-db-snapshot, aws/rds
 
 ## Ziel
 Verschlüsselung lässt sich bei einer bestehenden Datenbank nicht einschalten. Darum machst du aus einem Snapshot (Foto der Datenbank) eine neue, verschlüsselte.
@@ -41,3 +37,7 @@ Erst nach der Prüfung: `webshop-db-alt` löschen, dann den Snapshot. Bis dahin 
 
 ## Mehr dazu
 [RDS einfach erklärt](einfach-erklaert.md) · [AWS: RDS verschlüsseln](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html) · [AWS: Umbenennen](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RenameInstance.html)
+
+---
+
+**Dienst:** RDS · **Stichwörter:** rds, verschlüsselung, encryption at rest, storage encrypted, kms, unverschlüsselt, nachträglich, snapshot, kms key wechseln, restore-db-instance-from-db-snapshot, aws/rds

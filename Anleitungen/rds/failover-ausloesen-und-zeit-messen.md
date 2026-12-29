@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [RDS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Multi-AZ-Failover auslösen und Ausfallzeit messen
-
-**Dienst:** RDS · **Stichwörter:** rds, failover, multi-az, reboot with failover, force-failover, standby, ausfallzeit, downtime messen, events, multi-az instance failover completed, availability zone wechsel, endpoint
 
 ## Ziel
 Failover heisst: Die Ersatz-Datenbank übernimmt. Du löst das von Hand aus und misst, wie lange die Datenbank weg ist.
@@ -51,3 +47,7 @@ Die Messdatei als Beleg behalten. Datenbank und EC2-Instanz löschen, wenn du si
 
 ## Mehr dazu
 [RDS einfach erklärt](einfach-erklaert.md) · [Aurora-Cluster](aurora-cluster-anlegen.md) · [AWS: Neustart mit Failover](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RebootInstance.html)
+
+---
+
+**Dienst:** RDS · **Stichwörter:** rds, failover, multi-az, reboot with failover, force-failover, standby, ausfallzeit, downtime messen, events, multi-az instance failover completed, availability zone wechsel, endpoint

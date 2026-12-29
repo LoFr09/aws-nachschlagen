@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Certificate Manager (ACM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Zertifikat für CloudFront in us-east-1
-
-**Dienst:** ACM, CloudFront · **Stichwörter:** acm, cloudfront, us-east-1, n. virginia, zertifikat fehlt in auswahl, falsche region, viewer certificate, custom ssl certificate, InvalidViewerCertificate, zweite region
 
 ## Ziel
 CloudFront nimmt nur Zertifikate (Ausweis für HTTPS) aus **us-east-1**. Liegt deines in einer anderen Region, forderst du dort ein zweites an.
@@ -43,3 +39,7 @@ Domain bei CloudFront entfernen, dann das Zertifikat löschen. Den CNAME (DNS-Ei
 
 ## Mehr dazu
 [ACM einfach erklärt](einfach-erklaert.md) · [Policy: Zertifikat](../../Policy/acm/acm-zertifikat.md) · [AWS: DNS validation](https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.html)
+
+---
+
+**Dienst:** ACM, CloudFront · **Stichwörter:** acm, cloudfront, us-east-1, n. virginia, zertifikat fehlt in auswahl, falsche region, viewer certificate, custom ssl certificate, InvalidViewerCertificate, zweite region

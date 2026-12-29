@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Security Group für einen Webserver ohne SSH anlegen
-
-**Dienst:** EC2 · **Stichwörter:** security group, sg, port 80, port 443, kein ssh, port 22, inbound, eingehend, firewall, source group, alb, webserver
 
 ## Ziel
 Eine Security Group ist die Firewall eines Servers. Nur Webverkehr darf hinein. Port 22 (SSH) bleibt zu, du verwaltest ihn mit [Session Manager](../ssm/session-manager-statt-ssh.md).
@@ -44,3 +40,7 @@ Zuerst Instanzen und Load Balancer löschen (sie kosten), dann `web-sg`, dann `a
 
 ## Mehr dazu
 [EC2 einfach erklärt](einfach-erklaert.md) · [Gruppen mit Verweis](../vpc/security-groups-mit-sg-referenz.md) · [Policy: Security Groups](../../Policy/ec2/ec2-security-groups-in-einer-vpc.md) · [AWS: Security Groups](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security-groups.html)
+
+---
+
+**Dienst:** EC2 · **Stichwörter:** security group, sg, port 80, port 443, kein ssh, port 22, inbound, eingehend, firewall, source group, alb, webserver

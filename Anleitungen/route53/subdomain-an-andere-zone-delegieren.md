@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Route 53](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Subdomain an eine eigene Hosted Zone delegieren
-
-**Dienst:** Route 53 · **Stichwörter:** route53, subdomain, delegieren, delegation, ns record, name server, eigene zone, anderes konto, dev.example.com, nxdomain, hosted zone, parent zone
 
 ## Ziel
 `dev.example.com` bekommt ein eigenes Telefonbuch (Hosted Zone), oft in einem anderen Konto. Die Hauptzone sagt nur noch: «Frag dort.» Das heisst Delegieren.
@@ -41,3 +37,7 @@ Zuerst den NS-Eintrag `dev` in der Hauptzone löschen, dann Einträge und Zone `
 
 ## Mehr dazu
 [Route 53 einfach erklärt](einfach-erklaert.md) · [AWS: Subdomains](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-routing-traffic-for-subdomains.html)
+
+---
+
+**Dienst:** Route 53 · **Stichwörter:** route53, subdomain, delegieren, delegation, ns record, name server, eigene zone, anderes konto, dev.example.com, nxdomain, hosted zone, parent zone

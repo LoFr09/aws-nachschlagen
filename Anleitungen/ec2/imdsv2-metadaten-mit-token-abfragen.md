@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # IMDSv2: Metadaten mit Token abfragen (Instance-ID, AZ, IP)
-
-**Dienst:** EC2 · **Stichwörter:** imdsv2, imds, instance metadata, metadaten, token, put, 169.254.169.254, instance-id, http-tokens required, 401 unauthorized, curl, hop limit
 
 ## Ziel
 Eine Instanz (virtueller Server) fragt nach ihren eigenen Daten, zum Beispiel ihrer ID. Bei IMDSv2 geht das in zwei Schritten: zuerst ein Token (Zutrittscode) holen, dann damit fragen.
@@ -54,3 +50,7 @@ Nichts angelegt. Die Instanz kostet, solange sie läuft.
 
 ## Mehr dazu
 [EC2 einfach erklärt](einfach-erklaert.md) · [AWS: IMDSv2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-v2-how-it-works.html) · [AWS: Fehlercodes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instancedata-data-retrieval.html)
+
+---
+
+**Dienst:** EC2 · **Stichwörter:** imdsv2, imds, instance metadata, metadaten, token, put, 169.254.169.254, instance-id, http-tokens required, 401 unauthorized, curl, hop limit

@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [Step Functions](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Auf eine Bestätigung warten mit Task Token
-
-**Dienst:** Step Functions, SQS · **Stichwörter:** step functions, task token, waitForTaskToken, callback, freigabe, bestätigung, approval, send-task-success, send-task-failure, SendTaskSuccess, States.Timeout, mensch entscheidet
 
 ## Ziel
 Der Ablauf wartet, bis jemand «ja» oder «nein» sagt. Dazu schickt er ein Token (einmaliger Code) in eine Queue. Kommt das Token zurück, geht es weiter.
@@ -88,3 +84,7 @@ State Machine, Rolle und Queue löschen.
 
 ## Mehr dazu
 [Step Functions einfach erklärt](einfach-erklaert.md) · [AWS: Task Token](https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-wait-token)
+
+---
+
+**Dienst:** Step Functions, SQS · **Stichwörter:** step functions, task token, waitForTaskToken, callback, freigabe, bestätigung, approval, send-task-success, send-task-failure, SendTaskSuccess, States.Timeout, mensch entscheidet

@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [SNS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # SNS-Topic mit KMS verschlüsseln
-
-**Dienst:** SNS, KMS · **Stichwörter:** sns, kms, verschlüsselung, encryption, sse, KmsMasterKeyId, alias/aws/sns, KMSAccessDeniedException, kms:GenerateDataKey, alarm kommt nicht an
 
 ## Ziel
 Das Topic (Verteiler) ist mit einem eigenen KMS-Key verschlüsselt, also mit einem Schlüssel in AWS. CloudWatch, EventBridge und S3 können weiter senden.
@@ -66,3 +62,7 @@ Zuerst Topic löschen. Dann KMS → Key → **Key actions** → **Schedule key d
 
 ## Mehr dazu
 [SNS einfach erklärt](einfach-erklaert.md) · [Key Policy für einen Dienst](../../Policy/secrets-ssm-kms/kms-key-policy-dienst.md) · [AWS: Keys für SNS](https://docs.aws.amazon.com/sns/latest/dg/sns-key-management.html) · [AWS: Einschalten](https://docs.aws.amazon.com/sns/latest/dg/sns-enable-encryption-for-topic.html)
+
+---
+
+**Dienst:** SNS, KMS · **Stichwörter:** sns, kms, verschlüsselung, encryption, sse, KmsMasterKeyId, alias/aws/sns, KMSAccessDeniedException, kms:GenerateDataKey, alarm kommt nicht an

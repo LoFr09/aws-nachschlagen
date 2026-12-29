@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudTrail](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Alarm, wenn jemand eine Security Group ändert
-
-**Dienst:** CloudTrail, CloudWatch, SNS · **Stichwörter:** security group, AuthorizeSecurityGroupIngress, RevokeSecurityGroupIngress, ModifySecurityGroupRules, CreateSecurityGroup, metric filter, alarm, port geöffnet
 
 ## Ziel
 Eine Security Group ist die Firewall einer Instanz. Ändert sie jemand, kommt eine Mail.
@@ -48,3 +44,7 @@ Alarm, Filter und Topic löschen. Der Trail kostet weiter.
 
 ## Mehr dazu
 [CloudTrail einfach erklärt](einfach-erklaert.md) · [Alarm mit SNS](../cloudwatch/alarm-mit-sns.md) · [AWS: Alarme für CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html)
+
+---
+
+**Dienst:** CloudTrail, CloudWatch, SNS · **Stichwörter:** security group, AuthorizeSecurityGroupIngress, RevokeSecurityGroupIngress, ModifySecurityGroupRules, CreateSecurityGroup, metric filter, alarm, port geöffnet

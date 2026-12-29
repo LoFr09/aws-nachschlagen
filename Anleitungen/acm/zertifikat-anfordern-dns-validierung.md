@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Certificate Manager (ACM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Zertifikat anfordern und per DNS über Route 53 validieren
-
-**Dienst:** ACM · **Stichwörter:** acm, certificate manager, zertifikat, certificate, tls, ssl, https, dns validierung, dns validation, cname, route 53, us-east-1, pending validation, issued
 
 ## Ziel
 Ein Zertifikat ist der Ausweis deiner Webseite. Damit geht `https://` ohne Warnung. Du beweist mit einem DNS-Eintrag, dass die Domain dir gehört.
@@ -43,3 +39,7 @@ Zertifikat zuerst vom Load Balancer oder von CloudFront lösen, dann **Delete**.
 
 ## Mehr dazu
 [ACM einfach erklärt](einfach-erklaert.md) · [Policy: Zertifikat](../../Policy/acm/acm-zertifikat.md) · [Policy: Route 53](../../Policy/route53/route53-eintraege-aendern.md) · [AWS: Zertifikat anfordern](https://docs.aws.amazon.com/acm/latest/userguide/acm-public-certificates.html)
+
+---
+
+**Dienst:** ACM · **Stichwörter:** acm, certificate manager, zertifikat, certificate, tls, ssl, https, dns validierung, dns validation, cname, route 53, us-east-1, pending validation, issued

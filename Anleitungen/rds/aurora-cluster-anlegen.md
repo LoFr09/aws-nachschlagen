@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [RDS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Aurora-Cluster mit Writer und Reader anlegen
-
-**Dienst:** RDS · **Stichwörter:** aurora, aurora cluster, aurora postgresql, aurora mysql, serverless v2, acu, writer, reader, cluster endpoint, reader endpoint, failover, db.serverless, create-db-cluster
 
 ## Ziel
 Aurora ist die Datenbank von AWS, passend zu PostgreSQL oder MySQL. Eine Instanz schreibt (Writer), eine zweite liest (Reader) und springt bei Ausfall ein.
@@ -43,3 +39,7 @@ Falls an: Cluster → **Modify** → **Deletion protection** aus. Dann Cluster w
 
 ## Mehr dazu
 [RDS einfach erklärt](einfach-erklaert.md) · [Verbindung testen](verbindung-von-ec2-testen.md) · [AWS: Cluster anlegen](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.CreateInstance.html) · [AWS: Serverless](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.create.html) · [AWS: Löschen](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_DeleteCluster.html)
+
+---
+
+**Dienst:** RDS · **Stichwörter:** aurora, aurora cluster, aurora postgresql, aurora mysql, serverless v2, acu, writer, reader, cluster endpoint, reader endpoint, failover, db.serverless, create-db-cluster

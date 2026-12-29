@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Key Pair anlegen, importieren und löschen
-
-**Dienst:** EC2 · **Stichwörter:** key pair, schlüsselpaar, ssh key, pem, ppk, rsa, ed25519, create-key-pair, import-key-pair, private key, chmod 400
 
 ## Ziel
 Ein Key Pair (Schlüsselpaar) brauchst du für die Anmeldung per SSH und für das Windows-Passwort. «Kein SSH» in der Aufgabe? Dann beim Start «Proceed without a key pair» wählen.
@@ -41,3 +37,7 @@ Key Pair markieren → **Actions** → **Delete**. Laufende Instanzen kennen den
 
 ## Mehr dazu
 [EC2 einfach erklärt](einfach-erklaert.md) · [SSH geht nicht](aufgaben/ssh-geht-nicht.md) · [Policy: Instance Connect](../../Policy/ec2/ec2-instance-connect.md) · [AWS: Key Pairs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-key-pairs.html)
+
+---
+
+**Dienst:** EC2 · **Stichwörter:** key pair, schlüsselpaar, ssh key, pem, ppk, rsa, ed25519, create-key-pair, import-key-pair, private key, chmod 400

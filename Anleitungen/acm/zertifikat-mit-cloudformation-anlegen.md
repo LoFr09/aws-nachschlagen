@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Certificate Manager (ACM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Zertifikat mit CloudFormation anlegen
-
-**Dienst:** ACM, CloudFormation · **Stichwörter:** acm, cloudformation, AWS::CertificateManager::Certificate, DomainValidationOptions, HostedZoneId, CREATE_IN_PROGRESS, stack hängt, automatisch validieren
 
 ## Ziel
 Eine Vorlage (Datei für CloudFormation) macht alles: Zertifikat anfordern, DNS-Eintrag setzen, warten bis **Issued**.
@@ -61,3 +57,7 @@ Zertifikat vom Dienst lösen, Stack löschen. Bleibt der CNAME in der Zone, von 
 
 ## Mehr dazu
 [ACM einfach erklärt](einfach-erklaert.md) · [Stack erstellen](../cloudformation/stack-aus-vorlage-erstellen.md) · [AWS: Vorlage](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-certificatemanager-certificate.html)
+
+---
+
+**Dienst:** ACM, CloudFormation · **Stichwörter:** acm, cloudformation, AWS::CertificateManager::Certificate, DomainValidationOptions, HostedZoneId, CREATE_IN_PROGRESS, stack hängt, automatisch validieren

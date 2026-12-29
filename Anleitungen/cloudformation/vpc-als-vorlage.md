@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFormation](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # VPC mit öffentlichen und privaten Subnetzen als Vorlage
-
-**Dienst:** CloudFormation, VPC · **Stichwörter:** vpc vorlage, template, subnetz, internet gateway, nat gateway, route table, zwei az, Fn::GetAZs, Fn::Cidr, yaml
 
 ## Ziel
 Eine Vorlage baut ein eigenes Netz (VPC) mit 2 öffentlichen und 2 privaten Subnetzen in 2 Zonen. Ein NAT Gateway gibt privaten Subnetzen Internet und lässt sich ein- und ausschalten.
@@ -166,3 +162,7 @@ Zuerst alles im Netz löschen, dann den Stack.
 
 ## Mehr dazu
 [CloudFormation einfach erklärt](einfach-erklaert.md) · [VPC von Hand](../vpc/eigene-vpc-mit-subnetzen-anlegen.md) · [AWS: VPC](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-vpc.html)
+
+---
+
+**Dienst:** CloudFormation, VPC · **Stichwörter:** vpc vorlage, template, subnetz, internet gateway, nat gateway, route table, zwei az, Fn::GetAZs, Fn::Cidr, yaml

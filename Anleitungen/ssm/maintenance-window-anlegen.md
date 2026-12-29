@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Systems Manager (SSM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Wartungsfenster anlegen (Maintenance Window)
-
-**Dienst:** SSM Maintenance Windows, IAM · **Stichwörter:** wartungsfenster, maintenance window, zeitplan, patchen nachts, register-task, register-target, cutoff, duration, zeitzone, service role
 
 ## Ziel
 Ein Wartungsfenster ist eine feste Zeit für Arbeiten. Hier: Sonntags um 02:00 bekommen alle Test-Server Updates.
@@ -70,3 +66,7 @@ Fenster wählen → **Delete**, dann die eigene Rolle.
 
 ## Mehr dazu
 [Systems Manager einfach erklärt](einfach-erklaert.md) · [AWS: Fenster anlegen](https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-maintenance-create-mw.html)
+
+---
+
+**Dienst:** SSM Maintenance Windows, IAM · **Stichwörter:** wartungsfenster, maintenance window, zeitplan, patchen nachts, register-task, register-target, cutoff, duration, zeitzone, service role

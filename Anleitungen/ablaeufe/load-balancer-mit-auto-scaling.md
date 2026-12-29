@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Load Balancer mit Auto Scaling über zwei Zonen
-
-**Dienst:** ELB, EC2 Auto Scaling · **Stichwörter:** alb, load balancer, auto scaling group, asg, target group, zielgruppe, launch template, startvorlage, zwei az, health check, /health, elb health check, unhealthy, 502, 504, min max desired
 
 ## Ziel
 Ein Load Balancer verteilt Besucher auf zwei Server in zwei Zonen (getrennte Standorte). Auto Scaling ersetzt kranke Server. Direkt aus dem Internet kommt niemand auf die Server.
@@ -53,3 +49,7 @@ Auto-Scaling-Gruppe **zuerst**, sonst startet sie neue Server. Dann Load Balance
 
 ## Mehr dazu
 [Auto-Scaling-Gruppe hinter Load Balancer](../auto-scaling/asg-mit-launch-template-hinter-alb.md) · [Health Check: Fehler finden](../elb/health-check-einstellen-und-fehler-finden.md)
+
+---
+
+**Dienst:** ELB, EC2 Auto Scaling · **Stichwörter:** alb, load balancer, auto scaling group, asg, target group, zielgruppe, launch template, startvorlage, zwei az, health check, /health, elb health check, unhealthy, 502, 504, min max desired

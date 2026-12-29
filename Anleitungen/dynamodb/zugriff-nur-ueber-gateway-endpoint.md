@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [DynamoDB](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Tabelle nur über einen Gateway Endpoint erreichbar machen
-
-**Dienst:** DynamoDB · **Stichwörter:** dynamodb, gateway endpoint, vpc endpoint, privat, ohne nat, ohne internet, aws:SourceVpce, resource-based policy, ressourcenrichtlinie, route table, prefix list, put-resource-policy, explicit deny
 
 ## Ziel
 Private Server erreichen DynamoDB ohne Internet. Der Weg heisst Gateway Endpoint (Tür im eigenen Netz). Alle anderen Wege zu den Daten sind gesperrt.
@@ -81,3 +77,7 @@ Zuerst die Tabellen-Policy löschen, dann den Endpoint. Der Gateway Endpoint ist
 
 ## Mehr dazu
 [DynamoDB einfach erklärt](einfach-erklaert.md) · [AWS: Gateway Endpoint](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-ddb.html) · [AWS: Tabellen-Policys](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-examples.html)
+
+---
+
+**Dienst:** DynamoDB · **Stichwörter:** dynamodb, gateway endpoint, vpc endpoint, privat, ohne nat, ohne internet, aws:SourceVpce, resource-based policy, ressourcenrichtlinie, route table, prefix list, put-resource-policy, explicit deny

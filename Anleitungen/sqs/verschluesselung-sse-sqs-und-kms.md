@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [SQS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Queue verschlüsseln: SSE-SQS und SSE-KMS
-
-**Dienst:** SQS, KMS · **Stichwörter:** sqs, verschlüsselung, encryption, sse-sqs, sse-kms, kms key, KmsMasterKeyId, SqsManagedSseEnabled, KMS.AccessDeniedException, kms:GenerateDataKey, kms:Decrypt, alias/aws/sqs
 
 ## Ziel
 Die Nachrichten in der Queue sind verschlüsselt. SNS und S3 dürfen trotzdem hineinschreiben.
@@ -62,3 +58,7 @@ Zuerst Queue löschen. Dann KMS → Key → **Key actions** → **Schedule key d
 
 ## Mehr dazu
 [SQS einfach erklärt](einfach-erklaert.md) · [Key Policy anpassen](../kms/key-policy-anpassen.md) · [AWS: Keys für SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-key-management.html) · [AWS: Encryption at rest](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html)
+
+---
+
+**Dienst:** SQS, KMS · **Stichwörter:** sqs, verschlüsselung, encryption, sse-sqs, sse-kms, kms key, KmsMasterKeyId, SqsManagedSseEnabled, KMS.AccessDeniedException, kms:GenerateDataKey, kms:Decrypt, alias/aws/sqs

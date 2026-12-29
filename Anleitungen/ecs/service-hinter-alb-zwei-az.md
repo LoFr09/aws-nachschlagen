@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECS (Fargate)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Service mit 2 Tasks in 2 AZ hinter einem ALB (Target Type ip)
-
-**Dienst:** ECS · **Stichwörter:** ecs, fargate, service, create-service, desired count, application load balancer, alb, target group, target type ip, awsvpc, security group, assign public ip, zwei az, multi az, listener
 
 ## Ziel
 Der Service hält 2 Tasks (laufende Container) aktiv. Ein Load Balancer (ALB) verteilt Besucher.
@@ -44,3 +40,7 @@ Service (**Force delete service**), ALB, Target Group, `webshop-task-sg`, `websh
 
 ## Mehr dazu
 [ECS einfach erklärt](einfach-erklaert.md) · [Fehlersuche](fehlersuche-tasks-stoppen-sofort.md) · [AWS: Service anlegen](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/create-service-console-v2.html)
+
+---
+
+**Dienst:** ECS · **Stichwörter:** ecs, fargate, service, create-service, desired count, application load balancer, alb, target group, target type ip, awsvpc, security group, assign public ip, zwei az, multi az, listener

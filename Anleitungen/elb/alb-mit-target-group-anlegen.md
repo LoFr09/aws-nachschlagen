@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Elastic Load Balancing](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Application Load Balancer mit Target Group und HTTP-Listener anlegen
-
-**Dienst:** Elastic Load Balancing · **Stichwörter:** alb, application load balancer, target group, zielgruppe, listener, port 80, health check, internet-facing, zwei az, register-targets, dns name, lastverteilung
 
 ## Ziel
 Ein Application Load Balancer (ALB) verteilt Besucher auf mehrere Server (Instanzen).
@@ -52,3 +48,7 @@ ALB (kostet), Target Group, Server, Firewalls (kurz warten).
 
 ## Mehr dazu
 [Load Balancer einfach erklärt](einfach-erklaert.md) · [AWS: ALB anlegen](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-application-load-balancer.html)
+
+---
+
+**Dienst:** Elastic Load Balancing · **Stichwörter:** alb, application load balancer, target group, zielgruppe, listener, port 80, health check, internet-facing, zwei az, register-targets, dns name, lastverteilung

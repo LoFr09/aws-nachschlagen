@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [RDS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler)
-
 # RDS einfach erklärt
-
-**Dienst:** RDS · **Stichwörter:** rds, datenbank, einfach erklärt, überblick, multi-az oder read replica, aurora, snapshot, backup, welche datenbank, unbekannte aufgabe
 
 ## Ziel
 RDS ist eine Mietwohnung für deine Datenbank. AWS macht die Reparaturen, du nur die Tabellen.
@@ -48,3 +44,7 @@ Status **Available**, dann [verbinden](verbindung-von-ec2-testen.md).
 - Keine Verbindung → fast immer die Security Group.
 - Änderung wirkt nicht → **Apply immediately** vergessen, oder Neustart fehlt.
 - Gestoppte Datenbank läuft wieder → AWS startet sie nach 7 Tagen.
+
+---
+
+**Dienst:** RDS · **Stichwörter:** rds, datenbank, einfach erklärt, überblick, multi-az oder read replica, aurora, snapshot, backup, welche datenbank, unbekannte aufgabe

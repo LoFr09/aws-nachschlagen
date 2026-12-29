@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFormation](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Daten behalten, wenn der Stack gelöscht wird (DeletionPolicy)
-
-**Dienst:** CloudFormation · **Stichwörter:** DeletionPolicy, UpdateReplacePolicy, Retain, Snapshot, RetainExceptOnCreate, termination protection, löschschutz, daten behalten, rds, s3, dynamodb
 
 ## Ziel
 Löschst du einen Stack, sind sonst auch die Daten weg. Mit `DeletionPolicy` bleibt der Bucket stehen und vom Volume (Disk) entsteht eine Kopie (Snapshot).
@@ -54,3 +50,7 @@ Bucket und Snapshot von Hand löschen. Sie kosten weiter.
 
 ## Mehr dazu
 [CloudFormation einfach erklärt](einfach-erklaert.md) · [Stack löschen](stack-loeschen.md) · [AWS: DeletionPolicy](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-deletionpolicy.html)
+
+---
+
+**Dienst:** CloudFormation · **Stichwörter:** DeletionPolicy, UpdateReplacePolicy, Retain, Snapshot, RetainExceptOnCreate, termination protection, löschschutz, daten behalten, rds, s3, dynamodb

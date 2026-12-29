@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFront](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Invalidation auslösen, damit neue Inhalte sichtbar werden
-
-**Dienst:** CloudFront · **Stichwörter:** cloudfront, invalidation, invalidierung, cache leeren, cache löschen, alte version, neue inhalte, create-invalidation, paths, wildcard, /*
 
 ## Ziel
 Du hast eine Datei geändert, aber Besucher sehen die alte. Eine Invalidation löscht die alte Kopie bei CloudFront.
@@ -39,3 +35,7 @@ Nichts. 1000 Pfade pro Monat sind gratis, `/*` zählt als einer.
 
 ## Mehr dazu
 [CloudFront einfach erklärt](einfach-erklaert.md) · [Policy: Invalidation](../../Policy/cloudfront/cloudfront-invalidation.md) · [AWS: Dateien erneuern](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation_Requests.html)
+
+---
+
+**Dienst:** CloudFront · **Stichwörter:** cloudfront, invalidation, invalidierung, cache leeren, cache löschen, alte version, neue inhalte, create-invalidation, paths, wildcard, /*

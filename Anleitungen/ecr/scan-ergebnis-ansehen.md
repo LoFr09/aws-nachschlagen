@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECR](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Scan-Ergebnis eines Images ansehen
-
-**Dienst:** ECR · **Stichwörter:** ecr, image scan, scan on push, schwachstellen, vulnerabilities, cve, findings, severity, critical, high, basic scanning, describe-image-scan-findings
 
 ## Ziel
 ECR prüft dein Image (Programm-Paket) auf bekannte Schwachstellen. Du siehst, wie viele es gibt und wie schlimm sie sind.
@@ -40,3 +36,7 @@ Nichts. Der Scan legt nichts an.
 
 ## Mehr dazu
 [ECR einfach erklärt](einfach-erklaert.md) · [AWS: Von Hand scannen](https://docs.aws.amazon.com/AmazonECR/latest/userguide/manual-scan.html) · [AWS: Ergebnis ansehen](https://docs.aws.amazon.com/AmazonECR/latest/userguide/describe-scan-findings.html)
+
+---
+
+**Dienst:** ECR · **Stichwörter:** ecr, image scan, scan on push, schwachstellen, vulnerabilities, cve, findings, severity, critical, high, basic scanning, describe-image-scan-findings

@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [CloudTrail](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Trail-Logs mit eigenem KMS-Key verschlüsseln
-
-**Dienst:** CloudTrail, KMS · **Stichwörter:** sse-kms, kms key, key policy, update-trail, kms-key-id, GenerateDataKey, InsufficientEncryptionPolicyException, logs verschlüsseln
 
 ## Ziel
 Die Logs des Trails (dauerhafte Aufzeichnung) mit einem eigenen Schlüssel (KMS-Key) verschlüsseln.
@@ -65,3 +61,7 @@ Zuerst im Trail die Verschlüsselung ausschalten, dann den Key zum Löschen vorm
 
 ## Mehr dazu
 [CloudTrail einfach erklärt](einfach-erklaert.md) · [Policy: KMS-Key nutzen](../../Policy/secrets-ssm-kms/kms-key-nutzen.md) · [AWS: Key Policy](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-kms-key-policy-for-cloudtrail.html)
+
+---
+
+**Dienst:** CloudTrail, KMS · **Stichwörter:** sse-kms, kms key, key policy, update-trail, kms-key-id, GenerateDataKey, InsufficientEncryptionPolicyException, logs verschlüsseln

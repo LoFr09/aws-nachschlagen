@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [CloudWatch](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Logs einmalig nach S3 exportieren
-
-**Dienst:** CloudWatch Logs, S3 · **Stichwörter:** export task, create-export-task, logs archivieren, s3 export, bucket policy, GetBucketAcl failed, PutObject call on the given bucket failed, millisekunden
 
 ## Ziel
 Logs aus CloudWatch einmalig als Dateien in einen S3-Bucket (Speicher) kopieren.
@@ -72,3 +68,7 @@ Bucket mit **Empty** leeren, dann löschen.
 
 ## Mehr dazu
 [CloudWatch einfach erklärt](einfach-erklaert.md) · [Policy: Log-Export](../../Policy/s3/s3-bucket-policy-logs-export.md) · [AWS: Export](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/S3ExportTasksConsole.html)
+
+---
+
+**Dienst:** CloudWatch Logs, S3 · **Stichwörter:** export task, create-export-task, logs archivieren, s3 export, bucket policy, GetBucketAcl failed, PutObject call on the given bucket failed, millisekunden

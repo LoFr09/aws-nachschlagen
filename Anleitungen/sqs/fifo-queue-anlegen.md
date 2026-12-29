@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [SQS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # FIFO-Queue anlegen: Reihenfolge und keine Duplikate
-
-**Dienst:** SQS · **Stichwörter:** sqs, fifo, .fifo, reihenfolge, duplikate, message group id, deduplication id, content-based deduplication, exactly-once, MissingParameter
 
 ## Ziel
 Eine FIFO-Queue liefert Nachrichten in der Reihenfolge, in der sie gesendet wurden. Doppelte lässt sie weg. FIFO heisst: Wer zuerst kommt, ist zuerst dran.
@@ -40,3 +36,7 @@ Queue wählen → **Delete**.
 
 ## Mehr dazu
 [SQS einfach erklärt](einfach-erklaert.md) · [FIFO-Topic mit FIFO-Queue](../sns/fifo-topic-mit-fifo-queue.md) · [AWS: FIFO-Queue anlegen](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/creating-sqs-fifo-queues.html) · [AWS: Zustelllogik](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html)
+
+---
+
+**Dienst:** SQS · **Stichwörter:** sqs, fifo, .fifo, reihenfolge, duplikate, message group id, deduplication id, content-based deduplication, exactly-once, MissingParameter

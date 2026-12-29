@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECS (Fargate)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Fargate-Task im privaten Subnetz ohne NAT (VPC Endpoints)
-
-**Dienst:** ECS, VPC · **Stichwörter:** ecs, fargate, privates subnetz, ohne internet, ohne nat, vpc endpoint, ecr.api, ecr.dkr, logs, s3 gateway endpoint, CannotPullContainerError, ResourceInitializationError, assignPublicIp DISABLED
 
 ## Ziel
 Ein Container läuft ohne Internet. Image und Logs gehen über VPC Endpoints (private Türen zu AWS-Diensten).
@@ -44,3 +40,7 @@ Service, Endpoints, `endpoint-sg`, `task-privat-sg`. Interface Endpoints kosten 
 
 ## Mehr dazu
 [ECS einfach erklärt](einfach-erklaert.md) · [AWS: Endpoints für ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/vpc-endpoints.html)
+
+---
+
+**Dienst:** ECS, VPC · **Stichwörter:** ecs, fargate, privates subnetz, ohne internet, ohne nat, vpc endpoint, ecr.api, ecr.dkr, logs, s3 gateway endpoint, CannotPullContainerError, ResourceInitializationError, assignPublicIp DISABLED

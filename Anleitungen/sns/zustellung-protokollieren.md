@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [SNS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # SNS-Zustellungen in CloudWatch Logs protokollieren
-
-**Dienst:** SNS, CloudWatch, IAM · **Stichwörter:** sns, delivery status logging, zustellung protokollieren, SQSSuccessFeedbackRoleArn, SQSFailureFeedbackRoleArn, SuccessFeedbackSampleRate, log group sns, providerResponse
 
 ## Ziel
 SNS schreibt für jede Zustellung in ein Log, ob sie geklappt hat und warum nicht. Das Log liegt in CloudWatch Logs (Sammelstelle für Logs).
@@ -41,3 +37,7 @@ Unter **Delivery status logging** den Haken entfernen. Dann Log Groups und die n
 
 ## Mehr dazu
 [SNS einfach erklärt](einfach-erklaert.md) · [Fehlersuche](fehlersuche-mail-oder-nachricht-kommt-nicht.md) · [AWS: Delivery Status Logging](https://docs.aws.amazon.com/sns/latest/dg/topics-attrib.html) · [AWS: Rechte und Log Groups](https://docs.aws.amazon.com/sns/latest/dg/topics-attrib-prereq.html)
+
+---
+
+**Dienst:** SNS, CloudWatch, IAM · **Stichwörter:** sns, delivery status logging, zustellung protokollieren, SQSSuccessFeedbackRoleArn, SQSFailureFeedbackRoleArn, SuccessFeedbackSampleRate, log group sns, providerResponse

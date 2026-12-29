@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Elastic Load Balancing](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Internen Application Load Balancer anlegen
-
-**Dienst:** Elastic Load Balancing · **Stichwörter:** internal load balancer, interner alb, scheme internal, private subnetze, backend, app tier, mehrschichtige architektur, nicht aus dem internet erreichbar
 
 ## Ziel
 Ein interner Load Balancer (ALB) verteilt Anfragen vom Webserver auf die Anwendungsserver dahinter. Aus dem Internet ist er nicht erreichbar.
@@ -45,3 +41,7 @@ ALB (kostet), Target Group, Regel bei `app-1`, dann `app-alb-sg`.
 
 ## Mehr dazu
 [Load Balancer einfach erklärt](einfach-erklaert.md) · [AWS: Intern und öffentlich](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
+
+---
+
+**Dienst:** Elastic Load Balancing · **Stichwörter:** internal load balancer, interner alb, scheme internal, private subnetze, backend, app tier, mehrschichtige architektur, nicht aus dem internet erreichbar

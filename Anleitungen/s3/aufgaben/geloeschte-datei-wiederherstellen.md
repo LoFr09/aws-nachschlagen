@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [S3](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
-
 # Gelöschte oder überschriebene Datei zurückholen
-
-**Dienst:** S3 · **Stichwörter:** versioning, versionierung, delete marker, löschmarkierung, wiederherstellen, alte version, versionen anzeigen, versehentlich gelöscht
 
 ## Aufgabe
 
@@ -43,3 +39,7 @@ Der zweite Weg behält alle Versionen. Darum ist er sicherer, als die falsche Ve
 ## Aufräumen
 
 [Bucket mit Versionen leeren und löschen](../bucket-mit-versionen-leeren-und-loeschen.md)
+
+---
+
+**Dienst:** S3 · **Stichwörter:** versioning, versionierung, delete marker, löschmarkierung, wiederherstellen, alte version, versionen anzeigen, versehentlich gelöscht

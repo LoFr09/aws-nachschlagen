@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Systems Manager (SSM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Befehl mit Run Command auf Instanzen ausführen
-
-**Dienst:** SSM · **Stichwörter:** run command, send-command, AWS-RunShellScript, befehl ausführen, mehrere instanzen, tag, get-command-invocation, ausgabe, standardoutput, ssm, ohne ssh
 
 ## Ziel
 Du führst einen Befehl auf einem oder vielen Servern gleichzeitig aus, ohne dich anzumelden.
@@ -50,3 +46,7 @@ Nichts. Der Befehl legt in AWS nichts an.
 
 ## Mehr dazu
 [Systems Manager einfach erklärt](einfach-erklaert.md) · [Policy: Run Command](../../Policy/secrets-ssm-kms/ssm-run-command.md) · [AWS: Run Command](https://docs.aws.amazon.com/systems-manager/latest/userguide/running-commands-console.html)
+
+---
+
+**Dienst:** SSM · **Stichwörter:** run command, send-command, AWS-RunShellScript, befehl ausführen, mehrere instanzen, tag, get-command-invocation, ausgabe, standardoutput, ssm, ohne ssh

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Secrets Manager](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Secret in Secrets Manager anlegen und lesen
-
-**Dienst:** Secrets Manager · **Stichwörter:** secrets manager, secret, geheimnis, create-secret, get-secret-value, secretstring, kms key, aws/secretsmanager, passwort speichern, api key, key/value, other type of secret
 
 ## Ziel
 Ein Secret ist ein Passwort im Tresor. Anwendungen holen es dort ab, es steht nie im Code.
@@ -41,3 +37,7 @@ Ein Secret ist ein Passwort im Tresor. Anwendungen holen es dort ab, es steht ni
 
 ## Mehr dazu
 [Secrets Manager einfach erklärt](einfach-erklaert.md) · [AWS: Secret anlegen](https://docs.aws.amazon.com/secretsmanager/latest/userguide/create_secret.html)
+
+---
+
+**Dienst:** Secrets Manager · **Stichwörter:** secrets manager, secret, geheimnis, create-secret, get-secret-value, secretstring, kms key, aws/secretsmanager, passwort speichern, api key, key/value, other type of secret

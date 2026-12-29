@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Elastic IP anlegen und einer Instanz zuweisen
-
-**Dienst:** EC2 · **Stichwörter:** elastic ip, eip, feste ip, statische ip, allocate-address, associate-address, release-address, öffentliche ip bleibt, kosten
 
 ## Ziel
 Eine Elastic IP ist eine feste öffentliche Adresse. Sie bleibt gleich, auch wenn du die Instanz (virtueller Server) stoppst und wieder startest.
@@ -41,3 +37,7 @@ Eine Elastic IP kostet immer, auch unbenutzt.
 
 ## Mehr dazu
 [EC2 einfach erklärt](einfach-erklaert.md) · [AWS: Elastic IP](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html)
+
+---
+
+**Dienst:** EC2 · **Stichwörter:** elastic ip, eip, feste ip, statische ip, allocate-address, associate-address, release-address, öffentliche ip bleibt, kosten

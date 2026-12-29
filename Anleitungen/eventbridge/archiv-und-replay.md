@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EventBridge und Scheduler](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Events archivieren und nochmals abspielen
-
-**Dienst:** EventBridge · **Stichwörter:** eventbridge, archive, archiv, replay, nochmals abspielen, wiederholen, start-replay, create-archive, replay-name, retention, events verloren
 
 ## Ziel
 Ein Archiv hebt Events auf. Mit einem Replay spielst du sie später nochmals ab, z. B. wenn ein Programm kaputt war.
@@ -46,3 +42,7 @@ Archiv löschen, dann Regel, dann Bus. Replays verschwinden nach 90 Tagen von se
 
 ## Mehr dazu
 [EventBridge einfach erklärt](einfach-erklaert.md) · [AWS: Archiv anlegen](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-archive-event.html) · [AWS: Abspielen](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-replay-archived-event.html)
+
+---
+
+**Dienst:** EventBridge · **Stichwörter:** eventbridge, archive, archiv, replay, nochmals abspielen, wiederholen, start-replay, create-archive, replay-name, retention, events verloren

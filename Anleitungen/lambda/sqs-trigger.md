@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Lambda](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Lambda verarbeitet Nachrichten aus einer SQS-Queue (SQS-Trigger)
-
-**Dienst:** Lambda, SQS · **Stichwörter:** lambda, sqs trigger, event source mapping, queue, batch size, visibility timeout, AWSLambdaSQSQueueExecutionRole, worker, nachrichten verarbeiten, ReportBatchItemFailures
 
 ## Ziel
 Eine Queue ist eine Warteschlange für Nachrichten. Lambda holt sie ab und verarbeitet sie. Klappt es, löscht Lambda die Nachricht selbst.
@@ -54,3 +50,7 @@ def lambda_handler(event, context):
 
 ## Mehr dazu
 [Lambda einfach erklärt](einfach-erklaert.md) · [Policy: SQS-Trigger](../../Policy/lambda/lambda-sqs-trigger.md) · [AWS: SQS-Trigger](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html)
+
+---
+
+**Dienst:** Lambda, SQS · **Stichwörter:** lambda, sqs trigger, event source mapping, queue, batch size, visibility timeout, AWSLambdaSQSQueueExecutionRole, worker, nachrichten verarbeiten, ReportBatchItemFailures

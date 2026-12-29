@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [RDS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Dump in die Datenbank importieren (PostgreSQL und MySQL)
-
-**Dienst:** RDS · **Stichwörter:** rds, dump, import, migration, sql datei, pg_dump, psql, pg_restore, mysqldump, mysql, datenbank umziehen, daten laden, createdb, must be owner, access denied super
 
 ## Ziel
 Ein Dump ist eine Datenbank als Textdatei. Du lädst `shop.sql` in `webshop-db`.
@@ -58,3 +54,7 @@ mysql -h $HOST -u dbadmin -p -e 'SHOW TABLES IN shop;'    # MySQL
 
 ## Mehr dazu
 [RDS einfach erklärt](einfach-erklaert.md) · [Snapshot nach dem Import](snapshot-und-restore.md) · [AWS: PostgreSQL-Dump](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/PostgreSQL.Procedural.Importing.EC2.html) · [AWS: MySQL-Dump](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/mysql-importing-data-external-database.html)
+
+---
+
+**Dienst:** RDS · **Stichwörter:** rds, dump, import, migration, sql datei, pg_dump, psql, pg_restore, mysqldump, mysql, datenbank umziehen, daten laden, createdb, must be owner, access denied super

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Lambda schreibt Dateien in einen privaten S3-Bucket
-
-**Dienst:** Lambda, IAM, S3 · **Stichwörter:** lambda, python, s3, putobject, ausführungsrolle, execution role, least privilege, reports, präfix, block public access, test event, accessdenied
 
 ## Ziel
 Lambda führt deinen Code aus, ohne Server. Jeder Aufruf legt eine Datei in einem privaten Bucket (Ablage in S3) unter `reports/` ab. Die Funktion darf nur das und Logs schreiben.
@@ -40,3 +36,7 @@ Funktion, Protokollgruppe, Rolle und Policy löschen. Bucket zuerst leeren, dann
 
 ## Mehr dazu
 [Lambda einfach erklärt](../lambda/einfach-erklaert.md) · [Funktion mit eigener Rolle](../lambda/funktion-mit-eigener-rolle-erstellen.md) · [Test und Logs prüfen](../lambda/test-event-und-logs-pruefen.md)
+
+---
+
+**Dienst:** Lambda, IAM, S3 · **Stichwörter:** lambda, python, s3, putobject, ausführungsrolle, execution role, least privilege, reports, präfix, block public access, test event, accessdenied

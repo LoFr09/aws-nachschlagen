@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [S3](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Replikation in einen zweiten Bucket einrichten
-
-**Dienst:** S3 · **Stichwörter:** s3, replikation, replication, crr, srr, cross-region, zweiter bucket, kopie, replication rule, iam rolle, versioning, replicationstatus, delete marker
 
 ## Ziel
 S3 kopiert jede neue Datei automatisch in einen zweiten Bucket, auch in eine andere Region.
@@ -44,3 +40,7 @@ Regel löschen, beide Buckets [leeren und löschen](bucket-mit-versionen-leeren-
 
 ## Mehr dazu
 [S3 einfach erklärt](einfach-erklaert.md) · [AWS: Replikation](https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-walkthrough1.html)
+
+---
+
+**Dienst:** S3 · **Stichwörter:** s3, replikation, replication, crr, srr, cross-region, zweiter bucket, kopie, replication rule, iam rolle, versioning, replicationstatus, delete marker

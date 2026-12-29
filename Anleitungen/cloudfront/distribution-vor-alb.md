@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFront](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # CloudFront vor einem Application Load Balancer
-
-**Dienst:** CloudFront · **Stichwörter:** cloudfront, alb, load balancer, custom origin, distribution, prefix list, com.amazonaws.global.cloudfront.origin-facing, custom header, x-origin-verify, direkter zugriff sperren, cachingdisabled, allviewer, 502, 504
 
 ## Ziel
 Besucher kommen über CloudFront auf den Load Balancer (ALB).
@@ -46,3 +42,7 @@ Direkten Zugriff sperren, wenn verlangt:
 
 ## Mehr dazu
 [CloudFront einfach erklärt](einfach-erklaert.md) · [Fehlersuche](fehlersuche-403-und-504.md) · [AWS: ALB sperren](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html)
+
+---
+
+**Dienst:** CloudFront · **Stichwörter:** cloudfront, alb, load balancer, custom origin, distribution, prefix list, com.amazonaws.global.cloudfront.origin-facing, custom header, x-origin-verify, direkter zugriff sperren, cachingdisabled, allviewer, 502, 504

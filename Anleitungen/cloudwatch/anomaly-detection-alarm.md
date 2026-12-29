@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudWatch](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Alarm bei ungewöhnlichen Werten (Anomaly Detection)
-
-**Dienst:** CloudWatch, SNS · **Stichwörter:** anomaly detection, anomalie, band, ANOMALY_DETECTION_BAND, put-anomaly-detector, LessThanLowerOrGreaterThanUpperThreshold, kein fester schwellwert
 
 ## Ziel
 CloudWatch lernt, was normal ist. Der Alarm meldet, wenn die CPU davon abweicht. Du brauchst keine feste Grenze.
@@ -42,3 +38,7 @@ Kostet laufend. Zuerst den Alarm löschen, sonst entsteht das gelernte Modell ne
 
 ## Mehr dazu
 [CloudWatch einfach erklärt](einfach-erklaert.md) · [Metric Math](alarm-mit-metric-math.md) · [AWS: Anomaly Detection](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Create_Anomaly_Detection_Alarm.html)
+
+---
+
+**Dienst:** CloudWatch, SNS · **Stichwörter:** anomaly detection, anomalie, band, ANOMALY_DETECTION_BAND, put-anomaly-detector, LessThanLowerOrGreaterThanUpperThreshold, kein fester schwellwert

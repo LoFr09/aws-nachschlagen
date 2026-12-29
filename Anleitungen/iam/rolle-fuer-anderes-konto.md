@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [IAM](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Rolle für ein anderes Konto (Cross-Account)
-
-**Dienst:** IAM, STS · **Stichwörter:** cross account, anderes konto, trust policy, external id, sts:ExternalId, fremdes konto, partner, assume role, bucket in anderem konto
 
 ## Ziel
 Leute aus Konto **B** (`444455556666`) lesen einen Bucket in Konto **A** (`111122223333`). Sie wechseln dafür in eine Rolle (Rechte zum Ausleihen) von A.
@@ -71,3 +67,7 @@ In B die Inline Policy entfernen, in A die Rolle löschen.
 
 ## Mehr dazu
 [IAM einfach erklärt](einfach-erklaert.md) · [Trust Policy mit External ID](../../Policy/vertrauen/trust-anderes-konto-externalid.md) · [AWS: Tutorial](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html)
+
+---
+
+**Dienst:** IAM, STS · **Stichwörter:** cross account, anderes konto, trust policy, external id, sts:ExternalId, fremdes konto, partner, assume role, bucket in anderem konto

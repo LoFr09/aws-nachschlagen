@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFormation](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Stack aus einer Vorlage erstellen (Beispiel: privater S3-Bucket)
-
-**Dienst:** CloudFormation · **Stichwörter:** cloudformation, cfn, stack, create-stack, template, vorlage, yaml, s3 bucket, upload a template file, deploy, rollback, create_failed, stack events, outputs
 
 ## Ziel
 Eine Vorlage ist ein Bauplan. Du lädst sie hoch und AWS baut daraus einen Stack. Beispiel: ein privater S3-Bucket.
@@ -57,3 +53,7 @@ Stack löschen, alles darin geht mit. Einen vollen Bucket zuerst leeren: [Stack 
 
 ## Mehr dazu
 [CloudFormation einfach erklärt](einfach-erklaert.md) · [Fehlersuche](fehlersuche-rollback.md) · [AWS: Stack erstellen](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-create-stack.html)
+
+---
+
+**Dienst:** CloudFormation · **Stichwörter:** cloudformation, cfn, stack, create-stack, template, vorlage, yaml, s3 bucket, upload a template file, deploy, rollback, create_failed, stack events, outputs

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Lambda](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Lambda-Code ändern und neu deployen
-
-**Dienst:** Lambda · **Stichwörter:** lambda, code ändern, deploy, update function code, zip, neu hochladen, timeout, memory, handler ändern, function updated, konfiguration
 
 ## Ziel
 Du änderst den Code einer Funktion. Mit **Deploy** (aktiv schalten) läuft die neue Fassung.
@@ -43,3 +39,7 @@ Nichts. Die Funktion löschst du mit [ihrer Anleitung](funktion-mit-eigener-roll
 
 ## Mehr dazu
 [Lambda einfach erklärt](einfach-erklaert.md) · [Testen und Logs](test-event-und-logs-pruefen.md) · [Policy: Code deployen](../../Policy/lambda/lambda-code-deployen.md) · [AWS: Zip-Pakete](https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-zip.html)
+
+---
+
+**Dienst:** Lambda · **Stichwörter:** lambda, code ändern, deploy, update function code, zip, neu hochladen, timeout, memory, handler ändern, function updated, konfiguration

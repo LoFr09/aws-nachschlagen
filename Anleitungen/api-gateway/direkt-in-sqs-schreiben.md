@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [API Gateway](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # API Gateway schreibt direkt in SQS
-
-**Dienst:** API Gateway (HTTP API), SQS · **Stichwörter:** sqs, SQS-SendMessage, first-class integration, ohne lambda, aws service integration, integration-subtype, credentials-arn, queue, entkoppeln, MessageBody
 
 ## Ziel
 Die API legt jede Anfrage direkt in eine Queue (Warteschlange, SQS). Ohne Lambda dazwischen.
@@ -66,3 +62,7 @@ API, Rolle, Queue löschen. Kosten entstehen nur pro Aufruf.
 
 ## Mehr dazu
 [API Gateway einfach erklärt](einfach-erklaert.md) · [Trust Policy](../../Policy/vertrauen/trust-api-gateway.md) · [AWS: Dienste direkt anbinden](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-aws-services.html) · [AWS: Parameter](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-aws-services-reference.html)
+
+---
+
+**Dienst:** API Gateway (HTTP API), SQS · **Stichwörter:** sqs, SQS-SendMessage, first-class integration, ohne lambda, aws service integration, integration-subtype, credentials-arn, queue, entkoppeln, MessageBody

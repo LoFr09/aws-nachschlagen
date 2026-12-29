@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Webserver mit User Data starten, der seine Instance-ID zeigt
-
-**Dienst:** EC2 · **Stichwörter:** ec2, run-instances, user data, benutzerdaten, webserver, apache, httpd, dnf, amazon linux 2023, instance-id, imdsv2, kein key pair, öffentliche ip, startseite
 
 ## Ziel
 Ein Server (Instanz) installiert beim ersten Start selbst einen Webserver. Die Seite zeigt seine Instance-ID.
@@ -60,3 +56,7 @@ Zwei bis drei Minuten warten. `http://` und die **Public IPv4 address** öffnen:
 
 ## Mehr dazu
 [EC2 einfach erklärt](einfach-erklaert.md) · [Policy: PassRole](../../Policy/iam/iam-passrole.md) · [AWS: User Data](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html)
+
+---
+
+**Dienst:** EC2 · **Stichwörter:** ec2, run-instances, user data, benutzerdaten, webserver, apache, httpd, dnf, amazon linux 2023, instance-id, imdsv2, kein key pair, öffentliche ip, startseite

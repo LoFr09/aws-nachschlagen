@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [Secrets Manager](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Der Reihe nach prüfen](#der-reihe-nach-prüfen) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Fehlersuche: Secret lässt sich nicht lesen
-
-**Dienst:** Secrets Manager, IAM, KMS · **Stichwörter:** secrets manager, fehlersuche, AccessDeniedException, ResourceNotFoundException, InvalidRequestException, kms decrypt, timeout, Access to KMS is not allowed, GetSecretValue
 
 ## Ziel
 Eine Anwendung kann ihr Passwort nicht aus dem Tresor (Secrets Manager) lesen. Die Fehlermeldung zeigt dir den Grund.
@@ -54,3 +50,7 @@ Nichts. Einen neuen Endpoint löschen, wenn er nicht mehr nötig ist, er kostet 
 
 ## Mehr dazu
 [Secrets Manager einfach erklärt](einfach-erklaert.md) · [Policy Simulator](../iam/policy-mit-simulator-pruefen.md) · [AWS: Troubleshooting](https://docs.aws.amazon.com/secretsmanager/latest/userguide/troubleshoot.html)
+
+---
+
+**Dienst:** Secrets Manager, IAM, KMS · **Stichwörter:** secrets manager, fehlersuche, AccessDeniedException, ResourceNotFoundException, InvalidRequestException, kms decrypt, timeout, Access to KMS is not allowed, GetSecretValue

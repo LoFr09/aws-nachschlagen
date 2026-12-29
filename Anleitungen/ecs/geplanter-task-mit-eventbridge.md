@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECS (Fargate)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Task nach Zeitplan starten (EventBridge Scheduler)
-
-**Dienst:** ECS, EventBridge · **Stichwörter:** ecs, geplanter task, scheduled task, cron, eventbridge scheduler, run-task, zeitplan, create-schedule, scheduler.amazonaws.com, iam:PassRole, zeitzone
 
 ## Ziel
 Ein Container startet täglich um 02:00 Uhr Schweizer Zeit. Der Scheduler ist der Wecker.
@@ -45,3 +41,7 @@ Zuerst den Zeitplan löschen, sonst kostet er weiter. Dann Rolle und Task Defini
 
 ## Mehr dazu
 [ECS einfach erklärt](einfach-erklaert.md) · [AWS: ECS mit Scheduler](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/tasks-scheduled-eventbridge-scheduler.html) · [AWS: Cron und Rate](https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html)
+
+---
+
+**Dienst:** ECS, EventBridge · **Stichwörter:** ecs, geplanter task, scheduled task, cron, eventbridge scheduler, run-task, zeitplan, create-schedule, scheduler.amazonaws.com, iam:PassRole, zeitzone

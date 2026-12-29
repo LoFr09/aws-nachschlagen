@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [SQS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Long Polling einschalten
-
-**Dienst:** SQS · **Stichwörter:** sqs, long polling, short polling, ReceiveMessageWaitTimeSeconds, WaitTimeSeconds, receive message wait time, leere antworten, NumberOfEmptyReceives, kosten senken
 
 ## Ziel
 Long Polling heisst: Der Empfänger wartet bis zu 20 Sekunden auf eine Nachricht, statt sofort eine leere Antwort zu bekommen. Das spart Aufrufe und damit Geld.
@@ -35,3 +31,7 @@ Nichts. Testqueue löschen: Queue wählen → **Delete**.
 
 ## Mehr dazu
 [SQS einfach erklärt](einfach-erklaert.md) · [Nachrichten senden und empfangen](nachrichten-senden-empfangen-loeschen.md) · [AWS: Short und Long Polling](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html)
+
+---
+
+**Dienst:** SQS · **Stichwörter:** sqs, long polling, short polling, ReceiveMessageWaitTimeSeconds, WaitTimeSeconds, receive message wait time, leere antworten, NumberOfEmptyReceives, kosten senken

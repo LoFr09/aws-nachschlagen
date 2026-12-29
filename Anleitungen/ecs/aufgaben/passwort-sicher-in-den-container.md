@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [ECS (Fargate)](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
-
 # Passwort sicher in einen Container geben
-
-**Dienst:** ECS · **Stichwörter:** secrets, valuefrom, secrets manager, parameter store, umgebungsvariable, execution role, getsecretvalue, resourceinitializationerror, kein klartext
 
 ## Aufgabe
 
@@ -42,3 +38,7 @@ Der Task läuft. In der Task Definition steht nur der ARN, kein Passwort. Den We
 ## Aufräumen
 
 Service löschen oder umstellen, Recht aus der Rolle nehmen, Secret löschen. Ein Secret kostet laufend.
+
+---
+
+**Dienst:** ECS · **Stichwörter:** secrets, valuefrom, secrets manager, parameter store, umgebungsvariable, execution role, getsecretvalue, resourceinitializationerror, kein klartext

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Step Functions](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Daten zwischen Schritten: JSONata und Variablen
-
-**Dienst:** Step Functions · **Stichwörter:** step functions, jsonata, variablen, assign, output, arguments, $states.input, $states.result, $states.context, daten weitergeben, umformen, jsonpath, querylanguage, States.QueryEvaluationError
 
 ## Ziel
 Daten von einem Schritt zum nächsten geben. Der Ablauf merkt sich die Bestellnummer, rechnet die Summe und gibt am Schluss beides aus. JSONata ist die Schreibweise für Berechnungen in `{% ... %}`.
@@ -78,3 +74,7 @@ State Machine und Rolle löschen.
 
 ## Mehr dazu
 [Step Functions einfach erklärt](einfach-erklaert.md) · [AWS: Variablen](https://docs.aws.amazon.com/step-functions/latest/dg/workflow-variables.html) · [AWS: JSONata](https://docs.aws.amazon.com/step-functions/latest/dg/transforming-data.html)
+
+---
+
+**Dienst:** Step Functions · **Stichwörter:** step functions, jsonata, variablen, assign, output, arguments, $states.input, $states.result, $states.context, daten weitergeben, umformen, jsonpath, querylanguage, States.QueryEvaluationError

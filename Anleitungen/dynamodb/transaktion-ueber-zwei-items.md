@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [DynamoDB](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Zwei Items in einer Transaktion ändern
-
-**Dienst:** DynamoDB · **Stichwörter:** dynamodb, transaktion, transaction, transact-write-items, TransactWriteItems, alles oder nichts, acid, atomar, TransactionCanceledException, ConditionalCheckFailed, client request token, lagerbestand
 
 ## Ziel
 Bestellung anlegen **und** Lagerbestand senken. Entweder passiert beides oder nichts. Das heisst Transaktion.
@@ -77,3 +73,7 @@ Lambda, ihre Rolle, `Lager` und den Eintrag `B-200` löschen.
 
 ## Mehr dazu
 [DynamoDB einfach erklärt](einfach-erklaert.md) · [Bedingtes Schreiben](bedingtes-schreiben-gegen-ueberschreiben.md) · [AWS: Transaktionen](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html)
+
+---
+
+**Dienst:** DynamoDB · **Stichwörter:** dynamodb, transaktion, transaction, transact-write-items, TransactWriteItems, alles oder nichts, acid, atomar, TransactionCanceledException, ConditionalCheckFailed, client request token, lagerbestand

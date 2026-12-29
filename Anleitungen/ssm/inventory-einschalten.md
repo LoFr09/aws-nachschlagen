@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Systems Manager (SSM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Inventar einschalten: welche Software ist wo installiert?
-
-**Dienst:** SSM Inventory · **Stichwörter:** inventory, inventar, AWS-GatherSoftwareInventory, installierte software, version, list-inventory-entries, get-inventory, association
 
 ## Ziel
 Eine Inventarliste zeigt, welche Programme in welcher Version auf deinen Servern installiert sind. AWS sammelt das automatisch.
@@ -42,3 +38,7 @@ Die Instanzen sind in Systems Manager **Online**: [Session Manager](session-mana
 
 ## Mehr dazu
 [Systems Manager einfach erklärt](einfach-erklaert.md) · [State Manager](state-manager-association.md) · [AWS: Inventory einrichten](https://docs.aws.amazon.com/systems-manager/latest/userguide/inventory-collection.html)
+
+---
+
+**Dienst:** SSM Inventory · **Stichwörter:** inventory, inventar, AWS-GatherSoftwareInventory, installierte software, version, list-inventory-entries, get-inventory, association

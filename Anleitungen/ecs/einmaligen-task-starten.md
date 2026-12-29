@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [ECS (Fargate)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Einmaligen Task starten (run-task)
-
-**Dienst:** ECS · **Stichwörter:** ecs, fargate, run-task, standalone task, einmaliger task, job, batch, migration, command override, overrides, exit code, tasks-stopped
 
 ## Ziel
 Ein Container läuft einmal, macht seine Arbeit und stoppt. Ein Service würde ihn neu starten, darum hier keiner.
@@ -71,3 +67,7 @@ Task Definition: **Actions** → **Deregister**. Dann Log Group löschen.
 
 ## Mehr dazu
 [ECS einfach erklärt](einfach-erklaert.md) · [Fehlersuche](fehlersuche-tasks-stoppen-sofort.md) · [AWS: Task einmalig starten](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/standalone-task-create.html)
+
+---
+
+**Dienst:** ECS · **Stichwörter:** ecs, fargate, run-task, standalone task, einmaliger task, job, batch, migration, command override, overrides, exit code, tasks-stopped

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECR](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Images von Hand löschen
-
-**Dienst:** ECR · **Stichwörter:** ecr, image löschen, batch-delete-image, untagged, tag entfernen, digest, delete-repository, RepositoryNotEmptyException, speicher aufräumen
 
 ## Ziel
 Du löschst einzelne Images (Programm-Pakete) aus dem Repository `webshop`. Das spart Speicherkosten.
@@ -44,3 +40,7 @@ Nichts weiter.
 
 ## Mehr dazu
 [ECR einfach erklärt](einfach-erklaert.md) · [AWS: Image löschen](https://docs.aws.amazon.com/AmazonECR/latest/userguide/delete_image.html)
+
+---
+
+**Dienst:** ECR · **Stichwörter:** ecr, image löschen, batch-delete-image, untagged, tag entfernen, digest, delete-repository, RepositoryNotEmptyException, speicher aufräumen

@@ -1,12 +1,8 @@
 [Startseite](../../README.md) · [CloudTrail](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Prüfen, ob jemand Trail-Logs verändert hat
-
-**Dienst:** CloudTrail · **Stichwörter:** log file validation, integrität, digest, validate-logs, sha-256, manipulation, hash value doesn't match, not found, enable-log-file-validation
 
 ## Ziel
 Beweisen, dass niemand die Log-Dateien des Trails (dauerhafte Aufzeichnung) geändert oder gelöscht hat.
@@ -52,3 +48,7 @@ Kann eingeschaltet bleiben.
 
 ## Mehr dazu
 [CloudTrail einfach erklärt](einfach-erklaert.md) · [Logs verschlüsseln](log-dateien-verschluesseln-mit-kms.md) · [AWS: Logs prüfen](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-cli.html)
+
+---
+
+**Dienst:** CloudTrail · **Stichwörter:** log file validation, integrität, digest, validate-logs, sha-256, manipulation, hash value doesn't match, not found, enable-log-file-validation

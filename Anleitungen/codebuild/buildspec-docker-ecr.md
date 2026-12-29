@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CodeBuild](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # buildspec.yml für Docker-Build mit Push nach ECR (und imagedefinitions.json für ECS)
-
-**Dienst:** CodeBuild · **Stichwörter:** codebuild, buildspec, buildspec.yml, docker build, docker push, ecr login, pre_build, build, post_build, artifacts, imagedefinitions.json, image tag, phasen, yaml
 
 ## Ziel
 Die `buildspec.yml` ist die Einkaufsliste für CodeBuild (Dienst, der Code baut). Sie sagt: bei ECR (Lager für Images) anmelden, Docker-Image bauen, hochladen.
@@ -66,3 +62,7 @@ Alte Images in ECR löschen, sie kosten Speicher: [Lifecycle Policy](../ecr/life
 
 ## Mehr dazu
 [CodeBuild-Projekt anlegen](projekt-docker-image-nach-ecr.md) · [Policy: CodeBuild](../../Policy/codebuild/codebuild-grundrechte.md)
+
+---
+
+**Dienst:** CodeBuild · **Stichwörter:** codebuild, buildspec, buildspec.yml, docker build, docker push, ecr login, pre_build, build, post_build, artifacts, imagedefinitions.json, image tag, phasen, yaml

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Step Functions](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Express-Workflow mit CloudWatch Logs
-
-**Dienst:** Step Functions, CloudWatch Logs · **Stichwörter:** step functions, express, standard oder express, logging, cloudwatch logs, start-sync-execution, vendedlogs, logging-configuration, log level all error fatal, logs:CreateLogDelivery, not authorized to access the Log Destination
 
 ## Ziel
 Ein Express-Ablauf ist für sehr viele kurze Läufe gemacht. Was passiert ist, liest du in CloudWatch Logs (Sammelstelle für Logs).
@@ -57,3 +53,7 @@ State Machine, Rolle und Log Group löschen. Logs kosten nach Menge.
 
 ## Mehr dazu
 [Step Functions einfach erklärt](einfach-erklaert.md) · [AWS: Standard oder Express](https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html)
+
+---
+
+**Dienst:** Step Functions, CloudWatch Logs · **Stichwörter:** step functions, express, standard oder express, logging, cloudwatch logs, start-sync-execution, vendedlogs, logging-configuration, log level all error fatal, logs:CreateLogDelivery, not authorized to access the Log Destination

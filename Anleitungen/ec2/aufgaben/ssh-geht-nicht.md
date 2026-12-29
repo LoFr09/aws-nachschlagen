@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [EC2](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht)
-
 # Defekte Instanz: SSH geht nicht mehr
-
-**Dienst:** EC2 · **Stichwörter:** fehlersuche, troubleshooting, ssh, port 22, connection timed out, permission denied, connection refused, instanz gestoppt, security group, meine ip, öffentliche ip, route table, network acl
 
 ## Aufgabe
 Ein Server (Instanz) antwortet nicht mehr auf SSH (Anmeldung per Kommandozeile). Finde die Ursache und stelle den Zugang wieder her, nur von deiner eigenen IP.
@@ -42,3 +38,7 @@ Es können **mehrere** Fehler eingebaut sein. Nach jeder Korrektur neu testen.
 
 ## Mehr dazu
 [EC2 einfach erklärt](../einfach-erklaert.md) · [Instanz nicht erreichbar](../../vpc/fehlersuche-instanz-nicht-erreichbar.md) · Passt zur offiziellen Beispielaufgabe: <https://skills53.ch/regionals/training/example-tasks/basic-compute/>
+
+---
+
+**Dienst:** EC2 · **Stichwörter:** fehlersuche, troubleshooting, ssh, port 22, connection timed out, permission denied, connection refused, instanz gestoppt, security group, meine ip, öffentliche ip, route table, network acl

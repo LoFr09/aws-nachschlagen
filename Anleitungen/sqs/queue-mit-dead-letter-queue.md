@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [SQS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Standard-Queue mit Dead-Letter Queue (maxReceiveCount)
-
-**Dienst:** SQS · **Stichwörter:** sqs, queue, standard queue, dead-letter queue, dlq, redrive policy, maxReceiveCount, deadLetterTargetArn, redrive, kaputte nachricht, retention
 
 ## Ziel
 Klappt eine Nachricht mehrmals nicht, kommt sie in eine zweite Queue (DLQ). So blockiert sie nichts und geht nicht verloren.
@@ -35,3 +31,7 @@ Zuerst `bestellungen-queue` löschen, dann `bestellungen-dlq`.
 
 ## Mehr dazu
 [SQS einfach erklärt](einfach-erklaert.md) · [Lambda mit SQS-Trigger](../lambda/sqs-trigger.md) · [Policy: senden und empfangen](../../Policy/sqs-sns/sqs-senden-empfangen.md)
+
+---
+
+**Dienst:** SQS · **Stichwörter:** sqs, queue, standard queue, dead-letter queue, dlq, redrive policy, maxReceiveCount, deadLetterTargetArn, redrive, kaputte nachricht, retention

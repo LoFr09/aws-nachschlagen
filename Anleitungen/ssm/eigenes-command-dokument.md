@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Systems Manager (SSM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Eigenes Command-Dokument schreiben
-
-**Dienst:** SSM Run Command · **Stichwörter:** ssm dokument, command document, schemaVersion 2.2, aws:runShellScript, create-document, send-command, parameter, interpolationType, wiederverwendbares skript
 
 ## Ziel
 Ein Dokument ist ein gespeicherter Befehl zum Wiederverwenden. Dieses hier installiert einen Webserver. Den Titel der Seite gibst du beim Start ein.
@@ -61,3 +57,7 @@ Dokument → **Delete**. Der Webserver bleibt auf der Instanz, weg geht er mit `
 
 ## Mehr dazu
 [Systems Manager einfach erklärt](einfach-erklaert.md) · [AWS: Dokument anlegen](https://docs.aws.amazon.com/systems-manager/latest/userguide/create-ssm-console.html) · [AWS: Inhalt schreiben](https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-creating-content.html)
+
+---
+
+**Dienst:** SSM Run Command · **Stichwörter:** ssm dokument, command document, schemaVersion 2.2, aws:runShellScript, create-document, send-command, parameter, interpolationType, wiederverwendbares skript

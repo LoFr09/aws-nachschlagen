@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Systems Manager (SSM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler)
-
 # Systems Manager einfach erklärt
-
-**Dienst:** Systems Manager, Parameter Store · **Stichwörter:** ssm, systems manager, parameter store, einfach erklärt, überblick, server verwalten, welches werkzeug, unbekannte aufgabe
 
 ## Ziel
 Systems Manager (SSM) ist die Fernbedienung für deine Server. Du steuerst sie, ohne einen Port zu öffnen.
@@ -48,3 +44,7 @@ Systems Manager (SSM) ist die Fernbedienung für deine Server. Du steuerst sie, 
 - Server fehlt → [Fehlersuche](fehlersuche-instanz-erscheint-nicht.md).
 - Tag findet nichts → `Test` ist nicht `test`.
 - Falsche Uhrzeit → meist gilt UTC.
+
+---
+
+**Dienst:** Systems Manager, Parameter Store · **Stichwörter:** ssm, systems manager, parameter store, einfach erklärt, überblick, server verwalten, welches werkzeug, unbekannte aufgabe

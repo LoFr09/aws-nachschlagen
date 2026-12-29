@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudFormation](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Der Reihe nach prüfen](#der-reihe-nach-prüfen) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Fehlersuche: Stack macht Rollback
-
-**Dienst:** CloudFormation · **Stichwörter:** ROLLBACK_COMPLETE, ROLLBACK_IN_PROGRESS, UPDATE_ROLLBACK_FAILED, CREATE_FAILED, DELETE_FAILED, Resource creation cancelled, continue-update-rollback, disable-rollback, stack failure options, InsufficientCapabilities
 
 ## Ziel
 Rollback heisst: Etwas ging schief und CloudFormation macht alles rückgängig. So findest du den Grund.
@@ -47,3 +43,7 @@ Stehen gebliebene Ressourcen löschen, sie kosten weiter.
 
 ## Mehr dazu
 [CloudFormation einfach erklärt](einfach-erklaert.md) · AWS: [Fehler](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html), [Rollback fortsetzen](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html)
+
+---
+
+**Dienst:** CloudFormation · **Stichwörter:** ROLLBACK_COMPLETE, ROLLBACK_IN_PROGRESS, UPDATE_ROLLBACK_FAILED, CREATE_FAILED, DELETE_FAILED, Resource creation cancelled, continue-update-rollback, disable-rollback, stack failure options, InsufficientCapabilities

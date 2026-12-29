@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [S3](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Bucket nur über HTTPS erlauben
-
-**Dienst:** S3 · **Stichwörter:** s3, bucket policy, https, tls, http verbieten, aws:SecureTransport, encryption in transit, verschlüsselung unterwegs, deny, AccessDenied, put-bucket-policy, s3-bucket-ssl-requests-only
 
 ## Ziel
 Wer den Bucket ohne HTTPS (verschlüsselte Verbindung) anspricht, wird abgelehnt.
@@ -59,3 +55,7 @@ Nur den Block `NurHTTPS` aus der Policy nehmen.
 
 ## Mehr dazu
 [S3 einfach erklärt](einfach-erklaert.md) · [Policy: nur HTTPS](../../Policy/s3/s3-bucket-policy-nur-https.md) · [AWS: Beispiele](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html)
+
+---
+
+**Dienst:** S3 · **Stichwörter:** s3, bucket policy, https, tls, http verbieten, aws:SecureTransport, encryption in transit, verschlüsselung unterwegs, deny, AccessDenied, put-bucket-policy, s3-bucket-ssl-requests-only

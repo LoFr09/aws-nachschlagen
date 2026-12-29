@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EBS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # EBS-Snapshot erstellen und daraus ein Volume wiederherstellen
-
-**Dienst:** EBS · **Stichwörter:** ebs, snapshot, backup, sicherung, create-snapshot, wiederherstellen, restore, volume aus snapshot, andere az, delete-snapshot
 
 ## Ziel
 Ein Snapshot ist eine Sicherung einer Festplatte (Volume). Daraus machst du ein neues Volume, auch in einem anderen Rechenzentrum (Availability Zone).
@@ -51,3 +47,7 @@ Beides kostet, bis es gelöscht ist.
 
 ## Mehr dazu
 [EC2 einfach erklärt](../ec2/einfach-erklaert.md) · [Policy: Snapshots](../../Policy/ec2/ec2-ebs-snapshot.md) · [AWS: Snapshot erstellen](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-create-snapshot.html)
+
+---
+
+**Dienst:** EBS · **Stichwörter:** ebs, snapshot, backup, sicherung, create-snapshot, wiederherstellen, restore, volume aus snapshot, andere az, delete-snapshot

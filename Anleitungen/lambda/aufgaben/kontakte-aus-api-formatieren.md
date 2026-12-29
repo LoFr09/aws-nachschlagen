@@ -1,65 +1,39 @@
 [Startseite](../../../README.md) · [Lambda](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Aufräumen](#aufräumen)
-
-# Lambda holt Kontakte aus einer API und macht Text daraus
-
-**Dienst:** Lambda · **Stichwörter:** lambda, python, api, urllib, json, 404, text formatieren, liste, übung code schreiben
+# Lambda holt Kontakte von einer Adresse
 
 ## Aufgabe
-Ein altes Telefon versteht nur Textzeilen. Die Kontakte liefert eine API als JSON: <https://jsonplaceholder.typicode.com/users/1> (öffentliche Test-API, im Browser ansehen).
+Öffne zuerst <https://jsonplaceholder.typicode.com/users/1> im Browser. So sehen die Daten aus.
 
-Schreib die Funktion `kontakt-formatter` mit 256 MB und 10 Sekunden Timeout:
+Erstelle die Funktion `kontakte` (Python):
 
-1. `{"id": 1}` ergibt `Leanne Graham;Gwenborough;Romaguera-Crona` (Name, Ort, Firma).
-2. Steht in einem Text ein `;`, wird daraus ein `,`.
+1. `{"id": 1}` ergibt `Leanne Graham;Sincere@april.biz;hildegard.org`
+2. Ein `;` im Text wird zu `,`.
 3. Gibt es die Nummer nicht, kommt `Unbekannt`.
-4. `{"ids": [1, 999, 2]}` ergibt drei Zeilen in dieser Reihenfolge.
-
-## Tipps
-<details><summary>Tipp 1: Wie fange ich an?</summary>
-
-Nimm Schritt 2 aus dem [Baukasten](../code-selber-schreiben.md). Ändere nur die Adresse auf `/users/`.
-
-</details>
-
-<details><summary>Tipp 2: Wo stehen Ort und Firma?</summary>
-
-Sie stecken ein Feld tiefer: `daten["address"]["city"]` und `daten["company"]["name"]`.
-
-</details>
 
 ## Lösung
+Nimm den [Code zum Kopieren](../code-selber-schreiben.md) und ändere die 5 Zeilen.
+
 <details><summary>Zuerst selbst versuchen, dann aufklappen</summary>
 
 ```python
-import json
-import urllib.error
-import urllib.request
-
-API = "https://jsonplaceholder.typicode.com"
-
-def einer(nummer):
-    try:
-        with urllib.request.urlopen(f"{API}/users/{nummer}") as antwort:
-            daten = json.load(antwort)
-    except urllib.error.HTTPError as fehler:
-        if fehler.code == 404:
-            return "Unbekannt"
-        raise
-    teile = [daten["name"], daten["address"]["city"], daten["company"]["name"]]
-    return ";".join(t.replace(";", ",") for t in teile)
-
-def lambda_handler(event, context):
-    if "ids" in event:
-        return "\n".join(einer(n) for n in event["ids"])
-    return einer(event["id"])
+API      = "https://jsonplaceholder.typicode.com/users/"
+FELDER   = ["name", "email", "website"]
+TRENNER  = ";"
+ERSATZ   = ","
+NICHT_DA = "Unbekannt"
 ```
+
+Der Rest bleibt gleich.
 
 </details>
 
 ## Prüfen
-Test mit `{"id": 1}`, `{"id": 999}` und `{"ids": [1, 999, 2]}`.
+Test mit `{"id": 1}` und `{"id": 999}`.
 
 ## Aufräumen
 Funktion löschen.
+
+---
+
+**Dienst:** Lambda · **Stichwörter:** lambda, python, api, json, 404, text formatieren, übung code schreiben

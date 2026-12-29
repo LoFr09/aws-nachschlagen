@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Lambda](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Python-Paket als Layer bereitstellen
-
-**Dienst:** Lambda · **Stichwörter:** lambda, layer, pip, requests, python paket, bibliothek, abhängigkeit, create-layer, publish-layer-version, no module named, Runtime.ImportModuleError, /opt/python
 
 ## Ziel
 Ein Layer ist ein Zusatzpaket für deine Funktion. Hier enthält er das Python-Paket `requests`.
@@ -54,3 +50,7 @@ aws lambda delete-layer-version --layer-name python-pakete --version-number 1
 
 ## Mehr dazu
 [Lambda einfach erklärt](einfach-erklaert.md) · [Container-Image als Funktion](container-image-als-funktion.md) · [AWS: Layer für Python](https://docs.aws.amazon.com/lambda/latest/dg/python-layers.html) · [AWS: Layer verwalten](https://docs.aws.amazon.com/lambda/latest/dg/layers-resource.html)
+
+---
+
+**Dienst:** Lambda · **Stichwörter:** lambda, layer, pip, requests, python paket, bibliothek, abhängigkeit, create-layer, publish-layer-version, no module named, Runtime.ImportModuleError, /opt/python

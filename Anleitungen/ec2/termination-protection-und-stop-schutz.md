@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Instanz gegen Löschen und Stoppen schützen
-
-**Dienst:** EC2 · **Stichwörter:** termination protection, stop protection, löschschutz, stoppschutz, disableApiTermination, disableApiStop, instanz lässt sich nicht löschen
 
 ## Ziel
 Niemand kann die Instanz (virtueller Server) aus Versehen löschen oder stoppen.
@@ -40,3 +36,7 @@ Beide Schutz-Einstellungen gleich wie oben ausschalten, dann die Instanz beenden
 
 ## Mehr dazu
 [EC2 einfach erklärt](einfach-erklaert.md) · [AWS: Termination Protection](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_ChangingDisableAPITermination.html) · [AWS: Stop Protection](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-stop-protection.html)
+
+---
+
+**Dienst:** EC2 · **Stichwörter:** termination protection, stop protection, löschschutz, stoppschutz, disableApiTermination, disableApiStop, instanz lässt sich nicht löschen

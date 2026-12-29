@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EventBridge und Scheduler](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Lesbare Nachricht statt JSON mit dem Input Transformer
-
-**Dienst:** EventBridge, SNS · **Stichwörter:** eventbridge, input transformer, inputpathsmap, inputtemplate, lesbare mail, nachricht umformen, text statt json, put-targets, sns
 
 ## Ziel
 EventBridge schickt normal ein langes JSON. Der Input Transformer macht daraus einen lesbaren Text, z. B. für eine Mail.
@@ -56,3 +52,7 @@ Regel löschen, dann Topic.
 
 ## Mehr dazu
 [EventBridge einfach erklärt](einfach-erklaert.md) · [Üben](aufgaben/mail-wenn-instanz-stoppt.md) · [Topic Policy](../../Policy/sqs-sns/sns-topic-policy-eventbridge.md) · [AWS: Input Transformer](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-transform-target-input.html)
+
+---
+
+**Dienst:** EventBridge, SNS · **Stichwörter:** eventbridge, input transformer, inputpathsmap, inputtemplate, lesbare mail, nachricht umformen, text statt json, put-targets, sns

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EC2](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Webserver im privaten Subnetz ohne Internet (Python statt httpd)
-
-**Dienst:** EC2 · **Stichwörter:** privates subnetz, private subnet, kein internet, ohne nat, ohne öffentliche ip, user data, python, http.server, httpd fehlt, dnf scheitert, curl error 28, timeout, unable to find a match, systemd, get-console-output, systemlog, nur aus der vpc erreichbar
 
 ## Ziel
 Ein Webserver ohne Internet, erreichbar nur aus der eigenen VPC (Netz). `dnf install httpd` scheitert hier. Python ist auf Amazon Linux 2023 schon da und liefert die Seite aus.
@@ -61,3 +57,7 @@ Instanzen beenden (sie kosten), dann `privat-sg`, dann die VPC löschen.
 
 ## Mehr dazu
 [EC2 einfach erklärt](einfach-erklaert.md) · [AWS: Python in AL2023](https://docs.aws.amazon.com/linux/al2023/ug/python.html)
+
+---
+
+**Dienst:** EC2 · **Stichwörter:** privates subnetz, private subnet, kein internet, ohne nat, ohne öffentliche ip, user data, python, http.server, httpd fehlt, dnf scheitert, curl error 28, timeout, unable to find a match, systemd, get-console-output, systemlog, nur aus der vpc erreichbar

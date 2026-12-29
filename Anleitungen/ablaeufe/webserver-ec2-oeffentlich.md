@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Webserver auf EC2, öffentlich erreichbar, ohne SSH
-
-**Dienst:** EC2, VPC · **Stichwörter:** ec2, webserver, httpd, apache, user data, benutzerdaten, instance-id, statusseite, port 80, kein ssh, port 22 zu, öffentliche ip, amazon linux 2023
 
 ## Ziel
 Ein Server zeigt im Internet eine Seite mit deinem Text und seiner Instance-ID (eindeutige Nummer). Port 22 für SSH (Fernzugriff) bleibt zu.
@@ -51,3 +47,7 @@ Instanz beenden (sie kostet laufend), dann Sicherheitsgruppe. Eigene VPC zuletzt
 
 ## Mehr dazu
 [Webserver mit User Data](../ec2/webserver-mit-user-data-und-imdsv2.md) · [Instanz nicht erreichbar](../vpc/fehlersuche-instanz-nicht-erreichbar.md)
+
+---
+
+**Dienst:** EC2, VPC · **Stichwörter:** ec2, webserver, httpd, apache, user data, benutzerdaten, instance-id, statusseite, port 80, kein ssh, port 22 zu, öffentliche ip, amazon linux 2023

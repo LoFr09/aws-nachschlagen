@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [IAM](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Prüfen](#prüfen) · [Fehler](#typische-fehler)
-
 # IAM einfach erklärt
-
-**Dienst:** IAM · **Stichwörter:** iam, einfach erklärt, überblick, benutzer, gruppe, rolle, policy, welche rechte, unbekannte aufgabe
 
 ## Ziel
 IAM ist der Schlüsseldienst von AWS. Er bestimmt, wer welche Tür öffnen darf.
@@ -49,3 +45,7 @@ Mit dem [Policy Simulator](policy-mit-simulator-pruefen.md).
 - `AccessDenied` → [Meldung lesen](aufgaben/accessdenied-beheben.md), sie nennt das fehlende Recht.
 - Erlaubt und trotzdem verboten → ein `Deny` gewinnt immer.
 - Dienst kann die Rolle nicht benutzen → Trust Policy nennt den falschen Dienst.
+
+---
+
+**Dienst:** IAM · **Stichwörter:** iam, einfach erklärt, überblick, benutzer, gruppe, rolle, policy, welche rechte, unbekannte aufgabe

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [EventBridge und Scheduler](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Pipe: von SQS zu Step Functions
-
-**Dienst:** EventBridge Pipes, SQS, Step Functions · **Stichwörter:** eventbridge pipes, pipe, sqs, step functions, fire_and_forget, create-pipe, pipes.amazonaws.com, queue startet workflow, ohne lambda, filter
 
 ## Ziel
 Eine Pipe ist eine Leitung von einer Quelle zu einem Ziel, ohne Code. Hier startet jede Nachricht in `auftrag-queue` den Ablauf `auftrag-ablauf`.
@@ -57,3 +53,7 @@ Pipe, State Machine, Queue und beide Rollen löschen.
 
 ## Mehr dazu
 [EventBridge einfach erklärt](einfach-erklaert.md) · [AWS: SQS als Quelle](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes-sqs.html) · [AWS: Rechte](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes-permissions.html)
+
+---
+
+**Dienst:** EventBridge Pipes, SQS, Step Functions · **Stichwörter:** eventbridge pipes, pipe, sqs, step functions, fire_and_forget, create-pipe, pipes.amazonaws.com, queue startet workflow, ohne lambda, filter

@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [SQS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # SQS: Nachricht senden, empfangen, löschen und Visibility Timeout
-
-**Dienst:** SQS · **Stichwörter:** sqs, send-message, receive-message, delete-message, receipt handle, visibility timeout, long polling, wait time, purge, nachricht löschen, queue leeren, change-message-visibility
 
 ## Ziel
 Eine Nachricht in eine Queue (Warteschlange) legen, abholen und löschen.
@@ -43,3 +39,7 @@ Testnachrichten löschen. Queue löschen: Queue wählen → **Delete**.
 
 ## Mehr dazu
 [SQS einfach erklärt](einfach-erklaert.md) · [Policy: senden und empfangen](../../Policy/sqs-sns/sqs-senden-empfangen.md) · [Python: SQS verarbeiten](../../Policy/lambda/python-sqs-verarbeiten.md)
+
+---
+
+**Dienst:** SQS · **Stichwörter:** sqs, send-message, receive-message, delete-message, receipt handle, visibility timeout, long polling, wait time, purge, nachricht löschen, queue leeren, change-message-visibility

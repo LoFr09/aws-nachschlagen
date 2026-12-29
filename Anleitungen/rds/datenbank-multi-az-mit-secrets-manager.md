@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [RDS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # RDS-Datenbank Multi-AZ, privat, Passwort in Secrets Manager
-
-**Dienst:** RDS · **Stichwörter:** rds, create database, postgresql, mysql, multi-az, standby, private subnetze, public access no, manage master credentials, secrets manager, verschlüsselung, kms, db instance, create-db-instance
 
 ## Ziel
 Eine private Datenbank mit Ersatz in einem zweiten Rechenzentrum (Multi-AZ). Das Passwort liegt im Secrets Manager (Tresor für Passwörter).
@@ -44,3 +40,7 @@ Status **Available**, Public access **No**. Reiter **Configuration**: Multi-AZ *
 
 ## Mehr dazu
 [RDS einfach erklärt](einfach-erklaert.md) · [Verbindung testen](verbindung-von-ec2-testen.md) · [Passwort im Secrets Manager](../secrets-manager/rds-masterpasswort-von-secrets-manager-verwalten.md) · [Policy: Secret lesen](../../Policy/secrets-ssm-kms/secret-lesen.md)
+
+---
+
+**Dienst:** RDS · **Stichwörter:** rds, create database, postgresql, mysql, multi-az, standby, private subnetze, public access no, manage master credentials, secrets manager, verschlüsselung, kms, db instance, create-db-instance

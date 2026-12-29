@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [IAM](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Eigene IAM-Policy anlegen, anhängen und ändern
-
-**Dienst:** IAM · **Stichwörter:** customer managed policy, eigene policy, create-policy, attach-role-policy, attach-group-policy, policy version, json editor, least privilege, resource arn, inline policy, put-role-policy
 
 ## Ziel
 Eine Policy ist eine Liste von Rechten in JSON. Du schreibst eine eigene und hängst sie an eine Rolle, Gruppe oder einen Benutzer.
@@ -51,3 +47,7 @@ Rolle öffnen → **Permissions**: Die Policy steht dort. Dann den [Policy Simul
 
 ## Mehr dazu
 [IAM einfach erklärt](einfach-erklaert.md) · [Aufbau einer Policy](../../Policy/grundlagen/policy-aufbau.md) · [Aufbau eines ARN](../../Policy/grundlagen/arn-aufbau.md)
+
+---
+
+**Dienst:** IAM · **Stichwörter:** customer managed policy, eigene policy, create-policy, attach-role-policy, attach-group-policy, policy version, json editor, least privilege, resource arn, inline policy, put-role-policy

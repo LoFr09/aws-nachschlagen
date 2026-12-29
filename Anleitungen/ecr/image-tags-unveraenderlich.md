@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [ECR](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Image-Tags unveränderlich machen (Tag Immutability)
-
-**Dienst:** ECR · **Stichwörter:** ecr, tag immutability, immutable, mutable, tags überschreiben verhindern, ImageTagAlreadyExistsException, put-image-tag-mutability, IMMUTABLE_WITH_EXCLUSION, latest
 
 ## Ziel
 Ein Tag ist das Etikett am Image, zum Beispiel `v1`. Danach lässt sich jedes Tag nur einmal vergeben. Niemand kann `v1` heimlich austauschen.
@@ -38,3 +34,7 @@ Gleicher Weg, **Mutable** wählen → **Save**.
 
 ## Mehr dazu
 [ECR einfach erklärt](einfach-erklaert.md) · [Fehlersuche](fehlersuche-push-und-pull.md) · [AWS: Tag Immutability](https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html)
+
+---
+
+**Dienst:** ECR · **Stichwörter:** ecr, tag immutability, immutable, mutable, tags überschreiben verhindern, ImageTagAlreadyExistsException, put-image-tag-mutability, IMMUTABLE_WITH_EXCLUSION, latest

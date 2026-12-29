@@ -1,10 +1,6 @@
 [Startseite](../../../README.md) · [Route 53](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
-
 # DNS für ein Festival: IPv6, Wildcard, zwei Server und CAA
-
-**Dienst:** Route 53 · **Stichwörter:** aaaa, ipv6, wildcard, sternchen, zwei ip adressen, caa, zertifikat, acm, keine mail, null spf, subdomain
 
 ## Aufgabe
 
@@ -53,3 +49,7 @@ Jeden Namen und jeden Wert in der Liste mit der Aufgabe vergleichen.
 ## Aufräumen
 
 Nur die eigenen Einträge löschen. NS und SOA bleiben.
+
+---
+
+**Dienst:** Route 53 · **Stichwörter:** aaaa, ipv6, wildcard, sternchen, zwei ip adressen, caa, zertifikat, acm, keine mail, null spf, subdomain

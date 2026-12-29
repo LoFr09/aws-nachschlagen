@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Route 53](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # DNS-Abfragen protokollieren (Query Logging)
-
-**Dienst:** Route 53 · **Stichwörter:** route53, query logging, dns log, abfragen protokollieren, cloudwatch logs, us-east-1, resource policy, resolver query logging, vpc dns log, insufficientcloudwatchlogsresourcepolicy, create-query-logging-config
 
 ## Ziel
 Aufschreiben, wer nach welchen Namen fragt:
@@ -49,3 +45,7 @@ Zuerst Query Logging löschen (bei B vorher VPC entfernen), dann Log Group. Logs
 
 ## Mehr dazu
 [Route 53 einfach erklärt](einfach-erklaert.md) · [AWS: A](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/query-logs.html) · [AWS: B](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-query-logging-configurations-managing.html)
+
+---
+
+**Dienst:** Route 53 · **Stichwörter:** route53, query logging, dns log, abfragen protokollieren, cloudwatch logs, us-east-1, resource policy, resolver query logging, vpc dns log, insufficientcloudwatchlogsresourcepolicy, create-query-logging-config

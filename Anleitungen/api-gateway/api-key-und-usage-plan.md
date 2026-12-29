@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [API Gateway](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # API Key und Usage Plan (REST API)
-
-**Dienst:** API Gateway (REST API) · **Stichwörter:** api key, usage plan, x-api-key, quota, throttle, rate, burst, 403 forbidden, 429, Limit Exceeded, apiKeyRequired, kontingent, kunde
 
 ## Ziel
 Jeder Kunde bekommt einen Schlüssel (API Key) und ein Kontingent (Usage Plan).
@@ -49,3 +45,7 @@ Im Plan Schlüssel und Stage entfernen, dann Plan und Schlüssel löschen. **API
 
 ## Mehr dazu
 [API Gateway einfach erklärt](einfach-erklaert.md) · [AWS: Usage Plans](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html) · [AWS: Einrichten](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-create-usage-plans.html)
+
+---
+
+**Dienst:** API Gateway (REST API) · **Stichwörter:** api key, usage plan, x-api-key, quota, throttle, rate, burst, 403 forbidden, 429, Limit Exceeded, apiKeyRequired, kontingent, kunde

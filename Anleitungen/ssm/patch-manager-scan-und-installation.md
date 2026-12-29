@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [Systems Manager (SSM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Instanzen patchen: zuerst prüfen, dann installieren
-
-**Dienst:** SSM Patch Manager, EC2 · **Stichwörter:** patch, update, scan, install, AWS-RunPatchBaseline, patch baseline, missing patches, reboot, NoReboot, describe-instance-patch-states, compliance
 
 ## Ziel
 Patches sind Updates, die Sicherheitslücken schliessen. Du siehst zuerst, was fehlt, und installierst es dann.
@@ -46,3 +42,7 @@ Nichts. Die Updates bleiben installiert.
 
 ## Mehr dazu
 [Systems Manager einfach erklärt](einfach-erklaert.md) · [AWS: Patch now](https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-patch-now-on-demand.html)
+
+---
+
+**Dienst:** SSM Patch Manager, EC2 · **Stichwörter:** patch, update, scan, install, AWS-RunPatchBaseline, patch baseline, missing patches, reboot, NoReboot, describe-instance-patch-states, compliance

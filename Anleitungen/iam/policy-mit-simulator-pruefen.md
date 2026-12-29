@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [IAM](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Rechte mit dem IAM Policy Simulator prüfen
-
-**Dienst:** IAM · **Stichwörter:** policy simulator, simulate-principal-policy, simulate-custom-policy, allowed, implicitdeny, explicitdeny, rechte testen, berechtigung prüfen, least privilege, context keys, mfa, region
 
 ## Ziel
 Der Simulator sagt dir, ob jemand etwas darf. Er führt nichts wirklich aus.
@@ -44,3 +40,7 @@ Nichts. Der Simulator ändert nichts.
 
 ## Mehr dazu
 [IAM einfach erklärt](einfach-erklaert.md) · [«AccessDenied» beheben](aufgaben/accessdenied-beheben.md) · [Bedingungen in Policys](../../Policy/grundlagen/condition-operatoren.md) · [AWS: Policy Simulator](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html)
+
+---
+
+**Dienst:** IAM · **Stichwörter:** policy simulator, simulate-principal-policy, simulate-custom-policy, allowed, implicitdeny, explicitdeny, rechte testen, berechtigung prüfen, least privilege, context keys, mfa, region

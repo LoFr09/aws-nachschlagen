@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [API Gateway](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Eigene Domain für eine HTTP API
-
-**Dienst:** API Gateway, ACM, Route 53 · **Stichwörter:** custom domain name, eigene domain, api.example.com, api mapping, base path, alias record, regional, zertifikat, disable execute-api endpoint, 403, 404
 
 ## Ziel
 Die API ist unter deinem eigenen Namen erreichbar: `https://api.example.com/bestellungen`.
@@ -44,3 +40,7 @@ Zuerst den Eintrag in Route 53, dann Mapping, Domain und Zertifikat. Die Zone in
 
 ## Mehr dazu
 [API Gateway einfach erklärt](einfach-erklaert.md) · [Zertifikat tauschen](../acm/zertifikat-in-api-gateway-verwenden.md) · [AWS: Eigene Domain](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-regional-api-custom-domain-create.html) · [AWS: Mappings](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-mappings.html)
+
+---
+
+**Dienst:** API Gateway, ACM, Route 53 · **Stichwörter:** custom domain name, eigene domain, api.example.com, api mapping, base path, alias record, regional, zertifikat, disable execute-api endpoint, 403, 404

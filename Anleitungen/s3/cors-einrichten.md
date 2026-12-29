@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [S3](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # CORS am Bucket einrichten
-
-**Dienst:** S3 · **Stichwörter:** s3, cors, cross-origin, browser, javascript, fetch, upload aus webseite, allowed origins, preflight, options, Access-Control-Allow-Origin, CORS is not enabled for this bucket, This CORS request is not allowed, put-bucket-cors
 
 ## Ziel
 Eine Webseite darf per JavaScript Dateien aus dem Bucket lesen oder hochladen. Ohne CORS (Erlaubnis für fremde Webseiten) blockiert der Browser das.
@@ -52,3 +48,7 @@ Webseite im Browser öffnen → F12 → **Console**. Beim Laden der Datei steht 
 
 ## Mehr dazu
 [S3 einfach erklärt](einfach-erklaert.md) · [AWS: CORS einstellen](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.html) · [AWS: CORS-Fehler](https://docs.aws.amazon.com/AmazonS3/latest/userguide/cors-troubleshooting.html)
+
+---
+
+**Dienst:** S3 · **Stichwörter:** s3, cors, cross-origin, browser, javascript, fetch, upload aus webseite, allowed origins, preflight, options, Access-Control-Allow-Origin, CORS is not enabled for this bucket, This CORS request is not allowed, put-bucket-cors

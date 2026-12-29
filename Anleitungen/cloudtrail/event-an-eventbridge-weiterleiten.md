@@ -1,10 +1,6 @@
 [Startseite](../../README.md) · [CloudTrail](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
 # Auf einen API-Aufruf sofort reagieren (EventBridge)
-
-**Dienst:** CloudTrail, EventBridge, SNS · **Stichwörter:** AWS API Call via CloudTrail, event pattern, eventbridge regel, detail-type, eventName, sns, input transformer, security group, FailedInvocations
 
 ## Ziel
 EventBridge reagiert sofort auf eine Aktion im Konto. Öffnet jemand einen Port in einer Security Group (Firewall), kommt eine Mail mit Name und Aktion.
@@ -57,3 +53,7 @@ Regel, dann Topic und Rolle löschen.
 
 ## Mehr dazu
 [CloudTrail einfach erklärt](einfach-erklaert.md) · [Regel löst nicht aus](../eventbridge/fehlersuche-regel-loest-nicht-aus.md) · [AWS: CloudTrail-Events](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event-cloudtrail.html)
+
+---
+
+**Dienst:** CloudTrail, EventBridge, SNS · **Stichwörter:** AWS API Call via CloudTrail, event pattern, eventbridge regel, detail-type, eventName, sns, input transformer, security group, FailedInvocations
