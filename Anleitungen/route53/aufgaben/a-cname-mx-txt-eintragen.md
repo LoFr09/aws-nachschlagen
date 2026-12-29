@@ -26,28 +26,9 @@ Route 53 > Gehostete Zonen > Zone > **Datensatz erstellen**:
 - **TXT:** mit Anführungszeichen.
 - Auf der Domain selbst ist **kein CNAME** erlaubt. Dort nimmst du A oder Alias.
 
-```bash
-cat > records.json <<'JSON'
-{"Changes":[
- {"Action":"UPSERT","ResourceRecordSet":{"Name":"kunde.example.com","Type":"A","TTL":300,"ResourceRecords":[{"Value":"203.0.113.10"}]}},
- {"Action":"UPSERT","ResourceRecordSet":{"Name":"www.kunde.example.com","Type":"CNAME","TTL":300,"ResourceRecords":[{"Value":"kunde.example.com"}]}},
- {"Action":"UPSERT","ResourceRecordSet":{"Name":"kunde.example.com","Type":"MX","TTL":300,"ResourceRecords":[{"Value":"10 mail.example.com"}]}},
- {"Action":"UPSERT","ResourceRecordSet":{"Name":"kunde.example.com","Type":"TXT","TTL":300,"ResourceRecords":[{"Value":"\"mein-nachweis\""}]}}
-]}
-JSON
-aws route53 change-resource-record-sets --hosted-zone-id Z0123456789ABC --change-batch file://records.json
-```
-
 ## Prüfen
 
-```bash
-dig +short kunde.example.com A        # 203.0.113.10
-dig +short www.kunde.example.com      # kunde.example.com. und die IP
-dig +short kunde.example.com MX       # 10 mail.example.com.
-dig +short kunde.example.com TXT      # "mein-nachweis"
-```
-
-Kommt nichts, direkt einen Nameserver der Zone fragen (steht im NS-Eintrag): `dig @NAMESERVER kunde.example.com A`. Antwortet er richtig, stimmen deine Einträge, und es liegt am Cache oder an der Delegation.
+Jeden Namen und jeden Wert in der Liste mit der Aufgabe vergleichen.
 
 ## Wenn es nicht geht
 

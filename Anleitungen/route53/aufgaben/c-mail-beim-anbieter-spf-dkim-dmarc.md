@@ -41,7 +41,7 @@ Kurz gemerkt: SPF sagt, **wer** senden darf. DKIM **unterschreibt** die Mail. DM
 
 ## Prüfen
 
-`dig +short @NAMESERVER _dmarc.example.com TXT` zeigt den DMARC-Text.
+Jeden Namen und jeden Wert in der Liste mit der Aufgabe vergleichen.
 
 ## Wenn es nicht geht
 

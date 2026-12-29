@@ -43,10 +43,7 @@ Warum so?
 
 ## Prüfen
 
-```bash
-dig +short @NAMESERVER buehne3.fest.example.com A   # beide Webserver
-dig +short @NAMESERVER tickets.fest.example.com A   # 203.0.113.70
-```
+Jeden Namen und jeden Wert in der Liste mit der Aufgabe vergleichen.
 
 ## Wenn es nicht geht
 

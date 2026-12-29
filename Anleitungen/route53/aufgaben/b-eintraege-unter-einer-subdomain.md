@@ -44,7 +44,7 @@ Warum so?
 
 ## Prüfen
 
-`dig +short @NAMESERVER brot.example.com MX` zeigt beide Server. Den Name Server liest du im NS-Eintrag der Zone ab.
+Jeden Namen und jeden Wert in der Liste mit der Aufgabe vergleichen.
 
 ## Wenn es nicht geht
 
