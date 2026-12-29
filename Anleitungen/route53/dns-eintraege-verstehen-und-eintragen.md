@@ -26,7 +26,7 @@ SRV heisst: Priorität, Gewicht, Port, Server.
 ## Prüfen
 1. Steht `gym` in jedem Namen und im Wert von `www`?
 2. Heissen MX und TXT nur `gym`? Nicht `mx` oder `txt`.
-3. Stehen SPF und Text im selben Eintrag, je auf einer Zeile?
+3. Stehen SPF und Text im selben Eintrag, je auf einer Zeile? Kein Leerzeichen am Zeilenende, sonst klebt AWS sie zusammen.
 4. Stimmen beim SRV `_tcp` oder `_udp` und die Zahlen mit der Aufgabe?
 
 «Nicht berechtigt»? Dann fehlt meist `gym` im Namen.
