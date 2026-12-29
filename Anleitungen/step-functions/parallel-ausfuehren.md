@@ -1,46 +1,21 @@
 [Startseite](../../README.md) · [Step Functions](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Schritte gleichzeitig ausführen mit Parallel
 
 **Dienst:** Step Functions · **Stichwörter:** step functions, parallel, branches, gleichzeitig, zweige, zusammenführen, merge, catch, States.ALL, asl
 
 ## Ziel
-State Machine `doppel-pruefung` führt zwei Zweige gleichzeitig aus und fasst beide Ergebnisse zusammen.
-
-## Voraussetzungen
-Keine.
+Zwei verschiedene Arbeiten laufen gleichzeitig statt nacheinander. Danach fasst der Ablauf beide Ergebnisse zusammen.
 
 ## Schritte in der Konsole
-1. **Step Functions → State machines → Create state machine → Create from blank**.
+1. Step Functions → **State machines** → **Create state machine** → **Create from blank**.
 2. Name `doppel-pruefung`, Typ **Standard** → **Continue**.
-3. Auf **Code** wechseln und den Inhalt von `ablauf.json` (unten) einfügen.
-4. **Create** → im Dialog **Confirm**. Die Konsole legt die Rolle an.
-5. **Start execution** → Input aus «Prüfen» einfügen → **Start execution**.
+3. Auf **Code** wechseln, alles ersetzen durch den Code unten.
+4. **Create** → **Confirm**.
 
-## Schritte mit der CLI
-```bash
-export AWS_REGION=eu-central-1
-KONTO=$(aws sts get-caller-identity --query Account --output text)
-
-# 1. Rolle (dieser Ablauf ruft nichts auf, darum ohne Rechte)
-cat > trust.json <<'EOF'
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Principal": { "Service": "states.amazonaws.com" },
-      "Action": "sts:AssumeRole"
-    }
-  ]
-}
-EOF
-aws iam create-role --role-name doppel-pruefung-rolle --assume-role-policy-document file://trust.json
-
-# 2. Ablauf
-cat > ablauf.json <<'EOF'
+```json
 {
   "QueryLanguage": "JSONata",
   "StartAt": "Beides",
@@ -73,39 +48,26 @@ cat > ablauf.json <<'EOF'
     "Gescheitert": { "Type": "Fail", "Error": "ZweigGescheitert" }
   }
 }
-EOF
-
-# 3. State Machine
-sleep 10
-SM_ARN=$(aws stepfunctions create-state-machine --name doppel-pruefung \
-  --definition file://ablauf.json \
-  --role-arn arn:aws:iam::$KONTO:role/doppel-pruefung-rolle \
-  --query stateMachineArn --output text)
 ```
-`Wait` und `Pass` sind Platzhalter. Dort kommen echte Schritte hin, z. B. [Lambda](lambda-aufrufen.md).
+Jeder Block in `Branches` ist ein Zweig. `Wait` und `Pass` sind Platzhalter für echte Schritte, z. B. [Lambda](lambda-aufrufen.md).
 
-## Prüfen, ob es geht
-```bash
-EXEC=$(aws stepfunctions start-execution --state-machine-arn $SM_ARN \
-  --input '{}' \
-  --query executionArn --output text)
-sleep 8
-aws stepfunctions describe-execution --execution-arn $EXEC \
-  --query '{Status:status,Output:output,Start:startDate,Ende:stopDate}'
-```
-Erwartet: `SUCCEEDED`, Output `{"lager":"ok","kredit":"ok"}`, Dauer etwa 5 statt 10 Sekunden.
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| Drei Arbeiten gleichzeitig | dritten Block in `Branches` einfügen |
+| Dasselbe für jeden Eintrag einer Liste | [Map](map-ueber-liste.md) statt Parallel |
+| Fehler in einem Zweig ist egal | `Catch` an den Schritt im Zweig setzen |
+
+## Prüfen
+**Start execution** mit `{}`. Der Output ist `{"lager": "ok", "kredit": "ok"}`. Es dauert etwa 5 statt 10 Sekunden.
 
 ## Typische Fehler
-- Ein Zweig scheitert, alles bricht ab → so vorgesehen, mit `Catch` am `Parallel` abfangen.
-- Output ist eine Liste `[{...},{...}]` → `Output` mit `$merge` fehlt.
-- `Next` zeigt aus dem Zweig hinaus → nicht erlaubt, der letzte Schritt im Zweig braucht `"End": true`.
+- Ein Zweig scheitert, alles bricht ab → normal. `Catch` fängt es auf.
+- Output ist eine Liste → `$merge` fehlt.
+- Speichern geht nicht → der letzte Schritt im Zweig braucht `"End": true`. `Next` darf nicht aus dem Zweig hinauszeigen.
 
 ## Aufräumen
-```bash
-aws stepfunctions delete-state-machine --state-machine-arn $SM_ARN
-aws iam delete-role --role-name doppel-pruefung-rolle
-```
+State Machine und Rolle löschen.
 
 ## Mehr dazu
-- [AWS: Parallel](https://docs.aws.amazon.com/step-functions/latest/dg/state-parallel.html)
-- [Gleicher Schritt für jeden Eintrag einer Liste: Map](map-ueber-liste.md)
+[Step Functions einfach erklärt](einfach-erklaert.md) · [AWS: Parallel](https://docs.aws.amazon.com/step-functions/latest/dg/state-parallel.html)

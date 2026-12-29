@@ -1,108 +1,48 @@
 [Startseite](../../README.md) · [EventBridge und Scheduler](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Events archivieren und nochmals abspielen
 
 **Dienst:** EventBridge · **Stichwörter:** eventbridge, archive, archiv, replay, nochmals abspielen, wiederholen, start-replay, create-archive, replay-name, retention, events verloren
 
 ## Ziel
-Alle Events eines Busses aufbewahren und die eines Zeitraums erneut an die Regeln schicken.
+Ein Archiv hebt Events auf. Mit einem Replay spielst du sie später nochmals ab, z. B. wenn ein Programm kaputt war.
 
 ## Voraussetzungen
-Keine. Das Archiv kostet, solange es Events speichert. Plane 10 Minuten Wartezeit ein.
+Ein Bus (Kanal für Events) mit Regel, hier `webshop-bus`: [Eigener Event Bus](eigener-event-bus-und-events-senden.md). Das Archiv kostet, solange es Events speichert.
 
 ## Schritte in der Konsole
-1. CLI-Schritt 1 und 2 ausführen (Bus und Regel).
-2. **EventBridge → Archives → Create archive**: Name `shop-archiv`, Source `shop-bus`, Aufbewahrung 7 Tage → **Next**.
-3. Kein Filter (alle Events) → **Create archive**.
-4. Event senden (CLI-Schritt 4), 10 Minuten warten.
-5. **Replays → Start new replay**: Name `replay-1`, Archiv `shop-archiv`, **All rules**, Zeitraum wählen → **Start replay**.
+**Archiv anlegen:**
+1. EventBridge → **Archives** → **Create archive**.
+2. Name `shop-archiv`, Source `webshop-bus`, Aufbewahrung `7` Tage → **Next**.
+3. Kein Filter → **Create archive**.
 
-## Schritte mit der CLI
-```bash
-export AWS_REGION=eu-central-1
-KONTO=$(aws sts get-caller-identity --query Account --output text)
+**Abspielen:**
+1. Mindestens 10 Minuten nach dem letzten Event warten.
+2. **Replays** → **Start new replay**.
+3. Name `replay-1`, Source `shop-archiv`, **All rules**.
+4. Start und Ende wählen, Zeitzone beachten → **Start replay**.
 
-# 1. Bus
-BUS_ARN=$(aws events create-event-bus --name shop-bus --query EventBusArn --output text)
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| Für immer aufbewahren | Aufbewahrung **Indefinite** |
+| Nur Bestellungen archivieren | im Archiv ein [Event Pattern](event-pattern-filter-varianten.md) eintragen |
+| Nur eine Regel soll es nochmals bekommen | im Replay **Specify rules** |
+| Events von AWS-Diensten | Source `default` |
 
-# 2. Regel, die alles in CloudWatch Logs schreibt
-aws logs create-log-group --log-group-name /aws/events/shop
-cat > log-policy.json <<EOF
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Principal": { "Service": ["events.amazonaws.com", "delivery.logs.amazonaws.com"] },
-      "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
-      "Resource": "arn:aws:logs:eu-central-1:$KONTO:log-group:/aws/events/*:*"
-    }
-  ]
-}
-EOF
-aws logs put-resource-policy --policy-name eventbridge-in-logs \
-  --policy-document file://log-policy.json
-aws events put-rule --name shop-in-logs --event-bus-name shop-bus \
-  --event-pattern '{"source": ["firma.webshop"]}'
-aws events put-targets --rule shop-in-logs --event-bus-name shop-bus \
-  --targets "Id"="1","Arn"="arn:aws:logs:eu-central-1:$KONTO:log-group:/aws/events/shop"
-
-# 3. Archiv
-ARCHIV_ARN=$(aws events create-archive --archive-name shop-archiv \
-  --event-source-arn $BUS_ARN --retention-days 7 --query ArchiveArn --output text)
-aws events describe-archive --archive-name shop-archiv --query State   # warten bis ENABLED
-
-# 4. Event senden
-VON=$(date -u -d '-1 minute' +%Y-%m-%dT%H:%M:%SZ)
-cat > ereignis.json <<'EOF'
-[
-  {
-    "EventBusName": "shop-bus",
-    "Source": "firma.webshop",
-    "DetailType": "Bestellung erstellt",
-    "Detail": "{\"id\": \"A-100\"}"
-  }
-]
-EOF
-aws events put-events --entries file://ereignis.json
-
-# 5. Warten, dann abspielen
-sleep 600
-BIS=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-aws events start-replay --replay-name replay-1 \
-  --event-source-arn $ARCHIV_ARN \
-  --event-start-time $VON --event-end-time $BIS \
-  --destination Arn=$BUS_ARN
-```
-Nur an eine bestimmte Regel: `--destination '{"Arn": "…", "FilterArns": ["ARN der Regel"]}'`.
-
-## Prüfen, ob es geht
-```bash
-aws events describe-replay --replay-name replay-1 --query State
-aws logs tail /aws/events/shop --since 30m
-```
-Erwartet: `COMPLETED`, im Log dasselbe Event zweimal. Das zweite hat das Feld `replay-name`.
+## Prüfen
+**Replays** zeigt **Completed**. Das Ziel wurde nochmals gestartet. Das neue Event hat das Feld `replay-name`.
 
 ## Typische Fehler
-- Replay ohne Events → zu früh gestartet oder Zeitraum falsch (UTC).
-- `EventCount` im Archiv ist 0 → Anzeige kann bis 24 Stunden nachhinken, trotzdem abspielen.
-- Anderer Bus als Ziel → geht nicht, nur der Bus, aus dem das Archiv stammt.
-- Name schon vergeben → jeder Replay braucht einen neuen Namen.
-- Aktionen laufen doppelt → mit `FilterArns` nur an die gewünschte Regel schicken.
+- Replay ohne Events → zu früh gestartet oder Zeitraum falsch.
+- Archiv zeigt 0 Events → die Anzeige kann bis 24 Stunden nachhinken. Trotzdem abspielen.
+- Anderer Bus als Ziel → geht nicht, nur der ursprüngliche.
+- Name vergeben → jeder Replay braucht einen neuen Namen.
 
 ## Aufräumen
-```bash
-aws events delete-archive --archive-name shop-archiv
-aws events remove-targets --rule shop-in-logs --event-bus-name shop-bus --ids 1
-aws events delete-rule --name shop-in-logs --event-bus-name shop-bus
-aws events delete-event-bus --name shop-bus
-aws logs delete-resource-policy --policy-name eventbridge-in-logs
-aws logs delete-log-group --log-group-name /aws/events/shop
-```
-Replays löscht AWS nach 90 Tagen selbst.
+Archiv löschen, dann Regel, dann Bus. Replays verschwinden nach 90 Tagen von selbst.
 
 ## Mehr dazu
-- [AWS: Archiv anlegen](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-archive-event.html)
-- [AWS: Events abspielen](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-replay-archived-event.html)
+[EventBridge einfach erklärt](einfach-erklaert.md) · [AWS: Archiv anlegen](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-archive-event.html) · [AWS: Abspielen](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-replay-archived-event.html)

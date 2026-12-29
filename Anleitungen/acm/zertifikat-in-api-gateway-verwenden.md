@@ -1,85 +1,44 @@
 [Startseite](../../README.md) · [Certificate Manager (ACM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
-**Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Zertifikat in API Gateway verwenden und tauschen
 
 **Dienst:** ACM, API Gateway · **Stichwörter:** acm, api gateway, custom domain name, regional, edge-optimized, region, zertifikat tauschen, update-domain-name, create-domain-name, tls 1.2, AWSServiceRoleForAPIGateway
 
 ## Ziel
-Ein ACM-Zertifikat an einen Custom Domain Name von API Gateway hängen und später gegen ein neues tauschen. Mapping, Route 53 und Aufruf stehen in [Eigene Domain mit Zertifikat](../api-gateway/eigene-domain-mit-zertifikat.md).
+Deine API bekommt eine eigene Adresse mit HTTPS, z. B. `api.example.com`. Später kannst du das Zertifikat tauschen.
 
 ## Voraussetzungen
-Zertifikat **Issued**, Name passt zur Domain, in der richtigen Region:
+[Zertifikat](zertifikat-anfordern-dns-validierung.md) für diesen Namen, Status **Issued**, in der richtigen Region:
 
-| Endpoint type | Region des Zertifikats |
+| Art (Endpoint type) | Region |
 |---|---|
-| **Regional** (HTTP API immer) | gleiche Region wie die API |
-| **Edge-optimized** (nur REST API) | `us-east-1` |
-
-Noch keines da: [Zertifikat anfordern](zertifikat-anfordern-dns-validierung.md).
+| **Regional**, bei HTTP API immer | wie die API |
+| **Edge-optimized**, nur REST API | `us-east-1` |
 
 ## Schritte in der Konsole
 1. API Gateway → **Custom domain names** → **Create**.
 2. **Domain name**: `api.example.com`.
 3. **Routing mode**: **API mappings only**. **API endpoint type**: **Regional**.
-4. ACM-Zertifikat wählen → **Create**.
-5. Tauschen: Domain öffnen → Endpoint configuration bearbeiten → neues Zertifikat wählen → speichern.
+4. Zertifikat wählen → **Create**.
+5. API und DNS verbinden: [Eigene Domain](../api-gateway/eigene-domain-mit-zertifikat.md).
 
-## Schritte mit der CLI
-```bash
-REGION=eu-central-1
-CERT_ARN=arn:aws:acm:eu-central-1:111122223333:certificate/11111111-2222-3333-4444-555555555555
+**Zertifikat tauschen:**
+1. Domain öffnen → Endpoint configuration bearbeiten.
+2. Neues Zertifikat wählen → speichern.
 
-# 1. Deckt das Zertifikat die Domain ab?
-aws acm describe-certificate --region $REGION --certificate-arn $CERT_ARN \
-  --query 'Certificate.[Status,SubjectAlternativeNames]'
-
-# 2. Domain mit Zertifikat anlegen
-aws apigatewayv2 create-domain-name --region $REGION \
-  --domain-name api.example.com \
-  --domain-name-configurations CertificateArn=$CERT_ARN,EndpointType=REGIONAL,SecurityPolicy=TLS_1_2
-```
-
-Später tauschen:
-```bash
-NEU_ARN=arn:aws:acm:eu-central-1:111122223333:certificate/66666666-7777-8888-9999-000000000000
-aws apigatewayv2 update-domain-name --region $REGION \
-  --domain-name api.example.com \
-  --domain-name-configurations CertificateArn=$NEU_ARN,EndpointType=REGIONAL,SecurityPolicy=TLS_1_2
-```
-
-## Prüfen, ob es geht
-```bash
-aws apigatewayv2 get-domain-name --region $REGION --domain-name api.example.com \
-  --query 'DomainNameConfigurations[0].[DomainNameStatus,CertificateArn]' --output text
-# erwartet: AVAILABLE und die richtige ARN. Bei UPDATING warten
-
-# Zertifikat ansehen, geht auch ohne DNS-Eintrag
-ZIEL=$(aws apigatewayv2 get-domain-name --region $REGION --domain-name api.example.com \
-  --query 'DomainNameConfigurations[0].ApiGatewayDomainName' --output text)
-openssl s_client -connect $ZIEL:443 -servername api.example.com </dev/null 2>/dev/null \
-  | openssl x509 -noout -ext subjectAltName -enddate
-```
-Erwartet: `DNS:api.example.com` oder `DNS:*.example.com`.
+## Prüfen
+Domain öffnen: Status ist **Available** und das richtige Zertifikat steht da. Bei «Updating» warten.
 
 ## Typische Fehler
-- Zertifikat fehlt in der Auswahl → falsche Region → Tabelle oben.
-- Domain lässt sich nicht anlegen → Zertifikat deckt den Namen nicht ab oder ist nicht Issued.
-- HTTP API lässt sich nicht zuordnen → Domain ist edge-optimized → als **Regional** anlegen.
+- Zertifikat fehlt in der Auswahl → falsche Region, siehe Tabelle.
+- Anlegen geht nicht → Name steht nicht im Zertifikat, oder es ist nicht **Issued**.
+- HTTP API lässt sich nicht verbinden → Domain ist edge-optimized. Als **Regional** neu anlegen.
+- `api.example.com` lädt nicht → API oder DNS noch nicht verbunden, Schritt 5.
 
 ## Aufräumen
-```bash
-aws apigatewayv2 delete-domain-name --region $REGION --domain-name api.example.com
-aws acm delete-certificate --region $REGION --certificate-arn $CERT_ARN
-# Falls getauscht:
-aws acm delete-certificate --region $REGION --certificate-arn $NEU_ARN
-```
-Zuerst die Domain, dann die Zertifikate.
+Zuerst die Domain in API Gateway löschen, dann das Zertifikat.
 
 ## Mehr dazu
-- [AWS: Zertifikate für Custom Domains](https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-specify-certificate-for-custom-domain-name.html)
-- [AWS: Regional Custom Domain](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-regional-api-custom-domain-create.html)
-- [Policy: Zertifikat anfordern](../../Policy/acm/acm-zertifikat.md)
+[ACM einfach erklärt](einfach-erklaert.md) · [Policy: Zertifikat](../../Policy/acm/acm-zertifikat.md) · AWS: [Zertifikate für Domains](https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-specify-certificate-for-custom-domain-name.html), [Regional](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-regional-api-custom-domain-create.html)

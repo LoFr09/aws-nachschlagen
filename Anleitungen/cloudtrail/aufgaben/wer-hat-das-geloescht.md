@@ -1,6 +1,6 @@
 [Startseite](../../../README.md) · [CloudTrail](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-Springen: [Lösung](#lösung) · [Fehler](#wenn-es-nicht-geht)
+Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
 
 # Herausfinden, wer etwas geändert oder gelöscht hat
 
@@ -12,38 +12,40 @@ Eine Instanz ist verschwunden. Finde heraus, wer sie wann und von welcher IP aus
 
 ## Lösung
 
-Der **Ereignisverlauf** ist immer an. Du brauchst dafür keinen Trail. Er zeigt die Verwaltungsereignisse der letzten **90 Tage**, pro Region.
+<details><summary>Zuerst selbst versuchen, dann aufklappen</summary>
+
+Der **Ereignisverlauf** ist immer an und zeigt die letzten **90 Tage**.
 
 1. **Region** oben rechts richtig einstellen.
 2. **CloudTrail > Ereignisverlauf**.
 3. Filter **Ereignisname** = `TerminateInstances`. Oder **Ressourcenname** = die Instance-ID.
-4. Ereignis öffnen: Benutzer, Zeit, Quell-IP. Im JSON steht alles.
+4. Ereignis öffnen: Benutzer, Zeit, Quell-IP.
 
 | Was ist passiert? | Ereignisname |
 |---|---|
-| Instanz beendet, gestoppt, gestartet | `TerminateInstances`, `StopInstances`, `RunInstances` |
+| Instanz beendet, gestoppt | `TerminateInstances`, `StopInstances` |
+| Instanz neu erstellt, wieder gestartet | `RunInstances`, `StartInstances` |
 | Port geöffnet | `AuthorizeSecurityGroupIngress` |
 | Bucket gelöscht | `DeleteBucket` |
 | Bucket Policy geändert | `PutBucketPolicy` |
-| Rolle oder Rechte geändert | `AttachRolePolicy`, `PutRolePolicy` |
+| Rechte einer Rolle geändert | `AttachRolePolicy`, `PutRolePolicy` |
 | Anmeldung an der Konsole | `ConsoleLogin` |
 
-```bash
-aws cloudtrail lookup-events \
-  --lookup-attributes AttributeKey=EventName,AttributeValue=TerminateInstances \
-  --max-items 5 --query 'Events[].[EventTime,Username,EventName,Resources[0].ResourceName]' --output table
+</details>
 
-# Quell-IP steht im JSON des Ereignisses
-aws cloudtrail lookup-events \
-  --lookup-attributes AttributeKey=EventName,AttributeValue=TerminateInstances \
-  --max-items 1 --query 'Events[0].CloudTrailEvent' --output text | python3 -m json.tool | grep -E 'sourceIPAddress|userName|errorCode'
-```
+## Prüfen
+
+Du kannst drei Dinge nennen: Benutzer, Zeit und IP. Die Instance-ID im Ereignis ist die aus der Aufgabe.
 
 ## Wenn es nicht geht
 
-- Nichts gefunden → falsche Region. IAM und andere globale Dienste stehen in `us-east-1`.
+- Nichts gefunden → falsche Region. IAM steht in `us-east-1`.
 - Ganz frische Aktion fehlt → einige Minuten warten.
-- Herunterladen von S3-Objekten fehlt → das sind Datenereignisse. Die gibt es nur mit einem Trail, der sie aufzeichnet.
+- Herunterladen aus S3 fehlt → dafür braucht es [Datenereignisse](../data-events-fuer-s3.md).
 - Benutzer ist eine Rolle → unter `userIdentity` nachsehen, wer sie benutzt hat.
+
+## Aufräumen
+
+Nichts, es wurde nur gelesen.
 
 Quelle: <https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html>

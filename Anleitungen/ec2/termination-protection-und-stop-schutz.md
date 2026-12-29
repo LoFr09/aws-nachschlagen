@@ -1,65 +1,42 @@
 [Startseite](../../README.md) · [EC2](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Instanz gegen Löschen und Stoppen schützen
 
 **Dienst:** EC2 · **Stichwörter:** termination protection, stop protection, löschschutz, stoppschutz, disableApiTermination, disableApiStop, instanz lässt sich nicht löschen
 
 ## Ziel
-Die Instanz `web-1` lässt sich nicht mehr aus Versehen beenden oder stoppen.
+Niemand kann die Instanz (virtueller Server) aus Versehen löschen oder stoppen.
 
 ## Voraussetzungen
-- Eine Instanz mit Name-Tag `web-1`: [webserver-mit-user-data-und-imdsv2.md](webserver-mit-user-data-und-imdsv2.md)
-- Keine Spot-Instanz, dort geht der Schutz nicht.
+Eine [Instanz `web-1`](webserver-mit-user-data-und-imdsv2.md). Bei Spot-Instanzen (billige Server auf Zeit) geht der Schutz nicht.
 
 ## Schritte in der Konsole
 1. EC2 → **Instances** → `web-1` markieren.
 2. **Actions** → **Instance settings** → **Change termination protection** → **Enable** → **Save**.
 3. **Actions** → **Instance settings** → **Change stop protection** → **Enable** → **Save**.
 
-Beim Start einer neuen Instanz: **Advanced details** → **Termination protection** und **Stop protection** auf **Enable**.
+Bei einer neuen Instanz: **Advanced details** → **Termination protection** und **Stop protection** auf **Enable**.
 
-## Schritte mit der CLI
-```bash
-INSTANCE_ID=$(aws ec2 describe-instances \
-  --filters Name=tag:Name,Values=web-1 Name=instance-state-name,Values=running,stopped \
-  --query 'Reservations[0].Instances[0].InstanceId' --output text)
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| nur gegen Löschen | nur Schritt 2 |
+| Server in einer Auto Scaling Group | [Scale-in-Schutz](../auto-scaling/instanz-schutz-und-standby.md) |
+| Benutzer sollen gar nicht löschen dürfen | Recht `ec2:TerminateInstances` in der [Policy](../iam/eigene-policy-anlegen-und-anhaengen.md) weglassen |
 
-# Schutz gegen Beenden
-aws ec2 modify-instance-attribute --instance-id "$INSTANCE_ID" --disable-api-termination
-
-# Schutz gegen Stoppen (pro Aufruf nur ein Attribut)
-aws ec2 modify-instance-attribute --instance-id "$INSTANCE_ID" --disable-api-stop
-```
-Bei `aws ec2 run-instances` heissen die Optionen gleich: `--disable-api-termination --disable-api-stop`.
-
-## Prüfen, ob es geht
-```bash
-aws ec2 describe-instance-attribute --instance-id "$INSTANCE_ID" \
-  --attribute disableApiTermination --query DisableApiTermination.Value
-aws ec2 describe-instance-attribute --instance-id "$INSTANCE_ID" \
-  --attribute disableApiStop --query DisableApiStop.Value
-```
-Erwartet: zweimal `true`. Erst dann testen:
-```bash
-aws ec2 stop-instances --instance-ids "$INSTANCE_ID"
-```
-Erwartet: eine Fehlermeldung, die Instanz läuft weiter.
+## Prüfen
+1. Schritte 2 und 3 nochmals öffnen: Beide stehen auf **Enable**.
+2. Erst dann **Instance state** → **Stop instance** versuchen: Es kommt ein Fehler, die Instanz läuft weiter.
 
 ## Typische Fehler
-- Stack- oder VPC-Löschung bleibt hängen → Schutz zuerst ausschalten.
-- Auto Scaling beendet die Instanz trotzdem → dort [Instanz-Schutz](../auto-scaling/instanz-schutz-und-standby.md) einschalten.
-- `shutdown` im Betriebssystem stoppt die Instanz trotzdem → davor schützt die Einstellung nicht.
+- Stack oder VPC lässt sich nicht löschen → Schutz zuerst ausschalten.
+- Auto Scaling beendet die Instanz trotzdem → Dort gilt nur der Scale-in-Schutz.
+- `shutdown` auf dem Server stoppt ihn trotzdem → Davor schützt die Einstellung nicht.
 
 ## Aufräumen
-```bash
-aws ec2 modify-instance-attribute --instance-id "$INSTANCE_ID" --no-disable-api-stop
-aws ec2 modify-instance-attribute --instance-id "$INSTANCE_ID" --no-disable-api-termination
-# Nur wenn du die Instanz nicht mehr brauchst (sie kostet, solange sie läuft)
-aws ec2 terminate-instances --instance-ids "$INSTANCE_ID"
-```
+Beide Schutz-Einstellungen gleich wie oben ausschalten, dann die Instanz beenden. Sie kostet, solange sie läuft.
 
 ## Mehr dazu
-- [AWS: Termination Protection](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_ChangingDisableAPITermination.html)
-- [AWS: Stop Protection](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-stop-protection.html)
+[EC2 einfach erklärt](einfach-erklaert.md) · [AWS: Termination Protection](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_ChangingDisableAPITermination.html) · [AWS: Stop Protection](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-stop-protection.html)

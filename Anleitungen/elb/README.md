@@ -4,6 +4,8 @@
 
 Wofür: Last auf mehrere Ziele verteilen.
 
+**Neu hier oder unbekannte Aufgabe? Zuerst: [Elastic Load Balancing einfach erklärt](einfach-erklaert.md)**
+
 ## Aufgaben
 
 Zuerst selbst versuchen, dann die Lösung lesen.
@@ -17,6 +19,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 
 | Anleitung | Stichwörter |
 |---|---|
+| [Load Balancer einfach erklärt](einfach-erklaert.md) | elb, load balancer, alb, nlb, einfach erklärt, überblick, welcher load balancer, unbekannte aufgabe |
 | [Access Logs des ALB nach S3 schreiben](access-logs-nach-s3.md) | access logs, zugriffsprotokoll, s3, bucket policy, logdelivery.elasticloadbalancing.amazonaws.com, access_logs.s3.enabled, Access Denied for bucket, ELBAccessLogTestFile |
 | [Application Load Balancer mit Target Group und HTTP-Listener anlegen](alb-mit-target-group-anlegen.md) | alb, application load balancer, target group, zielgruppe, listener, port 80, health check, internet-facing, zwei az, register-targets, dns name, lastverteilung |
 | [Deregistration Delay einstellen (Connection Draining)](deregistration-delay-einstellen.md) | deregistration delay, connection draining, draining, ziel entfernen dauert, deployment langsam, 300 sekunden, deregistration_delay.timeout_seconds, unused |

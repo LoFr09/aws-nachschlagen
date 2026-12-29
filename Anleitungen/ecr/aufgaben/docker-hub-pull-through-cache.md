@@ -10,15 +10,17 @@ Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-
 
 ## Aufgabe
 
-ECS soll ein Image von Docker Hub benutzen, es aber über das eigene ECR beziehen. ECR holt es beim ersten Mal selbst und behält eine Kopie.
+ECS soll ein Image (Programm-Paket) von Docker Hub benutzen, es aber über das eigene ECR holen. ECR lädt es beim ersten Mal selbst und behält eine Kopie.
 
 ## Lösung
 
-1. **Docker Hub:** im eigenen Konto ein Access Token mit Leserecht erstellen. Docker Hub verlangt hier eine Anmeldung.
-2. **ECR > Private registry > Pull through cache > Regel erstellen:** Quelle **Docker Hub**.
-3. Zugangsdaten: neues Secret anlegen lassen. Der Name **muss** mit `ecr-pullthroughcache/` beginnen und das Secret muss in derselben Region und im selben Konto liegen.
-4. **Präfix** wählen, z. B. `docker-hub`. Das Präfix wird der Anfang des Repository-Namens.
-5. **Execution Role** der Task ergänzen, sonst scheitert der erste Abruf:
+<details><summary>Zuerst selbst versuchen, dann aufklappen</summary>
+
+1. **Docker Hub:** im eigenen Konto ein Access Token (Ersatz-Passwort) mit Leserecht erstellen.
+2. **ECR → Private registry → Pull through cache → Add rule:** Quelle **Docker Hub**.
+3. **Create an AWS secret:** Name, E-Mail und Token eintragen. Ein eigenes Secret muss mit `ecr-pullthroughcache/` beginnen und in derselben Region und im selben Konto liegen.
+4. **Präfix** `docker-hub` → **Create**. So beginnt später der Repository-Name.
+5. **IAM:** Dieses Recht an die **Execution Role** des Tasks hängen, sonst scheitert der erste Abruf:
 
 ```json
 {
@@ -33,36 +35,31 @@ ECS soll ein Image von Docker Hub benutzen, es aber über das eigene ECR beziehe
 }
 ```
 
-6. Image-Adresse in der Task Definition:
+6. **Task Definition:** diese Image-Adresse eintragen:
 
 ```
 111122223333.dkr.ecr.eu-central-1.amazonaws.com/docker-hub/traefik/whoami:latest
 ```
 
-Aufbau: `REGISTRY/PRÄFIX/BENUTZER/IMAGE:TAG`. Bei offiziellen Images (z. B. `nginx`) steht `library` als Benutzer: `docker-hub/library/nginx:latest`.
+- Offizielle Images wie `nginx` brauchen `library`: `docker-hub/library/nginx:latest`.
+- Verlangt die Aufgabe einen festen Namen, nimm ihn als Präfix.
+- ECR Public, Kubernetes und Quay brauchen kein Token.
 
-*Verlangt die Aufgabe einen festen Namen,* nimm ihn als Präfix. Mit dem Präfix `mein-name` entsteht das Repository `mein-name/traefik/whoami`.
-
-```bash
-aws ecr create-pull-through-cache-rule --ecr-repository-prefix docker-hub \
-  --upstream-registry-url registry-1.docker.io \
-  --credential-arn arn:aws:secretsmanager:eu-central-1:111122223333:secret:ecr-pullthroughcache/docker-hub-AbCdEf
-aws ecr validate-pull-through-cache-rule --ecr-repository-prefix docker-hub
-```
+</details>
 
 ## Prüfen
 
-Nach dem ersten Abruf erscheint das Repository `docker-hub/traefik/whoami` von selbst in ECR. Vorher ist es nicht da, das ist richtig so.
+Nach dem ersten Abruf erscheint `docker-hub/traefik/whoami` von selbst in ECR. Vorher fehlt es, das ist richtig.
 
 ## Wenn es nicht geht
 
-- `CannotPullContainerError` → Rechte aus Schritt 5 fehlen oder Token falsch.
-- Erster Abruf scheitert in einem privaten Subnetz → der erste Abruf braucht einen Weg ins Internet, auch mit VPC Endpoint.
-- Secret erscheint nicht in der Auswahl → Name beginnt nicht mit `ecr-pullthroughcache/`.
+- `CannotPullContainerError` → Recht aus Schritt 5 fehlt oder Token ist falsch.
+- Privates Subnetz → der erste Abruf braucht einen Weg ins Internet, auch mit VPC Endpoint.
+- Secret nicht auswählbar → Name beginnt nicht mit `ecr-pullthroughcache/`.
 
 ## Aufräumen
 
-Regel, Repository, Secret. Das Token in Docker Hub widerrufen.
+Regel, Repository und Secret löschen. Das Token in Docker Hub widerrufen. Secret und Images kosten laufend.
 
 Weiter mit: [Zwei Tasks hinter einem Load Balancer](../../ecs/aufgaben/zwei-tasks-hinter-load-balancer.md)
 

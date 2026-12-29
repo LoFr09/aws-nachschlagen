@@ -1,66 +1,46 @@
 [Startseite](../../README.md) · [Lambda](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Lambda nach Zeitplan starten (EventBridge)
 
 **Dienst:** Lambda, EventBridge · **Stichwörter:** lambda, zeitplan, schedule, cron, rate, eventbridge trigger, cloudwatch events, regelmässig, täglich, alle 5 minuten, add trigger
 
 ## Ziel
-`report-schreiber` läuft regelmässig von selbst, z. B. alle 5 Minuten oder täglich.
+EventBridge ist der Wecker von AWS. Er startet deine Funktion regelmässig, zum Beispiel alle 5 Minuten.
 
 ## Voraussetzungen
-Funktion existiert: [Funktion mit eigener Rolle erstellen](funktion-mit-eigener-rolle-erstellen.md).
+[Funktion `report-schreiber`](funktion-mit-eigener-rolle-erstellen.md)
 
 ## Schritte in der Konsole
-Schnellster Weg direkt aus Lambda:
 1. Lambda → `report-schreiber` → **Add trigger**.
-2. Quelle **EventBridge (CloudWatch Events)** wählen.
-3. Neue Regel anlegen, Name `report-alle-5-minuten`, Regeltyp Zeitplan (Schedule expression).
-4. Ausdruck eintragen, z. B. `rate(5 minutes)` oder `cron(0 6 * * ? *)`.
-5. **Add**.
+2. Quelle **EventBridge (CloudWatch Events)**.
+3. Neue Regel anlegen, Name `report-alle-5-minuten`.
+4. Regeltyp **Schedule expression**, Wert `rate(5 minutes)`.
+5. **Add**. Das Recht zum Aufruf setzt die Konsole selbst.
 
-Wenn die Aufgabe ausdrücklich EventBridge Scheduler verlangt, oder du die Regel in der EventBridge-Konsole anlegen sollst: [EventBridge: Zeitplan anlegen](../eventbridge/regel-mit-zeitplan.md).
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ausdruck |
+|---|---|
+| jede Minute | `rate(1 minute)` |
+| jede Stunde | `rate(1 hour)` |
+| täglich 06:00 UTC | `cron(0 6 * * ? *)` |
+| Montag bis Freitag 18:00 UTC | `cron(0 18 ? * MON-FRI *)` |
+| Schweizer Zeit oder nur einmal | [EventBridge Scheduler](../eventbridge/scheduler-einmal-mit-zeitzone.md) |
 
-## Schritte mit der CLI
-Ausführlich mit beiden Varianten in [EventBridge: Zeitplan anlegen](../eventbridge/regel-mit-zeitplan.md). Kurzfassung Regel:
-```bash
-FUNKTION=report-schreiber
-REGEL=report-alle-5-minuten
-FUNKTION_ARN=$(aws lambda get-function-configuration \
-  --function-name $FUNKTION --query FunctionArn --output text)
+Cron heisst: Minute, Stunde, Tag, Monat, Wochentag, Jahr. Tag oder Wochentag ist immer `?`.
 
-REGEL_ARN=$(aws events put-rule --name $REGEL \
-  --schedule-expression "rate(5 minutes)" --query RuleArn --output text)
-
-aws lambda add-permission --function-name $FUNKTION \
-  --statement-id eventbridge-$REGEL --action lambda:InvokeFunction \
-  --principal events.amazonaws.com --source-arn $REGEL_ARN
-
-aws events put-targets --rule $REGEL --targets "Id"="1","Arn"="$FUNKTION_ARN"
-```
-Ausdrücke: `rate(1 minute)` (Einzahl bei 1), `rate(5 minutes)`, `cron(0 6 * * ? *)` = täglich 06:00 **UTC**. Cron hat sechs Felder, Tag im Monat oder Wochentag muss `?` sein.
-
-## Prüfen, ob es geht
-```bash
-aws events list-targets-by-rule --rule report-alle-5-minuten
-aws lambda get-policy --function-name report-schreiber
-aws logs tail /aws/lambda/report-schreiber --since 15m
-```
-Erwartet: Target mit dem Funktions-ARN, Statement mit `events.amazonaws.com`, im Log alle 5 Minuten ein `START RequestId`. In der Lambda-Konsole erscheint EventBridge als Trigger im **Function overview**.
+## Prüfen
+1. **Configuration** → **Triggers**: EventBridge steht dort.
+2. Kurz warten → **Monitor** → **View CloudWatch logs**: alle 5 Minuten ein `START`.
 
 ## Typische Fehler
-- Regel da, Funktion läuft nie → `add-permission` fehlt.
-- `ScheduleExpression is not valid` → Cron mit fünf Feldern oder `rate(1 minutes)`.
-- Zeit stimmt nicht → Regeln laufen in UTC.
+- `ScheduleExpression is not valid` → Cron braucht sechs Felder. Bei 1 heisst es `minute`, sonst `minutes`.
+- Läuft zur falschen Stunde → Regeln rechnen in UTC (Weltzeit). Schweiz: im Winter 1, im Sommer 2 Stunden abziehen.
+- Regel da, Funktion läuft nie → Trigger in Lambda neu anlegen, dann ist das Recht gesetzt.
 
 ## Aufräumen
-```bash
-aws events remove-targets --rule report-alle-5-minuten --ids 1
-aws events delete-rule --name report-alle-5-minuten
-aws lambda remove-permission --function-name report-schreiber --statement-id eventbridge-report-alle-5-minuten
-```
-Zuerst Targets, dann Regel. Eine Regel mit Targets lässt sich nicht löschen.
+EventBridge → **Rules** → `report-alle-5-minuten` löschen. Sonst läuft und kostet die Funktion weiter.
 
-## Passende Policys
-- [Lambda-Aufruf durch EventBridge](../../Policy/lambda/lambda-aufruf-durch-eventbridge.md)
+## Mehr dazu
+[Lambda einfach erklärt](einfach-erklaert.md) · [Zeitplan in EventBridge](../eventbridge/regel-mit-zeitplan.md) · [Policy: Aufruf durch EventBridge](../../Policy/lambda/lambda-aufruf-durch-eventbridge.md) · [AWS: Zeitplan für Lambda](https://docs.aws.amazon.com/lambda/latest/dg/with-eventbridge-scheduler.html)

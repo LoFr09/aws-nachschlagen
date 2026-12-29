@@ -1,108 +1,64 @@
 [Startseite](../../README.md) · [API Gateway](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+
+**Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # API mit IAM schützen (AWS_IAM, SigV4)
 
 **Dienst:** API Gateway (HTTP API, REST API), IAM · **Stichwörter:** iam authorization, AWS_IAM, sigv4, signieren, execute-api:Invoke, 403 forbidden, Missing Authentication Token, curl aws-sigv4, rolle darf api aufrufen
 
 ## Ziel
-Nur wer AWS-Zugangsdaten mit dem Recht `execute-api:Invoke` hat, darf `GET /bestellungen` aufrufen. Passt für Server, Lambda und EC2, nicht für Kunden im Browser.
+Nur wer das passende Recht in AWS hat, darf die API aufrufen. Gut für Server und Lambdas, nicht für Kunden im Browser.
 
 ## Voraussetzungen
-- HTTP API `bestellungen-api` mit Route `GET /bestellungen`: [HTTP API mit Lambda](http-api-mit-lambda.md).
-- Rolle, die aufrufen soll, hier `api-client-rolle`.
+- [HTTP API `bestellungen-api`](http-api-mit-lambda.md) mit `GET /bestellungen`.
+- Rolle des Aufrufers, hier `api-client-rolle`.
 
 ## Schritte in der Konsole
 1. API Gateway → `bestellungen-api` → **Authorization**.
-2. Route `GET /bestellungen` wählen → in der Auswahl den eingebauten **IAM** nehmen → **Attach authorizer**.
-3. IAM → **Policies** → **Create policy** → **JSON** → `api-policy.json` von unten mit deinen Werten einfügen → **Next** → Name `api-bestellungen-lesen` → **Create policy**.
-4. **Roles** → `api-client-rolle` → **Add permissions** → **Attach policies** → `api-bestellungen-lesen` ankreuzen → **Add permissions**.
-
-REST API statt Schritt 1 und 2: **Resources** → `GET` → **Method request** → **Edit** → Authorization **AWS IAM** → **Save** → **Deploy API** → `prod` → **Deploy**.
-
-## Schritte mit der CLI
-```bash
-REGION=eu-central-1
-KONTO=$(aws sts get-caller-identity --query Account --output text)
-API_ID=$(aws apigatewayv2 get-apis \
-  --query "Items[?Name=='bestellungen-api'].ApiId" --output text)
-
-# 1. Route auf IAM stellen
-ROUTE_ID=$(aws apigatewayv2 get-routes --api-id $API_ID \
-  --query "Items[?RouteKey=='GET /bestellungen'].RouteId" --output text)
-aws apigatewayv2 update-route --api-id $API_ID --route-id $ROUTE_ID \
-  --authorization-type AWS_IAM
-
-# 2. Policy für den Aufrufer. Aufbau: API-ID/Stage/Methode/Pfad
-cat > api-policy.json <<EOF
+2. `GET /bestellungen` → in der Auswahl **IAM** → **Attach authorizer**.
+3. IAM → **Policies** → **Create policy** → **JSON**. Konto und API-ID (`abc123`) einsetzen:
+```json
 {
   "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": "execute-api:Invoke",
-      "Resource": "arn:aws:execute-api:$REGION:$KONTO:$API_ID/*/GET/bestellungen"
-    }
-  ]
+  "Statement": [{
+    "Effect": "Allow",
+    "Action": "execute-api:Invoke",
+    "Resource": "arn:aws:execute-api:eu-central-1:111122223333:abc123/*/GET/bestellungen"
+  }]
 }
-EOF
-aws iam create-policy --policy-name api-bestellungen-lesen \
-  --policy-document file://api-policy.json
-aws iam attach-role-policy --role-name api-client-rolle \
-  --policy-arn arn:aws:iam::$KONTO:policy/api-bestellungen-lesen
 ```
-REST API: diesen Block statt Schritt 1. In Schritt 2 dann `$REST_ID` statt `$API_ID`.
+4. **Next** → Name `api-bestellungen-lesen` → **Create policy**.
+5. **Roles** → `api-client-rolle` → **Add permissions** → **Attach policies** → `api-bestellungen-lesen` → **Add permissions**.
+
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| REST API | statt 1 und 2: `GET` → **Method request** → **Edit** → **AWS IAM** → **Save** → **Deploy API** |
+| alle Methoden und Pfade | ARN endet auf `abc123/*/*` |
+| nur Stage `prod` | `abc123/prod/GET/bestellungen` |
+| Benutzer mit Login | [JWT mit Cognito](jwt-authorizer-mit-cognito.md) |
+
+## Prüfen
+1. Adresse im Browser: `Forbidden`.
+2. Eine Anfrage mit Unterschrift geht nur per Befehl. In CloudShell, sie nutzt **deine** Rechte:
 ```bash
-REST_ID=$(aws apigateway get-rest-apis \
-  --query "items[?name=='bestellungen-rest'].id" --output text)
-RES_ID=$(aws apigateway get-resources --rest-api-id $REST_ID \
-  --query "items[?path=='/bestellungen'].id" --output text)
-aws apigateway update-method --rest-api-id $REST_ID --resource-id $RES_ID --http-method GET \
-  --patch-operations op=replace,path=/authorizationType,value=AWS_IAM
-aws apigateway create-deployment --rest-api-id $REST_ID --stage-name prod
-```
-
-## Prüfen, ob es geht
-```bash
-URL="https://$API_ID.execute-api.$REGION.amazonaws.com/bestellungen"
-# REST API: URL="https://$REST_ID.execute-api.$REGION.amazonaws.com/prod/bestellungen"
-
-# Ohne Signatur
-curl -s -o /dev/null -w '%{http_code}\n' "$URL"
-# erwartet: 403
-
-# Mit Signatur. Lädt die aktuellen Zugangsdaten in Variablen, ohne sie anzuzeigen
+URL=https://abc123.execute-api.eu-central-1.amazonaws.com/bestellungen
 eval "$(aws configure export-credentials --format env)"
-curl -s -o /dev/null -w '%{http_code}\n' \
-  --aws-sigv4 "aws:amz:$REGION:execute-api" \
-  --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
-  -H "x-amz-security-token: $AWS_SESSION_TOKEN" "$URL"
-# erwartet: 200
+curl -i --aws-sigv4 "aws:amz:eu-central-1:execute-api" --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+  -H "x-amz-security-token: $AWS_SESSION_TOKEN" $URL
 unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN
 ```
-Der Test benutzt deine eigenen Rechte. Als Admin geht er immer.
+Es kommt `200`.
 
 ## Typische Fehler
-- `403 {"message":"Forbidden"}` mit Signatur → Policy fehlt oder ARN passt nicht zu Stage, Methode, Pfad.
-- Signaturfehler → falsche Region oder falscher Dienstname → `execute-api`.
-- `security token … invalid` → Session Token fehlt bei Zugangsdaten einer Rolle.
-- REST API bleibt offen → nicht neu deployt → **Deploy API**.
+- `Forbidden` mit Unterschrift → ARN passt nicht zu Stage, Methode oder Pfad.
+- Fehler bei der Unterschrift → Region falsch.
+- REST API bleibt offen → **Deploy API** fehlt.
 
 ## Aufräumen
-```bash
-aws apigatewayv2 update-route --api-id $API_ID --route-id $ROUTE_ID --authorization-type NONE
-aws iam detach-role-policy --role-name api-client-rolle \
-  --policy-arn arn:aws:iam::$KONTO:policy/api-bestellungen-lesen
-aws iam delete-policy --policy-arn arn:aws:iam::$KONTO:policy/api-bestellungen-lesen
-rm api-policy.json
-# Falls REST API umgestellt:
-aws apigateway update-method --rest-api-id $REST_ID --resource-id $RES_ID --http-method GET \
-  --patch-operations op=replace,path=/authorizationType,value=NONE
-aws apigateway create-deployment --rest-api-id $REST_ID --stage-name prod
-```
+Authorizer von der Route lösen, Policy von der Rolle lösen und löschen. IAM kostet nichts.
 
 ## Mehr dazu
-- [AWS: IAM bei HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-access-control-iam.html)
-- [AWS: Policy für den API-Aufruf](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-control-access-using-iam-policies-to-invoke-api.html)
-- [Rolle übernehmen](../iam/rolle-uebernehmen-assume-role.md)
+[API Gateway einfach erklärt](einfach-erklaert.md) · [Rolle übernehmen](../iam/rolle-uebernehmen-assume-role.md) · [AWS: IAM bei HTTP API](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-access-control-iam.html) · [AWS: Policy](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-control-access-using-iam-policies-to-invoke-api.html)

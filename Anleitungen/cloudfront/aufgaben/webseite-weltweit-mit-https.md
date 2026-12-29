@@ -8,36 +8,39 @@ Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-
 
 ## Aufgabe
 
-Zwei HTML-Seiten (Start und Kontakt) liegen in S3. Besucher sollen sie weltweit schnell und nur über HTTPS sehen. Die nackte Adresse zeigt die Startseite.
+Zwei HTML-Seiten (Start und Kontakt) liegen in S3. Besucher sollen sie weltweit schnell und nur über HTTPS sehen. Die Adresse ohne Dateiname zeigt die Startseite.
 
 ## Lösung
 
-1. **S3:** Bucket anlegen, privat lassen, `index.html` und `contact.html` ganz oben hochladen.
-2. **CloudFront > Distribution erstellen:** Origin = der Bucket, Zugriff über **Origin Access Control (OAC)**.
-3. Viewer Protocol Policy **Redirect HTTP to HTTPS**.
-4. **Default Root Object:** `index.html` (ohne `/` davor).
-5. Prüfen, ob die **Bucket Policy** für CloudFront eingetragen ist. Vorlage: [Bucket Policy für OAC](../../../Policy/s3/s3-bucket-policy-cloudfront-oac.md).
-6. Eigene Domain nur, wenn verlangt. Dann ACM-Zertifikat in **us-east-1**. Ohne eigene Domain reicht die Adresse `…cloudfront.net`, die kann HTTPS schon.
+<details><summary>Zuerst selbst versuchen, dann aufklappen</summary>
 
-**Verlangt die Aufgabe ausdrücklich «static website hosting» auf dem Bucket?** Dann das Hosting einschalten und den Website-Endpunkt als Origin nehmen. Dafür muss der Bucket öffentlich lesbar sein, OAC geht mit dem Website-Endpunkt nicht. Den Text genau lesen.
+1. S3 → Bucket anlegen, privat lassen. `index.html` und `contact.html` ganz oben hochladen.
+2. CloudFront → **Create distribution** → **Amazon S3** → den Bucket → **Use recommended origin settings**. So darf nur CloudFront lesen (OAC).
+3. **Behaviors** → **Edit** → **Redirect HTTP to HTTPS**.
+4. **General** → **Edit** → **Default root object** `index.html`, ohne `/` davor.
+5. Im Bucket prüfen, ob die [Policy für CloudFront](../../../Policy/s3/s3-bucket-policy-cloudfront-oac.md) da ist.
+6. Eigene Domain nur, wenn verlangt. Das Zertifikat muss in **us-east-1** liegen. Die Adresse `…cloudfront.net` kann HTTPS schon.
+
+**Steht «static website hosting» in der Aufgabe?** Dann das Hosting einschalten und den Website-Endpunkt als Origin (Quelle) nehmen. Der Bucket muss dafür öffentlich lesbar sein, OAC geht dann nicht.
+
+Jeder Klick: [Distribution vor privatem Bucket](../distribution-vor-privatem-s3-mit-oac.md)
+
+</details>
 
 ## Prüfen
 
-```bash
-curl -I http://DISTRIBUTION.cloudfront.net/               # erwartet: 301 auf https
-curl -I https://DISTRIBUTION.cloudfront.net/              # erwartet: 200
-curl -I https://DISTRIBUTION.cloudfront.net/contact.html  # erwartet: 200
-```
+1. `http://dxxxx.cloudfront.net/` springt auf `https://` und zeigt die Startseite.
+2. `https://dxxxx.cloudfront.net/contact.html` zeigt die Kontaktseite.
 
 ## Wenn es nicht geht
 
-- `AccessDenied` auf `/` → Default Root Object fehlt.
+- `AccessDenied` nur auf `/` → Default root object fehlt.
 - `AccessDenied` überall → Bucket Policy fehlt oder nennt die falsche Distribution.
-- Alte Version sichtbar → [Invalidation](../invalidation.md) auf `/*`.
-- Status steht auf «Deploying» → warten und inzwischen an der nächsten Aufgabe arbeiten.
+- Alte Version → [Invalidation](../invalidation.md) auf `/*`.
+- «Deploying» → warten und an der nächsten Aufgabe arbeiten.
 
 ## Aufräumen
 
-Distribution deaktivieren, warten, löschen. Danach Bucket leeren und löschen.
+Distribution **Disable**, warten, **Delete**. Danach Bucket leeren und löschen.
 
 Passt zur offiziellen Beispielaufgabe: <https://skills53.ch/regionals/training/example-tasks/static-website/>

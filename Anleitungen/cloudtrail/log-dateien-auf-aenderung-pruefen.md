@@ -1,65 +1,54 @@
 [Startseite](../../README.md) · [CloudTrail](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+
+**Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Prüfen, ob jemand Trail-Logs verändert hat
 
 **Dienst:** CloudTrail · **Stichwörter:** log file validation, integrität, digest, validate-logs, sha-256, manipulation, hash value doesn't match, not found, enable-log-file-validation
 
 ## Ziel
-Beweisen, dass die Log-Dateien von `konto-trail` nicht geändert oder gelöscht wurden.
+Beweisen, dass niemand die Log-Dateien des Trails (dauerhafte Aufzeichnung) geändert oder gelöscht hat.
 
 ## Voraussetzungen
-- Trail läuft: [Trail für alle Regionen](trail-fuer-alle-regionen.md).
-- Die Dateien liegen noch am ursprünglichen Ort in S3.
-- Die Prüfdatei (Digest) kommt nur **stündlich**. Früh einschalten.
+- [Trail](trail-fuer-alle-regionen.md) `konto-trail` läuft.
+- Früh einschalten: Die Prüfdatei kommt nur **jede Stunde**.
 
 ## Schritte in der Konsole
-Einschalten geht in der Konsole, prüfen nur mit der CLI.
 1. CloudTrail → **Trails** → `konto-trail`.
 2. Bei **General details** auf **Edit**.
-3. **Log file validation:** **Enabled**.
-4. **Save changes**.
+3. **Log file validation:** **Enabled** → **Save changes**.
+4. Mindestens eine Stunde warten.
+5. Prüfen geht nur mit einem Befehl. CloudShell öffnen (Symbol oben in der Konsole), Konto und Startzeit anpassen:
+   ```bash
+   aws cloudtrail validate-logs --region eu-central-1 --verbose \
+     --trail-arn arn:aws:cloudtrail:eu-central-1:111122223333:trail/konto-trail \
+     --start-time 2026-12-29T06:00:00Z
+   ```
 
-## Schritte mit der CLI
-```bash
-export AWS_REGION=eu-central-1
-KONTO=$(aws sts get-caller-identity --query Account --output text)
-TRAIL=konto-trail
-TRAIL_ARN=arn:aws:cloudtrail:${AWS_REGION}:${KONTO}:trail/${TRAIL}
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| Andere Region prüfen | nur `--region` ändern |
+| Nur Fehler anzeigen | `--verbose` weglassen |
+| Löschen verhindern | [Object Lock](../s3/object-lock-gegen-loeschen.md) |
 
-# 1. Einschalten
-aws cloudtrail update-trail --name $TRAIL --enable-log-file-validation
-
-# 2. Nach mindestens einer Stunde prüfen (hier: letzte 3 Stunden)
-aws cloudtrail validate-logs --trail-arn $TRAIL_ARN \
-  --start-time $(date -u -d '-3 hours' +%Y-%m-%dT%H:%M:%SZ) \
-  --region $AWS_REGION --verbose
-```
-`validate-logs` prüft immer nur eine Region. Für andere Regionen `--region` ändern.
-
-## Prüfen, ob es geht
-Mit `--verbose` steht hinter jeder Datei `valid`, am Schluss eine Zusammenfassung. Ohne `--verbose` erscheinen nur Fehler.
-
-| Meldung | Bedeutung |
+## Prüfen
+| Meldung | Heisst |
 |---|---|
 | `valid` | unverändert |
-| `INVALID: hash value doesn't match` | Inhalt wurde geändert |
-| `INVALID: not found` | Datei wurde gelöscht |
-| `INVALID: has been moved from its original location` | Digest wurde verschoben |
+| `INVALID: hash value doesn't match` | Inhalt geändert |
+| `INVALID: not found` | Datei gelöscht |
 
 ## Typische Fehler
-- Es wird nichts geprüft → noch kein Digest da. Eine Stunde warten.
-- `AccessDenied` → es fehlt `s3:GetObject`, `s3:ListBucket` oder `s3:GetBucketLocation` auf den Bucket.
-- Logs von vor dem Einschalten → haben keinen Digest und lassen sich nicht prüfen.
+- Es wird nichts geprüft → noch keine Prüfdatei da. Eine Stunde warten.
+- `AccessDenied` → `s3:GetObject`, `s3:ListBucket` oder `s3:GetBucketLocation` fehlt.
+- Logs von vor dem Einschalten → lassen sich nicht prüfen.
+- Datei verschoben → sie muss am alten Ort liegen.
 
 ## Aufräumen
-Kann eingeschaltet bleiben. Ausschalten:
-```bash
-aws cloudtrail update-trail --name $TRAIL --no-enable-log-file-validation
-```
+Kann eingeschaltet bleiben.
 
 ## Mehr dazu
-- AWS: [Logs mit der CLI prüfen](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-cli.html)
-- [Object Lock gegen Löschen](../s3/object-lock-gegen-loeschen.md)
-- [Logs mit KMS verschlüsseln](log-dateien-verschluesseln-mit-kms.md)
+[CloudTrail einfach erklärt](einfach-erklaert.md) · [Logs verschlüsseln](log-dateien-verschluesseln-mit-kms.md) · [AWS: Logs prüfen](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-cli.html)

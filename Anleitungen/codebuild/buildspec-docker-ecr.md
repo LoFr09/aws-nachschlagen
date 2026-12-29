@@ -1,122 +1,68 @@
 [Startseite](../../README.md) · [CodeBuild](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # buildspec.yml für Docker-Build mit Push nach ECR (und imagedefinitions.json für ECS)
 
 **Dienst:** CodeBuild · **Stichwörter:** codebuild, buildspec, buildspec.yml, docker build, docker push, ecr login, pre_build, build, post_build, artifacts, imagedefinitions.json, image tag, phasen, yaml
 
 ## Ziel
-
-Eine `buildspec.yml`, mit der CodeBuild sich bei ECR anmeldet, das Image baut, mit einem eindeutigen Tag nach `webshop` pusht und für eine Pipeline die Datei `imagedefinitions.json` schreibt.
+Die `buildspec.yml` ist die Einkaufsliste für CodeBuild (Dienst, der Code baut). Sie sagt: bei ECR (Lager für Images) anmelden, Docker-Image bauen, hochladen.
 
 ## Voraussetzungen
-
-- Repository `webshop` in ECR, siehe [../ecr/repository-anlegen-image-pushen.md](../ecr/repository-anlegen-image-pushen.md).
-- Die `buildspec.yml` liegt im **Wurzelordner** der Quelle, neben dem `Dockerfile`. Im ZIP direkt die Dateien, keinen übergeordneten Ordner.
+[Repository `webshop` in ECR](../ecr/repository-anlegen-image-pushen.md).
 
 ## Schritte in der Konsole
-
-Die Datei schreibst du lokal. In der CodeBuild-Konsole wählst du beim Projekt unter Buildspec **Use a buildspec file**. Dann sucht CodeBuild `buildspec.yml` im Wurzelordner der Quelle.
-
-## Schritte mit der CLI
-
-Variante 1, nur Image bauen und pushen:
+1. Datei `buildspec.yml` mit dem Text unten erstellen. Kontonummer und Namen anpassen.
+2. Neben das `Dockerfile` legen, ganz oben in der Quelle, in keinen Unterordner.
+3. CodeBuild → Projekt → Buildspec → **Use a buildspec file**.
 
 ```yaml
 version: 0.2
-
-env:
-  variables:
-    AWS_ACCOUNT_ID: "111122223333"
-    IMAGE_REPO_NAME: "webshop"
-
-phases:
-  pre_build:
-    commands:
-      - echo Anmelden bei ECR
-      - REPO_URI=$AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/$IMAGE_REPO_NAME
-      - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com
-      - IMAGE_TAG=build-$CODEBUILD_BUILD_NUMBER
-  build:
-    commands:
-      - echo Build gestartet
-      - docker build -t $REPO_URI:$IMAGE_TAG .
-  post_build:
-    commands:
-      - echo Push nach ECR
-      - docker push $REPO_URI:$IMAGE_TAG
-```
-
-Variante 2, zusätzlich `imagedefinitions.json` für eine Pipeline mit ECS-Deploy (Container-Name `webshop` aus der Task Definition):
-
-```yaml
-version: 0.2
-
 env:
   variables:
     AWS_ACCOUNT_ID: "111122223333"
     IMAGE_REPO_NAME: "webshop"
     CONTAINER_NAME: "webshop"
-
 phases:
   pre_build:
     commands:
-      - REPO_URI=$AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/$IMAGE_REPO_NAME
-      - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com
-      - IMAGE_TAG=build-$CODEBUILD_BUILD_NUMBER
+      - REGISTRY=$AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com
+      - IMAGE=$REGISTRY/$IMAGE_REPO_NAME:build-$CODEBUILD_BUILD_NUMBER
+      - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $REGISTRY
   build:
     commands:
-      - docker build -t $REPO_URI:$IMAGE_TAG .
+      - docker build -t $IMAGE .
   post_build:
     commands:
-      - docker push $REPO_URI:$IMAGE_TAG
-      - printf '[{"name":"%s","imageUri":"%s"}]' $CONTAINER_NAME $REPO_URI:$IMAGE_TAG > imagedefinitions.json
-      - cat imagedefinitions.json
-
+      - docker push $IMAGE
+      # Ab hier nur für eine Pipeline mit ECS, sonst weglassen
+      - printf '[{"name":"%s","imageUri":"%s"}]' $CONTAINER_NAME $IMAGE > imagedefinitions.json
 artifacts:
   files:
     - imagedefinitions.json
 ```
 
-Erklärung:
+Region und Build-Nummer setzt CodeBuild selbst.
 
-- `AWS_DEFAULT_REGION` und `CODEBUILD_BUILD_NUMBER` setzt CodeBuild selbst. Die Build-Nummer zählt pro Projekt hoch, das Tag ist also bei jedem Build neu. Das passt zu Tag immutability.
-- Variablen aus einer Phase gelten in den späteren Phasen weiter (buildspec-Version 0.2 benutzt eine Shell für alle Befehle).
-- `imagedefinitions.json` ist eine Liste mit `name` (Container-Name in der Task Definition) und `imageUri`.
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| anderes Repository | `IMAGE_REPO_NAME` |
+| Tests vor dem Bauen | Befehl unter `build` vor `docker build` |
+| ECS-Container heisst anders | `CONTAINER_NAME`, genau wie in der Task Definition |
 
-YAML vor dem Hochladen prüfen:
-
-```bash
-python3 -c "import yaml,sys; yaml.safe_load(open('buildspec.yml')); print('YAML ok')"
-```
-
-## Prüfen, ob es geht
-
-Im Build-Log stehen nacheinander die Phasen `PRE_BUILD`, `BUILD`, `POST_BUILD` mit `SUCCEEDED`. Danach:
-
-```bash
-aws ecr describe-images --repository-name webshop \
-  --query 'sort_by(imageDetails,&imagePushedAt)[-1].imageTags'
-```
-
-Erwartet: das neueste Image hat das Tag `build-<Nummer>`.
+## Prüfen
+ECR → `webshop`: Das neueste Image heisst `build-` und eine Nummer.
 
 ## Typische Fehler
-
-- Build scheitert sofort mit YAML-Fehler → Einrückung falsch, Tabs statt Leerzeichen, oder ein Befehl mit `: ` (Doppelpunkt und Leerzeichen) ohne Anführungszeichen → Befehl in `"..."` setzen, mit Python prüfen.
-- Build scheitert beim ersten `docker`-Befehl mit einem Fehler zum Docker-Daemon → Privileged mode im Projekt aus → einschalten, siehe [projekt-docker-image-nach-ecr.md](projekt-docker-image-nach-ecr.md).
-- Login klappt nicht, `AccessDenied` bei `GetAuthorizationToken` → Service Role ohne ECR-Rechte → Rechte ergänzen.
-- Push scheitert, Tag existiert schon → festes Tag wie `v2` in der buildspec und Repository IMMUTABLE → Tag aus der Build-Nummer bilden.
-- buildspec wird nicht gefunden → Datei liegt nicht im Wurzelordner des ZIP oder heisst anders (`buildspec.yaml`) → genau `buildspec.yml` im Wurzelordner.
-- Pipeline-Deploy findet `imagedefinitions.json` nicht → `artifacts: files:` fehlt → Abschnitt ergänzen.
-- Deploy tauscht das Image nicht → `name` in `imagedefinitions.json` passt nicht zum Container-Namen der Task Definition → gleichen Namen nehmen.
+- YAML-Fehler → nur Leerzeichen, keine Tabs. Einrückung wie oben.
+- Fehler zum Docker-Daemon → **Privileged** im Projekt einschalten.
+- `AccessDenied` → der Rolle fehlen [ECR-Rechte](../../Policy/ecr/ecr-push.md).
+- Datei nicht gefunden → sie heisst nicht genau `buildspec.yml` oder liegt in einem Unterordner.
 
 ## Aufräumen
+Alte Images in ECR löschen, sie kosten Speicher: [Lifecycle Policy](../ecr/lifecycle-policy-setzen.md).
 
-Nichts. Die Datei selbst kostet nichts. Die gepushten Images räumt eine Lifecycle Policy auf, siehe [../ecr/lifecycle-policy-setzen.md](../ecr/lifecycle-policy-setzen.md).
-
-## Passende Policys
-
-- [CodeBuild Grundrechte](../../Policy/codebuild/codebuild-grundrechte.md)
-- [ECR Push](../../Policy/ecr/ecr-push.md)
+## Mehr dazu
+[CodeBuild-Projekt anlegen](projekt-docker-image-nach-ecr.md) · [Policy: CodeBuild](../../Policy/codebuild/codebuild-grundrechte.md)

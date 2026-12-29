@@ -1,75 +1,43 @@
 [Startseite](../../README.md) · [CloudFormation](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Drift eines Stacks erkennen
 
 **Dienst:** CloudFormation · **Stichwörter:** drift, drift detection, detect-stack-drift, drifted, in_sync, modified, deleted, view drift results, describe-stack-resource-drifts, von hand geändert, abweichung, stack actions
 
 ## Ziel
-
-Herausfinden, ob Ressourcen eines Stacks ausserhalb von CloudFormation geändert wurden (z. B. von Hand in der Konsole), und sehen, welche Eigenschaft abweicht.
+Drift heisst: Jemand hat etwas von Hand geändert, und die Vorlage stimmt nicht mehr. CloudFormation zeigt dir die Unterschiede.
 
 ## Voraussetzungen
-
-Ein Stack existiert, z. B. `firma-reports-stack` aus [stack-aus-vorlage-erstellen.md](stack-aus-vorlage-erstellen.md). Zum Üben eine Abweichung erzeugen, z. B. in S3 beim Bucket `firma-reports` von Hand Versioning auf Suspended stellen.
-
-Laut CLI-Hilfe prüft Drift Detection nur Eigenschaften, die in der Vorlage ausdrücklich stehen, und nur Ressourcentypen, die Drift Detection unterstützen. Verschachtelte Stacks (Nested Stacks) werden nicht mitgeprüft.
+Ein Stack, z. B. `firma-reports-stack`: [Stack erstellen](stack-aus-vorlage-erstellen.md). Zum Üben in S3 beim Bucket das Versioning ausschalten (**Suspend**).
 
 ## Schritte in der Konsole
-
-1. CloudFormation → **Stacks** → Stack auswählen.
-2. **Stack actions** → **Detect drift**. Oben erscheint ein Hinweis, dass die Prüfung läuft.
-3. Warten. Im Abschnitt **Overview** des Stacks stehen danach **Drift status** und **Last drift check time**.
+1. CloudFormation → **Stacks** → Stack wählen.
+2. **Stack actions** → **Detect drift**.
+3. Kurz warten.
 4. **Stack actions** → **View drift results**.
-5. Unter **Resource drift status** steht jede Ressource mit ihrem Status. Bei **MODIFIED** die Ressource wählen, **View drift details**: Spalten **Expected** und **Current**, Unterschiede unter **Differences**.
+5. Ressource mit **MODIFIED** wählen → **View drift details**.
+6. **Expected** ist die Vorlage, **Current** ist die Wirklichkeit.
 
-## Schritte mit der CLI
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Tun |
+|---|---|
+| Änderung rückgängig machen | im Dienst von Hand zurückstellen |
+| Änderung behalten | Vorlage anpassen, dann [Change Set](stack-mit-change-set-aktualisieren.md) |
+| Wer hat es geändert? | [CloudTrail Event History](../cloudtrail/event-history-durchsuchen.md) |
 
-```bash
-STACK=firma-reports-stack
-
-# 1. Pruefung starten, ID merken
-DRIFT_ID=$(aws cloudformation detect-stack-drift --stack-name "$STACK" \
-  --query StackDriftDetectionId --output text)
-
-# 2. Status abfragen, bis DetectionStatus DETECTION_COMPLETE ist
-aws cloudformation describe-stack-drift-detection-status \
-  --stack-drift-detection-id "$DRIFT_ID" \
-  --query '[DetectionStatus,StackDriftStatus,DriftedStackResourceCount]'
-
-# 3. Abweichende Ressourcen mit Details
-aws cloudformation describe-stack-resource-drifts \
-  --stack-name "$STACK" \
-  --stack-resource-drift-status-filters MODIFIED DELETED \
-  --query 'StackResourceDrifts[].[LogicalResourceId,StackResourceDriftStatus,PropertyDifferences]'
-
-# Nur eine einzelne Ressource pruefen
-aws cloudformation detect-stack-resource-drift --stack-name "$STACK" --logical-resource-id ReportBucket
-```
-
-## Prüfen, ob es geht
-
-Erwartet nach der Übungsänderung:
-
-```
-"DETECTION_COMPLETE", "DRIFTED", 1
-```
-
-und in den Details der Bucket mit `MODIFIED`. Unter `PropertyDifferences` stehen Pfad der Eigenschaft, `ExpectedValue` (Vorlage) und `ActualValue` (Ist-Zustand).
-
-Ohne Änderung: `StackDriftStatus` ist `IN_SYNC`.
-
-Drift-Status einer Ressource laut CLI-Hilfe: `IN_SYNC`, `MODIFIED`, `DELETED`, `NOT_CHECKED`, `UNKNOWN`. Status der Prüfung selbst: `DETECTION_IN_PROGRESS`, `DETECTION_COMPLETE`, `DETECTION_FAILED`.
+## Prüfen
+Nach der Korrektur nochmals **Detect drift**: **Drift status** ist **IN_SYNC**.
 
 ## Typische Fehler
-
-- Alte Ergebnisse gelesen → laut AWS vorher prüfen, dass **Last drift check time** neuer ist als die eigene Änderung → Drift Detection neu starten.
-- `describe-stack-resource-drifts` zeigt nichts → Prüfung läuft noch → `DetectionStatus` abwarten (`DETECTION_IN_PROGRESS`).
-- Änderung wird nicht als Drift erkannt → die geänderte Eigenschaft steht nicht in der Vorlage oder der Ressourcentyp wird nicht geprüft.
-- Nur eine Drift-Prüfung pro Stack gleichzeitig → laut AWS warten, bis die laufende fertig ist.
-- Drift beheben: Drift Detection ändert nichts. Entweder die Ressource von Hand auf den Vorlagenwert zurückstellen oder die Vorlage an den neuen Stand anpassen und per Change Set aktualisieren ([stack-mit-change-set-aktualisieren.md](stack-mit-change-set-aktualisieren.md)).
+- Altes Ergebnis → bei **Last drift check time** die Zeit ansehen und neu prüfen.
+- Änderung wird nicht gefunden → es zählt nur, was in der Vorlage steht.
+- **NOT_CHECKED** → dieser Ressourcentyp wird nicht geprüft.
+- Unter-Stacks fehlen → jeden einzeln prüfen.
 
 ## Aufräumen
+Nichts zu löschen. Übungsänderung zurückstellen.
 
-Nichts zu löschen. Die Übungsänderung zurückstellen (Versioning wieder Enabled) und Drift Detection nochmals laufen lassen, bis `IN_SYNC`.
+## Mehr dazu
+[CloudFormation einfach erklärt](einfach-erklaert.md) · [Stack löschen](stack-loeschen.md) · [AWS: Drift](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html)

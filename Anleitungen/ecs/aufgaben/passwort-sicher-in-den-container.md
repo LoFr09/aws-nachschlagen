@@ -2,44 +2,43 @@
 
 Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
 
-**Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
-
 # Passwort sicher in einen Container geben
 
 **Dienst:** ECS · **Stichwörter:** secrets, valuefrom, secrets manager, parameter store, umgebungsvariable, execution role, getsecretvalue, resourceinitializationerror, kein klartext
 
 ## Aufgabe
 
-Ein Container braucht ein Datenbank-Passwort als Umgebungsvariable `DB_PASSWORT`. Es darf nirgends im Klartext stehen, auch nicht in der Task Definition.
+Ein Container braucht ein Datenbank-Passwort als Umgebungsvariable (Wert für das Programm) `DB_PASSWORT`. Es darf nirgends lesbar stehen, auch nicht in der Task Definition.
 
 ## Lösung
 
-1. **Secrets Manager:** Secret `webshop/db` anlegen, z. B. mit den Schlüsseln `username` und `password`.
-2. **Execution Role** (nicht Task Role): `secretsmanager:GetSecretValue` auf dieses Secret. Vorlage: [Execution Role mit Secrets](../../../Policy/ecs/ecs-execution-role-secrets.md).
-   *Warum die Execution Role:* ECS holt das Secret, bevor dein Container startet.
-3. **Task Definition, neue Revision:** Umgebungsvariable `DB_PASSWORT`, Typ **ValueFrom**, Wert ist der ARN. Für einen einzelnen Schlüssel den Namen und zwei Doppelpunkte anhängen:
+<details><summary>Zuerst selbst versuchen, dann aufklappen</summary>
 
-```json
-"secrets": [
-  {
-    "name": "DB_PASSWORT",
-    "valueFrom": "arn:aws:secretsmanager:eu-central-1:111122223333:secret:webshop/db-AbCdEf:password::"
-  }
-]
+1. **Secrets Manager:** Secret `webshop/db` mit den Schlüsseln `username` und `password` anlegen. ARN (eindeutige Adresse) kopieren.
+2. **IAM:** An die **Execution Role** das Recht `secretsmanager:GetSecretValue` auf dieses Secret hängen. Vorlage: [Execution Role mit Secrets](../../../Policy/ecs/ecs-execution-role-secrets.md).
+3. **ECS → Task definitions → Create new revision → Environment variables:** Key `DB_PASSWORT`, Typ **ValueFrom**, Wert ist der ARN mit `:password::` am Ende:
+
+```
+arn:aws:secretsmanager:eu-central-1:111122223333:secret:webshop/db-AbCdEf:password::
 ```
 
-4. **Service aktualisieren** auf die neue Revision.
+4. **Service → Update service:** neue Revision wählen → **Update**.
+
+Warum die Execution Role? ECS holt das Passwort, bevor dein Container startet.
+
+</details>
 
 ## Prüfen
 
-Task läuft. In der Task Definition steht nur der ARN, kein Passwort. Den Wert nicht ins Log schreiben.
+Der Task läuft. In der Task Definition steht nur der ARN, kein Passwort. Den Wert nie ins Log schreiben.
 
 ## Wenn es nicht geht
 
-- `ResourceInitializationError: unable to pull secrets` → Recht fehlt an der Execution Role, ARN falsch oder kein Weg ins Internet.
-- Container zeigt das ganze JSON → `:password::` am Ende fehlt.
-- Passwort geändert, Container kennt noch das alte → er liest nur beim Start. Neues Deployment erzwingen.
+- `unable to pull secrets` → Recht fehlt an der Execution Role, ARN falsch oder kein Weg ins Internet.
+- Container zeigt das ganze JSON → `:password::` fehlt am Ende.
+- Passwort geändert, Container kennt das alte → **Update service** → **Force new deployment**.
+- Mehr Hilfe: [Secret in ECS-Task](../../secrets-manager/secret-in-ecs-task.md)
 
 ## Aufräumen
 
-Secret löschen, Recht aus der Rolle nehmen.
+Service löschen oder umstellen, Recht aus der Rolle nehmen, Secret löschen. Ein Secret kostet laufend.

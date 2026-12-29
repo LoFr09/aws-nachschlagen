@@ -1,32 +1,26 @@
 [Startseite](../../README.md) · [IAM](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
-**Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Policy mit dem Access Analyzer prüfen
 
 **Dienst:** IAM Access Analyzer · **Stichwörter:** access analyzer, validate-policy, policy prüfen, findings, SECURITY_WARNING, ERROR, INVALID_ACTION, PASS_ROLE_WITH_STAR_IN_RESOURCE, tippfehler in policy, zu viele rechte
 
 ## Ziel
-Eine Policy **vor** dem Anhängen auf Tippfehler und zu weite Rechte prüfen. Ob ein Benutzer etwas wirklich darf, zeigt der [Policy Simulator](policy-mit-simulator-pruefen.md).
-
-## Voraussetzungen
-Recht `access-analyzer:ValidatePolicy`. Einen Analyzer musst du dafür nicht anlegen.
+AWS prüft deine Policy (Liste von Rechten) auf Tippfehler und zu weite Rechte, bevor du sie benutzt.
 
 ## Schritte in der Konsole
-1. IAM → **Policies** → **Create policy** (oder bestehende öffnen → **Edit**).
-2. **JSON** wählen, Policy einfügen.
-3. Unten die Tabs **Security**, **Errors**, **Warnings**, **Suggestions** ansehen.
+1. IAM → **Policies** → **Create policy**. Bei einer bestehenden: öffnen → **Edit**.
+2. **JSON** wählen und die Policy einfügen.
+3. Unten die Tabs **Security**, **Errors**, **Warnings** und **Suggestions** ansehen.
 4. **Learn more** beim Eintrag zeigt die Lösung.
-5. Korrigieren, bis **Errors** und **Security** auf 0 stehen → **Next** → Name → **Create policy** (bestehende: **Save changes**).
+5. Korrigieren, bis **Errors** und **Security** auf 0 stehen.
+6. **Next** → Name → **Create policy**. Bei einer bestehenden: **Save changes**.
 
-**Check for new access** kostet pro Prüfung. Die Tabs aus Schritt 3 reichen.
+**Check for new access** nicht anklicken, das kostet pro Prüfung.
 
-## Schritte mit der CLI
-```bash
-# 1. Policy mit zwei Fehlern: s3:GetObjekt gibt es nicht, PassRole ist zu weit
-cat > pruefen.json <<'EOF'
+Zum Üben, mit zwei Fehlern:
+```json
 {
   "Version": "2012-10-17",
   "Statement": [
@@ -34,58 +28,25 @@ cat > pruefen.json <<'EOF'
     { "Effect": "Allow", "Action": "iam:PassRole", "Resource": "*" }
   ]
 }
-EOF
-
-# 2. Prüfen
-aws accessanalyzer validate-policy --region eu-central-1 \
-  --policy-type IDENTITY_POLICY --policy-document file://pruefen.json \
-  --query 'findings[].[findingType,issueCode,findingDetails]' --output table
 ```
-Typ richtig wählen:
+Richtig wäre `s3:GetObject` und bei `PassRole` der ARN (eindeutige Name) einer einzelnen Rolle, z. B. `arn:aws:iam::111122223333:role/lambda-report-rolle`.
 
-| Policy | `--policy-type` |
+## Andere Werte in der Aufgabe?
+| Der Tab zeigt | Bedeutung |
 |---|---|
-| an Benutzer, Gruppe, Rolle | `IDENTITY_POLICY` |
-| Bucket, Queue, Topic, Key, Trust Policy | `RESOURCE_POLICY` |
-| SCP | `SERVICE_CONTROL_POLICY` |
+| **Errors** | falsch geschrieben, muss weg |
+| **Security** | zu viele Rechte, muss weg |
+| **Warnings**, **Suggestions** | Hinweis, die Policy geht trotzdem |
 
-Bei einer Bucket Policy zusätzlich `--validate-policy-resource-type AWS::S3::Bucket` angeben.
-
-## Prüfen, ob es geht
-Schritt 2 zeigt `ERROR INVALID_ACTION` und `SECURITY_WARNING PASS_ROLE_WITH_STAR_IN_RESOURCE`. Korrigierte Fassung:
-```bash
-cat > pruefen.json <<'EOF'
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    { "Effect": "Allow", "Action": "s3:GetObject", "Resource": "arn:aws:s3:::daten-bucket/*" },
-    {
-      "Effect": "Allow",
-      "Action": "iam:PassRole",
-      "Resource": "arn:aws:iam::111122223333:role/lambda-report-rolle"
-    }
-  ]
-}
-EOF
-aws accessanalyzer validate-policy --region eu-central-1 \
-  --policy-type IDENTITY_POLICY --policy-document file://pruefen.json \
-  --query 'findings[].[findingType,issueCode]' --output text
-```
-Erwartet: keine Ausgabe mehr mit `ERROR` oder `SECURITY_WARNING`.
+## Prüfen
+Bei der Übung: je ein Eintrag unter **Errors** und **Security**. Nach der Korrektur stehen beide auf 0.
 
 ## Typische Fehler
-- Keine Findings, Zugriff geht trotzdem nicht → geprüft wird nur die Schreibweise → [Policy Simulator](policy-mit-simulator-pruefen.md).
-- `Missing principal` bei einer Bucket Policy → falscher Typ → `RESOURCE_POLICY`.
-- `AccessDenied` → Recht `access-analyzer:ValidatePolicy` fehlt.
-- `SUGGESTION` und `WARNING` → nur Hinweise, die Policy geht trotzdem.
+- Kein Fehler, aber der Zugriff geht nicht → hier wird nur die Policy selbst geprüft. Was jemand darf, zeigt der [Policy Simulator](policy-mit-simulator-pruefen.md).
+- `AccessDenied` bei der Prüfung → dir fehlt `access-analyzer:ValidatePolicy`.
 
 ## Aufräumen
-```bash
-rm pruefen.json
-```
-In AWS nichts, es wurde nur gelesen.
+Übungs-Policy nicht speichern, sondern abbrechen.
 
 ## Mehr dazu
-- [AWS: Policies validieren](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-validation.html)
-- [AWS: Alle Meldungen mit Lösung](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html)
-- [Aufbau einer Policy](../../Policy/grundlagen/policy-aufbau.md)
+[IAM einfach erklärt](einfach-erklaert.md) · [Aufbau einer Policy](../../Policy/grundlagen/policy-aufbau.md) · [AWS: Alle Meldungen](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html)

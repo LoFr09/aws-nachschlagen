@@ -7,15 +7,16 @@ Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-
 **Dienst:** API Gateway · **Stichwörter:** api, crud, http api, routen, put, get, delete, items, lambda, dynamodb, serverless, routekey, internal server error
 
 ## Aufgabe
-
-Eine Anwendung will Einträge über HTTP speichern (`PUT /items`), einzeln lesen (`GET /items/{id}`) und löschen (`DELETE /items/{id}`). Kein Server, Daten in DynamoDB.
+Eine App will Einträge über das Internet speichern (`PUT /items`), einzeln lesen (`GET /items/{id}`) und löschen (`DELETE /items/{id}`). Ohne Server, Daten in DynamoDB.
 
 ## Lösung
+<details><summary>Zuerst selbst versuchen, dann aufklappen</summary>
 
-1. **DynamoDB:** Tabelle `items`, Partition Key `id` (String), On-Demand.
-2. **IAM:** Rolle für Lambda mit Logs und `dynamodb:PutItem`, `GetItem`, `DeleteItem` nur auf diese Tabelle. Vorlage: [Lambda und DynamoDB](../../../Policy/lambda/lambda-dynamodb.md).
-3. **Lambda:** Python-Funktion mit dieser Rolle, Umgebungsvariable `TABELLE` = `items`, Code unten, **Deploy**.
-4. **API Gateway > HTTP API erstellen:** Integration Lambda, die drei Routen eintragen, alle auf dieselbe Funktion. Stage `$default` mit automatischem Deploy.
+1. DynamoDB → **Create table** → Name `items`, Partition key `id` (String) → **Create table**.
+2. [Lambda anlegen](../../lambda/funktion-mit-eigener-rolle-erstellen.md), Python, Name `items-api`.
+3. **Configuration** → **Permissions** → Rolle anklicken → **Add permissions** → **Create inline policy** → **JSON**. Erlauben: `dynamodb:PutItem`, `GetItem` und `DeleteItem` auf `items`. Vorlage: [Lambda und DynamoDB](../../../Policy/lambda/lambda-dynamodb.md).
+4. **Configuration** → **Environment variables** → `TABELLE` = `items`.
+5. Code einfügen → **Deploy**:
 
 ```python
 import json, os
@@ -24,8 +25,7 @@ import boto3
 tabelle = boto3.resource("dynamodb").Table(os.environ["TABELLE"])
 
 def antwort(code, inhalt):
-    return {"statusCode": code, "headers": {"Content-Type": "application/json"},
-            "body": json.dumps(inhalt, default=str)}
+    return {"statusCode": code, "body": json.dumps(inhalt, default=str)}
 
 def lambda_handler(event, context):
     route = event["routeKey"]
@@ -43,24 +43,30 @@ def lambda_handler(event, context):
     return antwort(400, {"fehler": route})
 ```
 
-*Warum `routeKey`:* Eine Funktion bedient alle Routen und sieht daran, welche gemeint ist. Der Name im Code muss genau gleich sein wie die Route.
+6. API Gateway → **Create API** → **HTTP API** → **Build** → Integration **Lambda** `items-api`.
+7. Die drei Routen eintragen, alle zu `items-api`. Stage `$default` mit **Auto-deploy** → **Create**.
+
+`routeKey` sagt dem Code, welche Route gemeint ist. Der Text muss genau gleich sein.
+
+</details>
 
 ## Prüfen
-
+In CloudShell, mit deiner Adresse:
 ```bash
-URL=https://API-ID.execute-api.eu-central-1.amazonaws.com
-curl -X PUT "$URL/items" -H "Content-Type: application/json" -d '{"id":"1","text":"Hallo"}'
-curl "$URL/items/1"
-curl -X DELETE "$URL/items/1"
-curl -i "$URL/items/1"     # erwartet: 404
+URL=https://abc123.execute-api.eu-central-1.amazonaws.com
+curl -X PUT $URL/items -H 'content-type: application/json' -d '{"id":"1","text":"Hallo"}'
+curl $URL/items/1
+curl -X DELETE $URL/items/1
+curl -i $URL/items/1     # 404
 ```
 
 ## Wenn es nicht geht
-
-- `{"message":"Not Found"}` → die Route fehlt oder Methode und Pfad stimmen nicht.
-- `Internal Server Error` → Fehler im Code oder in den Rechten. Logs der Funktion lesen.
-- `KeyError: 'routeKey'` → REST API statt HTTP API gebaut, dort sieht das Ereignis anders aus.
+- `{"message":"Not Found"}` → Route fehlt oder ist anders geschrieben.
+- `Internal Server Error` → Log der Lambda lesen. Oft fehlt das Recht auf die Tabelle.
+- `KeyError: 'routeKey'` → du hast eine REST API gebaut, es braucht eine HTTP API.
 
 ## Aufräumen
+API, Lambda, Log Group, Rolle, Tabelle.
 
-API, Funktion, Log Group, Rolle, Tabelle.
+## Mehr dazu
+[API Gateway einfach erklärt](../einfach-erklaert.md) · [HTTP API mit Lambda](../http-api-mit-lambda.md) · [AWS: Gleiche Aufgabe als Tutorial](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-dynamo-db.html)

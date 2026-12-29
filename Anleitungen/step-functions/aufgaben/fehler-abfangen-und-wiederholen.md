@@ -9,10 +9,23 @@ Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-
 **Dienst:** Step Functions · **Stichwörter:** retry, catch, wiederholen, fehlerbehandlung, states.all, backoffrate, maxattempts, intervalseconds, sns publish, benachrichtigung bei fehler
 
 ## Aufgabe
-
 Ein Schritt ruft einen Dienst auf, der manchmal kurz ausfällt. Der Ablauf soll es dreimal neu versuchen. Klappt es nicht, geht eine Meldung an SNS, und der Ablauf endet als Fehler.
 
 ## Lösung
+<details><summary>Zuerst selbst versuchen, dann aufklappen</summary>
+
+«Neu versuchen» heisst `Retry`. «Klappt es nicht» heisst `Catch`.
+
+1. SNS → Topic `betrieb-alarm` mit Mail-Abo: [Anleitung](../../sns/topic-mit-email-abo.md).
+2. Lambda → Funktion `bezahlen`, Runtime Python. Zum Testen stürzt sie immer ab:
+
+```python
+def lambda_handler(event, context):
+    raise Exception("Test")
+```
+
+3. Step Functions → **State machines** → **Create state machine** → **Create from blank**, Name `bezahl-ablauf`, Typ **Standard** → **Continue**.
+4. Auf **Code** wechseln, alles ersetzen, Kontonummer anpassen → **Create** → **Confirm**.
 
 ```json
 {
@@ -48,23 +61,22 @@ Ein Schritt ruft einen Dienst auf, der manchmal kurz ausfällt. Der Ablauf soll 
 }
 ```
 
-- **Retry** kommt zuerst: wartet 2, dann 4, dann 8 Sekunden (`BackoffRate` 2 verdoppelt).
-- **Catch** greift erst, wenn alle Versuche vorbei sind.
-- `States.ALL` heisst «jeder Fehler». Es muss allein und als letzter Eintrag stehen.
-- Die Rolle braucht zusätzlich `sns:Publish` auf das Thema.
+- `Retry` wartet 2, dann 4, dann 8 Sekunden. `BackoffRate` 2 verdoppelt die Pause.
+- `Catch` greift erst, wenn alle Versuche vorbei sind.
+- `States.ALL` heisst «jeder Fehler». Es steht allein und als letzter Eintrag.
+
+</details>
 
 ## Prüfen
-
-In der Funktion kurz `raise Exception("Test")` einbauen und starten. Im Verlauf stehen 4 Versuche (1 plus 3), dann «Melden», dann «Fehlgeschlagen». Die Mail ist da. Code zurückstellen.
+**Start execution** mit `{}`. Der Verlauf zeigt 4 Versuche (1 plus 3), dann «Melden», dann «Fehlgeschlagen». Die Mail ist da. Danach `raise` durch `return {"ok": True}` ersetzen: **Succeeded**.
 
 ## Wenn es nicht geht
-
-- Keine Wiederholung → die Funktion fängt den Fehler selbst ab und gibt etwas zurück. Sie muss abstürzen.
+- Keine Wiederholung → die Funktion fängt den Fehler selbst ab. Sie muss abstürzen.
+- «Melden» scheitert → der Rolle fehlt `sns:Publish`.
 - Eingabe ist nach dem Fehler weg → `ResultPath` im `Catch` fehlt.
 - Ablauf endet grün trotz Fehler → nach «Melden» fehlt der Fail-Schritt.
 
 ## Aufräumen
+State Machine, Funktion, Log Group, Topic, Rollen.
 
-Zustandsautomat, Funktion, Log Group, Thema, Rolle.
-
-Quelle: <https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html>
+Quelle: [AWS: Fehler behandeln](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html)

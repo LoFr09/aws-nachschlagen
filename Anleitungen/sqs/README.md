@@ -4,6 +4,8 @@
 
 Wofür: Warteschlange für Nachrichten.
 
+**Neu hier oder unbekannte Aufgabe? Zuerst: [SQS einfach erklärt](einfach-erklaert.md)**
+
 ## Aufgaben
 
 Zuerst selbst versuchen, dann die Lösung lesen.
@@ -16,6 +18,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 
 | Anleitung | Stichwörter |
 |---|---|
+| [SQS einfach erklärt](einfach-erklaert.md) | sqs, queue, warteschlange, einfach erklärt, überblick, entkoppeln, decouple, puffer, standard oder fifo, sqs oder sns, unbekannte aufgabe |
 | [Alarm, wenn die Queue zu voll wird](alarm-auf-queue-laenge.md) | sqs, cloudwatch alarm, queue länge, backlog, ApproximateNumberOfMessagesVisible, ApproximateAgeOfOldestMessage, dlq alarm, QueueName, INSUFFICIENT_DATA |
 | [Nachrichten verzögert zustellen: Delay Queue und Message Timer](delay-queue-und-message-timer.md) | sqs, delay queue, message timer, DelaySeconds, delivery delay, verzögert, später zustellen, 15 minuten, ApproximateNumberOfMessagesDelayed |
 | [Nachrichten aus der Dead-Letter Queue zurückschieben (Redrive)](dlq-redrive-zurueckschieben.md) | sqs, dlq, redrive, start dlq redrive, start-message-move-task, list-message-move-tasks, zurückschieben, dead-letter queue leeren, StartMessageMoveTask |
@@ -26,7 +29,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 | [Bis zu 10 Nachrichten auf einmal senden und löschen](nachrichten-im-batch.md) | sqs, batch, send-message-batch, delete-message-batch, SendMessageBatch, 10 nachrichten, durchsatz, weniger aufrufe, BatchRequestTooLong, TooManyEntriesInBatchRequest |
 | [SQS: Nachricht senden, empfangen, löschen und Visibility Timeout](nachrichten-senden-empfangen-loeschen.md) | sqs, send-message, receive-message, delete-message, receipt handle, visibility timeout, long polling, wait time, purge, nachricht löschen, queue leeren, change-message-visibility |
 | [Python-Worker auf EC2, der eine Queue abarbeitet](python-worker-auf-ec2.md) | sqs, ec2, worker, python, boto3, systemd, user data, consumer, instance profile, long polling, Unable to locate credentials |
-| [Standard-Queue mit Dead-Letter Queue (maxReceiveCount)](queue-mit-dead-letter-queue.md) | sqs, queue, standard queue, dead-letter queue, dlq, redrive policy, maxReceiveCount, deadLetterTargetArn, redrive, kaputte nachricht, retention, create-queue, set-queue-attributes |
+| [Standard-Queue mit Dead-Letter Queue (maxReceiveCount)](queue-mit-dead-letter-queue.md) | sqs, queue, standard queue, dead-letter queue, dlq, redrive policy, maxReceiveCount, deadLetterTargetArn, redrive, kaputte nachricht, retention |
 | [Queue Policy: SNS und S3 dürfen senden](queue-policy-fuer-sns-und-s3.md) | sqs, queue policy, access policy, sqs:SendMessage, aws:SourceArn, aws:SourceAccount, s3 event notification, sns subscription, Unable to validate the following destination configurations |
 | [Queue verschlüsseln: SSE-SQS und SSE-KMS](verschluesselung-sse-sqs-und-kms.md) | sqs, verschlüsselung, encryption, sse-sqs, sse-kms, kms key, KmsMasterKeyId, SqsManagedSseEnabled, KMS.AccessDeniedException, kms:GenerateDataKey, kms:Decrypt, alias/aws/sqs |
 | [Visibility Timeout richtig setzen](visibility-timeout-richtig-setzen.md) | sqs, visibility timeout, doppelt verarbeitet, change-message-visibility, in flight, VisibilityTimeout, lambda timeout sechsfach, nachricht verlängern, freigeben |

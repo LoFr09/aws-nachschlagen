@@ -1,90 +1,60 @@
 [Startseite](../../README.md) · [CloudWatch](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Eigene Metrik an CloudWatch senden (Custom Metric)
 
 **Dienst:** CloudWatch · **Stichwörter:** cloudwatch, eigene metrik, custom metric, put-metric-data, namespace, dimension, unit, einheit, list-metrics, get-metric-statistics, boto3 put_metric_data, metriken
 
 ## Ziel
-Eine eigene Metrik `OffeneBestellungen` im Namespace `Webshop` mit der Dimension `Umgebung=prod` senden und in CloudWatch sehen.
+Eine Metrik ist ein Messwert über die Zeit. Hier schickt eine Lambda-Funktion eine eigene Zahl: 7 offene Bestellungen.
 
 ## Voraussetzungen
-Recht `cloudwatch:PutMetricData` (für Benutzer, EC2-Rolle oder Lambda-Rolle). Namespace frei wählbar, aber **nicht** mit `AWS/` beginnen.
+Lambda-Funktion mit Python: [Funktion anlegen](../lambda/funktion-mit-eigener-rolle-erstellen.md). Ihre Rolle braucht `cloudwatch:PutMetricData`: [Policy](../../Policy/cloudwatch/cloudwatch-metriken-schreiben.md).
 
 ## Schritte in der Konsole
-Senden geht in der Konsole nicht, nur per CLI, SDK oder Agent. Ansehen:
-1. CloudWatch → **Metrics** → **All metrics**.
-2. Im Tab **Browse** den Namespace `Webshop` (unter **Custom namespaces**) → Dimension `Umgebung` → Metrik `OffeneBestellungen` anhaken.
-3. Im Tab **Graphed metrics** Statistik und Period einstellen.
+1. Lambda → Funktion öffnen → Reiter **Code** → Code einfügen:
 
-Eine neue Metrik kann bis zu 15 Minuten brauchen, bis sie in der Liste auftaucht.
-
-## Schritte mit der CLI
-```bash
-# 1. Einzelwert senden. Dimensionen hier im Format Name=Wert
-aws cloudwatch put-metric-data \
-  --namespace Webshop \
-  --metric-name OffeneBestellungen \
-  --dimensions Umgebung=prod \
-  --unit Count \
-  --value 7
-
-# 2. Mehrere Werte für eine Kurve (z. B. 5 Werte, 1 pro Minute)
-for WERT in 3 5 9 12 4; do
-  aws cloudwatch put-metric-data --namespace Webshop --metric-name OffeneBestellungen \
-    --dimensions Umgebung=prod --unit Count --value $WERT
-  sleep 60
-done
-```
-
-Aus Python (z. B. in Lambda), die Rolle braucht `cloudwatch:PutMetricData`:
 ```python
 import boto3
 
 cloudwatch = boto3.client("cloudwatch")
 
-
 def lambda_handler(event, context):
     cloudwatch.put_metric_data(
         Namespace="Webshop",
-        MetricData=[
-            {
-                "MetricName": "OffeneBestellungen",
-                "Dimensions": [{"Name": "Umgebung", "Value": "prod"}],
-                "Unit": "Count",
-                "Value": 7,
-            }
-        ],
+        MetricData=[{
+            "MetricName": "OffeneBestellungen",
+            "Dimensions": [{"Name": "Umgebung", "Value": "prod"}],
+            "Unit": "Count",
+            "Value": 7,
+        }],
     )
-    return {"gesendet": True}
 ```
 
-## Prüfen, ob es geht
-```bash
-aws cloudwatch list-metrics --namespace Webshop
+2. **Deploy**.
+3. Reiter **Test** → **Test**.
 
-aws cloudwatch get-metric-statistics \
-  --namespace Webshop \
-  --metric-name OffeneBestellungen \
-  --dimensions Name=Umgebung,Value=prod \
-  --start-time $(date -u -d '-1 hour' +%Y-%m-%dT%H:%M:%SZ) \
-  --end-time $(date -u +%Y-%m-%dT%H:%M:%SZ) \
-  --period 300 \
-  --statistics Maximum Sum
-```
-Erwartet: `list-metrics` zeigt die Metrik mit Dimension `Umgebung`/`prod`. `get-metric-statistics` liefert `Datapoints`. Leere Liste direkt nach dem Senden: ein paar Minuten warten.
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| Prozent, Sekunden, Bytes | `Unit`: `Percent`, `Seconds`, `Bytes` |
+| Werte getrennt pro Filiale | andere `Dimensions` |
+| Jede Minute senden | [Zeitplan für Lambda](../lambda/zeitplan-mit-eventbridge.md) |
+| Die Zahl steht schon im Log | [Metric Filter](metric-filter-aus-logs.md) |
+| Arbeitsspeicher einer Instanz | [CloudWatch Agent](cloudwatch-agent-auf-ec2.md) |
+
+## Prüfen
+CloudWatch → **Metrics** → **All metrics** → `Webshop` → `Umgebung` → `OffeneBestellungen` anhaken. Die Grafik zeigt 7. Neue Metriken erscheinen erst nach bis zu 15 Minuten.
 
 ## Typische Fehler
-- Metrik taucht nicht auf → Region anders als in der Konsole, oder es dauert noch (bis 15 Minuten in der Liste).
-- `get-metric-statistics` leer, `list-metrics` zeigt die Metrik → Dimensionen müssen **genau** gleich angegeben werden wie beim Senden (alle Dimensionen, gleiche Schreibweise).
-- Dimension-Format verwechselt → `put-metric-data --dimensions` nimmt `Umgebung=prod`, `get-metric-statistics` und `put-metric-alarm --dimensions` nehmen `Name=Umgebung,Value=prod`.
-- Einheit falsch (z. B. Prozentwert als `Count`) → später passt der Alarm nicht. Einheit bewusst wählen: `Count`, `Percent`, `Seconds`, `Bytes`.
-- `AccessDenied` aus EC2 oder Lambda → der Rolle fehlt `cloudwatch:PutMetricData`.
+- `AccessDenied` → der Rolle fehlt `cloudwatch:PutMetricData`.
+- Namespace wird abgelehnt → er darf nicht mit `AWS/` beginnen.
+- Metrik fehlt → noch warten oder falsche Region.
+- Alarm ohne Daten → im Alarm dieselbe Dimension wählen wie beim Senden.
 
 ## Aufräumen
-Eigene Metriken lassen sich nicht löschen. Sie verschwinden von selbst, wenn keine Daten mehr kommen.
+Metriken kannst du nicht löschen, sie verschwinden von selbst. Funktion löschen, wenn du sie nicht mehr brauchst.
 
-## Passende Policys
-- [CloudWatch-Metriken schreiben](../../Policy/cloudwatch/cloudwatch-metriken-schreiben.md)
-- [CloudWatch-Alarme](../../Policy/cloudwatch/cloudwatch-alarme.md)
+## Mehr dazu
+[CloudWatch einfach erklärt](einfach-erklaert.md) · [Alarm mit SNS](alarm-mit-sns.md) · [AWS: Eigene Metriken](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html)

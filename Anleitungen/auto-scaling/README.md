@@ -4,6 +4,8 @@
 
 Wofür: Anzahl Server automatisch anpassen.
 
+**Neu hier oder unbekannte Aufgabe? Zuerst: [EC2 Auto Scaling einfach erklärt](einfach-erklaert.md)**
+
 ## Aufgaben
 
 Zuerst selbst versuchen, dann die Lösung lesen.
@@ -18,6 +20,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 
 | Anleitung | Stichwörter |
 |---|---|
+| [Auto Scaling einfach erklärt](einfach-erklaert.md) | auto scaling, asg, einfach erklärt, überblick, skalieren, welche skalierung, mehr server, unbekannte aufgabe |
 | [Auto Scaling Group mit Launch Template hinter einem ALB](asg-mit-launch-template-hinter-alb.md) | auto scaling group, asg, launch template, alb, target group, min max desired, zwei az, health check type elb, grace period, gruppenmetriken, enable-metrics-collection, selbstheilung |
 | [Auto Scaling Group ohne Load Balancer](asg-ohne-load-balancer.md) | auto scaling group, asg, ohne load balancer, worker, selbstheilung, feste anzahl, health check ec2, create-auto-scaling-group, launch template, min max desired |
 | [Mail, wenn die Auto Scaling Group Instanzen startet oder beendet](benachrichtigung-bei-skalierung.md) | benachrichtigung, notification, sns, mail, EC2_INSTANCE_LAUNCH, EC2_INSTANCE_TERMINATE, EC2_INSTANCE_LAUNCH_ERROR, activity notifications, put-notification-configuration |

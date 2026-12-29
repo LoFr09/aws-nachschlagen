@@ -1,80 +1,46 @@
 [Startseite](../../README.md) · [DynamoDB](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Tabelle in eine zweite Region replizieren (Global Table)
 
 **Dienst:** DynamoDB · **Stichwörter:** dynamodb, global table, globale tabelle, replica, zweite region, multi-region, replikation, disaster recovery, replica-updates, AWSServiceRoleForDynamoDBReplication, last writer wins
 
 ## Ziel
-`Bestellungen` gibt es auch in `eu-west-1`. Geschrieben und gelesen wird in beiden Regionen.
+Dieselbe Tabelle in zwei Regionen (Standorten von AWS). Schreiben und lesen geht an beiden Orten, AWS gleicht ab.
 
-**Achtung:** Die Quelltabelle lässt sich erst 24 Stunden nach dem Anlegen der Replica löschen.
+**Achtung:** Die erste Tabelle lässt sich erst 24 Stunden nach dem Anlegen der Kopie löschen.
 
 ## Voraussetzungen
-- Tabelle `Bestellungen` in `eu-central-1`, On-demand: [tabelle-mit-partition-sort-key-und-gsi.md](tabelle-mit-partition-sort-key-und-gsi.md).
-- In `eu-west-1` gibt es keine Tabelle mit diesem Namen.
-- Beim ersten Mal im Konto braucht deine Rolle `iam:CreateServiceLinkedRole`.
-- Jede Replica kostet Speicher und Schreibzugriffe.
+- [Tabelle `Bestellungen`](tabelle-mit-partition-sort-key-und-gsi.md) in `eu-central-1`, On-demand.
+- In `eu-west-1` gibt es noch keine Tabelle mit diesem Namen.
 
 ## Schritte in der Konsole
-1. DynamoDB → **Tables** → `Bestellungen` → Tab **Global tables**.
-2. **Create replica**.
+1. DynamoDB → **Tables** → `Bestellungen` → Reiter **Global tables**.
+2. **Create replica** (Kopie).
 3. Region **Europe (Ireland)** → **Create replica**.
 4. Warten, bis der Status **Active** ist.
 
-## Schritte mit der CLI
-```bash
-TABELLE=Bestellungen
-ZWEITE=eu-west-1
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| andere Region | in Schritt 3 wählen |
+| drei Regionen | Schritte 2 bis 4 nochmals |
+| nur Sicherung in anderer Region | [Restore dorthin](point-in-time-recovery.md) genügt |
+| Datenbank ist RDS | [Read Replica](../rds/aufgaben/lesezugriffe-auf-read-replica.md) in der anderen Region |
 
-# 1. Stream (Liste der Änderungen) einschalten. Fehler "already has an enabled stream": weiter mit 2.
-aws dynamodb update-table --table-name $TABELLE \
-  --stream-specification StreamEnabled=true,StreamViewType=NEW_AND_OLD_IMAGES
-aws dynamodb wait table-exists --table-name $TABELLE
-
-# 2. Replica anlegen
-aws dynamodb update-table --table-name $TABELLE \
-  --replica-updates "[{\"Create\":{\"RegionName\":\"$ZWEITE\"}}]"
-
-# 3. Warten, bis ACTIVE steht (einige Minuten)
-until [ "$(aws dynamodb describe-table --table-name $TABELLE \
-  --query "Table.Replicas[?RegionName=='$ZWEITE'].ReplicaStatus" --output text)" = ACTIVE ]
-do sleep 15; done
-```
-
-## Prüfen, ob es geht
-```bash
-# In Frankfurt schreiben
-aws dynamodb put-item --table-name $TABELLE \
-  --item '{"kundeId":{"S":"K-9"},"bestellId":{"S":"B-900"},"status":{"S":"neu"}}'
-
-# Nach wenigen Sekunden in Irland lesen
-aws dynamodb get-item --region $ZWEITE --table-name $TABELLE \
-  --key '{"kundeId":{"S":"K-9"},"bestellId":{"S":"B-900"}}'
-# erwartet: dasselbe Item
-```
+## Prüfen
+1. In Frankfurt einen Eintrag anlegen.
+2. Oben rechts auf **Europe (Ireland)** wechseln → `Bestellungen` → **Explore table items**. Nach wenigen Sekunden ist er da.
 
 ## Typische Fehler
-- Replica lässt sich nicht anlegen → in der Zielregion gibt es schon eine Tabelle mit dem Namen.
-- `AccessDenied` auf `iam:CreateServiceLinkedRole` → Recht ergänzen, nur beim ersten Mal nötig.
-- Item in Irland fehlt noch → Replikation läuft verzögert, kurz warten. `--consistent-read` hilft hier nicht.
-- Änderung verloren → beide Regionen haben dasselbe Item geändert, der letzte Schreibzugriff gewinnt.
-- PITR oder Tags fehlen in Irland → werden nicht repliziert, dort selbst einrichten.
+- Kopie geht nicht → in der Zielregion gibt es den Namen schon.
+- `AccessDenied` auf `iam:CreateServiceLinkedRole` → deiner Rolle dieses Recht geben, nur beim ersten Mal nötig.
+- Änderung verloren → beide Regionen änderten denselben Eintrag. Die letzte gewinnt.
+- PITR oder Tags fehlen in Irland → dort selbst einschalten.
 
 ## Aufräumen
-```bash
-# 1. Testdaten und Replica entfernen
-aws dynamodb delete-item --table-name $TABELLE \
-  --key '{"kundeId":{"S":"K-9"},"bestellId":{"S":"B-900"}}'
-aws dynamodb update-table --table-name $TABELLE \
-  --replica-updates "[{\"Delete\":{\"RegionName\":\"$ZWEITE\"}}]"
-
-# 2. Erst nach 24 Stunden möglich, nur falls die Tabelle ganz weg soll
-# aws dynamodb delete-table --table-name $TABELLE
-```
+Reiter **Global tables** → Kopie wählen → löschen. Die erste Tabelle nach 24 Stunden. Jede Kopie kostet Speicher und Schreibzugriffe.
 
 ## Mehr dazu
-- [AWS: Global Tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)
-- [AWS: Tutorial Global Table](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables.tutorial.html)
-- [AWS: Rechte für Global Tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables-security.html)
+[DynamoDB einfach erklärt](einfach-erklaert.md) · [AWS: Global Tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html) · [AWS: Anleitung](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables.tutorial.html) · [AWS: Rechte](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables-security.html)

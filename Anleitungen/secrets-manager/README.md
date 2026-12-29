@@ -4,6 +4,8 @@
 
 Wofür: Passwörter sicher ablegen.
 
+**Neu hier oder unbekannte Aufgabe? Zuerst: [Secrets Manager einfach erklärt](einfach-erklaert.md)**
+
 ## Aufgaben
 
 Zuerst selbst versuchen, dann die Lösung lesen.
@@ -16,6 +18,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 
 | Anleitung | Stichwörter |
 |---|---|
+| [Secrets Manager einfach erklärt](einfach-erklaert.md) | secrets manager, kms, einfach erklärt, überblick, passwort speichern, verschlüsseln, welcher dienst, unbekannte aufgabe |
 | [Fehlersuche: Secret lässt sich nicht lesen](fehlersuche-secret-nicht-lesbar.md) | secrets manager, fehlersuche, AccessDeniedException, ResourceNotFoundException, InvalidRequestException, kms decrypt, timeout, Access to KMS is not allowed, GetSecretValue |
 | [RDS-Masterpasswort von Secrets Manager verwalten und rotieren lassen](rds-masterpasswort-von-secrets-manager-verwalten.md) | rds, masterpasswort, master user password, manage master credentials in aws secrets manager, manage-master-user-password, managed rotation, rotation rds, rotate-master-user-password, secret kms key, rds!db, rotationsplan, schedule expression |
 | [Secret aus einem anderen Konto lesen (Resource Policy)](resource-policy-anderes-konto.md) | secrets manager, cross-account, resource policy, put-resource-policy, kms key policy, anderes konto, AccessDeniedException, aws/secretsmanager |

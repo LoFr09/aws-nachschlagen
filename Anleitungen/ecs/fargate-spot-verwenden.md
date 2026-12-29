@@ -1,16 +1,16 @@
 [Startseite](../../README.md) · [ECS (Fargate)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Service auf Fargate Spot laufen lassen
 
 **Dienst:** ECS · **Stichwörter:** ecs, fargate spot, FARGATE_SPOT, capacity provider, capacity provider strategy, base, weight, kosten sparen, SpotInterruption, Your Spot Task was interrupted, stopTimeout
 
 ## Ziel
-Der Service `webshop-api` läuft mit 5 Tasks: 2 auf normalem Fargate, 3 auf dem günstigeren Fargate Spot. AWS darf Spot-Tasks mit 2 Minuten Vorwarnung stoppen.
+Fargate Spot ist günstiger, aber AWS darf die Tasks (laufende Container) mit 2 Minuten Vorwarnung stoppen. Hier laufen 2 Tasks normal und 3 auf Spot.
 
 ## Voraussetzungen
-Service existiert: [Service hinter ALB](service-hinter-alb-zwei-az.md).
+[Laufender Service `webshop-api`](service-hinter-alb-zwei-az.md)
 
 ## Schritte in der Konsole
 1. ECS → `webshop-cluster` → Service `webshop-api` → **Update service**.
@@ -21,55 +21,27 @@ Service existiert: [Service hinter ALB](service-hinter-alb-zwei-az.md).
 6. **Add capacity provider strategy** → `FARGATE_SPOT`: Base `0`, Weight `3`.
 7. **Update**.
 
-Fehlt `FARGATE_SPOT` in der Auswahl: CLI-Schritt 1 ausführen.
+Base heisst: So viele Tasks laufen sicher dort. Weight ist das Verhältnis für den Rest, hier 1 zu 3.
 
-## Schritte mit der CLI
-```bash
-export AWS_REGION=eu-central-1
-CLUSTER=webshop-cluster
-SERVICE=webshop-api
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| Alles auf Spot | nur `FARGATE_SPOT`, Weight `1` |
+| Mindestens 2 sicher | `FARGATE` Base `2` |
+| Halb und halb | beide Weight `1`, Base `0` |
+| Einmaliger Task auf Spot | gleiche Auswahl bei [Run task](einmaligen-task-starten.md) |
 
-# 1. Capacity Provider am Cluster einschalten.
-#    Der Befehl ersetzt bestehende Provider und die Standard-Strategie.
-aws ecs put-cluster-capacity-providers --cluster $CLUSTER \
-  --capacity-providers FARGATE FARGATE_SPOT \
-  --default-capacity-provider-strategy capacityProvider=FARGATE,weight=1
-until [ "$(aws ecs describe-clusters --clusters $CLUSTER --include ATTACHMENTS \
-  --query 'clusters[0].attachmentsStatus' --output text)" != UPDATE_IN_PROGRESS ]; do sleep 5; done
-
-# 2. Service umstellen. Ohne --force-new-deployment geht der Wechsel nicht.
-aws ecs update-service --cluster $CLUSTER --service $SERVICE --desired-count 5 \
-  --capacity-provider-strategy capacityProvider=FARGATE,base=1,weight=1 capacityProvider=FARGATE_SPOT,weight=3 \
-  --force-new-deployment
-aws ecs wait services-stable --cluster $CLUSTER --services $SERVICE
-```
-`base` = so viele Tasks laufen sicher auf diesem Provider. `weight` = Verhältnis für den Rest, hier 1 zu 3.
-
-Alles auf Spot: nur `capacityProvider=FARGATE_SPOT,weight=1` angeben.
-
-## Prüfen, ob es geht
-```bash
-aws ecs describe-tasks --cluster $CLUSTER \
-  --tasks $(aws ecs list-tasks --cluster $CLUSTER --service-name $SERVICE --query 'taskArns[]' --output text) \
-  --query 'tasks[].[capacityProviderName,lastStatus]' --output table
-```
-Erwartet: 2-mal `FARGATE`, 3-mal `FARGATE_SPOT`, alle `RUNNING`.
+## Prüfen
+Service → **Tasks** → Tasks öffnen: Capacity provider ist zweimal `FARGATE` und dreimal `FARGATE_SPOT`.
 
 ## Typische Fehler
-- Strategie abgelehnt → Provider zuerst am Cluster einschalten (Schritt 1).
-- Update abgelehnt → `--force-new-deployment` angeben.
-- Kein Task auf Spot → `weight` angeben, die CLI nimmt sonst `0`.
-- Tasks bleiben `PENDING` → gerade keine Spot-Kapazität, `base` bei `FARGATE` erhöhen.
-- `Your Spot Task was interrupted` → normal bei Spot, mehrere Tasks laufen lassen.
+- `FARGATE_SPOT` fehlt in der Auswahl → Cluster wurde nicht in der Konsole angelegt. In der Konsole neu anlegen, dort ist beides dabei.
+- Update abgelehnt → **Force new deployment** fehlt.
+- Tasks bleiben `PENDING` → kein Spot frei. Base bei `FARGATE` erhöhen.
+- `Your Spot Task was interrupted` → normal. Mehrere Tasks laufen lassen.
 
 ## Aufräumen
-Zurück auf normales Fargate mit 2 Tasks:
-```bash
-aws ecs update-service --cluster $CLUSTER --service $SERVICE --desired-count 2 \
-  --capacity-provider-strategy capacityProvider=FARGATE,weight=1 --force-new-deployment
-```
+Desired tasks `2`, nur `FARGATE` mit Weight `1`, **Force new deployment** → **Update**. Auch Spot kostet, solange Tasks laufen.
 
 ## Mehr dazu
-- [AWS: Fargate und Fargate Spot](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html)
-- [Service Auto Scaling](service-auto-scaling-cpu.md)
-- [Einmaligen Task starten](einmaligen-task-starten.md)
+[ECS einfach erklärt](einfach-erklaert.md) · [Auto Scaling](service-auto-scaling-cpu.md) · [AWS: Fargate Spot](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html)

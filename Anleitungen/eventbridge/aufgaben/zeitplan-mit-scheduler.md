@@ -2,68 +2,40 @@
 
 Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
 
-**Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
-
 # Funktion zu einer festen Zeit starten (EventBridge Scheduler)
 
 **Dienst:** EventBridge · **Stichwörter:** eventbridge scheduler, zeitplan, schedule, einmalig, at, cron, rate, zeitzone, europe/zurich, scheduler.amazonaws.com, flexible time window
 
 ## Aufgabe
-
 Die Funktion `report-schreiber` soll jeden Werktag um 06:30 Schweizer Zeit laufen. Dazu kommt ein einmaliger Lauf an einem bestimmten Tag.
 
 ## Lösung
+<details><summary>Zuerst selbst versuchen, dann aufklappen</summary>
 
-1. **IAM-Rolle für den Scheduler.** Vertrauen für `scheduler.amazonaws.com`, **nicht** `events.amazonaws.com`:
+«Schweizer Zeit» heisst: Scheduler, denn er kennt Zeitzonen.
 
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Principal": { "Service": "scheduler.amazonaws.com" },
-      "Action": "sts:AssumeRole"
-    }
-  ]
-}
-```
+**Jeden Werktag:**
+1. EventBridge → **Scheduler** → **Schedules** → **Create schedule**, Name `report-werktags`.
+2. **Recurring schedule** → **Cron-based schedule**: `30 6 ? * MON-FRI *`, Zeitzone `Europe/Zurich`.
+3. **Flexible time window** auf **Off** → **Next**.
+4. **Templated targets** → **AWS Lambda Invoke** → `report-schreiber` → **Next**.
+5. **Create new role for this schedule** → **Next** → **Create schedule**.
 
-   Recht dazu: `lambda:InvokeFunction` auf die Funktion. Vorlage: [Lambda aufrufen dürfen](../../../Policy/lambda/lambda-aufrufen-duerfen.md). Die Konsole kann die Rolle auch selbst anlegen.
-2. **EventBridge > Scheduler > Zeitplan erstellen:** wiederkehrend, Cron, Zeitzone `Europe/Zurich`, flexibles Zeitfenster **aus**, Ziel Lambda, Rolle wählen.
+**Einmal:** dasselbe mit Name `report-einmal`, **One-time schedule**, Datum und Zeit. Bei **Action after schedule completion** **DELETE** wählen.
 
-```bash
-ZIEL='{"Arn":"arn:aws:lambda:eu-central-1:111122223333:function:report-schreiber","RoleArn":"arn:aws:iam::111122223333:role/scheduler-rolle"}'
+Verlangt die Aufgabe eine eigene Rolle: Sie vertraut `scheduler.amazonaws.com`, **nicht** `events.amazonaws.com`, und darf `lambda:InvokeFunction`. Vorlagen: [Vertrauen](../ec2-abends-stoppen-morgens-starten.md), [Recht](../../../Policy/lambda/lambda-aufrufen-duerfen.md).
 
-aws scheduler create-schedule --name report-werktags \
-  --schedule-expression "cron(30 6 ? * MON-FRI *)" \
-  --schedule-expression-timezone "Europe/Zurich" \
-  --flexible-time-window Mode=OFF --target "$ZIEL"
-
-aws scheduler create-schedule --name report-einmal \
-  --schedule-expression "at(2027-03-01T09:00:00)" \
-  --schedule-expression-timezone "Europe/Zurich" \
-  --flexible-time-window Mode=OFF --action-after-completion DELETE --target "$ZIEL"
-```
-
-| Was | Ausdruck |
-|---|---|
-| alle 5 Minuten | `rate(5 minutes)` |
-| werktags 06:30 | `cron(30 6 ? * MON-FRI *)` |
-| einmal | `at(2027-03-01T09:00:00)` |
+</details>
 
 ## Prüfen
-
-Zum Testen `rate(1 minute)` einstellen, nach zwei Minuten die Logs der Funktion ansehen, danach zurückstellen.
+Zeitplan auf `rate(1 minute)` stellen. Nach zwei Minuten steht im Log der Funktion ein Aufruf. Danach zurückstellen.
 
 ## Wenn es nicht geht
-
 - Rolle kann nicht übernommen werden → falscher Dienst im Vertrauen.
-- Läuft nie → bei Cron muss Tag **oder** Wochentag ein `?` sein.
-- Läuft zur falschen Stunde → Zeitzone fehlt, dann gilt UTC.
+- Ausdruck abgelehnt → bei Tag oder Wochentag muss ein `?` stehen.
+- Falsche Stunde → Zeitzone steht auf UTC.
 
 ## Aufräumen
-
 Zeitpläne und Rolle löschen.
 
-Quelle: <https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html>
+Quelle: [AWS: Arten von Zeitplänen](https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html)

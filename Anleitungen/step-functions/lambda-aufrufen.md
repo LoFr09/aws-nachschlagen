@@ -1,86 +1,26 @@
 [Startseite](../../README.md) · [Step Functions](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+
+**Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Lambda aus Step Functions aufrufen
 
 **Dienst:** Step Functions, Lambda · **Stichwörter:** step functions, lambda invoke, task, payload, arn:aws:states:::lambda:invoke, retry, lambda:InvokeFunction, States.TaskFailed, AccessDeniedException, funktion aufrufen
 
 ## Ziel
-State Machine `preis-ablauf` ruft die Funktion `preis-rechner` auf und gibt deren Ergebnis zurück.
-
-## Voraussetzungen
-Keine. Bei einer eigenen Funktion den Namen anpassen.
+Der Ablauf `preis-ablauf` ruft die Funktion `preis-rechner` auf und gibt ihr Ergebnis zurück.
 
 ## Schritte in der Konsole
-1. **Lambda → Create function**: Name `preis-rechner`, Runtime **Python 3.14**. Code unten einfügen → **Deploy**.
-2. **Step Functions → State machines → Create state machine → Create from blank**.
-3. Name `preis-ablauf`, Typ **Standard** → **Continue**.
-4. Auf **Code** wechseln und den Inhalt von `ablauf.json` (unten) einfügen. `111122223333` durch deine Kontonummer ersetzen.
-5. **Create** → im Dialog **Confirm**. Die Konsole legt die Rolle mit `lambda:InvokeFunction` an.
-6. **Start execution** → Input aus «Prüfen» einfügen → **Start execution**.
-
-## Schritte mit der CLI
-```bash
-export AWS_REGION=eu-central-1
-KONTO=$(aws sts get-caller-identity --query Account --output text)
-
-# 1. Funktion
-cat > trust.json <<'EOF'
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Principal": { "Service": "lambda.amazonaws.com" },
-      "Action": "sts:AssumeRole"
-    }
-  ]
-}
-EOF
-aws iam create-role --role-name preis-rechner-rolle --assume-role-policy-document file://trust.json
-aws iam attach-role-policy --role-name preis-rechner-rolle \
-  --policy-arn arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
-cat > lambda_function.py <<'EOF'
+1. Lambda → **Create function** → Name `preis-rechner`, Runtime Python. Diesen Code einfügen → **Deploy**.
+```python
 def lambda_handler(event, context):
     return {"total": event["menge"] * event["preis"]}
-EOF
-zip funktion.zip lambda_function.py
-sleep 10
-aws lambda create-function --function-name preis-rechner \
-  --runtime python3.14 --handler lambda_function.lambda_handler \
-  --role arn:aws:iam::$KONTO:role/preis-rechner-rolle \
-  --zip-file fileb://funktion.zip
-
-# 2. Rolle der State Machine
-cat > trust.json <<'EOF'
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Principal": { "Service": "states.amazonaws.com" },
-      "Action": "sts:AssumeRole"
-    }
-  ]
-}
-EOF
-aws iam create-role --role-name preis-ablauf-rolle --assume-role-policy-document file://trust.json
-cat > rechte.json <<'EOF'
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": "lambda:InvokeFunction",
-      "Resource": "arn:aws:lambda:eu-central-1:111122223333:function:preis-rechner"
-    }
-  ]
-}
-EOF
-
-# 3. Ablauf
-cat > ablauf.json <<'EOF'
+```
+2. Step Functions → **State machines** → **Create state machine** → **Create from blank**.
+3. Name `preis-ablauf`, Typ **Standard** → **Continue**.
+4. Auf **Code** wechseln, alles ersetzen, Kontonummer anpassen.
+```json
 {
   "QueryLanguage": "JSONata",
   "StartAt": "PreisRechnen",
@@ -105,47 +45,28 @@ cat > ablauf.json <<'EOF'
     }
   }
 }
-EOF
-sed -i "s/111122223333/$KONTO/g" rechte.json ablauf.json   # echte Kontonummer einsetzen
-
-aws iam put-role-policy --role-name preis-ablauf-rolle \
-  --policy-name rechte --policy-document file://rechte.json
-sleep 10
-SM_ARN=$(aws stepfunctions create-state-machine --name preis-ablauf \
-  --definition file://ablauf.json \
-  --role-arn arn:aws:iam::$KONTO:role/preis-ablauf-rolle \
-  --query stateMachineArn --output text)
 ```
+5. **Create** → **Confirm**. Die Konsole legt die Rolle mit `lambda:InvokeFunction` an.
 
-## Prüfen, ob es geht
-```bash
-EXEC=$(aws stepfunctions start-execution --state-machine-arn $SM_ARN \
-  --input '{"menge": 3, "preis": 20}' \
-  --query executionArn --output text)
-sleep 5
-aws stepfunctions describe-execution --execution-arn $EXEC --query '{Status:status,Output:output}'
-```
-Erwartet: `SUCCEEDED` und Output `{"total":60}`.
+`Payload` geht an die Funktion. `Retry` versucht es bei kurzen Störungen nochmals.
+
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| Zweite Funktion danach | zweiten Task anfügen, beim ersten `"Next"` statt `"End"` |
+| Bei Fehler etwas tun | [Retry und Catch](aufgaben/fehler-abfangen-und-wiederholen.md) |
+| Nur Mail oder Datenbank | geht [ohne Lambda](sns-und-sqs-direkt-aufrufen.md) |
+
+## Prüfen
+**Start execution** mit `{"menge": 3, "preis": 20}`. Output ist `{"total": 60}`.
 
 ## Typische Fehler
-- `AccessDeniedException` → der Rolle fehlt `lambda:InvokeFunction` auf genau diese Funktion.
-- `AccessDeniedException` bei Version oder Alias → in der Policy `:*` an den Funktions-ARN anhängen.
-- Output enthält `StatusCode` und `SdkHttpMetadata` → `Output` mit `$states.result.Payload` fehlt.
-- `KeyError` im Fehlertext → Feld fehlt im Input, Fehler liegt im Python-Code.
+- `AccessDeniedException` → der Rolle fehlt `lambda:InvokeFunction` auf diese Funktion. Bei Version oder Alias `:*` an die ARN hängen.
+- Output voller fremder Felder → `$states.result.Payload` fehlt.
+- `KeyError` → Feld fehlt im Input.
 
 ## Aufräumen
-```bash
-aws stepfunctions delete-state-machine --state-machine-arn $SM_ARN
-aws iam delete-role-policy --role-name preis-ablauf-rolle --policy-name rechte
-aws iam delete-role --role-name preis-ablauf-rolle
-aws lambda delete-function --function-name preis-rechner
-aws iam detach-role-policy --role-name preis-rechner-rolle \
-  --policy-arn arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
-aws iam delete-role --role-name preis-rechner-rolle
-aws logs delete-log-group --log-group-name /aws/lambda/preis-rechner
-```
+State Machine, Funktion, Log Group und beide Rollen löschen.
 
 ## Mehr dazu
-- [AWS: Lambda aus Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/connect-lambda.html)
-- [Fehler abfangen und wiederholen](aufgaben/fehler-abfangen-und-wiederholen.md)
-- [Lambda aufrufen dürfen](../../Policy/lambda/lambda-aufrufen-duerfen.md)
+[Step Functions einfach erklärt](einfach-erklaert.md) · [Policy: Lambda aufrufen](../../Policy/lambda/lambda-aufrufen-duerfen.md) · [AWS: Lambda aus Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/connect-lambda.html)

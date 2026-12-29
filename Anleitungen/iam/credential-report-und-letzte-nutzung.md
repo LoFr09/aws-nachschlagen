@@ -1,80 +1,43 @@
 [Startseite](../../README.md) · [IAM](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
-
-**Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Credential Report und letzte Nutzung
 
 **Dienst:** IAM · **Stichwörter:** credential report, audit, letzte nutzung, last accessed, unbenutzte benutzer, mfa fehlt, alter schlüssel, password_last_used, access_key_1_last_used_date, get-service-last-accessed-details, zu viele rechte
 
 ## Ziel
-Sehen, wer kein MFA hat, welche Schlüssel alt oder unbenutzt sind und welche Dienste eine Rolle wirklich benutzt.
-
-## Voraussetzungen
-Rechte: `iam:GenerateCredentialReport`, `iam:GetCredentialReport`, `iam:GenerateServiceLastAccessedDetails`, `iam:GetServiceLastAccessedDetails`.
+Eine Liste aller Benutzer zeigt dir, wer kein MFA (Code vom Handy) hat und welche Schlüssel alt sind. **Last Accessed** zeigt, welche Rechte niemand braucht.
 
 ## Schritte in der Konsole
-1. IAM → **Credential report** → **Download Report** → CSV öffnen.
-2. Letzte Nutzung: **Roles**, **Users** oder **Policies** → Eintrag öffnen → Tab **Last Accessed**.
-3. Dienste ohne Zugriff kannst du aus der Policy entfernen.
+**Benutzer prüfen**
+1. IAM → **Credential report** → **Download Report**.
+2. Die CSV-Datei als Tabelle öffnen und die Spalten unten ansehen.
 
-## Schritte mit der CLI
-```bash
-# 1. Report erzeugen. Wiederholen, bis COMPLETE kommt
-aws iam generate-credential-report
-sleep 5
-aws iam get-credential-report --query Content --output text | base64 -d > report.csv
+**Unbenutzte Rechte finden**
+1. **Roles**, **Users** oder **Policies** → Eintrag öffnen → Tab **Last Accessed**.
+2. Dienste ohne Zugriff aus der Policy entfernen.
 
-# 2. Passwort ja, MFA nein. Gilt auch für Root
-python3 - <<'EOF'
-import csv
-for z in csv.DictReader(open("report.csv")):
-    if z["password_enabled"].lower() != "false" and z["mfa_active"].lower() == "false":
-        print("kein MFA:", z["user"])
-EOF
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Spalte ansehen |
+|---|---|
+| wer hat kein MFA? | `password_enabled` ist wahr und `mfa_active` falsch |
+| Schlüssel älter als 90 Tage | `access_key_1_last_rotated`, auch bei `access_key_2` |
+| unbenutzte Schlüssel | `access_key_1_last_used_date`, auch bei `access_key_2` |
+| wer meldet sich nie an? | `password_last_used` |
 
-# 3. Aktive Schlüssel mit Alter und letzter Nutzung
-python3 - <<'EOF'
-import csv
-from datetime import datetime, timezone
-for z in csv.DictReader(open("report.csv")):
-    for n in ("1", "2"):
-        if z[f"access_key_{n}_active"].lower() == "true":
-            seit = datetime.fromisoformat(z[f"access_key_{n}_last_rotated"].replace("Z", "+00:00"))
-            tage = (datetime.now(timezone.utc) - seit).days
-            print(z["user"], f"Key {n}:", tage, "Tage alt, benutzt:", z[f"access_key_{n}_last_used_date"])
-EOF
+Danach: [MFA einschalten](mfa-fuer-benutzer-aktivieren.md) oder [Schlüssel wechseln](zugriffsschluessel-wechseln.md).
 
-# 4. Welche Dienste benutzt eine Rolle wirklich?
-ROLLE_ARN=arn:aws:iam::111122223333:role/lambda-report-rolle
-JOB_ID=$(aws iam generate-service-last-accessed-details --arn $ROLLE_ARN \
-  --query JobId --output text)
-sleep 5
-aws iam get-service-last-accessed-details --job-id $JOB_ID \
-  --query 'ServicesLastAccessed[].[ServiceName,LastAuthenticated]' --output table
-```
-
-## Prüfen, ob es geht
-```bash
-head -3 report.csv | cut -c1-120
-```
-Erwartet: Kopfzeile mit `user,arn,user_creation_time…`, danach `<root_account>`. In Schritt 4 heisst `None`: im Zeitraum nie benutzt.
+## Prüfen
+Die Datei beginnt mit `user,arn,…`. Die erste Zeile danach ist `<root_account>`, der Hauptbenutzer. Auch er braucht MFA.
 
 ## Typische Fehler
-- `ReportNotPresent` oder `ReportInProgress` → noch nicht fertig → `generate-credential-report` wiederholen, warten.
-- Neuer Benutzer fehlt im Report → ein neuer Report entsteht höchstens alle 4 Stunden → `aws iam list-users`.
-- Schritt 4 leer → Job noch `IN_PROGRESS` → Befehl wiederholen.
-- `iam:PassRole` fehlt bei der letzten Nutzung → wird nicht erfasst, nicht deshalb entfernen.
+- Neuer Benutzer fehlt → AWS erstellt den Report höchstens alle 4 Stunden neu. Bis dahin unter **Users** nachsehen.
+- `AccessDenied` → dir fehlen `iam:GenerateCredentialReport` und `iam:GetCredentialReport`.
+- `iam:PassRole` erscheint nicht als benutzt → AWS erfasst das nicht. Deshalb nicht einfach entfernen.
 
 ## Aufräumen
-```bash
-rm report.csv
-```
-In AWS nichts, es wurde nur gelesen.
+Die CSV-Datei vom PC löschen. In AWS hast du nur gelesen.
 
 ## Mehr dazu
-- [AWS: Credential Report](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html)
-- [AWS: Last accessed](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_last-accessed.html)
-- [MFA einschalten](mfa-fuer-benutzer-aktivieren.md)
-- [Zugriffsschlüssel wechseln](zugriffsschluessel-wechseln.md)
+[IAM einfach erklärt](einfach-erklaert.md) · [AWS: Credential Report](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html) · [AWS: Last accessed](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_last-accessed.html)

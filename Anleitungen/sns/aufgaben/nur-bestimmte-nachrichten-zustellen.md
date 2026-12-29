@@ -2,49 +2,42 @@
 
 Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-geht) · [Aufräumen](#aufräumen)
 
-**Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
-
 # Jeder Empfänger bekommt nur seine Nachrichten
 
 **Dienst:** SNS · **Stichwörter:** filter policy, filterrichtlinie, message attributes, messagebody, abonnement, sqs, fanout, bestellung, retoure
 
 ## Aufgabe
-
-Ein Shop schickt alle Meldungen an ein Thema. Die Queue `versand` soll nur Bestellungen bekommen, die Queue `retouren` nur Retouren.
+Ein Shop schickt alle Meldungen an ein Topic. Die Queue `versand` soll nur Bestellungen bekommen, die Queue `retouren` nur Retouren.
 
 ## Lösung
+<details><summary>Zuerst selbst versuchen, dann aufklappen</summary>
 
-1. **SNS:** Standard-Thema `shop-ereignisse`.
-2. **SQS:** zwei Queues. Jede Queue Policy erlaubt SNS das Senden, siehe [Fanout an zwei Queues](../fanout-an-zwei-queues.md).
-3. Beide Queues abonnieren. Bei jedem Abo eine **Filterrichtlinie** eintragen:
+Ein Topic, zwei Queues, an jedem Abo ein Filter.
 
-```json
-{ "typ": ["bestellung"] }
-```
+1. SNS → **Create topic** → **Standard**, Name `shop-ereignisse`.
+2. SQS → Queues `versand` und `retouren` anlegen.
+3. In jeder Queue **Subscribe to Amazon SNS topic** → `shop-ereignisse` → **Save**.
+4. SNS → **Subscriptions** → Abo von `versand` → **Edit** → **Subscription filter policy** einschalten.
+5. Scope **Message attributes** wählen, einfügen → **Save changes**.
 
-4. **Filterbereich** passend wählen: **Nachrichtenattribute** (Standard) oder **Nachrichtentext** (dann muss der Text JSON sein).
+   ```json
+   { "typ": ["bestellung"] }
+   ```
 
-```bash
-aws sns set-subscription-attributes --subscription-arn ABO-ARN \
-  --attribute-name FilterPolicy --attribute-value '{"typ":["bestellung"]}'
-```
+6. Beim Abo von `retouren` dasselbe mit `"retoure"`.
+
+Steht der Typ im Text statt als Attribut (Etikett), wähle den Scope **Message body**. Mehr: [Filter Policy](../filter-policy-auf-nachrichteninhalt.md)
+
+</details>
 
 ## Prüfen
-
-```bash
-aws sns publish --topic-arn arn:aws:sns:eu-central-1:111122223333:shop-ereignisse \
-  --message "Bestellung 17" \
-  --message-attributes '{"typ":{"DataType":"String","StringValue":"bestellung"}}'
-```
-
-Die Nachricht liegt nur in `versand`, nicht in `retouren`.
+1. Topic → **Publish message**, Text `Bestellung 17`.
+2. **Message attributes**: Type **String**, Name `typ`, Value `bestellung` → **Publish message**.
+3. Die Nachricht liegt nur in `versand`.
 
 ## Wenn es nicht geht
-
-- Niemand bekommt etwas → Attribut fehlt beim Senden oder der Filterbereich passt nicht.
-- Alle bekommen alles → beim Abo ist kein Filter gespeichert.
-- Änderung wirkt nicht sofort → einige Minuten warten.
+- Niemand bekommt etwas → Attribut fehlt beim Senden, oder der Scope passt nicht.
+- Alle bekommen alles → Filter nicht gespeichert oder noch nicht aktiv. Bis 15 Minuten warten.
 
 ## Aufräumen
-
-Abos, Thema, Queues.
+Abos, Topic, Queues löschen.

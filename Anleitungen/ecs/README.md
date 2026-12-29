@@ -4,6 +4,8 @@
 
 Wofür: Container laufen lassen.
 
+**Neu hier oder unbekannte Aufgabe? Zuerst: [ECS (Fargate) einfach erklärt](einfach-erklaert.md)**
+
 ## Aufgaben
 
 Zuerst selbst versuchen, dann die Lösung lesen.
@@ -18,6 +20,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 
 | Anleitung | Stichwörter |
 |---|---|
+| [ECS einfach erklärt](einfach-erklaert.md) | ecs, fargate, container, einfach erklärt, überblick, cluster, service, task, task definition, unbekannte aufgabe |
 | [Cluster und Task Definition für Fargate anlegen (Execution Role, Logs, Port Mapping)](cluster-und-task-definition-fargate.md) | ecs, fargate, cluster, task definition, taskdefinition, execution role, ecsTaskExecutionRole, awslogs, cloudwatch logs, port mapping, containerport, awsvpc, cpu, memory, register-task-definition |
 | [Fehlerhaftes Deployment automatisch zurückrollen (Circuit Breaker)](deployment-circuit-breaker-rollback.md) | ecs, deployment circuit breaker, rollback, automatisch zurückrollen, rolloutState, FAILED, ROLLBACK_SUCCESSFUL, deploymentConfiguration, rolling update, kaputtes image |
 | [ECS Exec: Shell in einem laufenden Fargate-Container öffnen](ecs-exec-shell-im-container.md) | ecs exec, execute-command, enable-execute-command, shell im container, ssm, session manager plugin, ssmmessages, task role, debuggen, ExecuteCommandAgent, /bin/sh |

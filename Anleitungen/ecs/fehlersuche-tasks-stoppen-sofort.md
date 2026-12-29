@@ -1,83 +1,44 @@
 [Startseite](../../README.md) · [ECS (Fargate)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Der Reihe nach prüfen](#der-reihe-nach-prüfen) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Fehlersuche: Tasks starten und stoppen sofort wieder
 
 **Dienst:** ECS · **Stichwörter:** ecs, fargate, task stoppt, stopped task, stoppedreason, stopcode, CannotPullContainerError, ResourceInitializationError, essential container exited, exit code, health check, unhealthy, service events, fehlersuche, troubleshooting
 
 ## Ziel
+Du findest heraus, warum ein Task (laufender Container) nicht am Leben bleibt.
 
-Herausfinden, warum Tasks eines Service nicht laufen bleiben, und die Ursache beheben.
+## Der Reihe nach prüfen
+1. ECS → Cluster → Service → **Events** lesen.
+2. Cluster → **Tasks** → **Filter desired status** → **Stopped** (nur 1 Stunde sichtbar).
+3. Task öffnen → **Stopped reason** und Exit code lesen.
+4. CloudWatch → **Log groups** → `/ecs/webshop-api` lesen.
+5. Meldung suchen:
 
-## Voraussetzungen
+| Meldung enthält | Beheben |
+|---|---|
+| `failed to resolve ref` | Image oder Tag falsch, mit ECR vergleichen |
+| `role has the permissions` | Execution Role mit `AmazonECSTaskExecutionRolePolicy` eintragen |
+| `i/o timeout`, `network configuration` | Public IP, NAT Gateway oder [Endpoints](task-im-privaten-subnetz-mit-endpoints.md), dazu Route `0.0.0.0/0` |
+| `unable to pull secrets` | Execution Role braucht [Recht aufs Secret](../../Policy/ecs/ecs-execution-role-secrets.md), sonst Netz |
+| `failed to initialize logging driver` | Log-Gruppe anlegen |
+| `EFS` | [Port 2049 und Security Groups](efs-volume-einbinden.md) |
+| `exec format error` (im Log) | Image für `linux/amd64` neu bauen |
+| `Essential container in task exited` | Programm stürzt ab, Log lesen |
+| `OutOfMemoryError` | mehr Memory in der Task Definition |
+| `health checks` | Port, Pfad, Security Group prüfen, Startzeit erhöhen |
 
-- Service, der Tasks startet, siehe [service-hinter-alb-zwei-az.md](service-hinter-alb-zwei-az.md).
-- Gestoppte Tasks sind in der Konsole nur kurz sichtbar (laut Doku 1 Stunde). Schnell nachsehen.
-
-## Schritte in der Konsole
-
-1. Cluster `webshop-cluster`, Service `webshop-api`, Reiter **Events**: Hier steht, was ECS tut: Tasks gestartet, Tasks gestoppt, Targets deregistriert, Health Checks fehlgeschlagen.
-2. Cluster, Reiter **Tasks**, Filter **Filter desired status** auf **Stopped** stellen.
-3. Gestoppten Task öffnen. Oben steht der Stopped reason, beim Container der Exit code und der Grund.
-4. Läuft der Container kurz und bricht dann ab: CloudWatch Logs, Log-Gruppe `/ecs/webshop-api`, Stream `ecs/webshop/<task-id>` lesen.
-
-## Schritte mit der CLI
-
-```bash
-export AWS_REGION=eu-central-1
-
-# 1. Was sagt der Service? Die letzten 10 Events
-aws ecs describe-services --cluster webshop-cluster --services webshop-api \
-  --query 'services[0].events[:10].[createdAt,message]' --output table
-
-# 2. Gestoppte Tasks auflisten
-STOPPED=$(aws ecs list-tasks --cluster webshop-cluster --desired-status STOPPED \
-  --query 'taskArns[0]' --output text)
-
-# 3. Grund ansehen: stopCode, stoppedReason, und pro Container exitCode und reason
-aws ecs describe-tasks --cluster webshop-cluster --tasks $STOPPED \
-  --query 'tasks[0].{Code:stopCode,Grund:stoppedReason,Container:containers[].{Name:name,Exit:exitCode,Grund:reason}}'
-
-# 4. Logs des Containers (falls er überhaupt gestartet ist)
-aws logs tail /ecs/webshop-api --since 30m
-```
-
-## Prüfen, ob es geht
-
-Nach der Behebung:
-
-```bash
-aws ecs describe-services --cluster webshop-cluster --services webshop-api \
-  --query 'services[0].{Running:runningCount,Desired:desiredCount}'
-```
-
-Erwartet: `Running` gleich `Desired`, und die Events melden keine neu gestoppten Tasks mehr.
+## Prüfen
+Service: Running gleich Desired, keine neue Stopp-Meldung.
 
 ## Typische Fehler
-
-Die Meldung im `stoppedReason` oder beim Container führt zur Ursache. Wichtig ist der genaue Text, nicht nur das Wort «Error».
-
-- `CannotPullContainerError ... failed to resolve ref` → Image oder Tag gibt es nicht → Image URI in der Task Definition mit `aws ecr describe-images --repository-name webshop` vergleichen.
-- «The task can't pull the image. Check that the role has the permissions...» → Execution Role fehlt oder hat keine ECR-Rechte → `ecsTaskExecutionRole` mit `AmazonECSTaskExecutionRolePolicy` eintragen.
-- «request canceled while waiting for connection», «i/o timeout», «Check your task network configuration» → Task kommt nicht zu ECR → in öffentlichen Subnetzen `assignPublicIp=ENABLED`, in privaten Subnetzen NAT Gateway oder VPC Endpoints. Die Route `0.0.0.0/0` zum IGW prüfen.
-- `ResourceInitializationError` mit «unable to pull secrets or registry auth» → gleiches Netzproblem, oder fehlende Rechte für Secrets Manager / Parameter Store an der Execution Role.
-- `failed to initialize logging driver` → Log-Gruppe aus `awslogs-group` existiert nicht → Log-Gruppe anlegen.
-- `exec format error` im Log → Image für die falsche CPU-Architektur gebaut (z. B. arm64 vom Mac) → mit `--platform linux/amd64` neu bauen oder `runtimePlatform` anpassen.
-- «Essential container in task exited», Exit code 1 oder ähnlich → die Anwendung selbst stürzt ab → Logs in CloudWatch lesen.
-- Meldung mit `OutOfMemoryError` → zu wenig Memory → Task-Memory erhöhen (gültiges Fargate-Paar wählen).
-- Task läuft, wird aber nach einiger Zeit ersetzt, die Events melden fehlgeschlagene Health Checks des Load Balancers → Health Check scheitert → Task-SG muss Port 80 von der ALB-SG zulassen, Health-Check-Pfad muss 200 liefern, ggf. `--health-check-grace-period-seconds` erhöhen.
-- Service erstellt gar keine Tasks, Event nennt eine inaktive Task Definition → Task Definition registrieren.
-
-Gegenprobe: Läuft dasselbe Image als einzelner Task (`aws ecs run-task`) mit denselben Subnetzen, liegt das Problem am Service oder am Load Balancer, nicht am Image.
+- Gleiche Meldung trotz Korrektur → [neue Revision ausrollen](neues-image-ausrollen.md).
+- Gar kein Task → Task Definition inaktiv, neue Revision anlegen.
+- Unklar → Image als [einzelnen Task](einmaligen-task-starten.md) starten. Läuft er, liegt es am Service oder Load Balancer.
 
 ## Aufräumen
+Nichts. Gestoppte Tasks verschwinden von selbst.
 
-Nichts Eigenes. Gestoppte Tasks verschwinden von selbst.
-
-## Passende Policys
-
-- [ECS Task Execution Role](../../Policy/ecs/ecs-task-execution-role.md)
-- [Execution Role mit Secrets](../../Policy/ecs/ecs-execution-role-secrets.md)
-- [Logs lesen](../../Policy/cloudwatch/logs-lesen.md)
-- [ECR Pull](../../Policy/ecr/ecr-pull.md)
+## Mehr dazu
+[ECS einfach erklärt](einfach-erklaert.md) · [Policy: Execution Role](../../Policy/ecs/ecs-task-execution-role.md) · [AWS: Meldungen gestoppter Tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/stopped-task-error-codes.html)

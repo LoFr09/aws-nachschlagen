@@ -4,6 +4,8 @@
 
 Wofür: Code ohne Server ausführen.
 
+**Neu hier oder unbekannte Aufgabe? Zuerst: [Lambda einfach erklärt](einfach-erklaert.md)**
+
 ## Aufgaben
 
 Zuerst selbst versuchen, dann die Lösung lesen.
@@ -17,6 +19,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 
 | Anleitung | Stichwörter |
 |---|---|
+| [Lambda einfach erklärt](einfach-erklaert.md) | lambda, serverless, einfach erklärt, überblick, welcher trigger, welche einstellung, funktion ohne server, unbekannte aufgabe |
 | [Lambda-Code ändern und neu deployen](code-aendern-und-deployen.md) | lambda, code ändern, deploy, update function code, zip, neu hochladen, timeout, memory, handler ändern, function updated, konfiguration |
 | [Lambda-Funktion aus einem Container-Image](container-image-als-funktion.md) | lambda, container image, docker, ecr, package-type image, ImageUri, dockerfile, public.ecr.aws/lambda/python, provenance, InvalidParameterValueException, image manifest not supported |
 | [Fehlgeschlagene asynchrone Aufrufe auffangen (Destination oder DLQ)](destinations-und-dlq-bei-async.md) | lambda, destination, on failure, on success, dead-letter queue, dlq, asynchron, invocation-type event, retry, put-function-event-invoke-config, sqs:SendMessage, RetriesExhausted, DestinationDeliveryFailures |

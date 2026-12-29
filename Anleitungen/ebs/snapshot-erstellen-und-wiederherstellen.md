@@ -1,73 +1,53 @@
 [Startseite](../../README.md) · [EBS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # EBS-Snapshot erstellen und daraus ein Volume wiederherstellen
 
 **Dienst:** EBS · **Stichwörter:** ebs, snapshot, backup, sicherung, create-snapshot, wiederherstellen, restore, volume aus snapshot, andere az, delete-snapshot
 
 ## Ziel
-Von einem Volume einen Snapshot machen und daraus ein neues Volume erstellen, auch in einer anderen Availability Zone.
+Ein Snapshot ist eine Sicherung einer Festplatte (Volume). Daraus machst du ein neues Volume, auch in einem anderen Rechenzentrum (Availability Zone).
 
 ## Voraussetzungen
-- Ein Volume mit Daten: [volume-anlegen-anhaengen-mounten.md](volume-anlegen-anhaengen-mounten.md)
+Ein [Volume mit Daten](volume-anlegen-anhaengen-mounten.md).
 
 ## Schritte in der Konsole
-1. EC2 → Elastic Block Store → **Volumes** → Volume wählen → **Actions** → **Create snapshot**.
-2. **Description:** `web-daten Sicherung`, Tag `Name` = `web-daten-snap` → **Create snapshot**.
-3. EC2 → Elastic Block Store → **Snapshots**: warten, bis Status `Completed`.
-4. Wiederherstellen: Snapshot wählen → **Actions** → **Create volume from snapshot** → gewünschte **Availability Zone** wählen → **Create volume**.
-5. Das neue Volume an eine Instanz in derselben AZ hängen und mounten, **ohne** zu formatieren.
+**Sichern:**
+1. EC2 → Elastic Block Store → **Volumes** → Volume markieren → **Actions** → **Create snapshot**.
+2. Tag `Name` = `web-daten-snap` → **Create snapshot**.
+3. **Snapshots**: warten, bis `Completed` steht.
 
-## Schritte mit der CLI
-```bash
-SNAP_ID=$(aws ec2 create-snapshot --volume-id "$VOL_ID" \
-  --description "web-daten Sicherung" \
-  --tag-specifications 'ResourceType=snapshot,Tags=[{Key=Name,Value=web-daten-snap}]' \
-  --query SnapshotId --output text)
-aws ec2 wait snapshot-completed --snapshot-ids "$SNAP_ID"
-
-# Neues Volume aus dem Snapshot, z. B. in der AZ einer anderen Instanz
-NEU_VOL=$(aws ec2 create-volume --snapshot-id "$SNAP_ID" \
-  --availability-zone eu-central-1b --volume-type gp3 \
-  --tag-specifications 'ResourceType=volume,Tags=[{Key=Name,Value=web-daten-kopie}]' \
-  --query VolumeId --output text)
-aws ec2 wait volume-available --volume-ids "$NEU_VOL"
-
-aws ec2 attach-volume --volume-id "$NEU_VOL" --instance-id "$ANDERE_INSTANZ" --device /dev/sdg
-```
-Auf der Instanz:
+**Wiederherstellen:**
+1. Snapshot markieren → **Actions** → **Create volume from snapshot**.
+2. **Availability Zone** der Ziel-Instanz (Server) wählen → **Create volume**.
+3. Volume markieren → **Actions** → **Attach volume** → Instanz wählen → **Attach volume**.
+4. Auf der Instanz mounten (einhängen). **Nie formatieren**, sonst sind die Daten weg:
 ```bash
 lsblk
-sudo file -s /dev/nvme2n1     # zeigt XFS: NICHT formatieren
 sudo mkdir -p /data-kopie
-sudo mount /dev/nvme2n1 /data-kopie
-ls /data-kopie
+sudo mount /dev/nvme1n1 /data-kopie   # Name aus lsblk
 ```
-Hängen Original und Kopie an **derselben** Instanz, haben beide dieselbe XFS-UUID. Dann scheitert `mount` mit einem UUID-Fehler. Für einen kurzen Test geht `sudo mount -o nouuid /dev/nvme2n1 /data-kopie`.
 
-## Prüfen, ob es geht
-```bash
-aws ec2 describe-snapshots --snapshot-ids "$SNAP_ID" \
-  --query 'Snapshots[0].[State,VolumeId,VolumeSize]' --output text
-```
-Erwartet: `completed  vol-...  10`. Auf der Instanz zeigt `ls /data-kopie` dieselben Dateien wie das Original.
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| in anderer Region | Snapshot → **Actions** → **Copy snapshot** |
+| Kopie verschlüsselt | beim Kopieren Verschlüsselung einschalten |
+| ganzer Server | [AMI erstellen](../ec2/ami-aus-instanz-erstellen.md) |
+
+## Prüfen
+`ls /data-kopie` zeigt dieselben Dateien wie das Original.
 
 ## Typische Fehler
-- Daten weg nach dem Wiederherstellen → neues Volume mit `mkfs` formatiert → bei Volumes aus Snapshots nie `mkfs`, vorher `file -s` prüfen.
-- Volume lässt sich nicht an die Instanz hängen → falsche AZ → beim `create-volume` die AZ der Ziel-Instanz angeben.
-- Snapshot nicht in der Liste → Konsole zeigt nicht nur eigene Snapshots → Filter «Owned by me», in der CLI `--owner-ids self`.
-- Mount scheitert mit UUID-Fehler → Original und Kopie an derselben Instanz → `-o nouuid` oder an eine andere Instanz hängen.
+- Volume lässt sich nicht anhängen → Zone der Instanz und des Volumes müssen gleich sein.
+- Fehler mit `UUID` beim Mounten → Original hängt am selben Server. `sudo mount -o nouuid /dev/nvme2n1 /data-kopie` nehmen.
+- Snapshot nicht in der Liste → Filter «Owned by me».
 
 ## Aufräumen
-Reihenfolge: Kopie aushängen, abhängen, Volume löschen, dann Snapshot löschen.
-```bash
-aws ec2 detach-volume --volume-id "$NEU_VOL"
-aws ec2 wait volume-available --volume-ids "$NEU_VOL"
-aws ec2 delete-volume --volume-id "$NEU_VOL"
-aws ec2 delete-snapshot --snapshot-id "$SNAP_ID"
-```
-Am Ende prüfen: `aws ec2 describe-snapshots --owner-ids self`. Snapshots kosten auch, wenn das Volume schon weg ist.
+Beides kostet, bis es gelöscht ist.
+1. `sudo umount /data-kopie`, dann Volume **Detach volume** und **Delete volume**.
+2. Snapshot → **Actions** → **Delete snapshot**.
 
-## Passende Policys
-- [../../Policy/ec2/ec2-ebs-snapshot.md](../../Policy/ec2/ec2-ebs-snapshot.md)
+## Mehr dazu
+[EC2 einfach erklärt](../ec2/einfach-erklaert.md) · [Policy: Snapshots](../../Policy/ec2/ec2-ebs-snapshot.md) · [AWS: Snapshot erstellen](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-create-snapshot.html)

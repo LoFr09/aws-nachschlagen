@@ -1,6 +1,6 @@
 [Startseite](../../README.md) · [ECR](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
@@ -9,50 +9,23 @@ Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) ·
 **Dienst:** ECR, IAM · **Stichwörter:** ecr, repository policy, cross-account, anderes konto, set-repository-policy, pull access denied, 403 forbidden, not authorized to perform ecr:BatchGetImage
 
 ## Ziel
-Konto `444455556666` darf Images aus dem Repository `webshop` in Konto `111122223333` ziehen.
+Konto `444455556666` darf Images aus deinem Repository holen. Dafür müssen beide Konten Ja sagen: deines am Repository, das andere an seiner Rolle.
 
 ## Voraussetzungen
-- Repository `webshop` mit Image `v1` im Konto `111122223333`: [Repository anlegen, Image pushen](repository-anlegen-image-pushen.md).
-- Zugriff auf beide Konten. Es braucht **beide** Policys: Repository Policy und IAM Policy.
+[Repository `webshop`](repository-anlegen-image-pushen.md) im Konto `111122223333` und Zugriff auf beide Konten.
 
 ## Schritte in der Konsole
-Konto `111122223333`:
+Im Konto `111122223333`:
 1. ECR → **Repositories** → `webshop` → links **Permissions** → **Edit**.
-2. **Add statement** → Statement name `FremdesKontoPull`, Effect **Allow**.
+2. **Add statement** → Name `FremdesKontoPull`, Effect **Allow**.
 3. **AWS Account IDs** `444455556666`.
 4. **Actions**: `BatchCheckLayerAvailability`, `GetDownloadUrlForLayer`, `BatchGetImage` → **Save**.
 
-Konto `444455556666`:
+Im Konto `444455556666`:
 
-5. IAM → Rolle oder Benutzer öffnen → **Add permissions** → **Create inline policy** → **JSON**.
-6. Policy aus CLI-Schritt 2 einfügen → speichern.
+5. IAM → Rolle öffnen → **Add permissions** → **Create inline policy** → **JSON** → einfügen → speichern:
 
-## Schritte mit der CLI
-Schritt 1, im Konto `111122223333`:
-```bash
-export AWS_REGION=eu-central-1
-cat > repo-policy.json <<'EOF'
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "FremdesKontoPull",
-      "Effect": "Allow",
-      "Principal": { "AWS": "arn:aws:iam::444455556666:root" },
-      "Action": [
-        "ecr:BatchCheckLayerAvailability",
-        "ecr:GetDownloadUrlForLayer",
-        "ecr:BatchGetImage"
-      ]
-    }
-  ]
-}
-EOF
-aws ecr set-repository-policy --repository-name webshop --policy-text file://repo-policy.json
-```
-Schritt 2, im Konto `444455556666`. Hier für die Rolle `image-leser`, die es schon gibt:
-```bash
-cat > pull-policy.json <<'EOF'
+```json
 {
   "Version": "2012-10-17",
   "Statement": [
@@ -68,37 +41,26 @@ cat > pull-policy.json <<'EOF'
     }
   ]
 }
-EOF
-aws iam put-role-policy --role-name image-leser --policy-name ecr-pull-fremd \
-  --policy-document file://pull-policy.json
 ```
-ECS im Konto `444455556666`: Die Execution Role mit `AmazonECSTaskExecutionRolePolicy` hat diese Rechte schon. In der Task Definition die volle URI `111122223333.dkr.ecr.eu-central-1.amazonaws.com/webshop:v1` eintragen.
 
-## Prüfen, ob es geht
-Mit den Zugangsdaten von Konto `444455556666`:
-```bash
-REG=111122223333.dkr.ecr.eu-central-1.amazonaws.com
-aws ecr get-login-password --region eu-central-1 | docker login --username AWS --password-stdin $REG
-docker pull $REG/webshop:v1
-```
-Erwartet: `Login Succeeded`, danach wird das Image geladen.
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| ECS im anderen Konto | Schritt 5 entfällt, wenn die Execution Role `AmazonECSTaskExecutionRolePolicy` hat |
+| Lambda im anderen Konto | auch `lambda.amazonaws.com` erlauben: [AWS-Anleitung](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html) |
+| Eigene Kopie im anderen Konto | [Replikation](replikation-in-andere-region.md) |
+
+## Prüfen
+Im anderen Konto einen ECS-Task mit `111122223333.dkr.ecr.eu-central-1.amazonaws.com/webshop:v1` starten. Er läuft.
 
 ## Typische Fehler
-- `403 Forbidden` oder `not authorized to perform: ecr:BatchGetImage` → beide Policys prüfen, eine Seite fehlt.
-- Login scheitert → `ecr:GetAuthorizationToken` mit `"Resource": "*"` ergänzen.
-- `Invalid parameter ... Principal` → Kontonummer prüfen.
-- Repository mit eigenem KMS-Key, Pull scheitert mit KMS-Meldung → prüfen, ob der Key aktiv ist und die Grants von ECR noch da sind: [Verschlüsselung mit KMS](verschluesselung-mit-kms.md).
-- Lambda im anderen Konto scheitert → Repository Policy braucht zusätzlich `lambda.amazonaws.com`: [AWS: Lambda mit Image aus anderem Konto](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html).
+- `403` oder `not authorized … BatchGetImage` → eine der zwei Seiten fehlt.
+- Anmelden scheitert → `ecr:GetAuthorizationToken` mit `"Resource": "*"` fehlt.
+- `Invalid parameter … Principal` → Kontonummer prüfen.
+- Meldung nennt KMS → [Key prüfen](verschluesselung-mit-kms.md).
 
 ## Aufräumen
-```bash
-# Konto 111122223333
-aws ecr delete-repository-policy --repository-name webshop
-# Konto 444455556666
-aws iam delete-role-policy --role-name image-leser --policy-name ecr-pull-fremd
-```
+Statement unter **Permissions** löschen, im anderen Konto die Inline Policy.
 
 ## Mehr dazu
-- [AWS: Beispiele für Repository Policys](https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policy-examples.html)
-- [Policy-Vorlage](../../Policy/ecr/ecr-repository-policy-anderes-konto.md)
-- [Replikation](replikation-in-andere-region.md)
+[ECR einfach erklärt](einfach-erklaert.md) · [Policy-Vorlage](../../Policy/ecr/ecr-repository-policy-anderes-konto.md) · [AWS: Beispiele](https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policy-examples.html)

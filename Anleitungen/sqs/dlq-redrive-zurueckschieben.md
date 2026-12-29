@@ -1,6 +1,6 @@
 [Startseite](../../README.md) · [SQS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
@@ -9,40 +9,26 @@ Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) ·
 **Dienst:** SQS · **Stichwörter:** sqs, dlq, redrive, start dlq redrive, start-message-move-task, list-message-move-tasks, zurückschieben, dead-letter queue leeren, StartMessageMoveTask
 
 ## Ziel
-Der Fehler im Worker ist behoben. Die Nachrichten aus `bestellungen-dlq` gehen zurück in `bestellungen-queue`.
+In der Dead-Letter Queue (DLQ) liegen Nachrichten, die mehrmals gescheitert sind. Ist der Fehler behoben, schiebst du sie zurück in die Haupt-Queue. Das heisst Redrive.
 
 ## Voraussetzungen
-Zuerst die Ursache beheben, sonst landen die Nachrichten gleich wieder in der DLQ. Mit bestehenden Queues setzt du `DLQ_ARN`, `DLQ_URL` und `QUEUE_URL` selbst und beginnst bei Schritt 3.
+Zuerst die Ursache beheben. Sonst landen die Nachrichten gleich wieder in der DLQ.
 
 ## Schritte in der Konsole
-1. SQS → `bestellungen-dlq` öffnen (die DLQ, nicht die Haupt-Queue).
+1. SQS → `bestellungen-dlq` öffnen. Das ist die DLQ, nicht die Haupt-Queue.
 2. **Start DLQ redrive**.
 3. **Redrive to source queue(s)** wählen.
-4. **System optimized** lassen. Bei schwachem Empfänger **Custom max velocity** wählen.
+4. **System optimized** lassen.
 5. **Redrive messages**.
 
-## Schritte mit der CLI
-```bash
-# 1. DLQ und Haupt-Queue anlegen (1 Versuch, danach DLQ)
-DLQ_URL=$(aws sqs create-queue --queue-name bestellungen-dlq --query QueueUrl --output text)
-DLQ_ARN=$(aws sqs get-queue-attributes --queue-url "$DLQ_URL" \
-  --attribute-names QueueArn --query Attributes.QueueArn --output text)
-cat > queue-attribute.json <<EOF
-{ "RedrivePolicy": "{\"deadLetterTargetArn\":\"$DLQ_ARN\",\"maxReceiveCount\":\"1\"}" }
-EOF
-QUEUE_URL=$(aws sqs create-queue --queue-name bestellungen-queue \
-  --attributes file://queue-attribute.json --query QueueUrl --output text)
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| Empfänger ist langsam | in Schritt 4 **Custom max velocity** |
+| In eine andere Queue schieben | in Schritt 3 das eigene Ziel wählen |
+| Laufenden Vorgang stoppen | **Cancel DLQ redrive** |
 
-# 2. Testnachricht in die DLQ bringen: empfangen, nicht löschen, nochmals empfangen
-aws sqs send-message --queue-url "$QUEUE_URL" --message-body kaputt
-aws sqs receive-message --queue-url "$QUEUE_URL" --wait-time-seconds 10 --visibility-timeout 1
-sleep 3
-aws sqs receive-message --queue-url "$QUEUE_URL" --wait-time-seconds 5
-
-# 3. Redrive starten: ohne Ziel geht alles in die ursprüngliche Queue
-aws sqs start-message-move-task --source-arn "$DLQ_ARN"
-```
-Eine Rolle, die das ausführt, braucht:
+Fehlen dir Rechte? Diese Policy braucht dein Benutzer oder deine Rolle:
 ```json
 {
   "Version": "2012-10-17",
@@ -50,12 +36,8 @@ Eine Rolle, die das ausführt, braucht:
     {
       "Effect": "Allow",
       "Action": [
-        "sqs:StartMessageMoveTask",
-        "sqs:CancelMessageMoveTask",
-        "sqs:ListMessageMoveTasks",
-        "sqs:ReceiveMessage",
-        "sqs:DeleteMessage",
-        "sqs:GetQueueAttributes",
+        "sqs:StartMessageMoveTask", "sqs:CancelMessageMoveTask", "sqs:ListMessageMoveTasks",
+        "sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:GetQueueAttributes",
         "sqs:ListDeadLetterSourceQueues"
       ],
       "Resource": "arn:aws:sqs:eu-central-1:111122223333:bestellungen-dlq"
@@ -69,28 +51,16 @@ Eine Rolle, die das ausführt, braucht:
 }
 ```
 
-## Prüfen, ob es geht
-```bash
-sleep 10
-aws sqs list-message-move-tasks --source-arn "$DLQ_ARN" --query 'Results[0].Status'
-aws sqs get-queue-attributes --queue-url "$DLQ_URL" --attribute-names ApproximateNumberOfMessages
-aws sqs receive-message --queue-url "$QUEUE_URL" --wait-time-seconds 10 --query 'Messages[0].Body'
-```
-Erwartet: Status `COMPLETED` (bei `RUNNING` nochmals abfragen), DLQ zeigt `0`, in der Haupt-Queue liegt `"kaputt"`.
+## Prüfen
+In der DLQ sind 0 Nachrichten. In der Haupt-Queue zeigt **Poll for messages** sie wieder, oder der Empfänger hat sie verarbeitet.
 
 ## Typische Fehler
-- Redrive startet nicht → die Queue ist keine DLQ einer anderen SQS-Queue → bei DLQs von SNS oder Lambda die Nachrichten selbst lesen und neu senden.
-- Task steht auf `FAILED` → Rechte fehlen → Policy oben prüfen, bei KMS zusätzlich `kms:Decrypt` und `kms:GenerateDataKey`.
-- Nachrichten sind sofort wieder in der DLQ → Ursache nicht behoben oder `maxReceiveCount` zu tief.
+- Redrive startet nicht → die Queue ist keine DLQ einer SQS-Queue. Bei DLQs von SNS oder Lambda die Nachrichten selbst neu senden.
+- Redrive scheitert → Rechte oben prüfen. Bei eigenem KMS-Key auch `kms:Decrypt` und `kms:GenerateDataKey`.
+- Sofort wieder in der DLQ → Ursache nicht behoben oder **Maximum receives** zu tief.
 
 ## Aufräumen
-```bash
-aws sqs delete-queue --queue-url "$QUEUE_URL"
-aws sqs delete-queue --queue-url "$DLQ_URL"
-rm -f queue-attribute.json
-```
+Nichts, es wurde nichts angelegt.
 
 ## Mehr dazu
-- [AWS: DLQ-Redrive](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-dead-letter-queue-redrive.html)
-- [Queue mit Dead-Letter Queue](queue-mit-dead-letter-queue.md)
-- [Alarm auf Queue-Länge](alarm-auf-queue-laenge.md)
+[SQS einfach erklärt](einfach-erklaert.md) · [Queue mit DLQ](queue-mit-dead-letter-queue.md) · [Alarm auf die DLQ](alarm-auf-queue-laenge.md) · [AWS: DLQ-Redrive](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-dead-letter-queue-redrive.html)

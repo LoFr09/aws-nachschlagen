@@ -4,6 +4,8 @@
 
 Wofür: Dateien ablegen.
 
+**Neu hier oder unbekannte Aufgabe? Zuerst: [S3 einfach erklärt](einfach-erklaert.md)**
+
 ## Aufgaben
 
 Zuerst selbst versuchen, dann die Lösung lesen.
@@ -18,6 +20,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 
 | Anleitung | Stichwörter |
 |---|---|
+| [S3 einfach erklärt](einfach-erklaert.md) | s3, einfach erklärt, überblick, bucket, speicher, dateien ablegen, was nehme ich, unbekannte aufgabe |
 | [Bucket mit Versionen leeren und löschen](bucket-mit-versionen-leeren-und-loeschen.md) | s3, bucket löschen, bucket leeren, empty bucket, BucketNotEmpty, versionen löschen, delete marker, versioning, list-object-versions, delete-objects, rb force, multipart |
 | [Bucket nur über HTTPS erlauben](bucket-policy-nur-https.md) | s3, bucket policy, https, tls, http verbieten, aws:SecureTransport, encryption in transit, verschlüsselung unterwegs, deny, AccessDenied, put-bucket-policy, s3-bucket-ssl-requests-only |
 | [Bucket privat anlegen, Versioning und SSE-KMS einschalten](bucket-privat-versioning-verschluesselung.md) | s3, bucket, privat, block public access, versioning, versionierung, default encryption, sse-kms, kms, bucket key, verschlüsselung, create-bucket |

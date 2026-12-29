@@ -4,6 +4,8 @@
 
 Wofür: Infrastruktur als Vorlage.
 
+**Neu hier oder unbekannte Aufgabe? Zuerst: [CloudFormation einfach erklärt](einfach-erklaert.md)**
+
 ## Aufgaben
 
 Zuerst selbst versuchen, dann die Lösung lesen.
@@ -16,6 +18,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 
 | Anleitung | Stichwörter |
 |---|---|
+| [CloudFormation einfach erklärt](einfach-erklaert.md) | cloudformation, einfach erklärt, überblick, infrastructure as code, vorlage lesen, unbekannte aufgabe |
 | [Eine Vorlage für Test und Produktion (Conditions und Mappings)](bedingungen-und-mappings.md) | conditions, mappings, Fn::If, Fn::FindInMap, Fn::Equals, AWS::NoValue, umgebung, test, prod, parameter, instanztyp |
 | [Von Hand angelegte Ressource in einen Stack übernehmen](bestehende-ressource-importieren.md) | resource import, importieren, change set type import, resources-to-import, bestehende ressource, IMPORT_COMPLETE, already exists, DeletionPolicy |
 | [Stack wartet, bis der Webserver wirklich läuft (cfn-init, CreationPolicy)](cfn-init-und-creation-policy.md) | cfn-init, cfn-signal, CreationPolicy, ResourceSignal, user data, AWS::CloudFormation::Init, Failed to receive 1 resource signal(s), timeout, webserver |

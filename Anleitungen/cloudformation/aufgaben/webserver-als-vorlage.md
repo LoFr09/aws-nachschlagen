@@ -12,7 +12,9 @@ Ein Webserver soll sich mit einer einzigen Vorlage aufbauen und wieder löschen 
 
 ## Lösung
 
-Datei `webserver.yaml`:
+<details><summary>Zuerst selbst versuchen, dann aufklappen</summary>
+
+1. Als `webserver.yaml` speichern:
 
 ```yaml
 AWSTemplateFormatVersion: "2010-09-09"
@@ -68,30 +70,25 @@ Outputs:
     Value: !Sub "http://${WebServer.PublicIp}"
 ```
 
-*Warum der AMI-Parameter:* AMI-IDs sind in jeder Region anders und ändern sich. AWS hält unter diesem Pfad immer die aktuelle bereit.
+2. **CloudFormation > Stack erstellen > Vorlagendatei hochladen**, Datei wählen.
+3. Name `webserver`, VPC, öffentliches Subnetz und Text wählen.
+4. Weiter bis zum Schluss und absenden.
 
-**Konsole:** CloudFormation > Stack erstellen > Vorlagendatei hochladen > Parameter wählen.
+`AmiId` holt immer das aktuelle Amazon Linux. So stimmt die Vorlage in jeder Region.
 
-```bash
-aws cloudformation validate-template --template-body file://webserver.yaml
-aws cloudformation deploy --stack-name webserver --template-file webserver.yaml \
-  --parameter-overrides VpcId=vpc-0123456789abcdef0 SubnetId=subnet-0123456789abcdef0 SeitenText=Hallo
-```
+</details>
 
 ## Prüfen
 
-```bash
-aws cloudformation describe-stacks --stack-name webserver --query 'Stacks[0].Outputs' --output table
-```
-
-Die Adresse im Browser öffnen. `CREATE_COMPLETE` heisst nur, dass die Instanz läuft. Der Webserver braucht noch etwas länger.
+Warten auf `CREATE_COMPLETE`. Im Reiter **Ausgaben** die Adresse öffnen. Der Webserver braucht nach `CREATE_COMPLETE` noch etwas Zeit.
 
 ## Wenn es nicht geht
 
 - `ROLLBACK_COMPLETE` → im Tab **Ereignisse** die **erste** rote Zeile lesen. Den Stack löschen und neu erstellen.
 - Fehler beim Einlesen → Einrückung. Nur Leerzeichen, keine Tabs.
-- Shell-Variable im Skript mit `!Sub` → `${!NAME}` schreiben, sonst sucht CloudFormation einen Parameter.
+- Seite lädt nicht → Subnetz ohne Weg ins Internet gewählt.
+- Eigene Variable im Skript → `${!NAME}` schreiben, sonst sucht CloudFormation einen Parameter.
 
 ## Aufräumen
 
-Stack löschen, alles darin geht mit.
+Stack löschen, alles darin geht mit. Die Instanz kostet, solange sie läuft.

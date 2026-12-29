@@ -7,37 +7,32 @@ Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-
 **Dienst:** SQS · **Stichwörter:** fifo queue, .fifo, reihenfolge, message group id, deduplication id, content based deduplication, genau einmal, doppelte nachricht
 
 ## Aufgabe
-
 Buchungen eines Kontos müssen in der richtigen Reihenfolge verarbeitet werden. Schickt die Anwendung dieselbe Nachricht aus Versehen zweimal, darf sie nur einmal ankommen.
 
 ## Lösung
+<details><summary>Zuerst selbst versuchen, dann aufklappen</summary>
 
-1. **SQS > Queue erstellen:** Typ **FIFO**. Der Name **muss** auf `.fifo` enden.
-2. **Inhaltsbasierte Deduplizierung** einschalten. Dann erkennt SQS gleiche Texte selbst, innerhalb von 5 Minuten.
-3. Beim Senden eine **Message Group ID** mitgeben, z. B. die Kontonummer. Die Reihenfolge gilt **pro Gruppe**. Verschiedene Konten laufen nebeneinander.
+«Reihenfolge» und «nur einmal» heisst: FIFO-Queue.
 
-```bash
-URL=$(aws sqs create-queue --queue-name buchungen.fifo \
-  --attributes FifoQueue=true,ContentBasedDeduplication=true --query QueueUrl --output text)
-aws sqs send-message --queue-url $URL --message-body "Einzahlung 100" --message-group-id konto-1
-aws sqs send-message --queue-url $URL --message-body "Einzahlung 100" --message-group-id konto-1
-aws sqs send-message --queue-url $URL --message-body "Auszahlung 30" --message-group-id konto-1
-```
+1. SQS → **Create queue** → Type **FIFO**.
+2. Name `buchungen.fifo`. Die Endung `.fifo` ist Pflicht.
+3. **Content-based deduplication** einschalten. Gleicher Text innert 5 Minuten zählt nur einmal.
+4. **Create queue**.
+5. Beim Senden **Message group ID** = Kontonummer, z. B. `konto-1`. Die Reihenfolge gilt pro Gruppe.
+
+Mehr dazu: [FIFO-Queue anlegen](../fifo-queue-anlegen.md)
+
+</details>
 
 ## Prüfen
-
-```bash
-aws sqs get-queue-attributes --queue-url $URL --attribute-names ApproximateNumberOfMessages
-# erwartet: 2, die doppelte Einzahlung zählt nicht
-```
+1. **Send and receive messages**, dreimal senden mit Gruppe `konto-1`: `Einzahlung 100`, `Einzahlung 100`, `Auszahlung 30`.
+2. **Poll for messages**: Es sind 2 Nachrichten, zuerst die Einzahlung.
 
 ## Wenn es nicht geht
-
-- Fehler beim Senden → `--message-group-id` fehlt.
-- Nächste Nachricht kommt nicht → die vorherige derselben Gruppe ist noch in Arbeit oder nicht gelöscht.
-- Zweite echte Einzahlung über denselben Betrag verschwindet → gleicher Text gilt als doppelt. Eigene `--message-deduplication-id` mitgeben.
-- Eine normale Queue lässt sich nicht in FIFO umwandeln → neu erstellen.
+- Fehler beim Senden → **Message group ID** fehlt.
+- Nächste Nachricht kommt nicht → die vorherige derselben Gruppe ist noch nicht gelöscht.
+- Zweite echte Einzahlung über denselben Betrag fehlt → eigene **Message deduplication ID** mitgeben.
+- Normale Queue umwandeln → geht nicht, neu erstellen.
 
 ## Aufräumen
-
-Queue löschen.
+Queue wählen → **Delete**.

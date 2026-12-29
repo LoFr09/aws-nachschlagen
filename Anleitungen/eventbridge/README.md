@@ -4,6 +4,8 @@
 
 Wofür: auf Ereignisse oder Zeiten reagieren.
 
+**Neu hier oder unbekannte Aufgabe? Zuerst: [EventBridge und Scheduler einfach erklärt](einfach-erklaert.md)**
+
 ## Aufgaben
 
 Zuerst selbst versuchen, dann die Lösung lesen.
@@ -17,10 +19,11 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 
 | Anleitung | Stichwörter |
 |---|---|
+| [EventBridge einfach erklärt](einfach-erklaert.md) | eventbridge, einfach erklärt, überblick, ereignis, event, regel, zeitplan, scheduler, automatisch reagieren, serverless, unbekannte aufgabe |
 | [Webhook aufrufen mit einer API Destination](api-destination-webhook.md) | eventbridge, api destination, webhook, http endpunkt, connection, api key, x-api-key, events:InvokeApiDestination, externer dienst, post, slack, https aufrufen |
 | [Events archivieren und nochmals abspielen](archiv-und-replay.md) | eventbridge, archive, archiv, replay, nochmals abspielen, wiederholen, start-replay, create-archive, replay-name, retention, events verloren |
 | [EC2 abends stoppen und morgens starten, ohne Lambda](ec2-abends-stoppen-morgens-starten.md) | eventbridge scheduler, ec2 stoppen, ec2 starten, stopinstances, startinstances, kosten sparen, feierabend, cron, universal target, aws-sdk:ec2:stopInstances, automatisch ausschalten |
-| [Eigener Event Bus, Regel darauf und Event per CLI senden](eigener-event-bus-und-events-senden.md) | eventbridge, event bus, custom event bus, eigener bus, put-events, event senden, source, detail-type, detail, regel auf bus, event-bus-name, FailedEntryCount, custom event |
+| [Eigenen Event Bus anlegen und Events senden](eigener-event-bus-und-events-senden.md) | eventbridge, event bus, custom event bus, eigener bus, put-events, event senden, source, detail-type, detail, regel auf bus, event-bus-name, FailedEntryCount, custom event |
 | [Event Pattern: alle Filter zum Abschreiben](event-pattern-filter-varianten.md) | eventbridge, event pattern, filter, prefix, suffix, anything-but, numeric, exists, wildcard, equals-ignore-case, cidr, or, oder, und, test-event-pattern, InvalidEventPatternException |
 | [Events in ein anderes Konto oder eine andere Region schicken](events-in-anderes-konto-oder-region.md) | eventbridge, cross account, cross region, anderes konto, andere region, event bus policy, put-permission, events:PutEvents, zentraler bus, AccessDeniedException |
 | [Fehlersuche: Regel löst nicht aus](fehlersuche-regel-loest-nicht-aus.md) | eventbridge, fehlersuche, regel löst nicht aus, rule not triggered, failedinvocations, matchedevents, triggeredrules, target wird nicht aufgerufen, event kommt nicht an, disabled, test-event-pattern |

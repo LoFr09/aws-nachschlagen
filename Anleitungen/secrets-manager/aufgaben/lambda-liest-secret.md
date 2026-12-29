@@ -7,16 +7,17 @@ Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-
 **Dienst:** Secrets Manager · **Stichwörter:** secret, get_secret_value, lambda, umgebungsvariable, passwort nicht im code, getsecretvalue, arn mit zufallszeichen, sechs zeichen
 
 ## Aufgabe
-
-Eine Funktion hat ein Passwort fest im Code. Es soll in Secrets Manager liegen, und die Funktion darf nur dieses eine Secret lesen.
+Eine Funktion hat ein Passwort fest im Code. Es soll in Secrets Manager liegen (Tresor für Passwörter). Die Funktion darf nur dieses eine Secret lesen.
 
 ## Lösung
+<details><summary>Zuerst selbst versuchen, dann aufklappen</summary>
 
-1. **Secrets Manager > Neues Secret:** anderer Typ, Schlüssel `username` und `password`, Name `webshop/db`.
-2. **Rolle der Funktion:** `secretsmanager:GetSecretValue` nur auf dieses Secret. Vorlage: [Lambda und Secrets](../../../Policy/lambda/lambda-secrets.md).
-   *Achtung:* AWS hängt an den ARN ein `-` und 6 zufällige Zeichen. Den ganzen ARN kopieren oder `webshop/db-??????` schreiben.
-3. **Umgebungsvariable** `SECRET_NAME` = `webshop/db`. Nur der Name, nie der Wert.
-4. **Code:**
+1. Secrets Manager → **Store a new secret** → **Other type of secret**, Felder `username` und `password` → Name `webshop/db` → **Store**.
+2. Secret öffnen und den ganzen ARN (eindeutigen Namen) kopieren. AWS hängt ein `-` und sechs zufällige Zeichen an, die gehören dazu.
+3. Lambda → Funktion → **Configuration** → **Permissions** → Rolle anklicken.
+4. **Add permissions** → **Create inline policy** → **JSON** → `secretsmanager:GetSecretValue` nur auf diesen ARN: [Vorlage](../../../Policy/lambda/lambda-secrets.md).
+5. Funktion → **Configuration** → **Environment variables**: `SECRET_NAME` = `webshop/db`. Nur der Name, nie das Passwort.
+6. Code ersetzen → **Deploy**:
 
 ```python
 import json, os
@@ -31,23 +32,16 @@ def lambda_handler(event, context):
     return {"statusCode": 200, "benutzer": daten["username"]}
 ```
 
-## Prüfen
+</details>
 
-Der Test liefert den Benutzernamen. In Code, Umgebungsvariablen und Logs steht kein Passwort.
+## Prüfen
+**Test** liefert den Benutzernamen. In Code, Variablen und Logs steht kein Passwort.
 
 ## Wenn es nicht geht
-
-- `AccessDeniedException` → ARN in der Policy ohne die 6 Zeichen.
+- `AccessDeniedException` → im ARN fehlen die sechs Zeichen.
 - `ResourceNotFoundException` → Name oder Region falsch.
-- Timeout → Funktion ist in einer VPC ohne NAT und ohne Endpoint für Secrets Manager.
-- `AccessDenied` mit `kms` → eigener Schlüssel, dazu braucht es `kms:Decrypt`.
+- Timeout → Funktion ist in einer VPC ohne NAT Gateway und ohne [Endpoint](../zugriff-ueber-vpc-endpoint.md).
+- `AccessDenied` mit `kms` → eigener Schlüssel, es braucht auch `kms:Decrypt`.
 
 ## Aufräumen
-
-Ein gelöschtes Secret bleibt noch 7 bis 30 Tage wiederherstellbar. Der Name ist so lange besetzt. Zum Üben sofort löschen:
-
-```bash
-aws secretsmanager delete-secret --secret-id webshop/db --force-delete-without-recovery
-```
-
-**Das lässt sich nicht rückgängig machen.**
+Secret → **Actions** → **Delete secret** → `7` Tage. Der Name bleibt so lange besetzt. Sofort weg: [siehe hier](../secret-loeschen-und-wiederherstellen.md).

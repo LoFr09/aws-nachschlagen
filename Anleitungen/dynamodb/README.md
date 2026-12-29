@@ -4,6 +4,8 @@
 
 Wofür: NoSQL-Tabellen.
 
+**Neu hier oder unbekannte Aufgabe? Zuerst: [DynamoDB einfach erklärt](einfach-erklaert.md)**
+
 ## Aufgaben
 
 Zuerst selbst versuchen, dann die Lösung lesen.
@@ -16,13 +18,14 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 
 | Anleitung | Stichwörter |
 |---|---|
+| [DynamoDB einfach erklärt](einfach-erklaert.md) | dynamodb, nosql, tabelle, einfach erklärt, überblick, partition key, sort key, query oder scan, welche einstellung, unbekannte aufgabe |
 | [Tabelle von Hand sichern und wiederherstellen](backup-on-demand-und-restore.md) | dynamodb, backup, on-demand backup, sicherung, restore, wiederherstellen, create-backup, restore-table-from-backup, TableAlreadyExistsException, BackupInUseException |
 | [Viele Items aus einer JSON-Datei schreiben](batch-schreiben-aus-json-datei.md) | dynamodb, batch-write-item, batch write, viele items, json datei, daten laden, testdaten, seed, UnprocessedItems, batch_writer, boto3, 25 items, float types are not supported |
 | [Nur schreiben, wenn eine Bedingung stimmt](bedingtes-schreiben-gegen-ueberschreiben.md) | dynamodb, condition expression, bedingtes schreiben, conditional write, attribute_not_exists, überschreiben verhindern, optimistic locking, version, ConditionalCheckFailedException, the conditional request failed |
 | [Tabelle nach S3 exportieren](export-nach-s3.md) | dynamodb, export to s3, export-table-to-point-in-time, daten exportieren, sicherung nach s3, json.gz, athena, incremental export, PointInTimeRecoveryUnavailableException, pitr |
 | [Tabelle in eine zweite Region replizieren (Global Table)](global-table-zweite-region.md) | dynamodb, global table, globale tabelle, replica, zweite region, multi-region, replikation, disaster recovery, replica-updates, AWSServiceRoleForDynamoDBReplication, last writer wins |
 | [CSV aus S3 in eine neue Tabelle importieren](import-aus-s3-csv.md) | dynamodb, import from s3, csv, import-table, daten importieren, migration, neue tabelle, ItemValidationError, /aws-dynamodb/imports, header, trennzeichen |
-| [Items per CLI schreiben, lesen, abfragen, ändern und löschen](items-schreiben-lesen-abfragen.md) | dynamodb, item, put-item, get-item, query, scan, update-item, delete-item, batch-write-item, key-condition-expression, begins_with, gsi abfragen, expression-attribute-names, reserved word, condition-expression |
+| [Items schreiben, lesen, abfragen, ändern und löschen](items-schreiben-lesen-abfragen.md) | dynamodb, item, put-item, get-item, query, scan, update-item, delete-item, batch-write-item, key-condition-expression, begins_with, gsi abfragen, expression-attribute-names, reserved word, condition-expression |
 | [Zwischen On-demand und Provisioned umstellen](on-demand-und-provisioned-umstellen.md) | dynamodb, kapazität, capacity mode, on-demand, provisioned, billing mode, PAY_PER_REQUEST, rcu, wcu, auto scaling, throttling, ProvisionedThroughputExceededException, application-autoscaling |
 | [Point-in-time Recovery einschalten und Tabelle wiederherstellen](point-in-time-recovery.md) | dynamodb, pitr, point-in-time recovery, continuous backups, backup, restore, wiederherstellen, update-continuous-backups, restore-table-to-point-in-time, recovery period, latest restorable time, neue tabelle |
 | [DynamoDB Streams aktivieren und an Lambda hängen](streams-aktivieren.md) | dynamodb, streams, stream, change data capture, new and old images, stream view type, latest stream arn, shard, get-records, lambda trigger, event source mapping, starting position |

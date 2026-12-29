@@ -4,6 +4,8 @@
 
 Wofür: Zertifikate für HTTPS.
 
+**Neu hier oder unbekannte Aufgabe? Zuerst: [Certificate Manager (ACM) einfach erklärt](einfach-erklaert.md)**
+
 ## Aufgaben
 
 Zuerst selbst versuchen, dann die Lösung lesen.
@@ -16,6 +18,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 
 | Anleitung | Stichwörter |
 |---|---|
+| [ACM einfach erklärt](einfach-erklaert.md) | acm, certificate manager, zertifikat, https, einfach erklärt, überblick, was nehme ich, welche region, unbekannte aufgabe |
 | [Ablauf aller Zertifikate mit EventBridge melden](ablauf-event-mit-eventbridge-melden.md) | acm, eventbridge, ACM Certificate Approaching Expiration, ACM Certificate Expired, Renewal Action Required, aws.acm, DaysBeforeExpiry, put-account-configuration, sns, mail, ablauf |
 | [Ablauf eines Zertifikats mit CloudWatch überwachen](ablauf-ueberwachen-mit-cloudwatch.md) | acm, ablauf, expiry, DaysToExpiry, AWS/CertificateManager, alarm, sns, mail, zertifikat läuft ab, put-metric-alarm, INSUFFICIENT_DATA |
 | [CAA-Eintrag prüfen und setzen](caa-eintrag-pruefen-und-setzen.md) | caa, certification authority authorization, issue, issuewild, amazon.com, amazontrust.com, CAA error, one or more domain names have failed validation, dig, zertifikat failed |

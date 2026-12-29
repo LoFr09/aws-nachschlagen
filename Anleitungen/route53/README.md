@@ -4,6 +4,8 @@
 
 Wofür: DNS, also Namen zu Adressen.
 
+**Neu hier oder unbekannte Aufgabe? Zuerst: [Route 53 einfach erklärt](einfach-erklaert.md)**
+
 ## Aufgaben
 
 Zuerst selbst versuchen, dann die Lösung lesen.
@@ -21,6 +23,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 
 | Anleitung | Stichwörter |
 |---|---|
+| [Route 53 einfach erklärt](einfach-erklaert.md) | route53, dns, einfach erklärt, überblick, welcher eintrag, welches routing, hosted zone, unbekannte aufgabe |
 | [Alias-Record auf Load Balancer oder CloudFront setzen](alias-auf-alb-oder-cloudfront.md) | route53, alias, alias record, a record alias, alb, load balancer, cloudfront, distribution, zone apex, canonicalhostedzoneid, z2fdtndataqyw2, evaluate target health, cname, dns |
 | [DNS-Einträge eintragen, ganz einfach (A, CNAME, MX, TXT, SPF, SRV)](dns-eintraege-verstehen-und-eintragen.md) | route53, dns, a record, cname, mx, txt, spf, srv, datensatzname, datensatz erstellen, subdomain, changeresourcerecordsets, not authorized, nicht berechtigt, mail1, mail2, sip, www |
 | [Domain bei einem anderen Registrar: Name Server auf Route 53 umstellen](domain-extern-registriert-nameserver-umstellen.md) | route53, registrar, domain extern, name server, nameserver umstellen, ns, zonendatei importieren, zone file, bind, dnssec, ds record, servfail, dns umzug, whois |

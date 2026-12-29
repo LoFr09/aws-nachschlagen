@@ -1,127 +1,50 @@
 [Startseite](../../README.md) · [DynamoDB](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
-# Items per CLI schreiben, lesen, abfragen, ändern und löschen
+# Items schreiben, lesen, abfragen, ändern und löschen
 
 **Dienst:** DynamoDB · **Stichwörter:** dynamodb, item, put-item, get-item, query, scan, update-item, delete-item, batch-write-item, key-condition-expression, begins_with, gsi abfragen, expression-attribute-names, reserved word, condition-expression
 
 ## Ziel
-Bestellungen in die Tabelle `Bestellungen` schreiben, gezielt lesen, nach Kunde und nach Status (über den GSI) abfragen, ändern und löschen.
+Du schreibst Einträge (Items) in eine Tabelle, suchst sie, änderst und löschst sie. Alles geht in der Konsole.
 
 ## Voraussetzungen
-Tabelle `Bestellungen` mit `kundeId`/`bestellId` und GSI `status-index` (`status`/`bestellDatum`), siehe [tabelle-mit-partition-sort-key-und-gsi.md](tabelle-mit-partition-sort-key-und-gsi.md).
+[Tabelle `Bestellungen` mit `status-index`](tabelle-mit-partition-sort-key-und-gsi.md)
 
 ## Schritte in der Konsole
-1. DynamoDB → Tables → `Bestellungen` → die Ansicht zum Durchsuchen der Items öffnen (Explore items).
-2. Item anlegen: Schlüssel `kundeId` und `bestellId` sind Pflicht, weitere Attribute mit Typ hinzufügen.
-3. Abfragen: von Scan auf Query umstellen, Partition key eintragen. Für den Index statt der Tabelle `status-index` auswählen.
+**Schreiben**
+1. DynamoDB → **Tables** → `Bestellungen` → **Explore table items** → **Create item**.
+2. `kundeId` = `K-100`, `bestellId` = `2026-12-04#B-1001`.
+3. **Add new attribute** → **String** → `status` = `OFFEN`. Genauso `bestellDatum` = `2026-12-04`.
+4. **Add new attribute** → **Number** → `betrag` = `49.90` → **Create item**.
 
-Die genauen Button-Namen habe ich nicht in der Doku nachgelesen. Im Wettkampf ist die CLI hier schneller und eindeutiger.
+**Suchen**
+1. **Scan or query items** → **Query**.
+2. Partition key `K-100` → **Run**.
+3. Nach Status: statt der Tabelle `status-index` wählen, Partition key `OFFEN` → **Run**.
 
-## Schritte mit der CLI
-Jeder Wert hat einen Typ: `S` String, `N` Number (Zahl als String geschrieben), `BOOL`, `L` Liste, `M` Map.
-```bash
-TABLE=Bestellungen
+**Ändern:** Eintrag anklicken, Wert ändern, speichern. **Löschen:** Eintrag ankreuzen → **Actions** → **Delete items**.
 
-# 1. Ein Item schreiben (aus Datei, damit die Shell nichts an den Anfuehrungszeichen kaputt macht)
-cat > item1.json <<'EOF'
-{
-  "kundeId":      {"S": "K-100"},
-  "bestellId":    {"S": "2026-12-04#B-1001"},
-  "status":       {"S": "OFFEN"},
-  "bestellDatum": {"S": "2026-12-04"},
-  "betrag":       {"N": "49.90"}
-}
-EOF
-python3 -m json.tool item1.json > /dev/null && echo "JSON ok"
-aws dynamodb put-item --table-name $TABLE --item file://item1.json
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| nur Dezember | Sort key: **Begins with** `2026-12` |
+| neueste zuerst | absteigend sortieren |
+| alle Einträge zeigen | **Scan** (liest die ganze Tabelle, teuer) |
+| mit SQL | links **PartiQL editor**: `SELECT * FROM "Bestellungen" WHERE kundeId='K-100'` |
+| viele auf einmal | [Batch aus JSON](batch-schreiben-aus-json-datei.md) |
 
-# 2. Nur schreiben, wenn es den Schluessel noch nicht gibt (sonst ueberschreibt put-item)
-aws dynamodb put-item --table-name $TABLE --item file://item1.json \
-  --condition-expression "attribute_not_exists(kundeId)"
-# beim zweiten Mal: ConditionalCheckFailedException, das ist hier gewollt
-
-# 3. Mehrere Items auf einmal
-cat > batch.json <<'EOF'
-{
-  "Bestellungen": [
-    {"PutRequest": {"Item": {
-      "kundeId": {"S": "K-100"}, "bestellId": {"S": "2026-12-05#B-1002"},
-      "status": {"S": "VERSANDT"}, "bestellDatum": {"S": "2026-12-05"}, "betrag": {"N": "15"}}}},
-    {"PutRequest": {"Item": {
-      "kundeId": {"S": "K-200"}, "bestellId": {"S": "2026-12-05#B-1003"},
-      "status": {"S": "OFFEN"}, "bestellDatum": {"S": "2026-12-05"}, "betrag": {"N": "120"}}}}
-  ]
-}
-EOF
-python3 -m json.tool batch.json > /dev/null && echo "JSON ok"
-aws dynamodb batch-write-item --request-items file://batch.json
-# Ausgabe "UnprocessedItems": {} heisst: alles geschrieben
-
-# 4. Ein Item lesen (vollstaendiger Schluessel: Partition + Sort Key)
-aws dynamodb get-item --table-name $TABLE \
-  --key '{"kundeId": {"S": "K-100"}, "bestellId": {"S": "2026-12-04#B-1001"}}'
-
-# 5. Query: alle Bestellungen von K-100 im Dezember 2026
-cat > werte.json <<'EOF'
-{":k": {"S": "K-100"}, ":p": {"S": "2026-12"}}
-EOF
-python3 -m json.tool werte.json > /dev/null && echo "JSON ok"
-aws dynamodb query --table-name $TABLE \
-  --key-condition-expression "kundeId = :k AND begins_with(bestellId, :p)" \
-  --expression-attribute-values file://werte.json
-
-# 6. Query ueber den GSI: alle offenen Bestellungen, neueste zuerst.
-#    "status" ist ein reserviertes Wort, darum der Platzhalter #s
-aws dynamodb query --table-name $TABLE --index-name status-index \
-  --key-condition-expression "#s = :s" \
-  --expression-attribute-names '{"#s": "status"}' \
-  --expression-attribute-values '{":s": {"S": "OFFEN"}}' \
-  --no-scan-index-forward
-
-# 7. Item aendern: Status setzen, neue Werte zurueckgeben
-aws dynamodb update-item --table-name $TABLE \
-  --key '{"kundeId": {"S": "K-100"}, "bestellId": {"S": "2026-12-04#B-1001"}}' \
-  --update-expression "SET #s = :s" \
-  --expression-attribute-names '{"#s": "status"}' \
-  --expression-attribute-values '{":s": {"S": "VERSANDT"}}' \
-  --return-values ALL_NEW
-
-# 8. Item loeschen
-aws dynamodb delete-item --table-name $TABLE \
-  --key '{"kundeId": {"S": "K-200"}, "bestellId": {"S": "2026-12-05#B-1003"}}'
-
-# 9. Alles zaehlen (Scan liest die ganze Tabelle, nur fuer kleine Tabellen)
-aws dynamodb scan --table-name $TABLE --select COUNT
-```
-
-## Prüfen, ob es geht
-```bash
-aws dynamodb query --table-name Bestellungen --index-name status-index \
-  --key-condition-expression "#s = :s" \
-  --expression-attribute-names '{"#s": "status"}' \
-  --expression-attribute-values '{":s": {"S": "VERSANDT"}}' \
-  --query 'Count'
-# erwartet nach den Schritten oben: 2
-```
+## Prüfen
+**Query** mit `K-100` zeigt deinen Eintrag.
 
 ## Typische Fehler
-- `ValidationException` mit «reserved keyword» → Attributname wie `status`, `name`, `date`, `ttl`, `user`, `count` direkt im Ausdruck → Platzhalter `#s` mit `--expression-attribute-names`.
-- `get-item` meldet, der Schlüssel passe nicht zum Schema → Sort Key fehlt oder Typ falsch → beide Schlüsselteile mit dem richtigen Typ angeben.
-- Zahl wird abgelehnt → `{"N": 49.90}` ohne Anführungszeichen → Zahlen als String: `{"N": "49.90"}`.
-- Query findet nichts → Wert hat ein Leerzeichen oder andere Schreibweise (`offen` statt `OFFEN`) → Werte sind case sensitive.
-- `get-item` auf den Index geht nicht → GetItem funktioniert nur auf der Tabelle → auf dem Index `query` benutzen.
-- Filter in Query statt Key Condition → `--filter-expression` wirkt erst nach dem Lesen, `ScannedCount` bleibt hoch → was geht, in die `--key-condition-expression`.
-- Shell zerlegt JSON → doppelte statt einfache Anführungszeichen um das JSON → JSON in einfache Anführungszeichen oder in eine Datei mit `file://`.
+- Nichts gefunden → `offen` ist nicht `OFFEN`. Auch Leerzeichen zählen.
+- Im Index fehlt der Eintrag → `status` oder `bestellDatum` fehlt, oder kurz warten.
+- Im Code «reserved keyword» → `status` über einen Platzhalter `#s` ansprechen.
 
 ## Aufräumen
-Testitems mit `delete-item` löschen oder die ganze Tabelle löschen (siehe [tabelle-mit-partition-sort-key-und-gsi.md](tabelle-mit-partition-sort-key-und-gsi.md)). Lokale JSON-Dateien löschen.
+Einträge oder die ganze Tabelle löschen. Gespeicherte Daten kosten.
 
-## Passende Policys
-- [../../Policy/dynamodb/dynamodb-voll-eine-tabelle.md](../../Policy/dynamodb/dynamodb-voll-eine-tabelle.md)
-- [../../Policy/dynamodb/dynamodb-nur-lesen.md](../../Policy/dynamodb/dynamodb-nur-lesen.md)
-- [../../Policy/dynamodb/dynamodb-ohne-loeschen.md](../../Policy/dynamodb/dynamodb-ohne-loeschen.md)
-- [../../Policy/dynamodb/dynamodb-nur-eigene-eintraege.md](../../Policy/dynamodb/dynamodb-nur-eigene-eintraege.md)
-- [../../Policy/lambda/python-dynamodb-put.md](../../Policy/lambda/python-dynamodb-put.md)
-- [../../Policy/lambda/python-dynamodb-get.md](../../Policy/lambda/python-dynamodb-get.md)
+## Mehr dazu
+[DynamoDB einfach erklärt](einfach-erklaert.md) · [Python: schreiben](../../Policy/lambda/python-dynamodb-put.md) · [Python: lesen](../../Policy/lambda/python-dynamodb-get.md) · [Policy: nur lesen](../../Policy/dynamodb/dynamodb-nur-lesen.md) · [Policy: nur eigene Einträge](../../Policy/dynamodb/dynamodb-nur-eigene-eintraege.md)

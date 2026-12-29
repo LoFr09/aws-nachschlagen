@@ -1,95 +1,47 @@
 [Startseite](../../README.md) · [ECR](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Lifecycle Policy setzen, damit alte Images automatisch gelöscht werden
 
 **Dienst:** ECR · **Stichwörter:** ecr, lifecycle policy, lebenszyklus, alte images löschen, untagged, expire, imagecountmorethan, sinceimagepushed, rulepriority, aufräumen, cleanup
 
 ## Ziel
-
-Das Repository `webshop` räumt selbst auf: Untagged Images verschwinden nach 14 Tagen, und es bleiben höchstens 10 Images mit Tag-Präfix `v`.
+ECR räumt selbst auf. Images (Programm-Pakete) ohne Tag verschwinden nach 14 Tagen. Von `v1`, `v2` und so weiter bleiben höchstens 10.
 
 ## Voraussetzungen
-
-- Repository `webshop`, siehe [repository-anlegen-image-pushen.md](repository-anlegen-image-pushen.md).
+[Repository `webshop`](repository-anlegen-image-pushen.md)
 
 ## Schritte in der Konsole
+1. ECR → **Repositories** → `webshop` auswählen → **Actions** → **Lifecycle policies**.
+2. **Create rule**.
+3. **Rule priority** `1`, **Image status** **Untagged** (ohne Etikett).
+4. **Days since image created** `14`, **Rule action** **Expire** (löschen) → **Save**.
+5. Nochmals **Create rule**.
+6. **Rule priority** `2`, **Image status** **Tagged (wildcard matching)**, Muster `v*`.
+7. **Image count** `10`, **Expire** → **Save**.
 
-1. ECR-Konsole, Repository `webshop` öffnen.
-2. Den Bereich Lifecycle Policy des Repositorys öffnen und eine Regel anlegen.
-3. Regel 1: Priorität `1`, nur untagged Images, Kriterium «seit Push» `14` Tage, Aktion löschen (expire).
-4. Regel 2: Priorität `2`, getaggte Images mit Tag-Muster `v*`, Kriterium «Anzahl Images grösser als» `10`, Aktion löschen.
-5. Speichern. Die Konsole bietet einen Testlauf (Preview), der zeigt, welche Images betroffen wären. Vorher ansehen lohnt sich.
+Vorher testen: **Edit test rules** → Regel anlegen → **Save and run test**. Es wird nichts gelöscht.
 
-## Schritte mit der CLI
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| Nur die letzten 5 behalten | **Any**, **Image count** `5` |
+| Lange nicht benutzt | **Days since last recorded pull time** |
+| Billig aufheben statt löschen | **Archive** |
+| `prod` oder `beta` | zwei Regeln, je ein Muster |
 
-Die Policy als Datei `lifecycle.json` anlegen:
-
-```json
-{
-  "rules": [
-    {
-      "rulePriority": 1,
-      "description": "Untagged nach 14 Tagen loeschen",
-      "selection": {
-        "tagStatus": "untagged",
-        "countType": "sinceImagePushed",
-        "countUnit": "days",
-        "countNumber": 14
-      },
-      "action": { "type": "expire" }
-    },
-    {
-      "rulePriority": 2,
-      "description": "Hoechstens 10 Images mit Tag v*",
-      "selection": {
-        "tagStatus": "tagged",
-        "tagPatternList": ["v*"],
-        "countType": "imageCountMoreThan",
-        "countNumber": 10
-      },
-      "action": { "type": "expire" }
-    }
-  ]
-}
-```
-
-```bash
-export AWS_REGION=eu-central-1
-
-# 1. Vorschau: was würde gelöscht? (ändert nichts)
-aws ecr start-lifecycle-policy-preview --repository-name webshop \
-  --lifecycle-policy-text file://lifecycle.json
-aws ecr wait lifecycle-policy-preview-complete --repository-name webshop
-aws ecr get-lifecycle-policy-preview --repository-name webshop
-
-# 2. Policy setzen
-aws ecr put-lifecycle-policy --repository-name webshop \
-  --lifecycle-policy-text file://lifecycle.json
-```
-
-## Prüfen, ob es geht
-
-```bash
-aws ecr get-lifecycle-policy --repository-name webshop --query lifecyclePolicyText --output text
-```
-
-Erwartet: dein JSON mit beiden Regeln. In der Konsole stehen die Regeln unter Lifecycle Policy des Repositorys.
+## Prüfen
+Unter **Lifecycle policies** stehen beide Regeln. Gelöscht wird innerhalb von 24 Stunden.
 
 ## Typische Fehler
-
-- Policy wird abgelehnt → Regel mit `tagStatus: tagged` ohne `tagPatternList` oder `tagPrefixList` → eine der beiden Listen angeben.
-- Policy wird abgelehnt → `countUnit` bei `imageCountMoreThan` gesetzt → `countUnit` nur bei `sinceImagePushed` (und den anderen «since»-Typen) angeben.
-- Policy wird abgelehnt → Regel mit `tagStatus: any` hat nicht die höchste `rulePriority` → `any`-Regel immer als letzte Regel (höchste Zahl).
-- Zwei Regeln mit derselben `rulePriority` → jede Regel braucht eine eigene Zahl.
-- `countNumber` 0 → nicht erlaubt, nur positive ganze Zahlen.
-- Mit `tagPatternList: ["prod*", "beta*"]` werden nur Images gewählt, die **beide** Muster tragen → für «prod oder beta» zwei Regeln schreiben.
+- Regel mit **Any** abgelehnt → sie braucht die höchste Zahl bei **Rule priority**.
+- Priorität schon vergeben → jede Regel braucht eine eigene Zahl.
+- Zwei Muster in einer Regel treffen nichts → ein Image müsste beide tragen. Zwei Regeln machen.
+- Benutztes Image ist weg → gelöscht bleibt gelöscht. Vorher den Test nutzen.
 
 ## Aufräumen
+**Lifecycle policies** → Regeln löschen.
 
-1. `aws ecr delete-lifecycle-policy --repository-name webshop`
-
-## Passende Policys
-
-- [ECR Lifecycle Policy (Vorlage)](../../Policy/ecr/ecr-lifecycle-policy.md)
+## Mehr dazu
+[ECR einfach erklärt](einfach-erklaert.md) · [Von Hand löschen](image-loeschen-und-aufraeumen.md) · [Vorlage als JSON](../../Policy/ecr/ecr-lifecycle-policy.md) · [AWS: Lifecycle Policy](https://docs.aws.amazon.com/AmazonECR/latest/userguide/lp_creation.html)

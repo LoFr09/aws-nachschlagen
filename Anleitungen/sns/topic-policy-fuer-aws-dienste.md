@@ -1,101 +1,72 @@
 [Startseite](../../README.md) · [SNS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+
+**Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Topic Policy: CloudWatch, EventBridge und S3 dürfen veröffentlichen
 
 **Dienst:** SNS · **Stichwörter:** sns, topic policy, access policy, sns:Publish, cloudwatch.amazonaws.com, events.amazonaws.com, s3.amazonaws.com, aws:SourceAccount, set-topic-attributes, AuthorizationError
 
 ## Ziel
-CloudWatch-Alarme, EventBridge-Regeln und ein S3-Bucket dürfen an `betrieb-topic` senden.
-
-## Voraussetzungen
-Keine. Lass Statements weg, deren Dienst du nicht brauchst.
+Die Topic Policy ist die Türliste des Topics: Sie sagt, welcher AWS-Dienst hineinschreiben darf. Hier sind es CloudWatch, EventBridge und ein S3-Bucket.
 
 ## Schritte in der Konsole
 1. SNS → **Topics** → `betrieb-topic` → **Edit**.
 2. **Access policy** aufklappen.
-3. JSON aus Schritt 2 der CLI einfügen, mit deiner ARN und Kontonummer.
+3. Einfügen. Kontonummer, Topic und Bucket anpassen. Nicht gebrauchte Blöcke löschen.
+   ```json
+   {
+     "Version": "2012-10-17",
+     "Statement": [
+       {
+         "Sid": "CloudWatchAlarme",
+         "Effect": "Allow",
+         "Principal": { "Service": "cloudwatch.amazonaws.com" },
+         "Action": "sns:Publish",
+         "Resource": "arn:aws:sns:eu-central-1:111122223333:betrieb-topic",
+         "Condition": { "StringEquals": { "aws:SourceAccount": "111122223333" } }
+       },
+       {
+         "Sid": "EventBridgeRegeln",
+         "Effect": "Allow",
+         "Principal": { "Service": "events.amazonaws.com" },
+         "Action": "sns:Publish",
+         "Resource": "arn:aws:sns:eu-central-1:111122223333:betrieb-topic"
+       },
+       {
+         "Sid": "S3Bucket",
+         "Effect": "Allow",
+         "Principal": { "Service": "s3.amazonaws.com" },
+         "Action": "sns:Publish",
+         "Resource": "arn:aws:sns:eu-central-1:111122223333:betrieb-topic",
+         "Condition": {
+           "ArnLike": { "aws:SourceArn": "arn:aws:s3:::eingang-111122223333" },
+           "StringEquals": { "aws:SourceAccount": "111122223333" }
+         }
+       }
+     ]
+   }
+   ```
 4. **Save changes**.
 
-## Schritte mit der CLI
-```bash
-KONTO=$(aws sts get-caller-identity --query Account --output text)
-BUCKET=eingang-$KONTO   # Name deines Buckets
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| Lambda oder EC2 sendet | keine Topic Policy, sondern `sns:Publish` in der [Rolle](../../Policy/sqs-sns/sns-veroeffentlichen.md) |
+| Anderes Konto abonniert | [Abo in anderem Konto](abo-in-anderem-konto.md) |
 
-# 1. Topic
-TOPIC_ARN=$(aws sns create-topic --name betrieb-topic --query TopicArn --output text)
-
-# 2. Policy: ein Statement pro Dienst
-cat > topic-policy.json <<EOF
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "CloudWatchAlarme",
-      "Effect": "Allow",
-      "Principal": { "Service": "cloudwatch.amazonaws.com" },
-      "Action": "sns:Publish",
-      "Resource": "$TOPIC_ARN",
-      "Condition": { "StringEquals": { "aws:SourceAccount": "$KONTO" } }
-    },
-    {
-      "Sid": "EventBridgeRegeln",
-      "Effect": "Allow",
-      "Principal": { "Service": "events.amazonaws.com" },
-      "Action": "sns:Publish",
-      "Resource": "$TOPIC_ARN"
-    },
-    {
-      "Sid": "S3Bucket",
-      "Effect": "Allow",
-      "Principal": { "Service": "s3.amazonaws.com" },
-      "Action": "sns:Publish",
-      "Resource": "$TOPIC_ARN",
-      "Condition": {
-        "ArnLike": { "aws:SourceArn": "arn:aws:s3:::$BUCKET" },
-        "StringEquals": { "aws:SourceAccount": "$KONTO" }
-      }
-    }
-  ]
-}
-EOF
-
-# 3. Policy setzen (ersetzt die alte ganz)
-aws sns set-topic-attributes --topic-arn "$TOPIC_ARN" \
-  --attribute-name Policy --attribute-value file://topic-policy.json
-```
-
-## Prüfen, ob es geht
-Alarm anlegen, von Hand auslösen und das Ergebnis lesen:
-```bash
-aws cloudwatch put-metric-alarm --alarm-name policy-test \
-  --namespace Test --metric-name Test --statistic Sum --period 60 \
-  --evaluation-periods 1 --threshold 1 \
-  --comparison-operator GreaterThanThreshold --alarm-actions "$TOPIC_ARN"
-aws cloudwatch set-alarm-state --alarm-name policy-test \
-  --state-value ALARM --state-reason Test
-sleep 10
-aws cloudwatch describe-alarm-history --alarm-name policy-test \
-  --history-item-type Action --query 'AlarmHistoryItems[].HistorySummary'
-```
-Erwartet: `Successfully executed action` mit der Topic-ARN.
+## Prüfen
+Das Ereignis auslösen, z. B. eine Datei in den Bucket laden. Die Nachricht kommt beim Abonnenten an.
 
 ## Typische Fehler
-- Regel läuft, Topic bekommt nichts → Statement für `events.amazonaws.com` fehlt.
-- S3 lehnt das Ziel ab → Bucket-Name oder Konto in der `Condition` falsch, oder Bucket in anderer Region.
-- Früherer Dienst sendet nicht mehr → Policy wurde ersetzt → alle Statements zusammen setzen.
-- Policy stimmt, trotzdem nichts → Topic ist verschlüsselt → [Key Policy ergänzen](verschluesselung-mit-kms.md).
+- Regel läuft, nichts kommt an → Block für `events.amazonaws.com` fehlt.
+- S3 lehnt das Ziel ab → Bucketname oder Konto falsch, oder andere Region.
+- Früherer Dienst sendet nicht mehr → die Policy wird ganz ersetzt. Alle Blöcke zusammen eintragen.
+- Policy stimmt, trotzdem nichts → Topic ist verschlüsselt. [Key Policy ergänzen](verschluesselung-mit-kms.md).
 
 ## Aufräumen
-```bash
-aws cloudwatch delete-alarms --alarm-names policy-test
-aws sns delete-topic --topic-arn "$TOPIC_ARN"
-rm -f topic-policy.json
-```
+Nicht mehr gebrauchte Blöcke entfernen oder Topic löschen.
 
 ## Mehr dazu
-- [AWS: Zugriffsbeispiele für SNS](https://docs.aws.amazon.com/sns/latest/dg/sns-access-policy-use-cases.html)
-- [AWS: Rechte für EventBridge-Ziele](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-use-resource-based.html)
-- [Policy: SNS für EventBridge](../../Policy/sqs-sns/sns-topic-policy-eventbridge.md)
-- [Policy: SNS für S3](../../Policy/sqs-sns/sns-topic-policy-s3.md)
+[SNS einfach erklärt](einfach-erklaert.md) · [Policy: EventBridge](../../Policy/sqs-sns/sns-topic-policy-eventbridge.md) · [Policy: S3](../../Policy/sqs-sns/sns-topic-policy-s3.md) · [AWS: Beispiele](https://docs.aws.amazon.com/sns/latest/dg/sns-access-policy-use-cases.html)

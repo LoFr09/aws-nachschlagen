@@ -1,67 +1,42 @@
 [Startseite](../../README.md) · [CloudFront](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Länder sperren oder erlauben (Geographic Restrictions)
 
 **Dienst:** CloudFront · **Stichwörter:** cloudfront, geo restriction, geoblocking, geographic restrictions, land sperren, whitelist, blacklist, allow list, block list, 403, country, schweiz, ch
 
 ## Ziel
-Nur Besucher aus der Schweiz und Liechtenstein kommen auf die Seite. Alle anderen erhalten `403`.
+Nur Besucher aus bestimmten Ländern sehen die Seite. Alle anderen bekommen den Fehler 403.
 
 ## Voraussetzungen
-Eine Distribution, z. B. [vor privatem S3-Bucket](distribution-vor-privatem-s3-mit-oac.md), und `jq`.
-
-Die Sperre gilt immer für die ganze Distribution, nicht für einzelne Pfade.
+Eine [Distribution](distribution-vor-privatem-s3-mit-oac.md). Die Sperre gilt immer für die ganze Distribution, nicht für einzelne Seiten.
 
 ## Schritte in der Konsole
 1. CloudFront → Distribution → Tab **Security** → **Geographic restrictions** → **Edit**.
-2. **Allow list** wählen (nur diese Länder) oder **Block list** (alle ausser diesen).
+2. **Allow list** wählen: Nur diese Länder dürfen.
 3. **Switzerland** und **Liechtenstein** hinzufügen → **Save changes**.
-4. Warten, bis die Distribution ausgerollt ist.
+4. Warten, bis die Distribution fertig ist.
 
-## Schritte mit der CLI
-```bash
-# 1. Distribution wählen
-aws cloudfront list-distributions \
-  --query 'DistributionList.Items[].[Id,DomainName,Comment]' --output table
-DIST_ID=E1ABCDEFGHIJKL    # ID aus der Tabelle
-DIST_DOMAIN=$(aws cloudfront get-distribution --id $DIST_ID \
-  --query Distribution.DomainName --output text)
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| alle ausser diesen Ländern | **Block list** |
+| eigene Seite für Gesperrte | [Fehlerseite](eigene-fehlerseiten.md) für 403 |
+| andere Seite je nach Land | [Geolocation in Route 53](../route53/geolocation-routing.md) |
 
-# 2. Konfiguration holen, Länder eintragen, speichern
-ETAG=$(aws cloudfront get-distribution-config --id $DIST_ID --query ETag --output text)
-aws cloudfront get-distribution-config --id $DIST_ID --query DistributionConfig > vorher.json
-jq '.Restrictions = { "GeoRestriction": {
-  "RestrictionType": "whitelist", "Quantity": 2, "Items": ["CH", "LI"] } }' vorher.json > neu.json
-aws cloudfront update-distribution --id $DIST_ID --if-match $ETAG \
-  --distribution-config file://neu.json --query Distribution.Status
-aws cloudfront wait distribution-deployed --id $DIST_ID
-```
-Länder sperren statt erlauben: `"RestrictionType": "blacklist"`. Ländercodes: zwei Buchstaben, ISO 3166-1.
-
-## Prüfen, ob es geht
-```bash
-aws cloudfront get-distribution-config --id $DIST_ID \
-  --query DistributionConfig.Restrictions.GeoRestriction
-curl -s -o /dev/null -w '%{http_code}\n' https://$DIST_DOMAIN/
-```
-Erwartet: `whitelist` mit `CH` und `LI`. Vom PC in der Schweiz `200`, in der CloudShell in `us-east-1` `403`.
+## Prüfen
+1. Die Seite geht in der Schweiz auf.
+2. Unter **Security** stehen die richtigen Länder und die richtige Liste.
 
 ## Typische Fehler
-- Du sperrst dich selbst aus → VPN oder CloudShell liegt in einem anderen Land.
-- Einzelne Besucher aus einem gesperrten Land kommen durch → kennt CloudFront das Land einer IP nicht, liefert es die Seite aus.
-- Direkter Zugriff auf den Server geht weiter → die Sperre gilt nur über CloudFront. Origin absichern: [Distribution vor ALB](distribution-vor-alb.md).
-- Statt `403` erscheint die eigene Startseite → eine Custom Error Response für 403 ist gesetzt. Eigene Seite dafür: [Fehlerseiten](eigene-fehlerseiten.md).
+- Du bist selbst gesperrt → dein VPN steht in einem anderen Land.
+- Einzelne kommen trotzdem durch → kennt CloudFront das Land nicht, zeigt es die Seite.
+- Direkt auf den Server geht es noch → [ALB sperren](distribution-vor-alb.md).
+- Statt 403 kommt die Startseite → unter **Error pages** ist 403 umgeleitet.
 
 ## Aufräumen
-```bash
-ETAG=$(aws cloudfront get-distribution-config --id $DIST_ID --query ETag --output text)
-aws cloudfront update-distribution --id $DIST_ID --if-match $ETAG \
-  --distribution-config file://vorher.json --query Distribution.Status
-aws cloudfront wait distribution-deployed --id $DIST_ID
-```
+**Geographic restrictions** → **Edit** → Sperre ausschalten.
 
 ## Mehr dazu
-- AWS: [Inhalte nach Land einschränken](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/georestrictions.html)
-- [Geolocation Routing](../route53/geolocation-routing.md) (anderer Inhalt pro Land, keine Sperre)
+[CloudFront einfach erklärt](einfach-erklaert.md) · [AWS: Länder einschränken](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/georestrictions.html)

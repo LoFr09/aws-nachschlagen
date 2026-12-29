@@ -1,93 +1,47 @@
 [Startseite](../../README.md) · [API Gateway](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Stage-Variablen und Canary Release (REST API)
 
 **Dienst:** API Gateway (REST API) · **Stichwörter:** stage variable, stageVariables, canary, canary release, percentTraffic, stageVariableOverrides, promote canary, schrittweise ausrollen, neue version testen, lambda alias
 
 ## Ziel
-Eine REST API liest die Stage-Variable `version`. 20 % der Anfragen bekommen die neue Version, danach übernimmst du sie für alle. Canary gibt es nur bei REST APIs.
+Canary heisst: Nur 20 % der Anfragen bekommen die neue Version. Läuft sie gut, bekommen sie alle. Geht nur mit REST API.
 
-## Voraussetzungen
-Keine. Die Test-API `canary-api` antwortet ohne Lambda, damit man den Effekt direkt sieht.
+Eine Stage-Variable ist ein Wert an der Stage, z. B. `version` = `v1`.
 
 ## Schritte in der Konsole
-Zuerst Schritt 1 und 2 der CLI, damit es die API und die Stage `prod` gibt.
-1. `canary-api` öffnen → **Stages** → `prod` → Tab **Stage variables**: `version` = `v1` steht da.
-2. Tab **Canary** → **Create canary**.
-3. **Canary** auf `20` Prozent, bei **Canary override** `version` = `v2` → unten bestätigen.
-4. Testen (siehe unten).
-5. Tab **Canary** → **Promote canary** → nochmals **Promote canary**.
-6. Danach im Tab **Canary** den Canary löschen, sonst bleibt er aktiv.
+**Test-API bauen**
+1. **Create API** → **REST API** → **Build** → `canary-api` → **Create API**.
+2. **Create method** → `GET`, **Mock** → **Create method**.
+3. **Integration request** → **Edit** → **Mapping templates** → `application/json`, Inhalt `{"statusCode": 200}` → **Save**.
+4. **Integration response** → **Default - Response** → **Edit** → **Mapping templates** → `application/json`, Inhalt `{"version": "$stageVariables.version"}` → **Save**.
+5. **Deploy API** → **New stage** `prod` → **Deploy**.
+6. **Stages** → `prod` → **Stage variables** → **Edit** → **Add stage variable** → `version` = `v1` → **Save**.
 
-Änderst du bei aktivem Canary die API: **Deploy API** → `prod` → **Deploy** geht nur in den Canary.
+**Canary**
+1. `prod` → **Canary** → **Create canary**.
+2. **Canary** `20`, **Canary override** `version` = `v2` → bestätigen.
+3. Testen (siehe unten).
+4. **Promote canary**, bestätigen. Jetzt gilt `v2` für alle.
+5. Canary löschen, sonst bleibt er aktiv.
 
-## Schritte mit der CLI
-```bash
-# 1. API mit Mock-Antwort, die die Stage-Variable zeigt
-API_ID=$(aws apigateway create-rest-api --name canary-api \
-  --endpoint-configuration types=REGIONAL --query id --output text)
-ROOT_ID=$(aws apigateway get-resources --rest-api-id $API_ID \
-  --query "items[?path=='/'].id" --output text)
-aws apigateway put-method --rest-api-id $API_ID --resource-id $ROOT_ID \
-  --http-method GET --authorization-type NONE
-cat > anfrage.json <<'EOF'
-{ "application/json": "{\"statusCode\": 200}" }
-EOF
-cat > antwort.json <<'EOF'
-{ "application/json": "{\"version\": \"$stageVariables.version\"}" }
-EOF
-aws apigateway put-integration --rest-api-id $API_ID --resource-id $ROOT_ID \
-  --http-method GET --type MOCK --request-templates file://anfrage.json
-aws apigateway put-method-response --rest-api-id $API_ID --resource-id $ROOT_ID \
-  --http-method GET --status-code 200
-aws apigateway put-integration-response --rest-api-id $API_ID --resource-id $ROOT_ID \
-  --http-method GET --status-code 200 --response-templates file://antwort.json
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| neuer Code statt Variable | ändern → **Deploy API** geht nur in den Canary |
+| zurück zur alten Version | Canary löschen, **ohne** Promote |
 
-# 2. Stage prod mit version=v1. Ein Canary geht nur auf einer bestehenden Stage
-aws apigateway create-deployment --rest-api-id $API_ID --stage-name prod \
-  --variables version=v1
-
-# 3. Canary: 20 % bekommen version=v2
-cat > canary.json <<'EOF'
-{ "percentTraffic": 20, "stageVariableOverrides": { "version": "v2" }, "useStageCache": false }
-EOF
-aws apigateway create-deployment --rest-api-id $API_ID --stage-name prod \
-  --canary-settings file://canary.json
-```
-Nach dem Test **übernehmen**:
-```bash
-aws apigateway update-stage --rest-api-id $API_ID --stage-name prod --patch-operations \
-  op=copy,from=/canarySettings/deploymentId,path=/deploymentId \
-  op=replace,path=/variables/version,value=v2
-aws apigateway update-stage --rest-api-id $API_ID --stage-name prod \
-  --patch-operations op=remove,path=/canarySettings
-```
-Oder **abbrechen**: nur den zweiten Befehl ausführen. Dann bleibt alles bei `v1`.
-
-Mit Lambda: in der Integration statt des Namens `funktion:${stageVariables.alias}` eintragen und für **jeden** Alias `aws lambda add-permission` mit `--qualifier` setzen.
-
-## Prüfen, ob es geht
-```bash
-URL="https://$API_ID.execute-api.eu-central-1.amazonaws.com/prod"
-for i in $(seq 50); do curl -s "$URL"; echo; done | sort | uniq -c
-```
-Erwartet mit Canary: etwa 40-mal `v1`, etwa 10-mal `v2`. Nach dem Übernehmen nur noch `v2`.
+## Prüfen
+**Invoke URL** 20 Mal im Browser laden: meistens `v1`, manchmal `v2`. Nach Promote nur `v2`.
 
 ## Typische Fehler
-- Neues Deployment ist nicht für alle sichtbar → Canary ist noch aktiv → übernehmen oder entfernen.
-- Canary lässt sich nicht anlegen → Stage existiert noch nicht → Schritt 2 zuerst.
-- `version` ist leer → Variable auf der Stage nicht gesetzt oder `$` von der Shell ersetzt → `<<'EOF'`.
-- `500` mit Lambda-Alias → Berechtigung auf dem Alias fehlt → `add-permission --qualifier`.
+- Änderung nicht bei allen → Canary ist noch aktiv.
+- `version` leer → Schritt 6 fehlt.
 
 ## Aufräumen
-```bash
-aws apigateway delete-rest-api --rest-api-id $API_ID
-rm anfrage.json antwort.json canary.json
-```
+API löschen. Kostet nur pro Aufruf.
 
 ## Mehr dazu
-- [AWS: Canary Release](https://docs.aws.amazon.com/apigateway/latest/developerguide/canary-release.html)
-- [AWS: Stage-Variablen](https://docs.aws.amazon.com/apigateway/latest/developerguide/stage-variables.html)
-- [Lambda: Versionen und Alias](../lambda/versionen-und-alias.md)
+[API Gateway einfach erklärt](einfach-erklaert.md) · [AWS: Canary](https://docs.aws.amazon.com/apigateway/latest/developerguide/canary-release.html) · [AWS: Stage-Variablen](https://docs.aws.amazon.com/apigateway/latest/developerguide/stage-variables.html)

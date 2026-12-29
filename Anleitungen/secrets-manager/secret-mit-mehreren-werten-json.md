@@ -1,40 +1,22 @@
 [Startseite](../../README.md) · [Secrets Manager](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Ein Secret mit mehreren Werten (JSON)
 
 **Dienst:** Secrets Manager · **Stichwörter:** secrets manager, json, key value, mehrere werte, SecretString, einzelner wert, jq, json.loads, get-random-password, zugangsdaten
 
 ## Ziel
-Benutzer, Passwort und Host liegen in **einem** Secret `demo/app/db`. Einzelne Werte lassen sich gezielt lesen und ändern.
-
-## Voraussetzungen
-`jq` ist installiert. Ein Secret kostet laufend.
+Benutzer, Passwort und Adresse liegen zusammen in **einem** Secret (Tresorfach). Das spart Kosten und ist übersichtlich.
 
 ## Schritte in der Konsole
 1. Secrets Manager → **Store a new secret** → **Other type of secret**.
-2. Unter **Key/value pairs** pro Wert eine Zeile: `username`, `password`, `host`, `port`.
+2. **Key/value pairs**: pro Wert eine Zeile, `username`, `password`, `host`, `port`.
 3. **Next** → Name `demo/app/db` → **Next** → **Next** → **Store**.
 
-## Schritte mit der CLI
-```bash
-# 1. JSON mit erzeugtem Passwort bauen, nur für dich lesbar
-umask 077
-aws secretsmanager get-random-password --password-length 24 --exclude-punctuation \
-  --query RandomPassword --output text |
-  jq -R '{username: "app", password: ., host: "db.example.com", port: "3306"}' > secret.json
+Einen Wert ändern: Secret öffnen → **Retrieve secret value** → **Edit** → nur diese Zeile ändern → **Save**.
 
-# 2. Secret anlegen
-aws secretsmanager create-secret --name demo/app/db --secret-string file://secret.json
-
-# 3. Nur einen Wert ändern: lesen, anpassen, ganz zurückschreiben
-aws secretsmanager get-secret-value --secret-id demo/app/db \
-  --query SecretString --output text | jq '.host = "db2.example.com"' > secret.json
-aws secretsmanager put-secret-value --secret-id demo/app/db --secret-string file://secret.json
-rm -f secret.json
-```
-Einen Wert in Python lesen (die Rolle braucht `secretsmanager:GetSecretValue`):
+So liest eine Lambda einen einzelnen Wert. Die Rolle braucht `secretsmanager:GetSecretValue`:
 ```python
 import json
 import boto3
@@ -46,24 +28,23 @@ benutzer = werte["username"]
 passwort = werte["password"]
 ```
 
-## Prüfen, ob es geht
-```bash
-aws secretsmanager get-secret-value --secret-id demo/app/db \
-  --query SecretString --output text | jq -r 'keys[], .host'
-```
-Erwartet: `host`, `password`, `port`, `username` und `db2.example.com`. Das Passwort erscheint nicht.
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | So geht es |
+|---|---|
+| fertiges JSON gegeben | **Plaintext** wählen und einfügen |
+| Container (ECS) braucht einen Wert | ARN mit `:password::` am Ende, siehe [ECS](secret-in-ecs-task.md) |
+| CloudFormation braucht einen Wert | `{{resolve:secretsmanager:demo/app/db:SecretString:password}}` |
+
+## Prüfen
+Secret öffnen → **Retrieve secret value**: Alle vier Zeilen sind da.
 
 ## Typische Fehler
-- Andere Werte sind nach dem Ändern weg → `put-secret-value` ersetzt alles → Schritt 3 benutzen.
 - `string indices must be integers` in Python → `json.loads` fehlt.
-- `ResourceExistsException` → Name ist vergeben → anderen Namen nehmen oder `put-secret-value`.
+- `KeyError` in Python → Name falsch geschrieben, `Password` ist nicht `password`.
+- Name schon vergeben → anderen Namen nehmen oder das bestehende Secret ändern.
 
 ## Aufräumen
-```bash
-aws secretsmanager delete-secret --secret-id demo/app/db --recovery-window-in-days 7
-```
+**Actions** → **Delete secret** → `7` Tage. Ein Secret kostet laufend.
 
 ## Mehr dazu
-- [AWS: Was in einem Secret steckt](https://docs.aws.amazon.com/secretsmanager/latest/userguide/whats-in-a-secret.html)
-- [Secret anlegen und lesen](secret-anlegen-und-lesen.md)
-- [Python: Secret in Lambda lesen](../../Policy/lambda/python-secret-lesen.md)
+[Secrets Manager einfach erklärt](einfach-erklaert.md) · [Python: Secret in Lambda lesen](../../Policy/lambda/python-secret-lesen.md) · [AWS: Was in einem Secret steckt](https://docs.aws.amazon.com/secretsmanager/latest/userguide/whats-in-a-secret.html)

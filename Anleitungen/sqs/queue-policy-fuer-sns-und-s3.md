@@ -1,111 +1,73 @@
 [Startseite](../../README.md) · [SQS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+
+**Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Queue Policy: SNS und S3 dürfen senden
 
 **Dienst:** SQS, SNS, S3 · **Stichwörter:** sqs, queue policy, access policy, sqs:SendMessage, aws:SourceArn, aws:SourceAccount, s3 event notification, sns subscription, Unable to validate the following destination configurations
 
 ## Ziel
-In `eingang-queue` schreiben genau ein SNS-Topic und genau ein S3-Bucket.
+Die Queue Policy ist die Türliste der Queue: Sie sagt, wer hineinschreiben darf. Hier dürfen genau ein SNS-Topic und ein S3-Bucket.
 
 ## Voraussetzungen
-`jq` ist installiert. Topic, Bucket und Queue liegen in derselben Region. Für den Weg in der Konsole gibt es sie schon.
+Queue `eingang-queue`, Topic `eingang-topic` und dein Bucket bestehen, alle in derselben Region.
 
 ## Schritte in der Konsole
 1. SQS → `eingang-queue` → **Edit**.
-2. Bei **Access policy** das JSON aus Schritt 2 der CLI einfügen, mit deinen ARNs.
-3. **Save**.
-4. SNS → Topic → **Create subscription** → Protocol **Amazon SQS** → Queue-ARN → **Create subscription**.
+2. Bei **Access policy** diesen Text einfügen. Kontonummer und Bucketnamen anpassen.
+   ```json
+   {
+     "Version": "2012-10-17",
+     "Statement": [
+       {
+         "Sid": "SnsDarfSenden",
+         "Effect": "Allow",
+         "Principal": { "Service": "sns.amazonaws.com" },
+         "Action": "sqs:SendMessage",
+         "Resource": "arn:aws:sqs:eu-central-1:111122223333:eingang-queue",
+         "Condition": {
+           "ArnEquals": { "aws:SourceArn": "arn:aws:sns:eu-central-1:111122223333:eingang-topic" }
+         }
+       },
+       {
+         "Sid": "S3DarfSenden",
+         "Effect": "Allow",
+         "Principal": { "Service": "s3.amazonaws.com" },
+         "Action": "sqs:SendMessage",
+         "Resource": "arn:aws:sqs:eu-central-1:111122223333:eingang-queue",
+         "Condition": {
+           "ArnLike": { "aws:SourceArn": "arn:aws:s3:::eingang-111122223333" },
+           "StringEquals": { "aws:SourceAccount": "111122223333" }
+         }
+       }
+     ]
+   }
+   ```
+3. **Save**. Eine Minute warten.
+4. SNS → Topic → **Create subscription** → Protocol **Amazon SQS** → ARN der Queue → **Create subscription**.
 5. S3 → Bucket → **Properties** → **Event notifications** → **Create event notification**.
-6. Name, **All object create events**, Destination **SQS queue** → `eingang-queue` → **Save changes**.
+6. Name eingeben, **All object create events**, Destination **SQS queue** → `eingang-queue` → **Save changes**.
 
-## Schritte mit der CLI
-```bash
-KONTO=$(aws sts get-caller-identity --query Account --output text)
-BUCKET=eingang-$KONTO
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| Nur SNS oder nur S3 | den anderen Block weglassen |
+| EventBridge schreibt | `events.amazonaws.com` und ARN der Regel |
+| Anderes Konto schreibt | [Zugriff aus anderem Konto](zugriff-aus-anderem-konto.md) |
 
-# 1. Queue, Topic und Bucket anlegen
-QUEUE_URL=$(aws sqs create-queue --queue-name eingang-queue --query QueueUrl --output text)
-QUEUE_ARN=arn:aws:sqs:eu-central-1:$KONTO:eingang-queue
-TOPIC_ARN=$(aws sns create-topic --name eingang-topic --query TopicArn --output text)
-aws s3api create-bucket --bucket "$BUCKET" --region eu-central-1 \
-  --create-bucket-configuration LocationConstraint=eu-central-1
-
-# 2. Queue Policy schreiben
-cat > queue-policy.json <<EOF
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "SnsDarfSenden",
-      "Effect": "Allow",
-      "Principal": { "Service": "sns.amazonaws.com" },
-      "Action": "sqs:SendMessage",
-      "Resource": "$QUEUE_ARN",
-      "Condition": { "ArnEquals": { "aws:SourceArn": "$TOPIC_ARN" } }
-    },
-    {
-      "Sid": "S3DarfSenden",
-      "Effect": "Allow",
-      "Principal": { "Service": "s3.amazonaws.com" },
-      "Action": "sqs:SendMessage",
-      "Resource": "$QUEUE_ARN",
-      "Condition": {
-        "ArnLike": { "aws:SourceArn": "arn:aws:s3:::$BUCKET" },
-        "StringEquals": { "aws:SourceAccount": "$KONTO" }
-      }
-    }
-  ]
-}
-EOF
-
-# 3. Policy als String in das Attribut "Policy" setzen (ersetzt die alte Policy)
-jq -n --rawfile p queue-policy.json '{Policy: $p}' > queue-attribute.json
-aws sqs set-queue-attributes --queue-url "$QUEUE_URL" --attributes file://queue-attribute.json
-
-# 4. Queue am Topic abonnieren
-aws sns subscribe --topic-arn "$TOPIC_ARN" --protocol sqs --notification-endpoint "$QUEUE_ARN"
-
-# 5. S3-Meldung für neue Objekte einrichten
-cat > s3-meldung.json <<EOF
-{
-  "QueueConfigurations": [
-    { "QueueArn": "$QUEUE_ARN", "Events": ["s3:ObjectCreated:*"] }
-  ]
-}
-EOF
-aws s3api put-bucket-notification-configuration --bucket "$BUCKET" \
-  --notification-configuration file://s3-meldung.json
-```
-
-## Prüfen, ob es geht
-```bash
-aws sns publish --topic-arn "$TOPIC_ARN" --message "von-sns"
-echo test > test.txt
-aws s3 cp test.txt "s3://$BUCKET/test.txt"
-sleep 10
-aws sqs get-queue-attributes --queue-url "$QUEUE_URL" --attribute-names ApproximateNumberOfMessages
-```
-Erwartet: mindestens `2` Nachrichten. S3 schickt beim Einrichten zusätzlich ein `s3:TestEvent`.
+## Prüfen
+Topic → **Publish message**, Datei in den Bucket laden. In der Queue **Poll for messages**: Beides kommt an, dazu ein `s3:TestEvent`.
 
 ## Typische Fehler
-- `Unable to validate the following destination configurations` → S3 darf nicht senden → ARN in der Policy prüfen. Nach Schritt 3 bis zu 60 Sekunden warten, dann Schritt 5 wiederholen.
-- SNS meldet Erfolg, Queue bleibt leer → `aws:SourceArn` zeigt auf ein anderes Topic.
-- Eine frühere Regel fehlt → `Policy` wird ganz ersetzt → alle Statements in eine Datei.
-- Queue mit eigenem KMS-Key bleibt leer → Key Policy ergänzen, siehe [Verschlüsselung](verschluesselung-sse-sqs-und-kms.md).
+- `Unable to validate the following destination configurations` → S3 darf nicht senden. ARN prüfen, eine Minute warten, Schritt 5 wiederholen.
+- Queue bleibt leer → in `aws:SourceArn` steht ein anderes Topic.
+- Frühere Regel fehlt → alle Blöcke müssen in derselben Policy stehen.
+- Queue mit eigenem Key → [Key Policy ergänzen](verschluesselung-sse-sqs-und-kms.md).
 
 ## Aufräumen
-```bash
-aws s3 rm "s3://$BUCKET" --recursive
-aws s3api delete-bucket --bucket "$BUCKET"
-aws sns delete-topic --topic-arn "$TOPIC_ARN"
-aws sqs delete-queue --queue-url "$QUEUE_URL"
-rm -f queue-policy.json queue-attribute.json s3-meldung.json test.txt
-```
+Event notification am Bucket löschen, dann Abo, Topic und Queue.
 
 ## Mehr dazu
-- [AWS: Rechte für S3-Meldungen](https://docs.aws.amazon.com/AmazonS3/latest/userguide/grant-destinations-permissions-to-s3.html)
-- [AWS: Zugriffsbeispiele für SNS](https://docs.aws.amazon.com/sns/latest/dg/sns-access-policy-use-cases.html)
-- [Fan-out an zwei Queues](../sns/fanout-an-zwei-queues.md)
-- [S3 Event Notification](../s3/event-notification-lambda-sqs.md)
+[SQS einfach erklärt](einfach-erklaert.md) · [Fan-out](../sns/fanout-an-zwei-queues.md) · [AWS: Rechte für S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/grant-destinations-permissions-to-s3.html)

@@ -1,83 +1,50 @@
 [Startseite](../../README.md) · [CloudTrail](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Alarm, wenn jemand eine Security Group ändert
 
 **Dienst:** CloudTrail, CloudWatch, SNS · **Stichwörter:** security group, AuthorizeSecurityGroupIngress, RevokeSecurityGroupIngress, ModifySecurityGroupRules, CreateSecurityGroup, metric filter, alarm, port geöffnet
 
 ## Ziel
-Bei jeder Änderung an einer Security Group kommt eine Mail.
+Eine Security Group ist die Firewall einer Instanz. Ändert sie jemand, kommt eine Mail.
 
 ## Voraussetzungen
-Trail schreibt in die Log Group `cloudtrail-logs`: [Trail nach CloudWatch Logs](trail-nach-cloudwatch-logs.md).
+Der Trail (Aufzeichnung) schreibt in die Log Group `cloudtrail-logs`: [Trail nach CloudWatch Logs](trail-nach-cloudwatch-logs.md).
 
 ## Schritte in der Konsole
-1. CloudWatch → **Log groups** → `cloudtrail-logs`.
-2. **Actions** → **Create metric filter**.
-3. **Filter pattern** (eine Zeile):
+1. CloudWatch → **Log groups** → `cloudtrail-logs` → **Actions** → **Create metric filter**.
+2. **Filter pattern** (eine Zeile):
    ```text
    { ($.eventName = AuthorizeSecurityGroupIngress) || ($.eventName = AuthorizeSecurityGroupEgress) || ($.eventName = RevokeSecurityGroupIngress) || ($.eventName = RevokeSecurityGroupEgress) || ($.eventName = ModifySecurityGroupRules) || ($.eventName = CreateSecurityGroup) || ($.eventName = DeleteSecurityGroup) }
    ```
-4. Weiter wie bei [Alarm bei Root-Anmeldung](alarm-bei-root-anmeldung.md), Schritte 4 bis 11, mit diesen Werten:
-   **Filter name** und **Alarm name** `sg-aenderung`, **Metric name** `SgAenderung`. Gibt es das Topic `sicherheit-alarm` schon, dieses wählen. Letzter Klick: **Create alarm**.
+3. **Next**. **Filter name** `sg-aenderung`, **Metric namespace** `Sicherheit`, **Metric name** `SgAenderung`, **Metric value** `1`.
+4. **Next** → **Create metric filter**.
+5. Reiter **Metric filters** → Filter ankreuzen → **Create alarm**.
+6. **Statistic** `Sum`, **Period** `5 minutes`, **Greater/Equal** `1`.
+7. **Additional configuration** → **Treat missing data as good** → **Next**.
+8. **In alarm** → **Create new topic** `sicherheit-alarm`, deine Mail eintragen → **Create topic** → **Next**.
+9. **Alarm name** `sg-aenderung` → **Next** → **Create alarm**.
+10. Link in der Bestätigungsmail anklicken.
 
-## Schritte mit der CLI
-```bash
-export AWS_REGION=eu-central-1
-LOG_GROUP=cloudtrail-logs
-MAIL=alarm@example.com   # eigene Adresse
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Aktionen im Muster |
+|---|---|
+| Nur geöffnete Ports | `AuthorizeSecurityGroupIngress` |
+| Route geändert | `CreateRoute`, `ReplaceRoute`, `DeleteRoute` |
+| Bucket Policy geändert | `PutBucketPolicy`, `DeleteBucketPolicy` |
+| In der Mail muss stehen, wer es war | [EventBridge](event-an-eventbridge-weiterleiten.md) |
 
-# 1. Topic und Abo. Danach Link in der Mail anklicken.
-TOPIC_ARN=$(aws sns create-topic --name sicherheit-alarm --query TopicArn --output text)
-aws sns subscribe --topic-arn $TOPIC_ARN --protocol email --notification-endpoint $MAIL
-
-# 2. Metric Filter
-MUSTER='{ ($.eventName = AuthorizeSecurityGroupIngress) || ($.eventName = AuthorizeSecurityGroupEgress) || ($.eventName = RevokeSecurityGroupIngress) || ($.eventName = RevokeSecurityGroupEgress) || ($.eventName = ModifySecurityGroupRules) || ($.eventName = CreateSecurityGroup) || ($.eventName = DeleteSecurityGroup) }'
-aws logs put-metric-filter --log-group-name $LOG_GROUP \
-  --filter-name sg-aenderung --filter-pattern "$MUSTER" \
-  --metric-transformations metricName=SgAenderung,metricNamespace=Sicherheit,metricValue=1
-
-# 3. Alarm
-aws cloudwatch put-metric-alarm --alarm-name sg-aenderung \
-  --namespace Sicherheit --metric-name SgAenderung \
-  --statistic Sum --period 300 --evaluation-periods 1 \
-  --threshold 1 --comparison-operator GreaterThanOrEqualToThreshold \
-  --treat-missing-data notBreaching \
-  --alarm-actions $TOPIC_ARN
-```
-
-## Prüfen, ob es geht
-```bash
-# Test-Gruppe anlegen und wieder löschen
-VPC_ID=$(aws ec2 describe-vpcs --query 'Vpcs[0].VpcId' --output text)
-SG_ID=$(aws ec2 create-security-group --group-name alarm-test \
-  --description "Alarm testen" --vpc-id $VPC_ID --query GroupId --output text)
-aws ec2 delete-security-group --group-id $SG_ID
-
-# etwa 10 Minuten später
-aws cloudwatch describe-alarm-history --alarm-name sg-aenderung \
-  --history-item-type StateUpdate --max-items 2 \
-  --query 'AlarmHistoryItems[].[Timestamp,HistorySummary]' --output table
-```
-Erwartet: ein Wechsel nach `ALARM` und eine Mail.
+## Prüfen
+EC2 → **Security Groups** → eine Testgruppe anlegen und löschen. Nach etwa 10 Minuten kommt eine Mail.
 
 ## Typische Fehler
-- Kein Alarm nach 2 Minuten → normal, CloudTrail liefert im Schnitt nach etwa 5 Minuten.
+- Nach 2 Minuten noch nichts → normal, CloudTrail braucht etwa 5 Minuten.
 - Keine Mail → Abo nicht bestätigt.
-- In der Mail steht nicht, wer es war → [Event History](event-history-durchsuchen.md) oder statt Alarm eine [EventBridge-Regel](event-an-eventbridge-weiterleiten.md).
-- Muster wird abgelehnt → in der Shell einfache Anführungszeichen nehmen, sonst verschwindet `$.`.
+- Muster abgelehnt → Klammern und `||` prüfen.
 
 ## Aufräumen
-```bash
-aws cloudwatch delete-alarms --alarm-names sg-aenderung
-aws logs delete-metric-filter --log-group-name $LOG_GROUP --filter-name sg-aenderung
-# Nur, wenn kein anderer Alarm das Topic braucht
-aws sns delete-topic --topic-arn $TOPIC_ARN
-```
-Dann Log Group und Trail: [Trail nach CloudWatch Logs](trail-nach-cloudwatch-logs.md).
+Alarm, Filter und Topic löschen. Der Trail kostet weiter.
 
 ## Mehr dazu
-- AWS: [Alarme für CloudTrail-Events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html)
-- [Alarm bei Root-Anmeldung](alarm-bei-root-anmeldung.md)
-- [Alarm mit SNS](../cloudwatch/alarm-mit-sns.md)
+[CloudTrail einfach erklärt](einfach-erklaert.md) · [Alarm mit SNS](../cloudwatch/alarm-mit-sns.md) · [AWS: Alarme für CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html)

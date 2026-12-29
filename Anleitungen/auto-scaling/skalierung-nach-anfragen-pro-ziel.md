@@ -1,81 +1,49 @@
 [Startseite](../../README.md) · [EC2 Auto Scaling](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Skalieren nach Anfragen pro Instanz (ALBRequestCountPerTarget)
 
 **Dienst:** EC2 Auto Scaling · **Stichwörter:** ALBRequestCountPerTarget, request count per target, anfragen pro ziel, target tracking, ResourceLabel, load balancer, scaling policy
 
 ## Ziel
-`web-asg` hält etwa 100 Anfragen pro Instanz und Minute. Nimm das statt CPU, wenn die Anwendung wenig rechnet, aber viele Anfragen bekommt.
+Jeder Server (Instanz) soll etwa 100 Anfragen pro Minute bekommen. Kommen mehr, startet AWS neue Server. Das passt, wenn viele Besucher kommen, die CPU aber wenig zu tun hat.
 
 ## Voraussetzungen
-- `web-asg` hängt an `web-tg` hinter dem ALB `web-alb`, Max grösser als Desired: [asg-mit-launch-template-hinter-alb.md](asg-mit-launch-template-hinter-alb.md)
+[Auto Scaling Group `web-asg`](asg-mit-launch-template-hinter-alb.md) (Server-Gruppe) hinter einem Application Load Balancer, Max grösser als Desired.
 
 ## Schritte in der Konsole
 1. EC2 → **Auto Scaling Groups** → `web-asg` → Tab **Automatic scaling**.
 2. **Create dynamic scaling policy**.
 3. **Policy type:** Target tracking scaling, Name `anfragen-100`.
 4. **Metric type:** Application Load Balancer request count per target.
-5. **Target group:** `web-tg`.
-6. **Target value:** `100`, **Instance warmup** `120` → **Create**.
+5. **Target group** (Zielliste): `web-tg`.
+6. **Target value:** `100`.
+7. **Instance warmup** (Aufwärmzeit) `120` → **Create**.
 
-## Schritte mit der CLI
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| «1000 Anfragen pro Server und Minute» | **Target value** `1000` |
+| «10 Anfragen pro Sekunde» | mal 60 rechnen: `600` |
+| nach CPU | [Target Tracking CPU](target-tracking-cpu.md) |
+| nach wartenden Nachrichten | [Nach Queue](skalierung-nach-queue-laenge.md) |
+
+## Prüfen
+1. Im Terminal etwa 10 Minuten Anfragen schicken, Abbruch mit Ctrl+C:
 ```bash
-ALB_ARN=$(aws elbv2 describe-load-balancers --names web-alb \
-  --query 'LoadBalancers[0].LoadBalancerArn' --output text)
-TG_ARN=$(aws elbv2 describe-target-groups --names web-tg \
-  --query 'TargetGroups[0].TargetGroupArn' --output text)
-
-# Label = Ende der ALB-ARN + "/" + Ende der Target-Group-ARN
-LABEL="${ALB_ARN##*:loadbalancer/}/${TG_ARN##*:}"
-echo "$LABEL"   # app/web-alb/…/targetgroup/web-tg/…
-
-cat > anfragen.json <<EOF
-{
-  "PredefinedMetricSpecification": {
-    "PredefinedMetricType": "ALBRequestCountPerTarget",
-    "ResourceLabel": "$LABEL"
-  },
-  "TargetValue": 100.0
-}
-EOF
-aws autoscaling put-scaling-policy --auto-scaling-group-name web-asg \
-  --policy-name anfragen-100 --policy-type TargetTrackingScaling \
-  --estimated-instance-warmup 120 \
-  --target-tracking-configuration file://anfragen.json
+while true; do curl -s -o /dev/null http://DNS-NAME-DES-ALB/; sleep 0.05; done
 ```
-
-## Prüfen, ob es geht
-Etwa 10 Minuten lang Anfragen schicken:
-```bash
-ALB_DNS=$(aws elbv2 describe-load-balancers --names web-alb \
-  --query 'LoadBalancers[0].DNSName' --output text)
-ENDE=$((SECONDS + 600))
-while [ $SECONDS -lt $ENDE ]; do curl -s -o /dev/null "http://$ALB_DNS/"; sleep 0.05; done
-```
-In einem zweiten Terminal:
-```bash
-aws cloudwatch describe-alarms --alarm-name-prefix TargetTracking-web-asg \
-  --query 'MetricAlarms[].[AlarmName,StateValue]' --output text
-aws autoscaling describe-scaling-activities --auto-scaling-group-name web-asg --max-items 3 \
-  --query 'Activities[].[StatusCode,Description]' --output text
-```
-Erwartet: `AlarmHigh` geht auf `ALARM`, danach «Launching a new EC2 instance».
+2. Tab **Activity**: «Launching a new EC2 instance» erscheint.
 
 ## Typische Fehler
-- Fehler zum `ResourceLabel` → Ausgabe von `echo` mit dem Muster vergleichen, `web-tg` muss an `web-asg` hängen.
-- Skaliert nicht → Max erhöhen oder Zielwert zum Testen senken.
-- Skaliert ständig hoch → Zielwert erhöhen, er gilt pro Instanz und Minute.
-- Gruppe fällt auf 0 → Min auf 1 setzen.
+- Fehler beim Anlegen → `web-tg` muss an der Gruppe hängen.
+- Keine neuen Server → Max erhöhen oder Zielwert zum Testen senken.
+- Immer mehr Server → Zielwert ist zu klein. Er gilt **pro Server und Minute**.
+- Gruppe fällt auf 0 → Min auf `1` setzen.
 
 ## Aufräumen
-```bash
-aws autoscaling delete-policy --auto-scaling-group-name web-asg --policy-name anfragen-100
-```
-Zusätzliche Instanzen kosten weiter, bis Desired wieder unten ist.
+Policy löschen. Zusätzliche Server kosten, bis Desired wieder unten ist.
 
 ## Mehr dazu
-- [AWS: Target Tracking](https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html)
-- [AWS: Beispiele für Scaling Policys](https://docs.aws.amazon.com/autoscaling/ec2/userguide/examples-scaling-policies.html)
-- [Target Tracking auf CPU](target-tracking-cpu.md)
+[Auto Scaling einfach erklärt](einfach-erklaert.md) · [AWS: Target Tracking](https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html)

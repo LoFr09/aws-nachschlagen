@@ -1,72 +1,45 @@
 [Startseite](../../README.md) · [EC2](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Eigenes AMI aus einer Instanz erstellen und davon starten
 
 **Dienst:** EC2 · **Stichwörter:** ami, image, golden image, create-image, eigenes abbild, no-reboot, deregister, snapshot, owners self, vorlage, launch template ami
 
 ## Ziel
-Aus einer fertig eingerichteten Instanz ein eigenes AMI machen. Neue Instanzen daraus starten ohne Installation, weil alles schon im Abbild ist.
+Ein AMI ist ein Abbild eines Servers. Neue Server daraus haben schon alles installiert.
 
 ## Voraussetzungen
-- Eine eingerichtete Instanz, z. B. der Webserver: [webserver-mit-user-data-und-imdsv2.md](webserver-mit-user-data-und-imdsv2.md)
+Eine fertig eingerichtete Instanz, zum Beispiel der [Webserver](webserver-mit-user-data-und-imdsv2.md).
 
 ## Schritte in der Konsole
-1. EC2 → **Instances** → Instanz wählen → **Actions** → **Image and templates** → **Create image**.
-2. **Image name:** `web-ami-v1`, **Image description** optional.
-3. Die Einstellung zum Neustart auf dem Standard lassen: AWS startet die Instanz für ein konsistentes Abbild neu. Ohne Neustart kann das Dateisystem im Abbild inkonsistent sein.
+1. EC2 → **Instances** → Instanz markieren → **Actions** → **Image and templates** → **Create image**.
+2. **Image name:** `web-ami-v1`.
+3. **Reboot instance** angekreuzt lassen. Die Instanz startet dabei kurz neu.
 4. **Create image**.
 5. EC2 → Images → **AMIs**: warten, bis **Status** `Available` ist.
-6. Starten: AMI wählen → **Launch instance from AMI**.
+6. AMI markieren → **Launch instance from AMI** und wie gewohnt starten.
 
-## Schritte mit der CLI
-```bash
-# AMI erstellen (die Instanz wird dafür neu gestartet)
-AMI_EIGEN=$(aws ec2 create-image --instance-id "$INSTANCE_ID" \
-  --name web-ami-v1 --description "Apache vorinstalliert" \
-  --tag-specifications 'ResourceType=image,Tags=[{Key=Name,Value=web-ami-v1}]' \
-  --query ImageId --output text)
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| «ohne Neustart» | **Reboot instance** abwählen. Daten können unvollständig sein. |
+| in anderer Region starten | AMI → **Actions** → **Copy AMI**, dort starten |
+| anderes Konto soll es nutzen | AMI → **Actions** → **Edit AMI permissions** |
+| Auto Scaling mit eigenem AMI | AMI im [Launch Template](launch-template-anlegen.md) wählen |
 
-# Ohne Neustart (schneller, aber Daten auf der Platte evtl. nicht konsistent):
-# aws ec2 create-image --instance-id "$INSTANCE_ID" --name web-ami-v1 --no-reboot
-
-aws ec2 wait image-available --image-ids "$AMI_EIGEN"
-
-# Neue Instanz aus dem eigenen AMI
-aws ec2 run-instances --image-id "$AMI_EIGEN" --instance-type t3.micro \
-  --subnet-id "$PUB_A" --security-group-ids "$WEB_SG" --associate-public-ip-address \
-  --iam-instance-profile Name=web-ec2-rolle \
-  --metadata-options HttpTokens=required,HttpEndpoint=enabled \
-  --query 'Instances[0].InstanceId' --output text
-```
-
-Wichtig für den Webserver mit Instance-ID: Die `index.html` im AMI enthält die ID der **alten** Instanz. Damit jede neue Instanz ihre eigene ID zeigt, gibst du beim Start aus dem AMI wieder ein kurzes User-Data-Skript mit, das nur Token holt, ID abfragt und `index.html` neu schreibt (Apache ist ja schon installiert).
-
-## Prüfen, ob es geht
-```bash
-aws ec2 describe-images --owners self --image-ids "$AMI_EIGEN" \
-  --query 'Images[0].[ImageId,Name,State]' --output text
-```
-Erwartet: `available`. Die neue Instanz liefert die Webseite, ohne dass `dnf install` lief.
+## Prüfen
+Die neue Instanz zeigt die Webseite, ohne dass du etwas installiert hast.
 
 ## Typische Fehler
-- AMI bleibt lange `pending` → normal bei grossen Volumes → mit `wait image-available` warten.
-- Neue Instanzen zeigen alle dieselbe alte Instance-ID → `index.html` wurde mit ins AMI kopiert → beim Start User Data mitgeben, das die Seite neu schreibt.
-- User Data der Quellinstanz läuft auf der neuen Instanz nicht → User Data gehört zur Instanz, nicht zum AMI → beim Start neu angeben.
-- AMI in der Auswahl nicht zu finden → in der Konsole unter AMIs den Filter auf «Owned by me» stellen.
+- AMI nicht in der Liste → Filter auf «Owned by me» stellen.
+- Alle Server zeigen dieselbe alte Instance-ID → Beim Start ein [Skript](webserver-mit-user-data-und-imdsv2.md) mitgeben, das `index.html` neu schreibt.
+- Startskript fehlt → Unter **User data** neu einfügen.
 
 ## Aufräumen
-Reihenfolge: Instanzen aus dem AMI beenden, AMI abmelden, dann die zugehörigen Snapshots löschen. Das Abmelden löscht die Snapshots **nicht**.
-```bash
-# Snapshot-IDs merken, bevor das AMI weg ist
-SNAP_IDS=$(aws ec2 describe-images --image-ids "$AMI_EIGEN" \
-  --query 'Images[0].BlockDeviceMappings[].Ebs.SnapshotId' --output text)
+1. Instanzen aus dem AMI beenden.
+2. AMI → **Actions** → **Deregister AMI**.
+3. **Delete associated snapshots** ankreuzen, sonst kostet der Speicher weiter → **Deregister AMI**.
 
-aws ec2 deregister-image --image-id "$AMI_EIGEN"
-for s in $SNAP_IDS; do aws ec2 delete-snapshot --snapshot-id "$s"; done
-```
-
-## Passende Policys
-- [../../Policy/ec2/ec2-ebs-snapshot.md](../../Policy/ec2/ec2-ebs-snapshot.md)
-- [../../Policy/ec2/ec2-nur-lesen.md](../../Policy/ec2/ec2-nur-lesen.md)
+## Mehr dazu
+[EC2 einfach erklärt](einfach-erklaert.md) · [Policy: Snapshots](../../Policy/ec2/ec2-ebs-snapshot.md) · [AWS: AMI erstellen](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html) · [AWS: AMI löschen](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/deregister-ami.html)

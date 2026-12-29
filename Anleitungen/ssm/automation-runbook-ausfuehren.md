@@ -1,56 +1,42 @@
 [Startseite](../../README.md) · [Systems Manager (SSM)](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+
+**Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Automation Runbook ausführen
 
 **Dienst:** SSM Automation, EC2 · **Stichwörter:** runbook, automation, AWS-RestartEC2Instance, start-automation-execution, AutomationAssumeRole, instanz neu starten, abläufe automatisieren
 
 ## Ziel
-Das fertige Runbook `AWS-RestartEC2Instance` stoppt eine Instanz und startet sie wieder.
-
-## Voraussetzungen
-- EC2-Instanz.
-- Eigene Rechte: `ssm:StartAutomationExecution`, `ssm:GetAutomationExecution` sowie `ec2:StopInstances`, `ec2:StartInstances`, `ec2:DescribeInstances`, `ec2:DescribeInstanceStatus`.
-
-Achtung: Beim Stoppen ändert sich die öffentliche IP, wenn keine Elastic IP da ist.
+Ein Runbook ist ein fertiges Rezept von AWS. Dieses hier stoppt eine Instanz und startet sie wieder.
 
 ## Schritte in der Konsole
 1. Systems Manager → **Automation** → **Execute automation**.
 2. `AWS-RestartEC2Instance` suchen und wählen → **Next**.
 3. **Simple execution**.
-4. **InstanceId:** Instanz wählen.
+4. **InstanceId**: Instanz wählen.
 5. **AutomationAssumeRole** leer lassen. Dann gelten deine eigenen Rechte.
 6. **Execute**.
 
-## Schritte mit der CLI
-```bash
-export AWS_REGION=eu-central-1
-INSTANZ=i-0123456789abcdef0   # eigene Instance ID
+Achtung: Ohne Elastic IP (feste Adresse) ändert sich die öffentliche IP.
 
-LAUF=$(aws ssm start-automation-execution \
-  --document-name AWS-RestartEC2Instance \
-  --parameters InstanceId=$INSTANZ \
-  --query AutomationExecutionId --output text)
-```
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| nur stoppen oder nur starten | `AWS-StopEC2Instance` oder `AWS-StartEC2Instance` |
+| Befehl **auf** dem Server | [Run Command](run-command-ausfuehren.md) |
+| läuft automatisch, z. B. mit EventBridge | eigene Rolle, siehe unten |
 
-Nur wenn das Runbook eine eigene Rolle braucht, z. B. beim Start durch EventBridge:
-```bash
-KONTO=$(aws sts get-caller-identity --query Account --output text)
-cat > trust-ssm.json <<'EOF'
-{
-  "Version": "2012-10-17",
-  "Statement": [{ "Effect": "Allow", "Principal": { "Service": "ssm.amazonaws.com" }, "Action": "sts:AssumeRole" }]
-}
-EOF
-cat > neustart-policy.json <<EOF
+**Eigene Rolle:** IAM → **Roles** → **Create role** → **AWS service** → **Systems Manager** → **Next** → **Next** → Name `automation-neustart`. Danach diese Inline Policy anhängen und die Rolle bei Schritt 5 wählen:
+```json
 {
   "Version": "2012-10-17",
   "Statement": [
     {
       "Effect": "Allow",
       "Action": ["ec2:StopInstances", "ec2:StartInstances"],
-      "Resource": "arn:aws:ec2:${AWS_REGION}:${KONTO}:instance/*"
+      "Resource": "arn:aws:ec2:eu-central-1:111122223333:instance/*"
     },
     {
       "Effect": "Allow",
@@ -59,39 +45,19 @@ cat > neustart-policy.json <<EOF
     }
   ]
 }
-EOF
-aws iam create-role --role-name automation-neustart \
-  --assume-role-policy-document file://trust-ssm.json
-aws iam put-role-policy --role-name automation-neustart \
-  --policy-name neustart --policy-document file://neustart-policy.json
-sleep 10
-LAUF=$(aws ssm start-automation-execution \
-  --document-name AWS-RestartEC2Instance \
-  --parameters InstanceId=$INSTANZ,AutomationAssumeRole=arn:aws:iam::$KONTO:role/automation-neustart \
-  --query AutomationExecutionId --output text)
 ```
-Wer das startet, braucht zusätzlich `iam:PassRole` auf diese Rolle.
+Wer startet, braucht zusätzlich [`iam:PassRole`](../../Policy/iam/iam-passrole.md) auf diese Rolle.
 
-## Prüfen, ob es geht
-```bash
-aws ssm get-automation-execution --automation-execution-id $LAUF \
-  --query 'AutomationExecution.[AutomationExecutionStatus,StepExecutions[].[StepName,StepStatus]]'
-```
-Erwartet: zuerst `InProgress`, nach einigen Minuten `Success`, ebenso bei jedem Schritt.
+## Prüfen
+Nach einigen Minuten steht bei jedem Schritt **Success**. Die Instanz läuft wieder.
 
 ## Typische Fehler
-- `Failed` beim Stoppen → `ec2:StopInstances` fehlt. Grund steht im Feld `FailureMessage`.
-- Rolle kann nicht übernommen werden → Trust Policy muss `ssm.amazonaws.com` nennen.
-- Parameter abgelehnt → Gross- und Kleinschreibung prüfen: `InstanceId`, `AutomationAssumeRole`.
-- Befehl **auf** der Instanz ausführen → dafür [Run Command](run-command-ausfuehren.md) nehmen.
+- **Failed** beim Stoppen → `ec2:StopInstances` fehlt. Der Schritt zeigt den Grund.
+- Rolle abgelehnt → sie muss `ssm.amazonaws.com` vertrauen.
+- Start verboten → dir fehlt `ssm:StartAutomationExecution`.
 
 ## Aufräumen
-Nur wenn die Rolle angelegt wurde:
-```bash
-aws iam delete-role-policy --role-name automation-neustart --policy-name neustart
-aws iam delete-role --role-name automation-neustart
-```
+Nur die Rolle löschen, falls angelegt.
 
 ## Mehr dazu
-- AWS: [Automation ausführen](https://docs.aws.amazon.com/systems-manager/latest/userguide/running-simple-automations.html), [AWS-RestartEC2Instance](https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-aws-restartec2instance.html)
-- [Policy: iam:PassRole](../../Policy/iam/iam-passrole.md)
+[Systems Manager einfach erklärt](einfach-erklaert.md) · [AWS: Automation ausführen](https://docs.aws.amazon.com/systems-manager/latest/userguide/running-simple-automations.html) · [AWS: dieses Runbook](https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-aws-restartec2instance.html)

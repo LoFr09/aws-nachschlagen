@@ -1,6 +1,6 @@
 [Startseite](../../README.md) · [RDS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
@@ -9,98 +9,62 @@ Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) ·
 **Dienst:** RDS · **Stichwörter:** rds, iam authentication, iam db auth, ohne passwort, token, rds-db:connect, rds_iam, AWSAuthenticationPlugin, generate-db-auth-token, PAM authentication failed
 
 ## Ziel
-Eine EC2-Instanz meldet sich als `app_user` mit einem IAM-Token an `webshop-db` an. Ein Token gilt 15 Minuten.
+Ein Server meldet sich ohne festes Passwort an. Seine IAM-Rolle (Rechte in AWS) holt ein Token, das 15 Minuten gilt.
 
 ## Voraussetzungen
-- PostgreSQL-DB `webshop-db`, Datenbank `webshop`: [datenbank-multi-az-mit-secrets-manager.md](datenbank-multi-az-mit-secrets-manager.md).
-- EC2-Instanz mit Rolle `report-ec2-rolle` ([anlegen](../iam/rolle-fuer-ec2-mit-instance-profile.md)), die die DB erreicht und einen DB-Client hat: [verbindung-von-ec2-testen.md](verbindung-von-ec2-testen.md).
+- [Datenbank](datenbank-multi-az-mit-secrets-manager.md) mit `webshop`.
+- EC2-Instanz mit [Rolle](../iam/rolle-fuer-ec2-mit-instance-profile.md) `report-ec2-rolle`, die [die Datenbank erreicht](verbindung-von-ec2-testen.md).
 
 ## Schritte in der Konsole
-1. RDS → **Databases** → `webshop-db` → **Modify**.
-2. **Database authentication**: **Password and IAM database authentication**.
-3. **Continue** → **Apply immediately** → **Modify DB instance**.
-4. Tab **Configuration** → **Resource ID** (`db-…`) abschreiben.
-5. IAM → **Roles** → `report-ec2-rolle` → **Add permissions** → **Create inline policy** → **JSON**. Policy aus CLI-Schritt 2 mit deiner Resource ID einfügen.
-6. Weiter mit CLI-Schritt 3 (DB-Benutzer anlegen).
-
-## Schritte mit der CLI
-```bash
-DB_ID=webshop-db
-
-# 1. IAM-Anmeldung einschalten
-aws rds modify-db-instance --db-instance-identifier $DB_ID \
-  --enable-iam-database-authentication --apply-immediately
-aws rds wait db-instance-available --db-instance-identifier $DB_ID
-
-# 2. Rolle darf sich als app_user anmelden
-RES_ID=$(aws rds describe-db-instances --db-instance-identifier $DB_ID \
-  --query 'DBInstances[0].DbiResourceId' --output text)
-cat > rds-connect.json <<EOF
+1. RDS → `webshop-db` → **Modify** → **Database authentication**: **Password and IAM database authentication**.
+2. **Continue** → **Apply immediately** → **Modify DB instance**.
+3. Reiter **Configuration** → **Resource ID** (`db-…`) kopieren.
+4. IAM → **Roles** → `report-ec2-rolle` → **Add permissions** → **Create inline policy** → **JSON**. Resource ID und Konto einsetzen:
+```json
 {
   "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": "rds-db:connect",
-      "Resource": "arn:aws:rds-db:eu-central-1:111122223333:dbuser:$RES_ID/app_user"
-    }
-  ]
+  "Statement": [{
+    "Effect": "Allow",
+    "Action": "rds-db:connect",
+    "Resource": "arn:aws:rds-db:eu-central-1:111122223333:dbuser:db-ABCDEFGHIJKL/app_user"
+  }]
 }
-EOF
-aws iam put-role-policy --role-name report-ec2-rolle \
-  --policy-name rds-connect --policy-document file://rds-connect.json
 ```
-3\. Als Master-Benutzer an der DB anmelden ([so geht es](verbindung-von-ec2-testen.md)) und den Benutzer anlegen.
-
-PostgreSQL:
+5. **Next** → Name `rds-connect` → **Create policy**.
+6. [Als `dbadmin` anmelden](verbindung-von-ec2-testen.md), ohne `-c 'SELECT 1;'`, und ausführen:
 ```sql
 CREATE USER app_user;
 GRANT rds_iam TO app_user;
 ```
-MySQL:
+7. Auf dem Server anmelden. Das Token gibt es nur per Befehl:
+```bash
+HOST=webshop-db.xxxxxxxx.eu-central-1.rds.amazonaws.com
+curl -sO https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem
+export PGPASSWORD=$(aws rds generate-db-auth-token --hostname $HOST --port 5432 --region eu-central-1 --username app_user)
+psql "host=$HOST port=5432 dbname=webshop user=app_user sslmode=verify-full sslrootcert=global-bundle.pem" -c 'SELECT current_user;'
+```
+
+## Andere Werte in der Aufgabe?
+MySQL: Port 3306. Schritt 6 und 7 werden so:
 ```sql
 CREATE USER 'app_user' IDENTIFIED WITH AWSAuthenticationPlugin AS 'RDS';
 GRANT SELECT ON webshop.* TO 'app_user'@'%';
 ```
-4\. Auf der EC2-Instanz mit Token anmelden:
 ```bash
-HOST=webshop-db.xxxxxxxx.eu-central-1.rds.amazonaws.com   # Endpoint der DB
-curl -sO https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem
-
-export PGPASSWORD=$(aws rds generate-db-auth-token --hostname $HOST --port 5432 \
-  --region eu-central-1 --username app_user)
-psql "host=$HOST port=5432 dbname=webshop user=app_user sslmode=verify-full sslrootcert=global-bundle.pem" \
-  -c 'SELECT current_user;'
-
-# MySQL:
-# TOKEN=$(aws rds generate-db-auth-token --hostname $HOST --port 3306 --region eu-central-1 --username app_user)
-# mysql -h $HOST -P 3306 --ssl-ca=global-bundle.pem --enable-cleartext-plugin -u app_user --password=$TOKEN
+TOKEN=$(aws rds generate-db-auth-token --hostname $HOST --port 3306 --region eu-central-1 --username app_user)
+mysql -h $HOST -P 3306 --ssl-ca=global-bundle.pem --enable-cleartext-plugin -u app_user --password=$TOKEN
 ```
 
-## Prüfen, ob es geht
-```bash
-aws rds describe-db-instances --db-instance-identifier $DB_ID \
-  --query 'DBInstances[0].IAMDatabaseAuthenticationEnabled'
-# erwartet: true
-```
-Die Abfrage auf der EC2-Instanz zeigt `app_user`, ohne dass du ein Passwort eingibst.
+## Prüfen
+Die Abfrage zeigt `app_user`, ohne Passwortfrage.
 
 ## Typische Fehler
-- `PAM authentication failed` → Policy fehlt, falsche Resource ID, `GRANT rds_iam` fehlt, oder der Benutzername stimmt nicht genau (Gross/Klein).
-- In der Policy steht `webshop-db` oder `rds:` → richtig ist `rds-db:connect` und die ID `db-…`.
-- Token abgelehnt nach einer Pause → älter als 15 Minuten, neu erzeugen.
-- Frisches Token abgelehnt → eigener DNS-Name benutzt, nur der RDS-Endpoint geht.
-- Master-Benutzer kommt mit Passwort nicht mehr hinein → er hat `rds_iam` bekommen, die Rolle nur `app_user` geben.
+- `PAM authentication failed` → Resource ID, Benutzername oder `GRANT rds_iam` falsch.
+- Token abgelehnt → älter als 15 Minuten, oder nicht der RDS-Endpoint als Name benutzt.
+- `dbadmin` kommt nicht mehr hinein → er hat `rds_iam` bekommen. Nur `app_user` geben.
 
 ## Aufräumen
-```bash
-aws iam delete-role-policy --role-name report-ec2-rolle --policy-name rds-connect
-aws rds modify-db-instance --db-instance-identifier $DB_ID \
-  --no-enable-iam-database-authentication --apply-immediately
-```
-In der DB: `DROP USER app_user;`
+Policy `rds-connect` löschen, `DROP USER app_user;`, in RDS wieder **Password authentication** wählen. Die Datenbank kostet weiter.
 
 ## Mehr dazu
-- [AWS: IAM-Anmeldung einschalten](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.Enabling.html)
-- [AWS: DB-Benutzer für IAM](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.DBAccounts.html)
-- [Policy: rds-db:connect](../../Policy/rds/rds-iam-auth.md)
+[RDS einfach erklärt](einfach-erklaert.md) · [Policy: rds-db:connect](../../Policy/rds/rds-iam-auth.md) · [AWS: Einschalten](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.Enabling.html) · [AWS: Benutzer anlegen](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.DBAccounts.html)

@@ -4,6 +4,8 @@
 
 Wofür: eigenes Netz.
 
+**Neu hier oder unbekannte Aufgabe? Zuerst: [VPC einfach erklärt](einfach-erklaert.md)**
+
 ## Aufgaben
 
 Zuerst selbst versuchen, dann die Lösung lesen.
@@ -17,6 +19,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 
 | Anleitung | Stichwörter |
 |---|---|
+| [VPC einfach erklärt](einfach-erklaert.md) | vpc, netzwerk, einfach erklärt, überblick, subnetz, firewall, was nehme ich, vpn, unbekannte aufgabe |
 | [Bastion Host einrichten (SSH-Sprung in private Subnetze)](bastion-host-einrichten.md) | vpc, bastion, bastion host, jump host, sprungserver, ssh, proxyjump, privates subnetz, private instanz, key pair, security group, port 22, permission denied publickey, connection timed out |
 | [DNS-Einstellungen der VPC und DHCP Option Set](dns-einstellungen-und-dhcp-options.md) | vpc, dns, enablednssupport, enablednshostnames, dns hostnames, dns resolution, dhcp, dhcp option set, domain-name, domain-name-servers, amazonprovideddns, resolv.conf, suchdomain, ntp, associate-dhcp-options |
 | [Eigene VPC mit öffentlichen und privaten Subnetzen über zwei AZ anlegen](eigene-vpc-mit-subnetzen-anlegen.md) | vpc, eigene vpc, subnet, subnetz, public subnet, private subnet, internet gateway, igw, route table, routing, availability zone, az, dns hostnames, map public ip, 0.0.0.0/0 |
@@ -31,5 +34,5 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 | [Security Groups für Web- und Datenbankschicht, mit Verweis auf andere Security Group](security-groups-mit-sg-referenz.md) | security group, sg, firewall, inbound rule, eingehend, source security group, sg referenz, sg-chaining, alb sg, web sg, db sg, port 80, port 443, port 3306, port 5432, least privilege |
 | [Zwei VPCs mit einem Transit Gateway verbinden](transit-gateway-zwei-vpcs.md) | vpc, transit gateway, tgw, attachment, vpc verbinden, hub, route table, propagation, association, tgw-attach, incorrectstate, create-transit-gateway, create-transit-gateway-vpc-attachment |
 | [VPC Endpoints: Gateway Endpoint für S3 und Interface Endpoints für Session Manager](vpc-endpoints-s3-und-ssm.md) | vpc endpoint, gateway endpoint, interface endpoint, privatelink, s3 endpoint, ssm, ssmmessages, ec2messages, session manager, private dns, ohne internet, kein nat, endpoint sg, port 443 |
-| [VPC mit der CLI komplett löschen](vpc-mit-cli-komplett-loeschen.md) | vpc, löschen, aufräumen, delete-vpc, dependencyviolation, has dependencies and cannot be deleted, netzwerkkarte, eni, subnet, route table, internet gateway, skript, cleanup |
+| [VPC komplett löschen (richtige Reihenfolge)](vpc-mit-cli-komplett-loeschen.md) | vpc, löschen, aufräumen, delete-vpc, dependencyviolation, has dependencies and cannot be deleted, netzwerkkarte, eni, subnet, route table, internet gateway, skript, cleanup |
 | [Zwei VPCs mit VPC Peering verbinden](vpc-peering-einrichten.md) | vpc peering, peering connection, pcx, zwei vpcs verbinden, accept, route table, peer vpc, cidr überlappung, nicht transitiv, security group peer, private ip |

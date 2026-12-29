@@ -1,21 +1,22 @@
 [Startseite](../../README.md) · [S3](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # CORS am Bucket einrichten
 
 **Dienst:** S3 · **Stichwörter:** s3, cors, cross-origin, browser, javascript, fetch, upload aus webseite, allowed origins, preflight, options, Access-Control-Allow-Origin, CORS is not enabled for this bucket, This CORS request is not allowed, put-bucket-cors
 
 ## Ziel
-Die Webseite `https://www.example.com` darf per JavaScript Dateien aus dem Bucket lesen und hochladen.
+Eine Webseite darf per JavaScript Dateien aus dem Bucket lesen oder hochladen. Ohne CORS (Erlaubnis für fremde Webseiten) blockiert der Browser das.
 
 ## Voraussetzungen
-Bucket vorhanden. CORS gibt keine Rechte: Der Zugriff selbst braucht weiter eine Policy oder eine [Presigned URL](presigned-url.md).
+CORS gibt **keine** Rechte. Der Zugriff braucht weiter eine Policy oder eine [Presigned URL](presigned-url.md).
 
 ## Schritte in der Konsole
 1. S3 → **General purpose buckets** → Bucket öffnen → Tab **Permissions**.
 2. **Cross-origin resource sharing (CORS)** → **Edit**.
-3. JSON einfügen, Origin anpassen → **Save changes**.
+3. Text einfügen, Adresse der Webseite anpassen.
+4. **Save changes**.
 
 ```json
 [
@@ -29,56 +30,25 @@ Bucket vorhanden. CORS gibt keine Rechte: Der Zugriff selbst braucht weiter eine
 ]
 ```
 
-## Schritte mit der CLI
-Die CLI braucht `CORSRules` aussen herum, die Konsole nur die Liste.
-```bash
-BUCKET=firma-reports
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| nur lesen | `"AllowedMethods": ["GET"]` |
+| Formular lädt hoch | `"POST"` dazu |
+| mehrere Webseiten | `["https://a.example.com", "https://b.example.com"]` |
+| jede Webseite | `"AllowedOrigins": ["*"]` |
 
-cat > cors.json <<'EOF'
-{
-  "CORSRules": [
-    {
-      "AllowedOrigins": ["https://www.example.com"],
-      "AllowedMethods": ["GET", "PUT"],
-      "AllowedHeaders": ["*"],
-      "ExposeHeaders": ["ETag"],
-      "MaxAgeSeconds": 3000
-    }
-  ]
-}
-EOF
-aws s3api put-bucket-cors --bucket $BUCKET --cors-configuration file://cors.json
-```
-
-## Prüfen, ob es geht
-```bash
-URL=https://$BUCKET.s3.eu-central-1.amazonaws.com/test.txt
-
-# Erlaubte Seite
-curl -s -i -X OPTIONS $URL \
-  -H "Origin: https://www.example.com" \
-  -H "Access-Control-Request-Method: PUT"
-# erwartet: 200 und "Access-Control-Allow-Origin: https://www.example.com"
-
-# Fremde Seite
-curl -s -i -X OPTIONS $URL \
-  -H "Origin: https://boese.example.net" \
-  -H "Access-Control-Request-Method: PUT"
-# erwartet: 403 "This CORS request is not allowed"
-```
+## Prüfen
+Webseite im Browser öffnen → F12 → **Console**. Beim Laden der Datei steht dort kein CORS-Fehler.
 
 ## Typische Fehler
-- `CORS is not enabled for this bucket` → keine CORS-Konfiguration am Bucket.
-- `This CORS request is not allowed` → Origin, Methode oder Header passt nicht zur Regel.
-- Origin mit `/` am Ende oder `http` statt `https` → muss genau so stehen, wie der Browser ihn sendet.
-- `OPTIONS` in `AllowedMethods` abgelehnt → erlaubt sind nur GET, PUT, POST, DELETE, HEAD.
-- CORS stimmt, trotzdem `AccessDenied` → die Berechtigung fehlt, nicht CORS.
+- `CORS is not enabled for this bucket` → am Bucket ist nichts eingetragen.
+- `This CORS request is not allowed` → Adresse, Methode oder Header passt nicht. Kein `/` am Ende, `http` und `https` sind verschieden.
+- `OPTIONS` wird abgelehnt → erlaubt sind nur GET, PUT, POST, DELETE, HEAD.
+- `AccessDenied` → es fehlt die Berechtigung, nicht CORS.
 
 ## Aufräumen
-```bash
-aws s3api delete-bucket-cors --bucket $BUCKET
-```
+**Permissions** → CORS → **Edit** → Text löschen → **Save changes**.
 
 ## Mehr dazu
-- [AWS: Elemente einer CORS-Konfiguration](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.html)
-- [AWS: CORS-Fehler beheben](https://docs.aws.amazon.com/AmazonS3/latest/userguide/cors-troubleshooting.html)
+[S3 einfach erklärt](einfach-erklaert.md) · [AWS: CORS einstellen](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.html) · [AWS: CORS-Fehler](https://docs.aws.amazon.com/AmazonS3/latest/userguide/cors-troubleshooting.html)

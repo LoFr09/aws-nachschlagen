@@ -1,68 +1,44 @@
 [Startseite](../../README.md) · [Elastic Load Balancing](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Mehrere Zertifikate auf einem HTTPS-Listener (SNI)
 
 **Dienst:** Elastic Load Balancing · **Stichwörter:** sni, mehrere zertifikate, mehrere domains, https, acm, add-listener-certificates, zertifikatswarnung, NET::ERR_CERT_COMMON_NAME_INVALID, server name indication
 
 ## Ziel
-`www.example.com` und `shop.example.com` laufen über denselben ALB. Er wählt das Zertifikat nach dem aufgerufenen Namen (SNI).
+Zwei Domains mit HTTPS hinter einem Load Balancer. Er wählt das Zertifikat (Ausweis der Webseite) selbst nach dem Namen. Das heisst SNI.
 
 ## Voraussetzungen
-- ALB `web-alb` mit HTTPS-Listener und Zertifikat für `www.example.com`: [https-listener-mit-acm-und-umleitung.md](https-listener-mit-acm-und-umleitung.md)
-- Zweites ACM-Zertifikat für `shop.example.com`, Status **Issued**, in **derselben Region** wie der ALB: [../acm/zertifikat-anfordern-dns-validierung.md](../acm/zertifikat-anfordern-dns-validierung.md)
+- [Load Balancer mit HTTPS](https-listener-mit-acm-und-umleitung.md) für `www.example.com`
+- [Zweites Zertifikat](../acm/zertifikat-anfordern-dns-validierung.md) für `shop.example.com`, Status **Issued**, **gleiche Region**
 
 ## Schritte in der Konsole
 1. EC2 → **Load Balancers** → `web-alb` → Tab **Listeners and rules**.
-2. `HTTPS:443` anklicken → Tab **Certificates**.
-3. **Add certificate**.
-4. Zertifikat `shop.example.com` markieren → **Include as pending below**.
-5. **Add pending certificates**.
-6. Shop an eigene Server leiten: [Host-Regel anlegen](host-regeln-anlegen.md) beim Listener 443.
+2. `HTTPS:443` anklicken → Tab **Certificates** → **Add certificate**.
+3. Zertifikat `shop.example.com` markieren → **Include as pending below**.
+4. **Add pending certificates**.
+5. Shop auf eigene Server leiten: [Host-Regel](host-regeln-anlegen.md) bei `HTTPS:443`.
+6. [DNS-Eintrag](../route53/alias-auf-alb-oder-cloudfront.md) von `shop.example.com` auf den Load Balancer.
 
-## Schritte mit der CLI
-```bash
-ALB_ARN=$(aws elbv2 describe-load-balancers --names web-alb \
-  --query 'LoadBalancers[0].LoadBalancerArn' --output text)
-LISTENER_HTTPS=$(aws elbv2 describe-listeners --load-balancer-arn "$ALB_ARN" \
-  --query 'Listeners[?Port==`443`].ListenerArn | [0]' --output text)
-CERT_SHOP=$(aws acm list-certificates --certificate-statuses ISSUED \
-  --query "CertificateSummaryList[?DomainName=='shop.example.com'].CertificateArn | [0]" \
-  --output text)
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| viele Subdomains | ein Zertifikat für `*.example.com`: [Wildcard](../acm/wildcard-zertifikat-mit-mehreren-namen.md) |
+| Standard-Zertifikat ersetzen | Tab **Certificates** → **Change default** |
+| Webseite über CloudFront | [Zertifikat in us-east-1](../acm/zertifikat-fuer-cloudfront-in-us-east-1.md) |
 
-aws elbv2 add-listener-certificates --listener-arn "$LISTENER_HTTPS" \
-  --certificates CertificateArn="$CERT_SHOP"
-```
-
-## Prüfen, ob es geht
-```bash
-aws elbv2 describe-listener-certificates --listener-arn "$LISTENER_HTTPS" \
-  --query 'Certificates[].[CertificateArn,IsDefault]' --output text
-
-ALB_DNS=$(aws elbv2 describe-load-balancers --names web-alb \
-  --query 'LoadBalancers[0].DNSName' --output text)
-for NAME in www.example.com shop.example.com; do
-  openssl s_client -connect "$ALB_DNS:443" -servername "$NAME" </dev/null 2>/dev/null \
-    | openssl x509 -noout -subject
-done
-```
-Erwartet: beide Zertifikate in der Liste, eines davon mit `True`. Danach zu jedem Namen das passende `subject`.
+## Prüfen
+Beide Adressen mit `https://` öffnen: keine Warnung. Klick auf das Schloss zeigt den passenden Namen.
 
 ## Typische Fehler
-- Warnung im Browser → kein Zertifikat passt, Name im Zertifikat prüfen.
-- Zertifikat fehlt in der Auswahl → es muss **Issued** und in der Region des ALB sein.
-- Richtiges Zertifikat, falsche Seite → [Host-Regel](host-regeln-anlegen.md) ergänzen.
-- Standard-Zertifikat lässt sich nicht entfernen → mit `aws elbv2 modify-listener --certificates` ersetzen.
+- Warnung im Browser → Der Name steht in keinem Zertifikat.
+- Zertifikat nicht wählbar → Es ist nicht **Issued** oder liegt in einer anderen Region.
+- Zertifikat gut, Seite falsch → Host-Regel fehlt.
+- Standard-Zertifikat lässt sich nicht entfernen → Mit **Change default** ersetzen.
 
 ## Aufräumen
-```bash
-aws elbv2 remove-listener-certificates --listener-arn "$LISTENER_HTTPS" \
-  --certificates CertificateArn="$CERT_SHOP"
-# Nur wenn das Zertifikat sonst niemand braucht
-aws acm delete-certificate --certificate-arn "$CERT_SHOP"
-```
+Tab **Certificates** → Zertifikat markieren → **Remove**. Danach in ACM löschen, wenn es niemand mehr braucht. Der Load Balancer kostet weiter.
 
 ## Mehr dazu
-- [AWS: Zertifikate am HTTPS-Listener](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/https-listener-certificates.html)
-- [AWS: Zertifikate hinzufügen und ersetzen](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-update-certificates.html)
+[Load Balancer einfach erklärt](einfach-erklaert.md) · [AWS: Zertifikate](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/https-listener-certificates.html) · [AWS: Zertifikat ersetzen](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-update-certificates.html)

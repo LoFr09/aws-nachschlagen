@@ -1,87 +1,50 @@
 [Startseite](../../README.md) · [S3](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Ordner mit dem Bucket synchronisieren
 
 **Dienst:** S3 · **Stichwörter:** s3, sync, aws s3 sync, ordner hochladen, ordner herunterladen, abgleichen, spiegeln, backup, delete, dryrun, exclude, include, exact-timestamps
 
 ## Ziel
-Der lokale Ordner `website/` und `s3://firma-reports/website/` haben denselben Inhalt. Übertragen wird nur, was neu oder geändert ist.
+Ein Ordner und der Bucket haben denselben Inhalt. Übertragen wird nur, was neu oder geändert ist.
 
-## Voraussetzungen
-- Bucket vorhanden.
-- Rechte auf den Bucket. Reicht deine Rolle nicht, hänge diese Policy an:
-
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": "s3:ListBucket",
-      "Resource": "arn:aws:s3:::firma-reports"
-    },
-    {
-      "Effect": "Allow",
-      "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
-      "Resource": "arn:aws:s3:::firma-reports/website/*"
-    }
-  ]
-}
-```
+Einmal hochladen geht in der Konsole. **Abgleichen geht nur mit der CLI** (Befehlszeile).
 
 ## Schritte in der Konsole
-Abgleichen geht nur mit der CLI. Einmalig hochladen:
+Einmal hochladen:
 1. S3 → Bucket öffnen → **Upload**.
-2. **Add folder** → Ordner wählen.
-3. **Upload**.
+2. **Add folder** → Ordner wählen → **Upload**.
 
-## Schritte mit der CLI
+Abgleichen:
+1. Oben in der Konsole **CloudShell** öffnen. Sie kennt nur ihre eigenen Dateien, nicht die auf deinem PC. Vom PC: **Actions** → **Upload file**.
+2. Probelauf eingeben. Er zeigt nur, was passieren würde.
+3. Stimmt die Liste, ohne `--dryrun` nochmals.
+
 ```bash
-BUCKET=firma-reports
-mkdir -p website
-echo "<h1>Hallo</h1>" > website/index.html
-
-# 1. Probelauf: zeigt nur, was passieren würde
-aws s3 sync website/ s3://$BUCKET/website/ --dryrun
-
-# 2. Hochladen
-aws s3 sync website/ s3://$BUCKET/website/
-
-# 3. Herunterladen
-aws s3 sync s3://$BUCKET/website/ kopie/
-```
-Varianten:
-```bash
-# Im Ziel löschen, was lokal fehlt. Immer zuerst mit --dryrun.
-aws s3 sync website/ s3://$BUCKET/website/ --delete --dryrun
-aws s3 sync website/ s3://$BUCKET/website/ --delete
-
-# Dateien auslassen
-aws s3 sync website/ s3://$BUCKET/website/ --exclude "*.log" --exclude ".git/*"
+aws s3 sync website/ s3://firma-reports/website/ --dryrun
+aws s3 sync website/ s3://firma-reports/website/
 ```
 
-## Prüfen, ob es geht
-```bash
-aws s3 ls s3://$BUCKET/website/ --recursive
-aws s3 sync website/ s3://$BUCKET/website/ --dryrun
-# erwartet: alle Dateien gelistet, der zweite Befehl gibt nichts aus
-```
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| herunterladen | zuerst `s3://…`, dann den Ordner schreiben |
+| von Bucket zu Bucket | beide mit `s3://…` |
+| im Ziel löschen, was in der Quelle fehlt | `--delete` anhängen |
+| Dateien auslassen | `--exclude "*.log"` anhängen |
+
+## Prüfen
+Bucket öffnen → die Dateien sind da. Der Probelauf zeigt nichts mehr an.
 
 ## Typische Fehler
-- Dateien im Ziel sind weg → `--delete` mit falscher Quelle oder falscher Richtung, darum zuerst `--dryrun`.
+- Dateien im Ziel sind weg → `--delete` mit falscher Richtung. Immer zuerst `--dryrun`.
+- `AccessDenied` → du brauchst [diese Rechte](../../Policy/s3/s3-lesen-schreiben-auflisten.md). `s3:ListBucket` gilt für den Bucket ohne `/*`.
+- `AccessDenied` nur bei KMS-Bucket → `kms:GenerateDataKey` fehlt.
 - `--include` wirkt nicht → `--exclude "*"` muss davor stehen.
-- Geänderte Datei kommt beim Herunterladen nicht → gleiche Grösse, lokale Datei neuer: `--exact-timestamps`.
-- `AccessDenied` bei `ListObjectsV2` → `s3:ListBucket` fehlt auf dem Bucket selbst, ohne `/*`.
-- `AccessDenied` nur beim Hochladen in einen Bucket mit SSE-KMS → `kms:GenerateDataKey` auf den Key fehlt.
 
 ## Aufräumen
-```bash
-aws s3 rm s3://$BUCKET/website/ --recursive
-rm -r website kopie
-```
+Ordner im Bucket markieren → **Delete**.
 
 ## Mehr dazu
-- [AWS: S3-Befehle der CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3-commands.html)
-- [Policy: lesen, schreiben, auflisten](../../Policy/s3/s3-lesen-schreiben-auflisten.md)
+[S3 einfach erklärt](einfach-erklaert.md) · [Automatisch kopieren: Replikation](replikation.md) · [AWS: S3-Befehle](https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3-commands.html)

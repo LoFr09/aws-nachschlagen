@@ -8,39 +8,38 @@ Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-
 
 ## Aufgabe
 
-In einem Bucket mit Versionierung wurde eine Datei gelöscht und eine andere mit falschem Inhalt überschrieben. Beide sollen wieder stimmen.
+Im Bucket ist Versioning an (S3 behält alte Fassungen). Eine Datei wurde gelöscht, eine andere mit falschem Inhalt überschrieben. Beide sollen wieder stimmen.
 
 ## Lösung
 
-*Was passiert ist:* Mit Versionierung löscht S3 nichts wirklich. Es legt eine **Löschmarkierung** obendrauf. Nimmst du sie weg, ist die Datei wieder da.
+<details><summary>Zuerst selbst versuchen, dann aufklappen</summary>
 
-**Gelöschte Datei:** Bucket > Objekte > **Versionen anzeigen** einschalten > die **Löschmarkierung** wählen (nicht die Datei!) > löschen.
+S3 löscht mit Versioning nichts wirklich. Es legt eine **Löschmarkierung** obendrauf.
 
-**Überschriebene Datei:** die richtige alte Version herunterladen und wieder hochladen. Oder mit der CLI kopieren:
+**Gelöschte Datei:**
+1. Bucket öffnen → **Versionen anzeigen** (**Show versions**) einschalten.
+2. Nur die **Löschmarkierung** (**Delete marker**) anhaken, nicht die Datei.
+3. **Löschen** und bestätigen. Die Datei ist wieder da.
 
-```bash
-aws s3api list-object-versions --bucket firma-reports --prefix bericht.txt \
-  --query '{Versionen:Versions[].[VersionId,LastModified,IsLatest],Marker:DeleteMarkers[].[VersionId,IsLatest]}'
+**Überschriebene Datei:**
+1. Datei öffnen → Tab **Versions**.
+2. Die richtige alte Version anhaken → **Actions** → **Download**.
+3. Die Datei mit **gleichem Namen** wieder hochladen.
 
-# gelöscht: Marker entfernen
-aws s3api delete-object --bucket firma-reports --key bericht.txt --version-id VERSION-DES-MARKERS
+Der zweite Weg behält alle Versionen. Darum ist er sicherer, als die falsche Version zu löschen.
 
-# überschrieben: alte Version wieder zur neusten machen
-aws s3api copy-object --bucket firma-reports --key bericht.txt \
-  --copy-source "firma-reports/bericht.txt?versionId=ALTE-VERSION"
-```
+</details>
 
 ## Prüfen
 
-```bash
-aws s3 cp s3://firma-reports/bericht.txt -
-```
+**Versionen anzeigen** ausschalten. Beide Dateien stehen in der Liste. Öffnen und den Inhalt vergleichen.
 
 ## Wenn es nicht geht
 
-- Keine alten Versionen da → Versionierung war vorher aus. Dann ist die Datei weg.
-- Datei endgültig weg → es wurde eine Version mit ID gelöscht statt der Markierung. **Das lässt sich nicht rückgängig machen**, darum vor dem Klick zweimal schauen.
+- Keine alten Versionen da → Versioning war aus. Die Datei ist weg.
+- Version statt Markierung gelöscht → **Das lässt sich nicht rückgängig machen.** Vor dem Klick zweimal schauen.
+- Heruntergeladene Datei heisst anders → vor dem Hochladen umbenennen.
 
 ## Aufräumen
 
-Ein Bucket mit Versionen lässt sich erst löschen, wenn **alle** Versionen und Markierungen weg sind. In der Konsole macht das «Leeren».
+[Bucket mit Versionen leeren und löschen](../bucket-mit-versionen-leeren-und-loeschen.md)

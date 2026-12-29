@@ -4,6 +4,8 @@
 
 Wofür: Nachrichten an viele verteilen.
 
+**Neu hier oder unbekannte Aufgabe? Zuerst: [SNS einfach erklärt](einfach-erklaert.md)**
+
 ## Aufgaben
 
 Zuerst selbst versuchen, dann die Lösung lesen.
@@ -17,6 +19,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 
 | Anleitung | Stichwörter |
 |---|---|
+| [SNS einfach erklärt](einfach-erklaert.md) | sns, topic, verteiler, einfach erklärt, überblick, benachrichtigung, publish subscribe, pub/sub, fan-out, mail, sms, sns oder sqs, unbekannte aufgabe |
 | [Queue in anderem Konto an ein Topic hängen](abo-in-anderem-konto.md) | sns, sqs, cross-account, anderes konto, sns:Subscribe, topic policy, PendingConfirmation, AuthorizationError, abo fremdes konto |
 | [Dead-Letter Queue für ein SNS-Abo](dlq-fuer-ein-abo.md) | sns, dlq, dead-letter queue, abo, redrive policy, RedrivePolicy, deadLetterTargetArn, zustellung fehlgeschlagen, NumberOfNotificationsFailed |
 | [SNS Fan-out: ein Topic an zwei SQS-Queues](fanout-an-zwei-queues.md) | sns, sqs, fan-out, fanout, topic an queue, subscription sqs, queue policy, sqs:SendMessage, aws:SourceArn, raw message delivery, zwei queues, publish |

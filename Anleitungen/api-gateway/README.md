@@ -4,6 +4,8 @@
 
 Wofür: HTTP-Schnittstelle vor Lambda.
 
+**Neu hier oder unbekannte Aufgabe? Zuerst: [API Gateway einfach erklärt](einfach-erklaert.md)**
+
 ## Aufgaben
 
 Zuerst selbst versuchen, dann die Lösung lesen.
@@ -16,6 +18,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 
 | Anleitung | Stichwörter |
 |---|---|
+| [API Gateway einfach erklärt](einfach-erklaert.md) | api gateway, api, einfach erklärt, überblick, http api oder rest api, route, stage, welcher schutz, unbekannte aufgabe |
 | [Access Logs einschalten](access-logs-einschalten.md) | access log, logging, cloudwatch logs, log group, $context, integrationErrorMessage, cloudwatchRoleArn, CloudWatch Logs role ARN must be set, execution logging, wer hat aufgerufen |
 | [Anfrage mit einem Model prüfen (REST API)](anfrage-mit-model-pruefen.md) | request validation, request validator, model, json schema, 400 bad request, Invalid request body, Missing required request parameters, pflichtfeld, eingabe prüfen |
 | [API Key und Usage Plan (REST API)](api-key-und-usage-plan.md) | api key, usage plan, x-api-key, quota, throttle, rate, burst, 403 forbidden, 429, Limit Exceeded, apiKeyRequired, kontingent, kunde |

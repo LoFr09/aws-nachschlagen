@@ -1,18 +1,18 @@
 [Startseite](../../README.md) · [CloudTrail](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # CloudTrail Insights einschalten (ungewöhnliche Aktivität)
 
 **Dienst:** CloudTrail · **Stichwörter:** insights, anomalie, ApiCallRateInsight, ApiErrorRateInsight, put-insight-selectors, ungewöhnliche aktivität, InsightNotEnabledException, CloudTrail-Insight
 
 ## Ziel
-CloudTrail meldet, wenn plötzlich viel mehr API-Aufrufe oder Fehler vorkommen als üblich.
+Insights meldet, wenn plötzlich viel mehr Aufrufe oder Fehler vorkommen als üblich.
 
 ## Voraussetzungen
-- Trail läuft und zeichnet Management Events mit **Read** und **Write** auf: [Trail für alle Regionen](trail-fuer-alle-regionen.md).
+- [Trail](trail-fuer-alle-regionen.md) (dauerhafte Aufzeichnung) `konto-trail` mit **Read** und **Write**.
 - Insights kosten extra.
-- Die ersten Ergebnisse können bis zu **36 Stunden** dauern, und nur bei auffälliger Aktivität.
+- Das erste Ergebnis kann **36 Stunden** dauern.
 
 ## Schritte in der Konsole
 1. CloudTrail → **Trails** → `konto-trail`.
@@ -22,42 +22,23 @@ CloudTrail meldet, wenn plötzlich viel mehr API-Aufrufe oder Fehler vorkommen a
 5. **Insights types:** **API call rate** und **API error rate** ankreuzen.
 6. **Save changes**.
 
-## Schritte mit der CLI
-```bash
-export AWS_REGION=eu-central-1
-TRAIL=konto-trail
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| Nur ungewöhnlich viele Aufrufe | nur **API call rate** |
+| Nur ungewöhnlich viele Fehler | nur **API error rate** |
+| Zugriffe auf Dateien | **Data events** statt **Management events** |
+| Sofort melden | [EventBridge](event-an-eventbridge-weiterleiten.md) oder [Alarm](alarm-bei-security-group-aenderung.md) |
 
-aws cloudtrail put-insight-selectors --trail-name $TRAIL \
-  --insight-selectors '[
-    {"InsightType": "ApiCallRateInsight", "EventCategories": ["Management"]},
-    {"InsightType": "ApiErrorRateInsight", "EventCategories": ["Management"]}
-  ]'
-```
-
-## Prüfen, ob es geht
-```bash
-aws cloudtrail get-insight-selectors --trail-name $TRAIL \
-  --query 'InsightSelectors[].InsightType'
-
-# Gefundene Auffälligkeiten (am Anfang leer)
-aws cloudtrail lookup-events --event-category insight \
-  --query 'Events[].CloudTrailEvent' --output json \
-  | jq '.[] | fromjson | {eventTime, zustand: .insightDetails.state,
-        aktion: .insightDetails.eventName, art: .insightDetails.insightType}'
-```
-Erwartet: beide Typen. Bei einer Auffälligkeit ein Eintrag mit `Start` und einer mit `End`.
+## Prüfen
+Im Trail stehen bei **Insights events** beide Typen. Auffälligkeiten erscheinen links unter **Insights**. Am Anfang ist die Seite leer.
 
 ## Typische Fehler
-- `InsightNotEnabledException` → Insights sind auf diesem Trail nicht eingeschaltet.
-- Keine Ergebnisse → normal, wenn nichts auffällig war oder keine 36 Stunden vorbei sind.
-- Keine Einträge zur Aufrufrate → der Trail zeichnet **Write** nicht auf.
-- Dauert zu lange → schnelle Meldung geht mit [EventBridge](event-an-eventbridge-weiterleiten.md) oder einem [Alarm](alarm-bei-security-group-aenderung.md).
+- Keine Ergebnisse → normal, wenn nichts auffällig war oder noch keine 36 Stunden vorbei sind.
+- Nichts zur Aufrufrate → der Trail zeichnet **Write** nicht auf.
 
 ## Aufräumen
-```bash
-aws cloudtrail put-insight-selectors --trail-name $TRAIL --insight-selectors '[]'
-```
+Bei **Insights events** auf **Edit**, Häkchen entfernen, speichern. Sonst kostet es weiter.
 
 ## Mehr dazu
-- AWS: [Insights mit der CLI](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/insights-events-CLI-enable.html), [in der Konsole](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/insights-events-enable.html)
-- [Fehlgeschlagene Zugriffe finden](fehlgeschlagene-zugriffe-finden.md)
+[CloudTrail einfach erklärt](einfach-erklaert.md) · [Abgelehnte Zugriffe](fehlgeschlagene-zugriffe-finden.md) · [AWS: Insights](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/insights-events-enable.html)

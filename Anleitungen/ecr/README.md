@@ -4,6 +4,8 @@
 
 Wofür: Container-Images ablegen.
 
+**Neu hier oder unbekannte Aufgabe? Zuerst: [ECR einfach erklärt](einfach-erklaert.md)**
+
 ## Aufgaben
 
 Zuerst selbst versuchen, dann die Lösung lesen.
@@ -16,6 +18,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 
 | Anleitung | Stichwörter |
 |---|---|
+| [ECR einfach erklärt](einfach-erklaert.md) | ecr, registry, docker, image, einfach erklärt, überblick, repository, tag, push, pull, unbekannte aufgabe |
 | [Enhanced Scanning mit Amazon Inspector einschalten](enhanced-scanning-mit-inspector.md) | ecr, enhanced scanning, inspector, schwachstellen, vulnerability, cve, continuous scan, scan on push, SCAN_ELIGIBILITY_EXPIRED, put-registry-scanning-configuration |
 | [Fehlersuche: docker push oder pull mit ECR geht nicht](fehlersuche-push-und-pull.md) | ecr, no basic auth credentials, 403 forbidden, denied, name unknown, repository does not exist, not found, pull access denied, token expired, timeout, CannotPullContainerError, ImageTagAlreadyExistsException, exec format error |
 | [Image aus Docker Hub oder anderer Registry nach ECR kopieren](image-aus-anderer-registry-kopieren.md) | ecr, image kopieren, docker hub, public ecr, docker tag, docker push, imagetools create, crane, toomanyrequests, rate limit, exec format error, mirror |

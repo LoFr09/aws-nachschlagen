@@ -1,85 +1,53 @@
 [Startseite](../../README.md) · [VPC](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Reachability Analyzer: finden, was die Verbindung blockiert
 
 **Dienst:** VPC · **Stichwörter:** vpc, reachability analyzer, network insights, erreichbarkeit, verbindung prüfen, security group blockiert, route fehlt, nacl, eni_sg_rules_mismatch, no_route_to_destination, subnet_acl_restriction, start-network-insights-analysis
 
 ## Ziel
-AWS prüft den Weg von A nach B anhand der Konfiguration und nennt das blockierende Teil (Security Group, NACL, Route …). Es werden keine Pakete geschickt.
+Der Reachability Analyzer ist wie ein Navi. Er prüft den Weg von A nach B und sagt, wo er blockiert ist. Er liest nur Einstellungen.
 
-**Kosten:** jede Analyse kostet einen Betrag.
+**Kosten:** jede Analyse kostet.
 
 ## Voraussetzungen
-Quelle und Ziel in derselben Region. Beispiel: vom Internet Gateway auf Port 80 einer Instanz.
+Quelle und Ziel liegen in derselben Region.
 
 ## Schritte in der Konsole
-1. **Network Manager** öffnen → **Reachability Analyzer**.
-2. **Create and analyze path**.
-3. Source type **Internet Gateways** → dein Internet Gateway.
-4. Destination type **Instances** → deine Instanz.
-5. Destination port `80`, Protocol **TCP**.
-6. **Create and analyze path**.
-7. Warten, dann auf die Path ID klicken → **Reachability status** lesen.
-8. Bei **Not reachable**: **Explanations** → **Details** aufklappen. Dort steht das blockierende Teil.
-9. Fehler beheben → **Analyze path** nochmals.
+1. **Network Manager** → **Reachability Analyzer** → **Create and analyze path**.
+2. Source type **Internet Gateways** → dein Gateway.
+3. Destination type **Instances** → deine Instanz.
+4. Destination port `80`, Protocol **TCP**.
+5. **Create and analyze path**, kurz warten, dann die Path ID anklicken.
+6. **Reachability status** lesen. Bei **Not reachable**: **Explanations** → **Details** aufklappen.
+7. Fehler beheben → **Analyze path** nochmals.
 
-## Schritte mit der CLI
-```bash
-export AWS_REGION=eu-central-1
-QUELLE=igw-0123456789abcdef0    # Internet Gateway, Instanz (i-…) oder Netzwerkkarte (eni-…)
-ZIEL=i-0123456789abcdef0
-
-# 1. Pfad anlegen
-PFAD=$(aws ec2 create-network-insights-path --source $QUELLE --destination $ZIEL \
-  --protocol tcp --destination-port 80 \
-  --query NetworkInsightsPath.NetworkInsightsPathId --output text)
-
-# 2. Analyse starten und warten
-ANALYSE=$(aws ec2 start-network-insights-analysis --network-insights-path-id $PFAD \
-  --query NetworkInsightsAnalysis.NetworkInsightsAnalysisId --output text)
-while [ "$(aws ec2 describe-network-insights-analyses --network-insights-analysis-ids $ANALYSE \
-  --query 'NetworkInsightsAnalyses[0].Status' --output text)" = "running" ]; do sleep 5; done
-
-# 3. Ergebnis
-aws ec2 describe-network-insights-analyses --network-insights-analysis-ids $ANALYSE \
-  --query 'NetworkInsightsAnalyses[0].{Status:Status,Erreichbar:NetworkPathFound,Grund:Explanations[].ExplanationCode}'
-```
-
-## Prüfen, ob es geht
-Erwartet: `"Status": "succeeded"`. `"Erreichbar": true` heisst, der Weg ist offen.
-
-Bei `false` steht unter `Grund` ein Code:
-
-| Code | Was tun |
+## Was heisst der Code?
+| Code | Tun |
 |---|---|
 | `ENI_SG_RULES_MISMATCH` | Regel in der Security Group fehlt |
 | `SUBNET_ACL_RESTRICTION` | Network ACL blockiert |
-| `NO_ROUTE_TO_DESTINATION` | Route in der Route Table fehlt |
+| `NO_ROUTE_TO_DESTINATION` | Route fehlt |
 | `IGW_PUBLIC_IP_ASSOCIATION_FOR_EGRESS` | Instanz hat keine öffentliche IP |
-| `IGW_PRIVATE_IP_ASSOCIATION_FOR_INGRESS` | Keine öffentliche IP zur privaten Adresse des Ziels |
+| `IGW_PRIVATE_IP_ASSOCIATION_FOR_INGRESS` | keine öffentliche IP zur privaten Adresse des Ziels |
 
-Betroffene Security Group anzeigen:
-```bash
-aws ec2 describe-network-insights-analyses --network-insights-analysis-ids $ANALYSE \
-  --query 'NetworkInsightsAnalyses[0].Explanations[].[ExplanationCode,Direction,SecurityGroups[].Id]'
-```
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| Instanz zu Instanz | Source type **Instances** |
+| Datenbank MySQL | Port `3306` |
+
+## Prüfen
+**Reachability status** steht auf **Reachable**.
 
 ## Typische Fehler
-- Erreichbar, aber die Seite lädt nicht → das Netz stimmt. Dienst auf dem Server prüfen (`systemctl status httpd`), Firewall im Betriebssystem ebenfalls.
-- Nach der Korrektur immer noch rot → neue Analyse starten. Sie nennt manchmal ein zweites Problem.
-- IPv6 fehlt im Ergebnis → es wird nur IPv4 geprüft.
-- Load Balancer im Weg, Ziel ungesund → der Zustand der Targets wird nicht geprüft. Siehe [Health Check](../elb/health-check-einstellen-und-fehler-finden.md).
+- Reachable, aber Seite lädt nicht → das Netz stimmt. Dienst auf dem Server prüfen: [Fehlersuche](fehlersuche-instanz-nicht-erreichbar.md).
+- Immer noch rot → neu analysieren, vielleicht gibt es ein zweites Problem.
+- Load Balancer mit kranken Zielen → das prüft er nicht: [Health Check](../elb/health-check-einstellen-und-fehler-finden.md).
 
 ## Aufräumen
-```bash
-aws ec2 delete-network-insights-analysis --network-insights-analysis-id $ANALYSE
-aws ec2 delete-network-insights-path --network-insights-path-id $PFAD
-```
+Pfad markieren → **Actions** → **Delete path**.
 
 ## Mehr dazu
-- AWS: [Erste Schritte mit der CLI](https://docs.aws.amazon.com/vpc/latest/reachability/getting-started-cli.html)
-- AWS: [Alle Codes](https://docs.aws.amazon.com/vpc/latest/reachability/explanation-codes.html)
-- [Instanz nicht erreichbar](fehlersuche-instanz-nicht-erreichbar.md)
-- [Flow Logs aktivieren](flow-logs-aktivieren.md) (zeigt echten Verkehr)
+[VPC einfach erklärt](einfach-erklaert.md) · [Flow Logs](flow-logs-aktivieren.md) · [AWS-Codes](https://docs.aws.amazon.com/vpc/latest/reachability/explanation-codes.html)

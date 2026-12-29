@@ -1,67 +1,42 @@
 [Startseite](../../README.md) · [SQS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # FIFO-Queue anlegen: Reihenfolge und keine Duplikate
 
 **Dienst:** SQS · **Stichwörter:** sqs, fifo, .fifo, reihenfolge, duplikate, message group id, deduplication id, content-based deduplication, exactly-once, MissingParameter
 
 ## Ziel
-Queue `bestellungen.fifo` liefert Nachrichten in der Sendereihenfolge und ohne Duplikate.
-
-## Voraussetzungen
-Keine. Eine Standard-Queue lässt sich nicht in FIFO umwandeln, du legst sie neu an.
+Eine FIFO-Queue liefert Nachrichten in der Reihenfolge, in der sie gesendet wurden. Doppelte lässt sie weg. FIFO heisst: Wer zuerst kommt, ist zuerst dran.
 
 ## Schritte in der Konsole
 1. SQS → **Create queue**.
 2. Type **FIFO** wählen.
-3. Name `bestellungen.fifo` eingeben. Die Endung `.fifo` ist Pflicht.
-4. **Content-based deduplication** einschalten, dann musst du keine Deduplication ID mitgeben.
+3. Name `bestellungen.fifo`. Die Endung `.fifo` ist Pflicht.
+4. **Content-based deduplication** einschalten. Dann erkennt SQS gleiche Texte selbst.
 5. **Create queue**.
-6. **Send and receive messages** → Message body und **Message group ID** `kunde-1` → **Send message**.
 
-## Schritte mit der CLI
-```bash
-# 1. Queue anlegen
-QUEUE_URL=$(aws sqs create-queue \
-  --queue-name bestellungen.fifo \
-  --attributes FifoQueue=true,ContentBasedDeduplication=true \
-  --query QueueUrl --output text)
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| Reihenfolge pro Kunde | beim Senden **Message group ID** = Kundennummer |
+| Reihenfolge für alles | immer dieselbe **Message group ID** |
+| Gleicher Text darf zweimal kommen | beim Senden eigene **Message deduplication ID** mitgeben |
+| Mit Dead-Letter Queue | auch diese muss **FIFO** sein, siehe [Anleitung](queue-mit-dead-letter-queue.md) |
 
-# 2. Drei Nachrichten in derselben Gruppe senden
-for i in 1 2 3; do
-  aws sqs send-message --queue-url "$QUEUE_URL" \
-    --message-group-id kunde-1 --message-body "schritt-$i"
-done
-
-# 3. Nachricht 1 nochmals senden (Duplikat)
-aws sqs send-message --queue-url "$QUEUE_URL" \
-  --message-group-id kunde-1 --message-body "schritt-1"
-```
-Gleiche Message Group ID = feste Reihenfolge. Verschiedene IDs (z. B. pro Kunde) = parallele Verarbeitung.
-
-## Prüfen, ob es geht
-```bash
-aws sqs receive-message --queue-url "$QUEUE_URL" \
-  --max-number-of-messages 10 --wait-time-seconds 10 \
-  --query 'Messages[].Body'
-```
-Erwartet: `schritt-1`, `schritt-2`, `schritt-3` in dieser Reihenfolge, `schritt-1` nur einmal.
+## Prüfen
+1. Queue → **Send and receive messages**.
+2. Mit **Message group ID** `kunde-1` senden: `schritt-1`, `schritt-2`, nochmals `schritt-1`.
+3. **Poll for messages**: Es kommen nur zwei Nachrichten, `schritt-1` einmal.
 
 ## Typische Fehler
-- Name wird abgelehnt → Endung `.fifo` fehlt.
-- Senden schlägt fehl → `--message-group-id` fehlt.
-- Senden verlangt eine Deduplication ID → Content-based deduplication ist aus → einschalten oder `--message-deduplication-id` mitgeben.
-- Zweite Nachricht mit gleichem Text kommt nicht an → gleicher Body innert 5 Minuten gilt als Duplikat → eigene Deduplication ID setzen.
-- Zweites `receive-message` ist leer → die Gruppe ist gesperrt, bis die ersten Nachrichten gelöscht oder wieder sichtbar sind.
+- Senden scheitert → **Message group ID** fehlt.
+- Zweite Nachricht mit gleichem Text fehlt → innert 5 Minuten gilt sie als doppelt. Eigene Deduplication ID setzen.
+- Nächste Nachricht kommt nicht → eine frühere derselben Gruppe ist noch in Arbeit. Löschen oder warten.
+- Standard in FIFO umwandeln → geht nicht, neu anlegen.
 
 ## Aufräumen
-```bash
-aws sqs delete-queue --queue-url "$QUEUE_URL"
-```
+Queue wählen → **Delete**.
 
 ## Mehr dazu
-- [AWS: FIFO-Queue anlegen](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/creating-sqs-fifo-queues.html)
-- [AWS: Zustelllogik von FIFO](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html)
-- [FIFO-Topic mit FIFO-Queue](../sns/fifo-topic-mit-fifo-queue.md)
-- [Queue mit Dead-Letter Queue](queue-mit-dead-letter-queue.md)
+[SQS einfach erklärt](einfach-erklaert.md) · [FIFO-Topic mit FIFO-Queue](../sns/fifo-topic-mit-fifo-queue.md) · [AWS: FIFO-Queue anlegen](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/creating-sqs-fifo-queues.html) · [AWS: Zustelllogik](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html)

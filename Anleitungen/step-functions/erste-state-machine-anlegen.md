@@ -1,46 +1,21 @@
 [Startseite](../../README.md) · [Step Functions](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Erste State Machine anlegen und starten
 
 **Dienst:** Step Functions · **Stichwörter:** step functions, state machine, zustandsautomat, workflow, asl, amazon states language, pass, succeed, start-execution, create-state-machine, workflow studio, standard, querylanguage, jsonata, erste schritte
 
 ## Ziel
-State Machine `hallo-ablauf` anlegen und starten. Sie macht aus einem Namen eine Begrüssung.
-
-## Voraussetzungen
-Keine.
+Eine State Machine ist ein Ablauf mit mehreren Schritten, geschrieben als JSON. Diese hier macht aus einem Namen eine Begrüssung.
 
 ## Schritte in der Konsole
-1. **Step Functions → State machines → Create state machine → Create from blank**.
+1. Step Functions → **State machines** → **Create state machine** → **Create from blank**.
 2. Name `hallo-ablauf`, Typ **Standard** → **Continue**.
-3. Auf **Code** wechseln und den Inhalt von `ablauf.json` (unten) einfügen.
-4. **Create** → im Dialog **Confirm**. Die Konsole legt die Rolle an.
-5. **Start execution** → Input `{"name": "Mia"}` → **Start execution**.
+3. Auf **Code** wechseln, alles ersetzen durch den Code unten.
+4. **Create** → **Confirm**. Die Konsole legt die Rolle (Rechte des Ablaufs) an.
 
-## Schritte mit der CLI
-```bash
-export AWS_REGION=eu-central-1
-KONTO=$(aws sts get-caller-identity --query Account --output text)
-
-# 1. Rolle (dieser Ablauf ruft nichts auf, darum ohne Rechte)
-cat > trust.json <<'EOF'
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Principal": { "Service": "states.amazonaws.com" },
-      "Action": "sts:AssumeRole"
-    }
-  ]
-}
-EOF
-aws iam create-role --role-name hallo-ablauf-rolle --assume-role-policy-document file://trust.json
-
-# 2. Ablauf
-cat > ablauf.json <<'EOF'
+```json
 {
   "QueryLanguage": "JSONata",
   "StartAt": "Begruessen",
@@ -53,44 +28,27 @@ cat > ablauf.json <<'EOF'
     "Fertig": { "Type": "Succeed" }
   }
 }
-EOF
-
-# 3. State Machine
-sleep 10
-SM_ARN=$(aws stepfunctions create-state-machine --name hallo-ablauf \
-  --definition file://ablauf.json \
-  --role-arn arn:aws:iam::$KONTO:role/hallo-ablauf-rolle \
-  --query stateMachineArn --output text)
 ```
+So liest du den Code: `StartAt` ist der erste Schritt, `Next` der nächste. In `{% ... %}` steht etwas, das berechnet wird.
 
-Ablauf später ändern: `ablauf.json` bearbeiten, dann
-```bash
-aws stepfunctions update-state-machine --state-machine-arn $SM_ARN --definition file://ablauf.json
-```
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| Funktion aufrufen | [Lambda](lambda-aufrufen.md) |
+| Entscheidung | [Choice](choice-verzweigung.md) |
+| Sehr viele kurze Abläufe | Typ [Express](express-workflow-mit-logs.md) |
+| Ablauf ändern | State Machine öffnen → **Edit** → speichern |
 
-## Prüfen, ob es geht
-```bash
-EXEC=$(aws stepfunctions start-execution --state-machine-arn $SM_ARN \
-  --input '{"name": "Mia"}' \
-  --query executionArn --output text)
-sleep 5
-aws stepfunctions describe-execution --execution-arn $EXEC --query '{Status:status,Output:output}'
-```
-Erwartet: `SUCCEEDED` und Output `{"text":"Hallo Mia"}`. In der Konsole sind alle Schritte grün.
+## Prüfen
+**Start execution** → Input `{"name": "Mia"}` → **Start execution**. Alle Schritte sind grün, der Output ist `{"text": "Hallo Mia"}`.
 
 ## Typische Fehler
-- `InvalidDefinition` → JSON kaputt, oder ein `Next` zeigt auf einen Schritt, den es nicht gibt.
-- Rolle kann nicht übernommen werden → im Vertrauen muss `states.amazonaws.com` stehen, sonst 10 Sekunden warten und nochmals.
+- Speichern geht nicht → Komma oder Klammer fehlt, oder ein `Next` zeigt auf einen Schritt, den es nicht gibt.
 - Output ist nur `Hallo ` → das Feld `name` fehlt im Input.
-- Typ Standard oder Express falsch gewählt → lässt sich nicht ändern, neu anlegen.
+- Falscher Typ gewählt → lässt sich nicht ändern, neu anlegen.
 
 ## Aufräumen
-```bash
-aws stepfunctions delete-state-machine --state-machine-arn $SM_ARN
-aws iam delete-role --role-name hallo-ablauf-rolle
-```
+State Machine löschen, dann ihre Rolle in IAM.
 
 ## Mehr dazu
-- [AWS: State Machine mit Lambda anlegen](https://docs.aws.amazon.com/step-functions/latest/dg/tutorial-creating-lambda-state-machine.html)
-- [Lambda aufrufen](lambda-aufrufen.md)
-- [Vertrauen für Step Functions](../../Policy/vertrauen/trust-step-functions.md)
+[Step Functions einfach erklärt](einfach-erklaert.md) · [Rolle selbst anlegen](../../Policy/vertrauen/trust-step-functions.md) · [AWS: Erste State Machine](https://docs.aws.amazon.com/step-functions/latest/dg/tutorial-creating-lambda-state-machine.html)

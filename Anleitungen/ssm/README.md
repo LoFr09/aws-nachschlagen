@@ -4,6 +4,8 @@
 
 Wofür: Server verwalten ohne SSH.
 
+**Neu hier oder unbekannte Aufgabe? Zuerst: [Systems Manager (SSM) einfach erklärt](einfach-erklaert.md)**
+
 ## Aufgaben
 
 Zuerst selbst versuchen, dann die Lösung lesen.
@@ -16,6 +18,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 
 | Anleitung | Stichwörter |
 |---|---|
+| [Systems Manager einfach erklärt](einfach-erklaert.md) | ssm, systems manager, parameter store, einfach erklärt, überblick, server verwalten, welches werkzeug, unbekannte aufgabe |
 | [Automation Runbook ausführen](automation-runbook-ausfuehren.md) | runbook, automation, AWS-RestartEC2Instance, start-automation-execution, AutomationAssumeRole, instanz neu starten, abläufe automatisieren |
 | [SSM für alle Instanzen ohne eigenes Instance Profile](default-host-management-einschalten.md) | default host management configuration, dhmc, ohne instance profile, fleet manager, update-service-setting, AWSSystemsManagerDefaultEC2InstanceManagementRole, imdsv2, managed instance |
 | [Eigenes Command-Dokument schreiben](eigenes-command-dokument.md) | ssm dokument, command document, schemaVersion 2.2, aws:runShellScript, create-document, send-command, parameter, interpolationType, wiederverwendbares skript |

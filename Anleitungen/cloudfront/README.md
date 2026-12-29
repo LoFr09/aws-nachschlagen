@@ -4,6 +4,8 @@
 
 Wofür: Inhalte weltweit schnell ausliefern.
 
+**Neu hier oder unbekannte Aufgabe? Zuerst: [CloudFront einfach erklärt](einfach-erklaert.md)**
+
 ## Aufgaben
 
 Zuerst selbst versuchen, dann die Lösung lesen.
@@ -16,6 +18,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 
 | Anleitung | Stichwörter |
 |---|---|
+| [CloudFront einfach erklärt](einfach-erklaert.md) | cloudfront, cdn, einfach erklärt, überblick, distribution, origin, behavior, was nehme ich, unbekannte aufgabe |
 | [Cache Policy anlegen und TTL steuern](cache-policy-und-ttl.md) | cloudfront, cache policy, ttl, min ttl, default ttl, max ttl, cache-control, max-age, x-cache, hit from cloudfront, miss, cache key, query string, cachingoptimized, cachingdisabled |
 | [CloudFront Function: URLs umleiten](cloudfront-function-umleitung.md) | cloudfront, cloudfront functions, function, redirect, umleitung, 301, 302, www, viewer request, javascript, cloudfront-js-2.0, publish, functionassociations, functioninuse |
 | [Startseite und index.html in Unterordnern](default-root-object-und-unterordner.md) | cloudfront, default root object, index.html, unterordner, subdirectory, accessdenied, 403 auf startseite, ordner, url rewrite, cloudfront function, invaliddefaultrootobject |

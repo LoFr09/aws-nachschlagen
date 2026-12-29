@@ -1,85 +1,44 @@
 [Startseite](../../README.md) · [EventBridge und Scheduler](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Regel schreibt Events in CloudWatch Logs
 
 **Dienst:** EventBridge, CloudWatch Logs · **Stichwörter:** eventbridge, cloudwatch logs, log group, events mitschreiben, debug, put-resource-policy, resource policy, /aws/events, ec2 state change, events ansehen
 
 ## Ziel
-Alle EC2-Events landen in der Log Group `/aws/events/ec2`. So siehst du, wie ein Event genau aussieht.
-
-## Voraussetzungen
-Keine.
+Alle Events von EC2 landen in einem Log. So siehst du, wie ein Event genau aussieht, und kannst danach dein Muster schreiben.
 
 ## Schritte in der Konsole
-1. **EventBridge → Event buses → default → Rules → Create rule → Advanced Builder**.
+1. EventBridge → **Event buses** → `default` → **Rules** → **Create rule** → **Advanced Builder**.
 2. Name `ec2-in-logs`, **Rule with an event pattern** → **Next**.
-3. **Custom pattern (JSON editor)**, Inhalt von `pattern.json` (unten) einfügen → **Next**.
-4. **AWS service → CloudWatch log group**, Name `/aws/events/ec2` → **Next** bis **Create rule**.
+3. **Custom pattern (JSON editor)**, einfügen → **Next**.
+   ```json
+   { "source": ["aws.ec2"] }
+   ```
+4. **AWS service** → **CloudWatch log group**, Name `/aws/events/ec2` → **Next** bis **Create rule**.
 
-Die Konsole legt Log Group und Rechte an.
+Die Konsole legt Log Group (Ordner für Logs) und Rechte an.
 
-## Schritte mit der CLI
-```bash
-export AWS_REGION=eu-central-1
-KONTO=$(aws sts get-caller-identity --query Account --output text)
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| ECS statt EC2 | `aws.ecs` |
+| S3 | `aws.s3`, dazu am Bucket [EventBridge einschalten](s3-events-ueber-eventbridge.md) |
+| Eigenes Programm | eigene Source, z. B. `firma.webshop`, und der richtige Bus |
+| Logs nur 7 Tage behalten | CloudWatch → Log Group → **Actions** → **Edit retention setting(s)** |
 
-# 1. Log Group
-aws logs create-log-group --log-group-name /aws/events/ec2
-aws logs put-retention-policy --log-group-name /aws/events/ec2 --retention-in-days 7
-
-# 2. EventBridge darf schreiben (geht nur so, nicht mit einer Rolle)
-cat > log-policy.json <<EOF
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Principal": { "Service": ["events.amazonaws.com", "delivery.logs.amazonaws.com"] },
-      "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
-      "Resource": "arn:aws:logs:eu-central-1:$KONTO:log-group:/aws/events/*:*"
-    }
-  ]
-}
-EOF
-aws logs put-resource-policy --policy-name eventbridge-in-logs \
-  --policy-document file://log-policy.json
-
-# 3. Regel
-cat > pattern.json <<'EOF'
-{
-  "source": ["aws.ec2"]
-}
-EOF
-aws events put-rule --name ec2-in-logs --event-pattern file://pattern.json
-aws events put-targets --rule ec2-in-logs \
-  --targets "Id"="1","Arn"="arn:aws:logs:eu-central-1:$KONTO:log-group:/aws/events/ec2"
-```
-Andere Dienste: `source` ändern, z. B. `aws.s3` oder `aws.ecs`.
-
-## Prüfen, ob es geht
-Eine Testinstanz starten oder stoppen, dann:
-```bash
-aws logs tail /aws/events/ec2 --since 10m
-```
-Erwartet: Zeilen mit `EC2 Instance State-change Notification` und `"state":"running"` oder `"stopped"`.
+## Prüfen
+1. Eine Testinstanz starten oder stoppen.
+2. CloudWatch → **Log groups** → `/aws/events/ec2` → neuster Log Stream: Dort steht `EC2 Instance State-change Notification`.
 
 ## Typische Fehler
-- Log Group bleibt leer → Resource Policy fehlt oder ihre ARN passt nicht zum Namen der Log Group.
-- `RoleArn` gesetzt, trotzdem leer → Rollen zählen bei diesem Ziel nicht, Resource Policy nehmen.
-- `LimitExceededException` bei der Policy → höchstens zehn pro Region, bestehende mit `aws logs describe-resource-policies` suchen und erweitern.
-- Nichts von S3 → am Bucket zuerst [EventBridge einschalten](s3-events-ueber-eventbridge.md).
+- Log bleibt leer → Name beginnt nicht mit `/aws/events/`, oder das Recht fehlt. Ziel in der Regel neu auswählen.
+- Eigene Rolle gesetzt, trotzdem leer → Rollen zählen bei diesem Ziel nicht. Es braucht die Resource Policy, und die setzt die Konsole.
+- `LimitExceededException` → höchstens zehn solche Policys pro Region. Eine bestehende erweitern.
 
 ## Aufräumen
-```bash
-aws events remove-targets --rule ec2-in-logs --ids 1
-aws events delete-rule --name ec2-in-logs
-aws logs delete-resource-policy --policy-name eventbridge-in-logs
-aws logs delete-log-group --log-group-name /aws/events/ec2
-```
+Regel löschen, dann Log Group. Logs kosten nach Menge.
 
 ## Mehr dazu
-- [AWS: Rechte für CloudWatch Logs als Ziel](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-use-resource-based.html)
-- [AWS: EC2-Events](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-instance-state-changes.html)
-- [Regel löst nicht aus](fehlersuche-regel-loest-nicht-aus.md)
+[EventBridge einfach erklärt](einfach-erklaert.md) · [Regel löst nicht aus](fehlersuche-regel-loest-nicht-aus.md) · [AWS: Rechte](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-use-resource-based.html) · [AWS: EC2-Events](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-instance-state-changes.html)

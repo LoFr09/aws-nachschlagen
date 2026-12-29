@@ -4,6 +4,8 @@
 
 Wofür: mehrere Schritte zu einem Ablauf verbinden.
 
+**Neu hier oder unbekannte Aufgabe? Zuerst: [Step Functions einfach erklärt](einfach-erklaert.md)**
+
 ## Aufgaben
 
 Zuerst selbst versuchen, dann die Lösung lesen.
@@ -17,6 +19,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 
 | Anleitung | Stichwörter |
 |---|---|
+| [Step Functions einfach erklärt](einfach-erklaert.md) | step functions, einfach erklärt, überblick, state machine, ablauf, workflow, mehrere schritte, orchestrierung, standard oder express, serverless, unbekannte aufgabe |
 | [Auf eine Bestätigung warten mit Task Token](auf-bestaetigung-warten-mit-task-token.md) | step functions, task token, waitForTaskToken, callback, freigabe, bestätigung, approval, send-task-success, send-task-failure, SendTaskSuccess, States.Timeout, mensch entscheidet |
 | [Verzweigen mit Choice](choice-verzweigung.md) | step functions, choice, verzweigung, bedingung, condition, if else, entscheidung, default, exists, und, oder, jsonata, States.NoChoiceMatched, fail |
 | [Daten zwischen Schritten: JSONata und Variablen](daten-zwischen-schritten-mit-jsonata-und-variablen.md) | step functions, jsonata, variablen, assign, output, arguments, $states.input, $states.result, $states.context, daten weitergeben, umformen, jsonpath, querylanguage, States.QueryEvaluationError |

@@ -9,21 +9,30 @@ Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-
 **Dienst:** Step Functions · **Stichwörter:** step functions, state machine, zustandsautomat, workflow, choice, task, lambda invoke, pass, succeed, fail, asl, jsonpath, bestellung prüfen
 
 ## Aufgabe
-
-Eine Bestellung wird von einer Funktion geprüft. Ist sie gültig, wird sie gespeichert, sonst endet der Ablauf mit einem Fehler. Man soll sehen, bei welchem Schritt eine Bestellung steht.
-
-## So hängt es zusammen
-
-- **State Machine:** der ganze Ablauf, geschrieben als JSON.
-- **Task:** macht etwas, z. B. eine Funktion aufrufen.
-- **Choice:** entscheidet, wohin es weitergeht.
-- **Succeed / Fail:** Ende, gut oder schlecht.
-- **Execution:** ein einzelner Durchlauf.
+Eine Funktion prüft eine Bestellung. Ist sie gültig, wird sie gespeichert, sonst endet der Ablauf mit einem Fehler. Man soll sehen, bei welchem Schritt eine Bestellung steht.
 
 ## Lösung
+<details><summary>Zuerst selbst versuchen, dann aufklappen</summary>
 
-1. Zwei Funktionen: `validate-order` gibt `{"gueltig": true}` oder `{"gueltig": false}` zurück, `save-order` speichert.
-2. **Step Functions > Zustandsautomat erstellen**, Typ **Standard**. Im Editor «Code» einfügen:
+«Man soll den Schritt sehen» heisst: Step Functions. **Task** macht etwas, **Choice** entscheidet, **Fail** beendet mit Fehler.
+
+1. Lambda → zwei Funktionen mit Runtime Python anlegen. Zuerst `validate-order`:
+
+```python
+def lambda_handler(event, context):
+    return {"gueltig": event.get("menge", 0) > 0}
+```
+
+2. Dann `save-order`, hier nur als Platzhalter für das Speichern:
+
+```python
+def lambda_handler(event, context):
+    print("Gespeichert:", event)
+    return {"gespeichert": True}
+```
+
+3. Step Functions → **State machines** → **Create state machine** → **Create from blank**, Name `bestellung`, Typ **Standard** → **Continue**.
+4. Auf **Code** wechseln, alles ersetzen, Kontonummer anpassen → **Create** → **Confirm**.
 
 ```json
 {
@@ -65,30 +74,19 @@ Eine Bestellung wird von einer Funktion geprüft. Ist sie gültig, wird sie gesp
 }
 ```
 
-3. **Rolle:** die Konsole kann sie anlegen. Selbst gemacht: Vertrauen für `states.amazonaws.com` ([Vorlage](../../../Policy/vertrauen/trust-step-functions.md)) und `lambda:InvokeFunction` auf beide Funktionen.
+Das ist die ältere Schreibweise JSONPath. `.$` am Namen heisst «Wert aus den Daten holen». `ResultPath` hängt das Ergebnis an die Bestellung an, statt sie zu überschreiben. Die neue Schreibweise steht in [Choice](../choice-verzweigung.md).
 
-*Warum `ResultPath`:* Ohne ihn überschreibt das Ergebnis der Prüfung die Bestellung. So bleibt sie erhalten, und das Ergebnis kommt dazu.
-*Warum `.$`:* Ein Feldname mit `.$` am Schluss heisst «Wert aus den Daten holen», nicht «Text».
+</details>
 
 ## Prüfen
-
-**Ausführung starten** mit einer gültigen und einer ungültigen Bestellung. Das Bild zeigt grün, welchen Weg der Ablauf genommen hat. Klick auf einen Schritt zeigt Eingabe und Ausgabe.
-
-```bash
-aws stepfunctions validate-state-machine-definition --definition file://ablauf.json
-ARN=arn:aws:states:eu-central-1:111122223333:stateMachine:bestellung
-aws stepfunctions start-execution --state-machine-arn $ARN --input '{"id":"1","menge":2}'
-aws stepfunctions list-executions --state-machine-arn $ARN --query 'executions[].[name,status]' --output table
-```
+**Start execution** mit `{"id":"1","menge":2}`: Der Weg über «Speichern» ist grün. Mit `{"id":"2","menge":0}`: **Failed** bei «Abgelehnt».
 
 ## Wenn es nicht geht
-
-- `Invalid path '$.pruefung.gueltig'` → die Funktion gibt das Feld nicht zurück oder schreibt es anders.
-- Immer «Abgelehnt» → Funktion liefert `"true"` als Text statt `true`.
-- `AccessDeniedException` → der Rolle fehlt `lambda:InvokeFunction`.
+- `Invalid path '$.pruefung.gueltig'` → die Funktion gibt das Feld nicht zurück.
+- Immer «Abgelehnt» → Funktion liefert `"true"` als Text statt `True`.
+- `AccessDeniedException` → der [Rolle](../../../Policy/vertrauen/trust-step-functions.md) fehlt `lambda:InvokeFunction`.
 
 ## Aufräumen
-
-Zustandsautomat, Funktionen, Log Groups, Rollen.
+State Machine, Funktionen, Log Groups, Rollen.
 
 Weiter mit: [Fehler abfangen und wiederholen](fehler-abfangen-und-wiederholen.md)

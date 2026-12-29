@@ -1,107 +1,73 @@
 [Startseite](../../README.md) · [Lambda](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+
+**Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Lambda-Funktion aus einem Container-Image
 
 **Dienst:** Lambda, ECR · **Stichwörter:** lambda, container image, docker, ecr, package-type image, ImageUri, dockerfile, public.ecr.aws/lambda/python, provenance, InvalidParameterValueException, image manifest not supported
 
 ## Ziel
-Die Funktion `image-funktion` läuft aus einem eigenen Image in ECR.
+Ein Image ist ein fertiges Paket mit Code und allem, was er braucht. Die Funktion `image-funktion` startet daraus.
 
 ## Voraussetzungen
-Docker mit buildx auf dem Rechner. ECR-Repository und Funktion liegen in derselben Region.
+Docker auf dem Rechner oder in der CloudShell (Terminal in der Konsole).
 
 ## Schritte in der Konsole
-1. Ordner mit `lambda_function.py` und `Dockerfile` anlegen (CLI-Schritt 1).
-2. ECR → **Create repository** → Name `image-funktion` → **Create**.
-3. Repository öffnen → **View push commands** → Befehle ausführen. Beim Build `--platform linux/amd64 --provenance=false` ergänzen.
-4. Lambda → **Create function** → **Container image**.
-5. Name `image-funktion` → **Browse images** → Image wählen.
-6. Architecture **x86_64** → **Create function**.
+1. Leeren Ordner anlegen, darin die Datei `lambda_function.py`:
 
-## Schritte mit der CLI
-```bash
-export AWS_REGION=eu-central-1
-KONTO=$(aws sts get-caller-identity --query Account --output text)
-REG=$KONTO.dkr.ecr.$AWS_REGION.amazonaws.com
-NAME=image-funktion
-
-# 1. Code und Dockerfile in einem eigenen Ordner
-mkdir -p $NAME && cd $NAME
-cat > lambda_function.py <<'EOF'
+```python
 def handler(event, context):
-    return {"nachricht": "Hallo aus dem Container", "event": event}
-EOF
-cat > Dockerfile <<'EOF'
+    return {"nachricht": "Hallo aus dem Container"}
+```
+
+2. Daneben die Datei `Dockerfile` (Bauplan):
+
+```dockerfile
 FROM public.ecr.aws/lambda/python:3.14
 COPY lambda_function.py ${LAMBDA_TASK_ROOT}
 CMD [ "lambda_function.handler" ]
-EOF
-
-# 2. Repository anlegen, bauen, pushen
-aws ecr create-repository --repository-name $NAME
-aws ecr get-login-password | docker login --username AWS --password-stdin $REG
-docker buildx build --platform linux/amd64 --provenance=false -t $REG/$NAME:v1 --load .
-docker push $REG/$NAME:v1
-
-# 3. Rolle mit Log-Rechten
-cat > trust.json <<'EOF'
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Principal": { "Service": "lambda.amazonaws.com" },
-      "Action": "sts:AssumeRole"
-    }
-  ]
-}
-EOF
-ROLLE_ARN=$(aws iam create-role --role-name $NAME-rolle \
-  --assume-role-policy-document file://trust.json --query Role.Arn --output text)
-aws iam attach-role-policy --role-name $NAME-rolle \
-  --policy-arn arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
-sleep 10
-
-# 4. Funktion anlegen (kein Handler, keine Runtime: beides steckt im Image)
-aws lambda create-function --function-name $NAME \
-  --package-type Image --code ImageUri=$REG/$NAME:v1 \
-  --architectures x86_64 --role $ROLLE_ARN
-aws lambda wait function-active-v2 --function-name $NAME
 ```
-Neues Image ausrollen (auch nötig, wenn das Tag gleich bleibt):
+
+3. ECR (Lager für Images) → **Create repository** → Name `image-funktion` → **Create**.
+4. Repository öffnen → **View push commands**. Den ersten Befehl (Anmelden) ausführen.
+5. Den Build-Befehl so ändern:
+
 ```bash
-aws lambda update-function-code --function-name $NAME --image-uri $REG/$NAME:v1
-aws lambda wait function-updated-v2 --function-name $NAME
+docker buildx build --platform linux/amd64 --provenance=false -t image-funktion --load .
 ```
 
-## Prüfen, ob es geht
+6. Die restlichen zwei Befehle (Tag und Push) ausführen.
+7. Lambda → **Create function** → **Container image**.
+8. Name `image-funktion` → **Browse images** → Image wählen.
+9. Architecture **x86_64** → **Create function**.
+
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| arm64 / Graviton | `linux/arm64` und Architecture **arm64** |
+| Zugriff auf S3 oder Tabelle | [eigene Rolle](funktion-mit-eigener-rolle-erstellen.md) wählen |
+| Neues Image ausrollen | nach dem Push den Befehl unten |
+
+Laut AWS-Doku geht das Ausrollen per Befehl, auch bei gleichem Tag. In der CloudShell:
+
 ```bash
-aws lambda invoke --function-name $NAME \
-  --cli-binary-format raw-in-base64-out --payload '{"test": 1}' antwort.json
-cat antwort.json
+aws lambda update-function-code --function-name image-funktion \
+  --image-uri 111122223333.dkr.ecr.eu-central-1.amazonaws.com/image-funktion:latest
 ```
-Erwartet: `StatusCode` 200, kein `FunctionError`, in der Datei `Hallo aus dem Container`.
+
+## Prüfen
+Tab **Test** → **Test**. Es erscheint `Hallo aus dem Container`.
 
 ## Typische Fehler
-- Image wird beim Anlegen abgelehnt (Manifest nicht unterstützt) → mit `--provenance=false` und nur einer Plattform neu bauen und pushen.
-- `exec format error` im Log → `linux/amd64` gehört zu `x86_64`, `linux/arm64` zu `arm64`.
-- Lambda darf das Image nicht lesen → deinem Benutzer `ecr:GetRepositoryPolicy` und `ecr:SetRepositoryPolicy` geben, neu versuchen.
-- Neuer Push, aber alter Code → `update-function-code` ausführen.
-- Zip-Funktion lässt sich nicht auf Image umstellen → neue Funktion anlegen.
+- Image abgelehnt → mit `--provenance=false` und nur einer Plattform neu bauen.
+- `exec format error` → `amd64` gehört zu **x86_64**, `arm64` zu **arm64**.
+- Lambda darf das Image nicht lesen → dein Benutzer braucht `ecr:GetRepositoryPolicy` und `ecr:SetRepositoryPolicy`.
+- Alter Code läuft → nach dem Push auch ausrollen.
 
 ## Aufräumen
-```bash
-aws lambda delete-function --function-name $NAME
-aws iam detach-role-policy --role-name $NAME-rolle \
-  --policy-arn arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
-aws iam delete-role --role-name $NAME-rolle
-aws ecr delete-repository --repository-name $NAME --force
-aws logs delete-log-group --log-group-name /aws/lambda/$NAME
-```
+Funktion löschen, dann ECR-Repository, Rolle und Log Group.
 
 ## Mehr dazu
-- [AWS: Python-Funktion als Container-Image](https://docs.aws.amazon.com/lambda/latest/dg/python-image.html)
-- [AWS: Anforderungen an das Image](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html)
-- [Repository anlegen, Image pushen](../ecr/repository-anlegen-image-pushen.md)
+[Lambda einfach erklärt](einfach-erklaert.md) · [Image pushen](../ecr/repository-anlegen-image-pushen.md) · [AWS: Python als Image](https://docs.aws.amazon.com/lambda/latest/dg/python-image.html) · [AWS: Anforderungen](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html)

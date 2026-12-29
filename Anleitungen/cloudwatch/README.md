@@ -4,6 +4,8 @@
 
 Wofür: Metriken, Logs und Alarme.
 
+**Neu hier oder unbekannte Aufgabe? Zuerst: [CloudWatch einfach erklärt](einfach-erklaert.md)**
+
 ## Aufgaben
 
 Zuerst selbst versuchen, dann die Lösung lesen.
@@ -18,6 +20,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 
 | Anleitung | Stichwörter |
 |---|---|
+| [CloudWatch einfach erklärt](einfach-erklaert.md) | cloudwatch, einfach erklärt, überblick, welcher alarm, monitoring, unbekannte aufgabe |
 | [Alarm mit Metric Math (z. B. Fehlerquote in Prozent)](alarm-mit-metric-math.md) | metric math, expression, fehlerquote, error rate, prozent, put-metric-alarm, metrics, ReturnData, errors / invocations |
 | [CloudWatch-Alarm mit SNS-Benachrichtigung](alarm-mit-sns.md) | cloudwatch, alarm, put-metric-alarm, sns, benachrichtigung, threshold, schwellwert, statistic, sum, average, period, evaluation periods, cpu alarm, lambda errors, treat missing data, set-alarm-state |
 | [Alarm startet eine hängende Instanz neu](alarm-startet-instanz-neu.md) | reboot, recover, neu starten, status check, StatusCheckFailed_Instance, StatusCheckFailed_System, arn:aws:automate, alarm action, ec2 aktion, selbstheilung |
@@ -26,7 +29,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 | [Composite Alarm: nur melden, wenn zwei Alarme zutreffen](composite-alarm.md) | composite alarm, zusammengesetzter alarm, alarm rule, AND, OR, NOT, put-composite-alarm, weniger fehlalarme, actions suppressor |
 | [CloudWatch-Dashboard anlegen](dashboard-anlegen.md) | cloudwatch, dashboard, widget, put-dashboard, dashboard body, metrik widget, text widget, alarm widget, line graph, number, übersicht, get-dashboard |
 | [Eigene Metrik an CloudWatch senden (Custom Metric)](eigene-metrik-senden.md) | cloudwatch, eigene metrik, custom metric, put-metric-data, namespace, dimension, unit, einheit, list-metrics, get-metric-statistics, boto3 put_metric_data, metriken |
-| [Logs live mitlesen (Live Tail und CLI)](live-tail-und-logs-mit-cli-verfolgen.md) | live tail, logs tail, follow, aws logs tail, start-live-tail, filter-log-events, echtzeit, mitlesen, fehler suchen, filter pattern |
+| [Logs live mitlesen (Live Tail)](live-tail-und-logs-mit-cli-verfolgen.md) | live tail, logs tail, follow, aws logs tail, start-live-tail, filter-log-events, echtzeit, mitlesen, fehler suchen, filter pattern |
 | [Log Group mit Aufbewahrung und KMS-Key anlegen](log-group-mit-retention-und-kms.md) | log group, retention, aufbewahrung, never expire, kms, verschlüsselung, associate-kms-key, put-retention-policy, key policy, logs.eu-central-1.amazonaws.com |
 | [CloudWatch Logs Insights: Logs abfragen](logs-insights-abfrage.md) | cloudwatch, logs insights, abfrage, query, fields, filter, stats, sort, limit, bin, @message, @timestamp, lambda report, fehler zählen, start-query, get-query-results |
 | [Logs einmalig nach S3 exportieren](logs-nach-s3-exportieren.md) | export task, create-export-task, logs archivieren, s3 export, bucket policy, GetBucketAcl failed, PutObject call on the given bucket failed, millisekunden |

@@ -1,89 +1,56 @@
 [Startseite](../../README.md) · [SNS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Filter Policy: Abo bekommt nur passende Nachrichten
 
 **Dienst:** SNS, SQS · **Stichwörter:** sns, filter policy, FilterPolicy, FilterPolicyScope, MessageBody, MessageAttributes, nachricht filtern, numeric, NumberOfNotificationsFilteredOut
 
 ## Ziel
-`grosse-bestellungen` bekommt nur Nachrichten mit `typ` = `bestellung` und `betrag` ab 100. Gefiltert wird nach dem JSON-Inhalt.
+Ein Filter am Abo: Der Empfänger bekommt nur Nachrichten, die passen. Hier nur Bestellungen ab 100 Franken.
 
 ## Voraussetzungen
-`jq` ist installiert. Der Sender schickt gültiges JSON als Nachricht.
+Ein Topic mit Abo, z. B. aus [Fan-out an zwei Queues](fanout-an-zwei-queues.md).
 
 ## Schritte in der Konsole
 1. SNS → **Subscriptions** → Abo wählen → **Edit**.
 2. **Subscription filter policy** aufklappen und einschalten.
-3. Scope **Message body** wählen.
-4. JSON aus Schritt 3 der CLI einfügen → **Save changes**.
+3. Scope **Message body** wählen. Dann schaut der Filter in den Text, und der muss JSON sein.
+4. Einfügen → **Save changes**.
+   ```json
+   {
+     "typ": ["bestellung"],
+     "betrag": [{ "numeric": [">=", 100] }]
+   }
+   ```
 
-## Schritte mit der CLI
-```bash
-# 1. Topic und Queue, Queue lässt das Topic senden
-TOPIC_ARN=$(aws sns create-topic --name filter-topic --query TopicArn --output text)
-QUEUE_URL=$(aws sqs create-queue --queue-name grosse-bestellungen --query QueueUrl --output text)
-QUEUE_ARN=$(aws sqs get-queue-attributes --queue-url "$QUEUE_URL" \
-  --attribute-names QueueArn --query Attributes.QueueArn --output text)
-cat > queue-policy.json <<EOF
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Principal": { "Service": "sns.amazonaws.com" },
-      "Action": "sqs:SendMessage",
-      "Resource": "$QUEUE_ARN",
-      "Condition": { "ArnEquals": { "aws:SourceArn": "$TOPIC_ARN" } }
-    }
-  ]
-}
-EOF
-jq -n --rawfile p queue-policy.json '{Policy: $p}' > queue-attribute.json
-aws sqs set-queue-attributes --queue-url "$QUEUE_URL" --attributes file://queue-attribute.json
+Mehrere Felder: Alle müssen passen. Mehrere Werte in einer Liste: Einer reicht.
 
-# 2. Abo
-ABO_ARN=$(aws sns subscribe --topic-arn "$TOPIC_ARN" --protocol sqs \
-  --notification-endpoint "$QUEUE_ARN" --return-subscription-arn \
-  --query SubscriptionArn --output text)
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| Filtern nach Attribut (Etikett an der Nachricht) | Scope **Message attributes** |
+| Bestellung oder Retoure | `"typ": ["bestellung", "retoure"]` |
+| Alles ausser Test | `"typ": [{"anything-but": ["test"]}]` |
+| Beginnt mit «CH-» | `"nr": [{"prefix": "CH-"}]` |
 
-# 3. Filter: zuerst Scope, dann Policy
-cat > filter.json <<'EOF'
-{
-  "typ": ["bestellung"],
-  "betrag": [{ "numeric": [">=", 100] }]
-}
-EOF
-aws sns set-subscription-attributes --subscription-arn "$ABO_ARN" \
-  --attribute-name FilterPolicyScope --attribute-value MessageBody
-aws sns set-subscription-attributes --subscription-arn "$ABO_ARN" \
-  --attribute-name FilterPolicy --attribute-value file://filter.json
+## Prüfen
+Bis zu 15 Minuten warten. Dann Topic → **Publish message**, zweimal:
+```json
+{"typ": "bestellung", "betrag": 250}
 ```
-Mehrere Felder = alle müssen passen. Mehrere Werte in einer Liste = einer reicht. Ohne Scope `MessageBody` filtert SNS nach Message Attributes.
-
-## Prüfen, ob es geht
-Ein neuer Filter braucht bis zu 15 Minuten, bis er überall wirkt.
-```bash
-aws sns publish --topic-arn "$TOPIC_ARN" --message '{"typ":"bestellung","betrag":250}'
-aws sns publish --topic-arn "$TOPIC_ARN" --message '{"typ":"bestellung","betrag":20}'
-aws sqs receive-message --queue-url "$QUEUE_URL" --wait-time-seconds 20 \
-  --max-number-of-messages 10 --query 'Messages[].Body'
+```json
+{"typ": "bestellung", "betrag": 20}
 ```
-Erwartet: nur die Nachricht mit Betrag 250.
+Nur die Nachricht mit 250 kommt an.
 
 ## Typische Fehler
-- Es kommt gar nichts → Scope steht noch auf `MessageAttributes` → Schritt 3 wiederholen.
-- Es kommt noch alles → Filter ist noch nicht aktiv → bis 15 Minuten warten.
-- Zahl passt nicht → sie steht im JSON in Anführungszeichen → ohne senden.
+- Nichts kommt an → Scope passt nicht zur Nachricht.
+- Alles kommt an → Filter ist noch nicht aktiv. Warten.
+- Zahl passt nicht → im JSON steht sie in Anführungszeichen. Diese weglassen.
 
 ## Aufräumen
-```bash
-aws sns delete-topic --topic-arn "$TOPIC_ARN"
-aws sqs delete-queue --queue-url "$QUEUE_URL"
-rm -f queue-policy.json queue-attribute.json filter.json
-```
+Am Abo die Filter Policy ausschalten, oder Abo, Topic und Queue löschen.
 
 ## Mehr dazu
-- [AWS: Filter Policys](https://docs.aws.amazon.com/sns/latest/dg/sns-subscription-filter-policies.html)
-- [AWS: Zahlen vergleichen](https://docs.aws.amazon.com/sns/latest/dg/numeric-value-matching.html)
-- [Fan-out an zwei Queues](fanout-an-zwei-queues.md)
+[SNS einfach erklärt](einfach-erklaert.md) · [Üben](aufgaben/nur-bestimmte-nachrichten-zustellen.md) · [AWS: Filter Policys](https://docs.aws.amazon.com/sns/latest/dg/sns-subscription-filter-policies.html) · [AWS: Zahlen vergleichen](https://docs.aws.amazon.com/sns/latest/dg/numeric-value-matching.html)

@@ -1,108 +1,58 @@
 [Startseite](../../README.md) · [CloudWatch](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+
+**Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Log Group mit Aufbewahrung und KMS-Key anlegen
 
 **Dienst:** CloudWatch Logs, KMS · **Stichwörter:** log group, retention, aufbewahrung, never expire, kms, verschlüsselung, associate-kms-key, put-retention-policy, key policy, logs.eu-central-1.amazonaws.com
 
 ## Ziel
-Die Log Group `/firma/app` löscht Logs nach 30 Tagen und verschlüsselt sie mit dem eigenen Key `alias/app-logs`.
-
-## Voraussetzungen
-Rechte für CloudWatch Logs und KMS. Ein eigener KMS-Key kostet laufend.
+Eine Log Group ist ein Ordner für Logs. `/firma/app` löscht Logs nach 30 Tagen und verschlüsselt sie mit einem eigenen Schlüssel (KMS-Key).
 
 ## Schritte in der Konsole
-1. KMS → **Customer managed keys** → **Create key** → **Symmetric**, **Encrypt and decrypt** → Alias `app-logs` → **Next** bis zum Ende → **Finish**.
-2. Key öffnen → **Key policy** → **Edit** → Statement `LogsDarfVerschluesseln` (unten) ergänzen → **Save changes**.
-3. ARN des Keys kopieren.
-4. CloudWatch → **Log groups** → **Create log group**.
-5. Name `/firma/app`, **Retention setting** `1 month (30 days)`, **KMS key ARN** einfügen → **Create**.
+1. KMS → **Customer managed keys** → **Create key** → **Symmetric**, **Encrypt and decrypt** → **Next**.
+2. Alias `app-logs` → **Next** bis zum Ende → **Finish**.
+3. Key öffnen → **Key policy** → **Edit**.
+4. Diesen Block in die Liste `Statement` einfügen, mit Komma getrennt. Konto und Region anpassen → **Save changes**.
+   ```json
+   {
+     "Sid": "LogsDarfVerschluesseln",
+     "Effect": "Allow",
+     "Principal": { "Service": "logs.eu-central-1.amazonaws.com" },
+     "Action": ["kms:Encrypt", "kms:Decrypt", "kms:ReEncrypt*", "kms:GenerateDataKey*", "kms:Describe*"],
+     "Resource": "*",
+     "Condition": { "ArnEquals": {
+       "kms:EncryptionContext:aws:logs:arn": "arn:aws:logs:eu-central-1:111122223333:log-group:/firma/app"
+     } }
+   }
+   ```
+5. ARN des Keys (seine eindeutige Adresse) kopieren.
+6. CloudWatch → **Log groups** → **Create log group**.
+7. Name `/firma/app`, **Retention setting** `1 month (30 days)`, **KMS key ARN** einfügen → **Create**.
 
-Bei einer **bestehenden** Log Group geht der Key nur mit der CLI (Schritt 4 unten).
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| Nur Aufbewahrung, kein Key | nur Schritte 6 und 7, ohne ARN |
+| Aufbewahrung bei bestehender Log Group | in der Spalte **Retention** auf den Wert klicken |
+| Key für bestehende Log Group | geht nur in der CloudShell, siehe unten |
 
-## Schritte mit der CLI
 ```bash
-export AWS_REGION=eu-central-1
-KONTO=$(aws sts get-caller-identity --query Account --output text)
-LOG_GROUP=/firma/app
-
-# 1. Key Policy: Konto verwaltet, CloudWatch Logs darf verschlüsseln
-cat > key-policy.json <<EOF
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "KontoVerwaltet",
-      "Effect": "Allow",
-      "Principal": { "AWS": "arn:aws:iam::${KONTO}:root" },
-      "Action": "kms:*",
-      "Resource": "*"
-    },
-    {
-      "Sid": "LogsDarfVerschluesseln",
-      "Effect": "Allow",
-      "Principal": { "Service": "logs.${AWS_REGION}.amazonaws.com" },
-      "Action": [
-        "kms:Encrypt",
-        "kms:Decrypt",
-        "kms:ReEncrypt*",
-        "kms:GenerateDataKey*",
-        "kms:Describe*"
-      ],
-      "Resource": "*",
-      "Condition": {
-        "ArnEquals": {
-          "kms:EncryptionContext:aws:logs:arn": "arn:aws:logs:${AWS_REGION}:${KONTO}:log-group:${LOG_GROUP}"
-        }
-      }
-    }
-  ]
-}
-EOF
-
-# 2. Key und Alias
-KEY_ARN=$(aws kms create-key --description "App Logs" \
-  --policy file://key-policy.json --query KeyMetadata.Arn --output text)
-aws kms create-alias --alias-name alias/app-logs --target-key-id $KEY_ARN
-
-# 3. Neue Log Group
-aws logs create-log-group --log-group-name $LOG_GROUP --kms-key-id $KEY_ARN
-aws logs put-retention-policy --log-group-name $LOG_GROUP --retention-in-days 30
-
-# 4. Nur wenn die Log Group schon besteht: Key nachträglich verbinden
-aws logs associate-kms-key --log-group-name $LOG_GROUP --kms-key-id $KEY_ARN
+aws logs associate-kms-key --log-group-name /firma/app --kms-key-id ARN-DES-KEYS
 ```
 
-## Prüfen, ob es geht
-```bash
-aws logs describe-log-groups --log-group-name-prefix $LOG_GROUP \
-  --query 'logGroups[].[logGroupName,retentionInDays,kmsKeyId]' --output table
-
-# Testeintrag schreiben und lesen
-aws logs create-log-stream --log-group-name $LOG_GROUP --log-stream-name test
-aws logs put-log-events --log-group-name $LOG_GROUP --log-stream-name test \
-  --log-events timestamp=$(date +%s000),message=hallo
-sleep 5
-aws logs tail $LOG_GROUP --since 5m
-```
-Erwartet: `30`, die ARN des Keys und die Zeile `hallo`.
+## Prüfen
+Log Group öffnen: Dort stehen 30 Tage und die ARN des Keys.
 
 ## Typische Fehler
-- `The specified KMS key does not exist or is not allowed to be used` → Key Policy fehlt, Region im Principal falsch oder Name der Log Group anders.
-- Leser bekommen `AccessDenied` → `kms:Decrypt` auf den Key fehlt.
-- Retention steht auf `Never expire` → `put-retention-policy` vergessen.
-- Alte Logs sind nicht mit dem Key verschlüsselt → er gilt nur für neue Einträge.
-- Asymmetrischer Key → geht nicht, nur symmetrische Keys.
+- `The specified KMS key does not exist or is not allowed to be used` → Region, Konto oder Name in der Key Policy falsch.
+- `AccessDenied` beim Lesen → `kms:Decrypt` fehlt.
+- Alte Logs → nur neue Logs bekommen den Key.
 
 ## Aufräumen
-```bash
-aws logs delete-log-group --log-group-name $LOG_GROUP
-aws kms delete-alias --alias-name alias/app-logs
-aws kms schedule-key-deletion --key-id $KEY_ARN --pending-window-in-days 7
-```
+Zuerst die Log Group löschen, dann den Key zum Löschen vormerken. Er kostet laufend. Ohne Key sind die Logs nicht mehr lesbar.
 
 ## Mehr dazu
-- AWS: [Logs mit KMS verschlüsseln](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/encrypt-log-data-kms.html), [Log Groups](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html)
-- [Eigener KMS-Key](../kms/eigenen-key-mit-alias-und-rotation.md)
-- [Policy: Retention setzen](../../Policy/cloudwatch/logs-retention-setzen.md)
+[CloudWatch einfach erklärt](einfach-erklaert.md) · [Eigener KMS-Key](../kms/eigenen-key-mit-alias-und-rotation.md) · [AWS: Logs verschlüsseln](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/encrypt-log-data-kms.html)

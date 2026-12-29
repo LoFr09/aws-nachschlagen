@@ -1,55 +1,48 @@
 [Startseite](../../README.md) · [S3](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Presigned URL für ein privates Objekt erzeugen
 
 **Dienst:** S3 · **Stichwörter:** s3, presigned url, presign, vorsigniert, temporärer link, download link, teilen, share, expires-in, ablaufzeit, privat, getobject
 
 ## Ziel
-Ein Objekt aus einem privaten Bucket für eine begrenzte Zeit per Link herunterladbar machen, ohne den Bucket zu öffnen.
+Ein Link, mit dem jemand eine private Datei für kurze Zeit herunterladen kann. Der Bucket bleibt privat.
 
 ## Voraussetzungen
-- Privater Bucket mit einem Objekt, siehe [bucket-privat-versioning-verschluesselung.md](bucket-privat-versioning-verschluesselung.md).
-- Der Link handelt mit den Rechten dessen, der ihn erzeugt. Diese Identität braucht `s3:GetObject` auf das Objekt, bei SSE-KMS auch `kms:Decrypt`.
+Der Link hat **deine** Rechte. Du brauchst `s3:GetObject` auf die Datei: [Policy](../../Policy/s3/s3-ein-objekt-lesen.md). Bei KMS-Verschlüsselung auch [`kms:Decrypt`](../../Policy/secrets-ssm-kms/kms-key-nutzen.md).
 
 ## Schritte in der Konsole
-1. S3 → General purpose buckets → `firma-reports` → in der Objects-Liste das Objekt anhaken.
-2. Object actions → Share with a presigned URL.
-3. Gültigkeit eintragen (in der Konsole höchstens 12 Stunden).
-4. Create presigned URL. Die URL ist danach in der Zwischenablage.
+1. S3 → **General purpose buckets** → `firma-reports`.
+2. Datei anhaken.
+3. **Object actions** → **Share with a presigned URL**.
+4. Dauer eintragen, höchstens 12 Stunden.
+5. **Create presigned URL**. Der Link ist kopiert.
 
-## Schritte mit der CLI
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| länger als 12 Stunden, bis 7 Tage | nur per CLI, siehe unten |
+| Link zum **Hochladen** | geht nur mit Code: [AWS-Beispiel](https://docs.aws.amazon.com/AmazonS3/latest/userguide/PresignedUrlUploadObject.html) |
+| Dateien hinter CloudFront | [Signed URL](../cloudfront/signed-urls-mit-key-group.md) |
+
+In der CloudShell (Befehlszeile in der Konsole), Dauer in Sekunden:
+
 ```bash
-BUCKET=firma-reports
-KEY=reports/monat.csv
-
-# Link fuer 1 Stunde (3600 Sekunden). Standard ohne Angabe: 3600, Maximum: 604800 (7 Tage)
-URL=$(aws s3 presign s3://$BUCKET/$KEY --expires-in 3600 --region eu-central-1)
-echo "$URL"
+aws s3 presign s3://firma-reports/reports/monat.csv --expires-in 604800 --region eu-central-1
 ```
-`aws s3 presign` erzeugt nur Links zum Herunterladen (GET). Für Upload-Links braucht es ein SDK, zum Beispiel boto3 mit `generate_presigned_url`.
 
-## Prüfen, ob es geht
-```bash
-curl -s -o /dev/null -w '%{http_code}\n' "$URL"
-# erwartet: 200
-
-curl -s -o /dev/null -w '%{http_code}\n' "https://firma-reports.s3.eu-central-1.amazonaws.com/reports/monat.csv"
-# erwartet: 403, denn ohne Signatur ist das Objekt privat
-```
-Die URL immer in Anführungszeichen setzen, sonst schneidet die Shell sie am `&` ab.
+## Prüfen
+1. Link im privaten Browserfenster öffnen: Die Datei kommt.
+2. Nur den Teil vor `?` öffnen: `AccessDenied`.
 
 ## Typische Fehler
-- Link liefert 403 → die erzeugende Identität darf das Objekt selbst nicht lesen (oder bei SSE-KMS fehlt `kms:Decrypt`) → Rechte der Identität prüfen, nicht die des Empfängers.
-- Link läuft früher ab als eingestellt → mit temporären Zugangsdaten (Rolle, Lab-Konto) erzeugt; der Link gilt nicht länger als diese Zugangsdaten (nicht in der Doku nachgelesen) → mit langlebigen Zugangsdaten erzeugen oder kürzere Zeit wählen.
-- Signatur-Fehler → Region nicht gesetzt oder falsch; die CLI-Hilfe verlangt, dass die Region für presign ausdrücklich konfiguriert ist → `--region` passend zum Bucket angeben.
-- Link ohne Wirkung in curl → URL ohne Anführungszeichen übergeben → `"$URL"`.
+- Link gibt 403 → du selbst darfst die Datei nicht lesen.
+- Link endet zu früh → mit einer Rolle angemeldet. Dann gilt er nur, bis deine Anmeldung abläuft.
+- Signatur-Fehler → Link unvollständig kopiert oder falsche Region.
 
 ## Aufräumen
-Nichts. Der Link läuft von selbst ab. Wer ihn vorher ungültig machen will, muss die Rechte der erzeugenden Identität entziehen oder das Objekt löschen.
+Nichts. Der Link läuft ab.
 
-## Passende Policys
-- [../../Policy/s3/s3-ein-objekt-lesen.md](../../Policy/s3/s3-ein-objekt-lesen.md)
-- [../../Policy/s3/s3-getobject-lesen.md](../../Policy/s3/s3-getobject-lesen.md)
-- [../../Policy/secrets-ssm-kms/kms-key-nutzen.md](../../Policy/secrets-ssm-kms/kms-key-nutzen.md)
+## Mehr dazu
+[S3 einfach erklärt](einfach-erklaert.md) · [AWS: Presigned URL](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html)

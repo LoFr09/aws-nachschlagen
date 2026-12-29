@@ -1,16 +1,16 @@
 [Startseite](../../README.md) · [SNS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Raw Message Delivery: nur der reine Text kommt an
 
 **Dienst:** SNS, SQS · **Stichwörter:** sns, raw message delivery, RawMessageDelivery, json hülle, envelope, Message feld, sqs body, KeyError, message attributes
 
 ## Ziel
-In der Queue steht genau die gesendete Nachricht, ohne das SNS-JSON drumherum.
+SNS packt deine Nachricht normal in einen JSON-Umschlag mit Betreff, Zeit und mehr. Mit Raw Message Delivery kommt nur der reine Text an.
 
 ## Voraussetzungen
-`jq` ist installiert. Abo vom Typ SQS, HTTP/S oder Firehose. Bei Lambda und Mail gibt es die Einstellung nicht.
+Ein Abo vom Typ SQS, HTTP/S oder Firehose. Bei Lambda und Mail gibt es die Einstellung nicht.
 
 ## Schritte in der Konsole
 1. SNS → **Topics** → Topic öffnen.
@@ -18,62 +18,25 @@ In der Queue steht genau die gesendete Nachricht, ohne das SNS-JSON drumherum.
 3. **Enable raw message delivery** anhaken.
 4. **Save changes**.
 
-## Schritte mit der CLI
-```bash
-# 1. Topic und Queue, Queue lässt das Topic senden
-TOPIC_ARN=$(aws sns create-topic --name raw-topic --query TopicArn --output text)
-QUEUE_URL=$(aws sqs create-queue --queue-name raw-queue --query QueueUrl --output text)
-QUEUE_ARN=$(aws sqs get-queue-attributes --queue-url "$QUEUE_URL" \
-  --attribute-names QueueArn --query Attributes.QueueArn --output text)
-cat > queue-policy.json <<EOF
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Principal": { "Service": "sns.amazonaws.com" },
-      "Action": "sqs:SendMessage",
-      "Resource": "$QUEUE_ARN",
-      "Condition": { "ArnEquals": { "aws:SourceArn": "$TOPIC_ARN" } }
-    }
-  ]
-}
-EOF
-jq -n --rawfile p queue-policy.json '{Policy: $p}' > queue-attribute.json
-aws sqs set-queue-attributes --queue-url "$QUEUE_URL" --attributes file://queue-attribute.json
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Nimm |
+|---|---|
+| «Nur der Inhalt soll in der Queue stehen» | Raw einschalten |
+| Attribute sollen an der SQS-Nachricht hängen | Raw einschalten |
+| Empfänger braucht Betreff oder Topic-ARN | Raw aus lassen |
+| Ohne Raw in Python lesen | `json.loads(body)["Message"]` |
 
-# 2. Abo
-ABO_ARN=$(aws sns subscribe --topic-arn "$TOPIC_ARN" --protocol sqs \
-  --notification-endpoint "$QUEUE_ARN" --return-subscription-arn \
-  --query SubscriptionArn --output text)
-
-# 3. Raw einschalten
-aws sns set-subscription-attributes --subscription-arn "$ABO_ARN" \
-  --attribute-name RawMessageDelivery --attribute-value true
-```
-
-## Prüfen, ob es geht
-```bash
-aws sns publish --topic-arn "$TOPIC_ARN" --message '{"bestellung":"A-100"}'
-aws sqs receive-message --queue-url "$QUEUE_URL" --wait-time-seconds 20 \
-  --query 'Messages[0].Body' --output text
-```
-Erwartet: genau `{"bestellung":"A-100"}`. Ohne Raw stünde dort ein JSON mit `"Type" : "Notification"`.
+## Prüfen
+1. **Publish message** mit `{"bestellung":"A-100"}`.
+2. Queue → **Poll for messages** → Nachricht öffnen: Dort steht genau `{"bestellung":"A-100"}`. Ohne Raw stünde dort `"Type" : "Notification"`.
 
 ## Typische Fehler
-- Empfänger bricht nach dem Umstellen ab → er liest noch das Feld `Message` → Code anpassen, der Body ist jetzt die Nachricht.
-- Attribute fehlen bei HTTP/S oder Firehose → mit Raw werden sie dort nicht mitgeschickt.
-- Einstellung wirkt nicht → sie gilt pro Abo → richtiges Abo prüfen.
-- Queue bleibt leer → Queue Policy fehlt oder ist noch keine 60 Sekunden alt → nochmals senden.
+- Programm stürzt nach dem Umstellen ab → es sucht noch das Feld `Message`. Code anpassen.
+- Attribute fehlen bei HTTP/S oder Firehose → Raw schickt sie dort nicht mit.
+- Wirkt nicht → die Einstellung gilt pro Abo. Richtiges Abo prüfen.
 
 ## Aufräumen
-```bash
-aws sns delete-topic --topic-arn "$TOPIC_ARN"
-aws sqs delete-queue --queue-url "$QUEUE_URL"
-rm -f queue-policy.json queue-attribute.json
-```
+Nichts. Zum Zurückstellen den Haken entfernen.
 
 ## Mehr dazu
-- [AWS: Raw Message Delivery](https://docs.aws.amazon.com/sns/latest/dg/sns-large-payload-raw-message-delivery.html)
-- [Fan-out an zwei Queues](fanout-an-zwei-queues.md)
-- [Message Attributes](../sqs/message-attributes-verwenden.md)
+[SNS einfach erklärt](einfach-erklaert.md) · [Fan-out](fanout-an-zwei-queues.md) · [Message Attributes](../sqs/message-attributes-verwenden.md) · [AWS: Raw Message Delivery](https://docs.aws.amazon.com/sns/latest/dg/sns-large-payload-raw-message-delivery.html)

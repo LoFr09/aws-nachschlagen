@@ -1,99 +1,47 @@
 [Startseite](../../README.md) · [Route 53](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Der Reihe nach prüfen](#der-reihe-nach-prüfen) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Der Reihe nach prüfen](#der-reihe-nach-prüfen) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Fehlersuche: DNS-Name löst nicht auf
 
 **Dienst:** Route 53 · **Stichwörter:** route53, fehlersuche, dns, nxdomain, servfail, name or service not known, could not resolve host, falsche ip, alte ip, dig, nslookup, name server, private hosted zone, ttl, cache
 
 ## Ziel
-Finden, warum ein Name nicht oder falsch auflöst. Zuerst Teil 1. Bei einer privaten Zone danach Teil 2.
+Finden, warum ein Name nicht zur richtigen Adresse führt.
 
-## Voraussetzungen
-`dig` (Amazon Linux: `sudo dnf install -y bind-utils`) und Leserechte auf Route 53.
-
-## Der Reihe nach prüfen
-
-### Teil 1: Öffentliche Zone
-**1. Was kommt zurück?**
-```bash
-NAME=www.example.com
-dig $NAME | grep -E 'status|ANSWER:'
-```
+## Was siehst du?
+Auf dem PC: `nslookup www.example.com`
 
 | Antwort | Heisst | Weiter bei |
 |---|---|---|
-| `NXDOMAIN` | Name gibt es nicht | 2 |
-| `NOERROR`, `ANSWER: 0` | Name gibt es, dieser Typ nicht | 2 |
-| `SERVFAIL` | Delegation oder DNSSEC kaputt | 3 |
-| falsche IP | alter Cache oder falsche Zone | 3, dann 4 |
+| `NXDOMAIN` | Name gibt es nicht | 1 |
+| leer, kein Fehler | dieser Typ fehlt | 1 |
+| `SERVFAIL` | Verweis oder DNSSEC (Signatur) kaputt | 2 |
+| falsche IP | alte Antwort oder falsche Zone | 2, dann 3 |
 
-**2. Steht der Eintrag richtig in der Zone?**
-```bash
-aws route53 list-hosted-zones-by-name --dns-name example.com \
-  --query 'HostedZones[].[Name,Id,Config.PrivateZone]' --output table
-ZONE_ID=Z0123456789ABCDEFGHIJ    # ID aus der Tabelle
-aws route53 list-resource-record-sets --hosted-zone-id $ZONE_ID \
-  --query 'ResourceRecordSets[].[Name,Type,TTL,ResourceRecords[0].Value,AliasTarget.DNSName]' --output table
-aws route53 test-dns-answer --hosted-zone-id $ZONE_ID --record-name $NAME --record-type A
-```
-Erwartet: `NOERROR` und die richtige IP. Sonst Eintrag korrigieren. Häufig: `www.example.com.example.com`, weil der ganze Name statt nur `www` eingetippt wurde.
+## Der Reihe nach prüfen
+**Öffentliche Zone**
+1. **Eintrag richtig?** Zone → **Test record** → Name und Typ → **Get response**. Falsch → Eintrag korrigieren. Oft steht er doppelt: `www.example.com.example.com`.
+2. **Name Server gleich?** `nslookup -type=NS example.com` mit **Hosted zone details** vergleichen. Verschieden → [ändern](domain-extern-registriert-nameserver-umstellen.md). Bei `SERVFAIL` dort den DS-Record prüfen.
+3. **Nur alt?** Stimmt **Test record**, warte die TTL (Merkzeit in Sekunden) ab.
 
-**3. Zeigt die Domain auf diese Zone?**
-```bash
-dig +short NS example.com
-aws route53 get-hosted-zone --id $ZONE_ID --query 'DelegationSet.NameServers' --output text
-```
-Erwartet: beide Male dieselben vier Server. Sonst beim Registrar die Server dieser Zone eintragen: [Name Server umstellen](domain-extern-registriert-nameserver-umstellen.md). Bei `SERVFAIL` dort auch den DS-Record (DNSSEC) prüfen.
+**Private Zone**
 
-**4. Ist es nur der Cache?**
-```bash
-NS=$(aws route53 get-hosted-zone --id $ZONE_ID --query 'DelegationSet.NameServers[0]' --output text)
-dig +short @$NS $NAME     # direkt bei Route 53
-dig +noall +answer $NAME  # über deinen DNS-Server
-```
-Erste Antwort neu, zweite alt → warten, bis die TTL (Zahl in der zweiten Ausgabe) abgelaufen ist.
+4. **Fragst du aus der VPC?** Auf einer Instanz: `getent hosts NAME`. Vom PC geht es nie.
+5. **VPC verknüpft?** Zone → **Hosted zone details**. Fehlt sie: [verknüpfen](private-hosted-zone-mehrere-vpcs.md).
+6. **DNS an?** VPC → **DNS resolution** und **DNS hostnames** müssen an sein: [Einschalten](../vpc/dns-einstellungen-und-dhcp-options.md).
+7. **Eigener DNS-Server im DHCP Option Set?** Er kennt die Zone nicht.
 
-### Teil 2: Private Zone in der VPC
-**5. Fragst du aus der VPC?** Private Namen lösen nur in verknüpften VPCs auf, nie vom eigenen PC.
-
-**6. Ist die VPC verknüpft?**
-```bash
-aws route53 get-hosted-zone --id $ZONE_ID --query VPCs
-```
-VPC fehlt → [Private Zone in mehreren VPCs](private-hosted-zone-mehrere-vpcs.md).
-
-**7. Ist DNS in der VPC an?**
-```bash
-VPC_ID=vpc-0123456789abcdef0    # deine VPC
-aws ec2 describe-vpc-attribute --vpc-id $VPC_ID --attribute enableDnsSupport
-aws ec2 describe-vpc-attribute --vpc-id $VPC_ID --attribute enableDnsHostnames
-```
-Beide müssen `true` sein → [DNS-Einstellungen](../vpc/dns-einstellungen-und-dhcp-options.md).
-
-**8. Fragt die Instanz den Amazon DNS?** Auf der Instanz:
-```bash
-dig +short @169.254.169.253 db.firma.internal
-dig +short db.firma.internal
-```
-Nur die erste Antwort stimmt → das DHCP Option Set zeigt auf einen anderen DNS-Server.
-
-## Prüfen, ob es geht
-```bash
-dig +short $NAME
-```
-Erwartet: die richtige IP. Öffnet die Seite trotzdem nicht, ist es kein DNS-Problem: [Instanz nicht erreichbar](../vpc/fehlersuche-instanz-nicht-erreichbar.md).
+## Prüfen
+`nslookup` zeigt die richtige IP. Seite lädt trotzdem nicht: [Instanz nicht erreichbar](../vpc/fehlersuche-instanz-nicht-erreichbar.md).
 
 ## Typische Fehler
-- Zwei Zonen mit gleichem Namen → Einträge stehen in der falschen.
-- Zone gelöscht und neu angelegt → neue Name Server, beim Registrar stehen noch die alten.
-- Private und öffentliche Zone mit gleichem Namen → in der VPC zählt nur die private. Eintrag dort ergänzen.
-- `dig` geht, Browser nicht → Browser oder Betriebssystem hat einen eigenen Cache. Neu starten.
+- Zwei gleiche Zonen → Eintrag steht in der falschen.
+- Zone neu angelegt → beim Registrar stehen alte Name Server.
+- Private und öffentliche Zone gleich benannt → in der VPC zählt nur die private.
 
 ## Aufräumen
-Nichts, es wurde nur gelesen.
+Nichts.
 
 ## Mehr dazu
-- AWS: [Neue DNS-Einstellungen wirken nicht](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/troubleshooting-new-dns-settings-not-in-effect.html)
-- AWS: [Domain nicht erreichbar](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/troubleshooting-domain-unavailable.html)
-- [Query Logging einschalten](query-logging-einschalten.md)
+[Route 53 einfach erklärt](einfach-erklaert.md) · [AWS-Doku](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/troubleshooting-domain-unavailable.html)

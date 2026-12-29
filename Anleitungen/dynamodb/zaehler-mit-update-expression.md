@@ -1,88 +1,67 @@
 [Startseite](../../README.md) · [DynamoDB](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+
+**Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Zähler hochzählen ohne vorher zu lesen
 
 **Dienst:** DynamoDB · **Stichwörter:** dynamodb, zähler, counter, atomic counter, update expression, add, set, if_not_exists, hochzählen, inkrementieren, besucherzähler, update-item, return-values, UPDATED_NEW
 
 ## Ziel
-Ein Zähler steigt bei jedem Aufruf um 1. Auch bei vielen gleichzeitigen Aufrufen geht keiner verloren.
-
-## Voraussetzungen
-Recht `dynamodb:UpdateItem` auf die Tabelle `Zaehler`, sie wird hier angelegt.
+Ein Zähler, z. B. für Besucher. Auch bei vielen Aufrufen gleichzeitig geht keiner verloren.
 
 ## Schritte in der Konsole
-Hochzählen geht nur über CLI oder Code. Tabelle anlegen:
-1. DynamoDB → **Tables** → **Create table**.
-2. Name `Zaehler`, Partition key `seite` (String) → **Create table**.
-
-## Schritte mit der CLI
-```bash
-# 1. Tabelle
-aws dynamodb create-table --table-name Zaehler \
-  --attribute-definitions AttributeName=seite,AttributeType=S \
-  --key-schema AttributeName=seite,KeyType=HASH \
-  --billing-mode PAY_PER_REQUEST
-aws dynamodb wait table-exists --table-name Zaehler
-
-# 2. Um 1 erhöhen. Fehlt das Item, entsteht es mit dem Wert 1.
-aws dynamodb update-item --table-name Zaehler \
-  --key '{"seite":{"S":"start"}}' \
-  --update-expression "ADD besuche :eins" \
-  --expression-attribute-values '{":eins":{"N":"1"}}' \
-  --return-values UPDATED_NEW
-
-# 3. Verringern, aber nie unter 0
-aws dynamodb update-item --table-name Zaehler \
-  --key '{"seite":{"S":"start"}}' \
-  --update-expression "SET besuche = besuche - :eins" \
-  --condition-expression "besuche >= :eins" \
-  --expression-attribute-values '{":eins":{"N":"1"}}' \
-  --return-values UPDATED_NEW
+1. DynamoDB → **Create table** → Name `Zaehler`, Partition key `seite` (String) → **Create table**.
+2. [Lambda anlegen](../lambda/funktion-mit-eigener-rolle-erstellen.md), Name `zaehlen`, Python.
+3. Lambda → **Configuration** → **Permissions** → Rolle anklicken → **Add permissions** → **Create inline policy** → **JSON**:
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Effect": "Allow",
+    "Action": "dynamodb:UpdateItem",
+    "Resource": "arn:aws:dynamodb:eu-central-1:111122223333:table/Zaehler"
+  }]
+}
 ```
-In Lambda (Umgebungsvariable `TABELLE` = `Zaehler`):
+4. **Configuration** → **Environment variables** → `TABELLE` = `Zaehler`.
+5. Code einfügen → **Deploy**:
 ```python
-import json
-import os
-import boto3
+import json, os, boto3
 
 tabelle = boto3.resource("dynamodb").Table(os.environ["TABELLE"])
 
-def handler(event, context):
+def lambda_handler(event, context):
     antwort = tabelle.update_item(
         Key={"seite": "start"},
         UpdateExpression="ADD besuche :eins",
         ExpressionAttributeValues={":eins": 1},
-        ReturnValues="UPDATED_NEW",
-    )
+        ReturnValues="UPDATED_NEW")
     return {"statusCode": 200, "body": json.dumps({"besuche": int(antwort["Attributes"]["besuche"])})}
 ```
 
-## Prüfen, ob es geht
-```bash
-for i in $(seq 1 10); do
-  aws dynamodb update-item --table-name Zaehler --key '{"seite":{"S":"test"}}' \
-    --update-expression "ADD besuche :eins" \
-    --expression-attribute-values '{":eins":{"N":"1"}}' &
-done; wait
-aws dynamodb get-item --table-name Zaehler --key '{"seite":{"S":"test"}}' --consistent-read
-# erwartet: besuche "10"
-```
+`ADD` legt den Eintrag beim ersten Mal selbst an.
+
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| um 5 erhöhen | `":eins": 5` |
+| herunterzählen | `":eins": -1` |
+| nie unter 0 | dazu `ConditionExpression="besuche > :null"` und `":null": 0` |
+| über eine Webadresse | [HTTP API](../api-gateway/http-api-mit-lambda.md) davor |
+
+## Prüfen
+Reiter **Test** dreimal ausführen. Die Zahl steigt: 1, 2, 3. In `Zaehler` steht `besuche` = `3`.
 
 ## Typische Fehler
-- `An operand in the update expression has an incorrect data type` → Attribut ist ein String, als `N` speichern.
-- `The provided expression refers to an attribute that does not exist` → `SET x = x + :eins` auf ein neues Item, stattdessen `ADD x :eins` nehmen.
-- Zähler zu hoch → ein Aufruf wurde nach einem Timeout wiederholt und zählt doppelt.
-- `Decimal is not JSON serializable` in Lambda → Wert mit `int()` umwandeln.
-- Zähler zu tief → Code liest zuerst und schreibt dann, stattdessen `update-item` nehmen.
+- «incorrect data type» → `besuche` ist als Text gespeichert, Eintrag löschen.
+- `Decimal is not JSON serializable` → `int()` um den Wert fehlt.
+- Zahl zu tief → der Code liest zuerst und schreibt dann. `ADD` nehmen.
+- Zahl zu hoch → ein Aufruf wurde wiederholt und zählt doppelt.
 
 ## Aufräumen
-```bash
-aws dynamodb delete-table --table-name Zaehler
-```
+Lambda, Rolle und Tabelle `Zaehler` löschen.
 
 ## Mehr dazu
-- [AWS: Update Expressions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.UpdateExpressions.html)
-- [Bedingtes Schreiben](bedingtes-schreiben-gegen-ueberschreiben.md)
-- [Policy: Lambda auf DynamoDB](../../Policy/lambda/lambda-dynamodb.md)
+[DynamoDB einfach erklärt](einfach-erklaert.md) · [Policy: Lambda auf DynamoDB](../../Policy/lambda/lambda-dynamodb.md) · [AWS: Update Expressions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.UpdateExpressions.html)

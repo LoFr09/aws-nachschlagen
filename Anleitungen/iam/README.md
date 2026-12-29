@@ -4,6 +4,8 @@
 
 Wofür: wer darf was.
 
+**Neu hier oder unbekannte Aufgabe? Zuerst: [IAM einfach erklärt](einfach-erklaert.md)**
+
 ## Aufgaben
 
 Zuerst selbst versuchen, dann die Lösung lesen.
@@ -17,6 +19,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 
 | Anleitung | Stichwörter |
 |---|---|
+| [IAM einfach erklärt](einfach-erklaert.md) | iam, einfach erklärt, überblick, benutzer, gruppe, rolle, policy, welche rechte, unbekannte aufgabe |
 | [Policy mit dem Access Analyzer prüfen](access-analyzer-policy-pruefen.md) | access analyzer, validate-policy, policy prüfen, findings, SECURITY_WARNING, ERROR, INVALID_ACTION, PASS_ROLE_WITH_STAR_IN_RESOURCE, tippfehler in policy, zu viele rechte |
 | [IAM-Benutzer und Gruppe anlegen, Rechte über die Gruppe geben](benutzer-und-gruppe-anlegen.md) | iam user, benutzer, gruppe, user group, add-user-to-group, attach-group-policy, konsolenzugang, login profile, passwort, readonlyaccess, least privilege |
 | [Credential Report und letzte Nutzung](credential-report-und-letzte-nutzung.md) | credential report, audit, letzte nutzung, last accessed, unbenutzte benutzer, mfa fehlt, alter schlüssel, password_last_used, access_key_1_last_used_date, get-service-last-accessed-details, zu viele rechte |

@@ -4,6 +4,8 @@
 
 Wofür: virtuelle Server.
 
+**Neu hier oder unbekannte Aufgabe? Zuerst: [EC2 einfach erklärt](einfach-erklaert.md)**
+
 ## Aufgaben
 
 Zuerst selbst versuchen, dann die Lösung lesen.
@@ -18,6 +20,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 
 | Anleitung | Stichwörter |
 |---|---|
+| [EC2 einfach erklärt](einfach-erklaert.md) | ec2, ebs, einfach erklärt, überblick, server, instanz, festplatte, welcher weg, unbekannte aufgabe |
 | [Eigenes AMI aus einer Instanz erstellen und davon starten](ami-aus-instanz-erstellen.md) | ami, image, golden image, create-image, eigenes abbild, no-reboot, deregister, snapshot, owners self, vorlage, launch template ami |
 | [Elastic IP anlegen und einer Instanz zuweisen](elastic-ip-zuweisen.md) | elastic ip, eip, feste ip, statische ip, allocate-address, associate-address, release-address, öffentliche ip bleibt, kosten |
 | [IMDSv2: Metadaten mit Token abfragen (Instance-ID, AZ, IP)](imdsv2-metadaten-mit-token-abfragen.md) | imdsv2, imds, instance metadata, metadaten, token, put, 169.254.169.254, instance-id, http-tokens required, 401 unauthorized, curl, hop limit |

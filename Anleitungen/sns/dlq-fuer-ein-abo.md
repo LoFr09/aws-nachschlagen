@@ -1,88 +1,62 @@
 [Startseite](../../README.md) · [SNS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+
+**Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Dead-Letter Queue für ein SNS-Abo
 
 **Dienst:** SNS, SQS · **Stichwörter:** sns, dlq, dead-letter queue, abo, redrive policy, RedrivePolicy, deadLetterTargetArn, zustellung fehlgeschlagen, NumberOfNotificationsFailed
 
 ## Ziel
-Kann SNS eine Nachricht nicht zustellen, landet sie in `abo-dlq` statt verloren zu gehen.
+Kann SNS eine Nachricht nicht zustellen, geht sie normal verloren. Mit einer Dead-Letter Queue (DLQ, Kasten für gescheiterte Nachrichten) bleibt sie erhalten.
+
+**Merke:** Die DLQ hängt am **Abo**, nicht am Topic.
 
 ## Voraussetzungen
-`jq` ist installiert. Die DLQ hängt am **Abo**, nicht am Topic, und liegt im selben Konto und in derselben Region.
+Ein Topic mit Abo, hier `meldungen-topic`. Die DLQ liegt im selben Konto und in derselben Region.
 
 ## Schritte in der Konsole
-1. SQS → **Create queue** → **Standard** → Name `abo-dlq` → **Create queue**.
-2. Bei der Queue **Edit** → **Access policy**: JSON aus Schritt 2 der CLI einfügen → **Save**.
+1. SQS → **Create queue** → **Standard** → Name `abo-dlq`, Retention period `14` Tage → **Create queue**.
+2. In der Queue **Edit** → **Access policy**: einfügen, Kontonummer anpassen → **Save**.
+   ```json
+   {
+     "Version": "2012-10-17",
+     "Statement": [
+       {
+         "Effect": "Allow",
+         "Principal": { "Service": "sns.amazonaws.com" },
+         "Action": "sqs:SendMessage",
+         "Resource": "arn:aws:sqs:eu-central-1:111122223333:abo-dlq",
+         "Condition": {
+           "ArnEquals": { "aws:SourceArn": "arn:aws:sns:eu-central-1:111122223333:meldungen-topic" }
+         }
+       }
+     ]
+   }
+   ```
 3. SNS → **Subscriptions** → Abo wählen → **Edit**.
 4. **Redrive policy (dead-letter queue)** aufklappen → **Enabled** → ARN von `abo-dlq`.
 5. **Save changes**.
 
-## Schritte mit der CLI
-```bash
-# 1. Topic, Ziel-Queue und DLQ
-TOPIC_ARN=$(aws sns create-topic --name meldungen-topic --query TopicArn --output text)
-ZIEL_URL=$(aws sqs create-queue --queue-name ziel-queue --query QueueUrl --output text)
-ZIEL_ARN=$(aws sqs get-queue-attributes --queue-url "$ZIEL_URL" \
-  --attribute-names QueueArn --query Attributes.QueueArn --output text)
-DLQ_URL=$(aws sqs create-queue --queue-name abo-dlq \
-  --attributes MessageRetentionPeriod=1209600 --query QueueUrl --output text)
-DLQ_ARN=$(aws sqs get-queue-attributes --queue-url "$DLQ_URL" \
-  --attribute-names QueueArn --query Attributes.QueueArn --output text)
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| FIFO-Topic | die DLQ muss auch **FIFO** sein |
+| Mehrere Abos | Schritte 3 bis 5 pro Abo |
+| Fehler im Code der Lambda | [DLQ an der Funktion](../lambda/destinations-und-dlq-bei-async.md), nicht hier |
+| Meldung, wenn etwas drin liegt | [Alarm](../sqs/alarm-auf-queue-laenge.md) auf `abo-dlq` |
 
-# 2. DLQ lässt das Topic senden
-cat > dlq-policy.json <<EOF
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Principal": { "Service": "sns.amazonaws.com" },
-      "Action": "sqs:SendMessage",
-      "Resource": "$DLQ_ARN",
-      "Condition": { "ArnEquals": { "aws:SourceArn": "$TOPIC_ARN" } }
-    }
-  ]
-}
-EOF
-jq -n --rawfile p dlq-policy.json '{Policy: $p}' > dlq-attribute.json
-aws sqs set-queue-attributes --queue-url "$DLQ_URL" --attributes file://dlq-attribute.json
-
-# 3. Abo (die Ziel-Queue hat absichtlich keine Policy, damit die Zustellung scheitert)
-ABO_ARN=$(aws sns subscribe --topic-arn "$TOPIC_ARN" --protocol sqs \
-  --notification-endpoint "$ZIEL_ARN" --return-subscription-arn \
-  --query SubscriptionArn --output text)
-
-# 4. DLQ am Abo eintragen
-aws sns set-subscription-attributes --subscription-arn "$ABO_ARN" \
-  --attribute-name RedrivePolicy \
-  --attribute-value "{\"deadLetterTargetArn\": \"$DLQ_ARN\"}"
-```
-
-## Prüfen, ob es geht
-```bash
-aws sns publish --topic-arn "$TOPIC_ARN" --message "nicht zustellbar"
-aws sqs receive-message --queue-url "$DLQ_URL" --wait-time-seconds 20 \
-  --query 'Messages[0].Body' --output text
-```
-Erwartet: die Nachricht `nicht zustellbar` liegt in der DLQ. Bei leerer Antwort nochmals empfangen.
+## Prüfen
+**Subscriptions** → Abo öffnen → Reiter **Redrive policy (dead-letter queue)**: Dort steht `abo-dlq`.
+Echter Test mit einer Test-Queue als Ziel: ihr in der **Access policy** das Recht für SNS wegnehmen, dann senden. Die Nachricht liegt in `abo-dlq`.
 
 ## Typische Fehler
-- DLQ bleibt leer → Queue Policy der DLQ fehlt oder ist noch keine 60 Sekunden alt → nochmals senden.
-- DLQ bleibt lange leer → bei Serverfehlern versucht es SNS zuerst weiter, bei Lambda und SQS bis 23 Tage.
-- Fehler im Lambda-Code landen nicht hier → die Zustellung hat geklappt → [DLQ an der Funktion](../lambda/destinations-und-dlq-bei-async.md) einrichten.
-- FIFO-Topic → die DLQ muss auch FIFO sein.
+- DLQ bleibt leer → ihre Queue Policy fehlt oder ist noch keine Minute alt.
+- Es dauert lange → bei Serverfehlern versucht SNS es zuerst weiter, bei Lambda und SQS bis 23 Tage.
 
 ## Aufräumen
-```bash
-aws sns delete-topic --topic-arn "$TOPIC_ARN"
-aws sqs delete-queue --queue-url "$ZIEL_URL"
-aws sqs delete-queue --queue-url "$DLQ_URL"
-rm -f dlq-policy.json dlq-attribute.json
-```
+Am Abo die DLQ ausschalten, dann `abo-dlq` löschen.
 
 ## Mehr dazu
-- [AWS: DLQ für ein Abo einrichten](https://docs.aws.amazon.com/sns/latest/dg/sns-configure-dead-letter-queue.html)
-- [AWS: Wiederholungen bei SNS](https://docs.aws.amazon.com/sns/latest/dg/sns-message-delivery-retries.html)
-- [Alarm auf Queue-Länge](../sqs/alarm-auf-queue-laenge.md)
+[SNS einfach erklärt](einfach-erklaert.md) · [AWS: DLQ einrichten](https://docs.aws.amazon.com/sns/latest/dg/sns-configure-dead-letter-queue.html) · [AWS: Wiederholungen](https://docs.aws.amazon.com/sns/latest/dg/sns-message-delivery-retries.html)

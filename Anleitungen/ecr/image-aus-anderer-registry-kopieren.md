@@ -1,67 +1,57 @@
 [Startseite](../../README.md) · [ECR](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+
+**Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
 # Image aus Docker Hub oder anderer Registry nach ECR kopieren
 
 **Dienst:** ECR · **Stichwörter:** ecr, image kopieren, docker hub, public ecr, docker tag, docker push, imagetools create, crane, toomanyrequests, rate limit, exec format error, mirror
 
 ## Ziel
-`nginx:alpine` liegt im eigenen Repository `nginx-kopie`. Tasks ohne Internet können es von dort ziehen.
+Ein fremdes Image, hier `nginx:alpine`, liegt danach in deinem eigenen ECR. Tasks ohne Internet können es von dort holen.
 
 ## Voraussetzungen
-Docker mit buildx und Internet auf dem Rechner.
+Docker und Internet. Ohne Docker auf dem PC: CloudShell (Terminal in der Konsole).
 
 ## Schritte in der Konsole
 1. ECR → **Create repository** → Name `nginx-kopie` → **Create**.
-2. Repository öffnen → **View push commands** → Anmeldebefehl ausführen.
-3. Das Kopieren selbst geht nur mit Docker, siehe CLI.
+2. Repository öffnen → **View push commands** → ersten Befehl (Anmelden) im Terminal ausführen.
+3. Kopieren geht nur mit Docker. Mit deiner Kontonummer:
 
-## Schritte mit der CLI
 ```bash
-export AWS_REGION=eu-central-1
-KONTO=$(aws sts get-caller-identity --query Account --output text)
-REG=$KONTO.dkr.ecr.$AWS_REGION.amazonaws.com
-QUELLE=public.ecr.aws/docker/library/nginx:alpine
+docker pull --platform linux/amd64 public.ecr.aws/docker/library/nginx:alpine
+docker tag public.ecr.aws/docker/library/nginx:alpine \
+  111122223333.dkr.ecr.eu-central-1.amazonaws.com/nginx-kopie:alpine
+docker push 111122223333.dkr.ecr.eu-central-1.amazonaws.com/nginx-kopie:alpine
+```
 
-# 1. Repository und Anmeldung
-aws ecr create-repository --repository-name nginx-kopie
-aws ecr get-login-password | docker login --username AWS --password-stdin $REG
-```
-Variante A, eine Architektur (für Fargate x86 und Lambda):
-```bash
-docker pull --platform linux/amd64 $QUELLE
-docker tag $QUELLE $REG/nginx-kopie:alpine
-docker push $REG/nginx-kopie:alpine
-```
-Variante B, alle Architekturen, ohne lokalen Download:
-```bash
-docker buildx imagetools create -t $REG/nginx-kopie:alpine $QUELLE
-```
-Private Quelle: vorher mit `docker login` auch dort anmelden.
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| ARM / Graviton | `--platform linux/arm64` |
+| Alle CPU-Arten | Befehl unten, braucht buildx |
+| Image von Docker Hub | Quelle zum Beispiel `traefik/whoami:latest` |
+| Private Quelle | vorher auch dort mit `docker login` anmelden |
+| Automatisch nachladen | [Pull-Through-Cache](aufgaben/docker-hub-pull-through-cache.md) |
 
-## Prüfen, ob es geht
 ```bash
-aws ecr describe-images --repository-name nginx-kopie --image-ids imageTag=alpine \
-  --query 'imageDetails[0].[imageTags,imagePushedAt]'
-docker buildx imagetools inspect $REG/nginx-kopie:alpine
+docker buildx imagetools create \
+  -t 111122223333.dkr.ecr.eu-central-1.amazonaws.com/nginx-kopie:alpine \
+  public.ecr.aws/docker/library/nginx:alpine
 ```
-Erwartet: Tag `alpine` mit aktuellem Datum. Bei Variante B listet `inspect` mehrere Plattformen.
+
+## Prüfen
+ECR → `nginx-kopie`: Tag `alpine` mit heutigem Datum.
 
 ## Typische Fehler
-- `toomanyrequests` → `public.ecr.aws/docker/library/…` als Quelle nehmen oder bei Docker Hub anmelden.
-- `name unknown` → ECR-Repository anlegen (Schritt 1).
-- `no basic auth credentials` → bei ECR neu anmelden, Region prüfen.
-- `exec format error` im Task → `--platform` passend wählen oder Variante B.
+- `toomanyrequests` → Docker Hub bremst. Quelle `public.ecr.aws/docker/library/…` nehmen oder dort anmelden.
+- `name unknown` → Schritt 1 fehlt.
+- `no basic auth credentials` → Schritt 2 wiederholen, Region prüfen.
+- `exec format error` im Task → falsche `--platform`.
 
 ## Aufräumen
-```bash
-aws ecr delete-repository --repository-name nginx-kopie --force
-docker rmi $REG/nginx-kopie:alpine $QUELLE
-```
-Bei Variante B liegt lokal nichts, `docker rmi` entfällt.
+`nginx-kopie` auswählen → **Delete**. Gespeicherte Images kosten.
 
 ## Mehr dazu
-- [AWS: Image pushen](https://docs.aws.amazon.com/AmazonECR/latest/userguide/docker-push-ecr-image.html)
-- [Docker: imagetools create](https://docs.docker.com/reference/cli/docker/buildx/imagetools/create/)
-- [Task im privaten Subnetz](../ecs/task-im-privaten-subnetz-mit-endpoints.md)
+[ECR einfach erklärt](einfach-erklaert.md) · [Task ohne Internet](../ecs/task-im-privaten-subnetz-mit-endpoints.md) · [AWS: Image pushen](https://docs.aws.amazon.com/AmazonECR/latest/userguide/docker-push-ecr-image.html) · [Docker: imagetools](https://docs.docker.com/reference/cli/docker/buildx/imagetools/create/)

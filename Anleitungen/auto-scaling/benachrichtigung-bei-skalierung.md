@@ -1,67 +1,43 @@
 [Startseite](../../README.md) · [EC2 Auto Scaling](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Mail, wenn die Auto Scaling Group Instanzen startet oder beendet
 
 **Dienst:** EC2 Auto Scaling · **Stichwörter:** benachrichtigung, notification, sns, mail, EC2_INSTANCE_LAUNCH, EC2_INSTANCE_TERMINATE, EC2_INSTANCE_LAUNCH_ERROR, activity notifications, put-notification-configuration
 
 ## Ziel
-Jeder Start, jedes Beenden und jeder Fehlstart in `web-asg` schickt eine Mail.
+Du bekommst eine Mail, wenn die Gruppe einen Server (Instanz) startet, beendet oder nicht starten kann.
 
 ## Voraussetzungen
-- Auto Scaling Group `web-asg`: [asg-mit-launch-template-hinter-alb.md](asg-mit-launch-template-hinter-alb.md)
+[Auto Scaling Group `web-asg`](asg-mit-launch-template-hinter-alb.md) (Server-Gruppe).
 
 ## Schritte in der Konsole
-1. SNS → **Topics** → **Create topic** → **Standard**, Name `asg-meldungen` → **Create topic**.
+1. SNS (Nachrichtendienst) → **Topics** → **Create topic** → **Standard**, Name `asg-meldungen` → **Create topic**.
 2. **Create subscription** → Protocol **Email**, Endpoint = deine Adresse → **Create subscription**.
 3. In der Mail auf **Confirm subscription** klicken.
 4. EC2 → **Auto Scaling Groups** → `web-asg` → Tab **Activity**.
 5. **Activity notifications** → **Create notification**.
 6. **SNS Topic** `asg-meldungen`, alle vier **Event types** → **Create**.
 
-## Schritte mit der CLI
-```bash
-TOPIC_ARN=$(aws sns create-topic --name asg-meldungen --query TopicArn --output text)
-aws sns subscribe --topic-arn "$TOPIC_ARN" --protocol email \
-  --notification-endpoint ops@example.com
-# Jetzt den Link in der Mail anklicken
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| nur bei Fehlern | bei Schritt 6 nur die zwei Fehler-Typen |
+| mehrere Empfänger | Schritte 2 und 3 pro Adresse |
+| gut lesbarer Text | [EventBridge](../eventbridge/input-transformer-lesbare-nachricht.md) statt Schritte 4 bis 6 |
+| Mail bei viel CPU | [CloudWatch-Alarm](../cloudwatch/alarm-mit-sns.md) |
 
-aws autoscaling put-notification-configuration --auto-scaling-group-name web-asg \
-  --topic-arn "$TOPIC_ARN" --notification-types \
-    autoscaling:EC2_INSTANCE_LAUNCH \
-    autoscaling:EC2_INSTANCE_LAUNCH_ERROR \
-    autoscaling:EC2_INSTANCE_TERMINATE \
-    autoscaling:EC2_INSTANCE_TERMINATE_ERROR
-```
-
-## Prüfen, ob es geht
-```bash
-aws autoscaling describe-notification-configurations --auto-scaling-group-names web-asg \
-  --query 'NotificationConfigurations[].[NotificationType,TopicARN]' --output text
-
-# Eine Instanz mehr starten (Desired muss kleiner als Max sein)
-JETZT=$(aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names web-asg \
-  --query 'AutoScalingGroups[0].DesiredCapacity' --output text)
-aws autoscaling set-desired-capacity --auto-scaling-group-name web-asg \
-  --desired-capacity $((JETZT + 1))
-```
-Erwartet: vier Zeilen, danach innert Minuten eine Mail mit `Event: autoscaling:EC2_INSTANCE_LAUNCH` und der Instance-ID.
+## Prüfen
+1. Tab **Details** → **Group details** → **Edit** → Desired um 1 erhöhen → **Update**.
+2. Nach einigen Minuten kommt eine Mail mit `EC2_INSTANCE_LAUNCH`.
 
 ## Typische Fehler
-- Keine Mail → Link in der Bestätigungsmail anklicken, Spam-Ordner prüfen.
-- Keine Mail bei verschlüsseltem Topic → Key Policy muss der Rolle `AWSServiceRoleForAutoScaling` `kms:GenerateDataKey*` und `kms:Decrypt` erlauben.
-- Lesbarer Text oder Filter verlangt → geht hier nicht, EventBridge nehmen: [lesbare Nachricht](../eventbridge/input-transformer-lesbare-nachricht.md).
-- `set-desired-capacity` scheitert → Max ist erreicht, Max erhöhen.
+- Keine Mail → Bestätigung aus Schritt 3 fehlt, oder die Mail liegt im Spam.
+- Keine Mail bei verschlüsseltem Topic → Die Key Policy (Rechte am Schlüssel) muss `AWSServiceRoleForAutoScaling` die Aktionen `kms:GenerateDataKey*` und `kms:Decrypt` erlauben.
 
 ## Aufräumen
-```bash
-aws autoscaling set-desired-capacity --auto-scaling-group-name web-asg --desired-capacity "$JETZT"
-aws autoscaling delete-notification-configuration --auto-scaling-group-name web-asg \
-  --topic-arn "$TOPIC_ARN"
-aws sns delete-topic --topic-arn "$TOPIC_ARN"
-```
+Desired zurückstellen (der zusätzliche Server kostet). Dann Notification und Topic löschen.
 
 ## Mehr dazu
-- [AWS: SNS-Meldungen von Auto Scaling](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-sns-notifications.html)
-- [SNS-Topic mit E-Mail-Abo](../sns/topic-mit-email-abo.md)
+[Auto Scaling einfach erklärt](einfach-erklaert.md) · [AWS: Meldungen von Auto Scaling](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-sns-notifications.html)

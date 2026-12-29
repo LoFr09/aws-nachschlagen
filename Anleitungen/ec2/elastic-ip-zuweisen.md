@@ -1,56 +1,43 @@
 [Startseite](../../README.md) · [EC2](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Elastic IP anlegen und einer Instanz zuweisen
 
 **Dienst:** EC2 · **Stichwörter:** elastic ip, eip, feste ip, statische ip, allocate-address, associate-address, release-address, öffentliche ip bleibt, kosten
 
 ## Ziel
-Eine feste öffentliche IPv4-Adresse reservieren und an eine Instanz hängen, damit die Adresse nach Stop und Start gleich bleibt.
+Eine Elastic IP ist eine feste öffentliche Adresse. Sie bleibt gleich, auch wenn du die Instanz (virtueller Server) stoppst und wieder startest.
 
 ## Voraussetzungen
-- Eine laufende Instanz in einem öffentlichen Subnet (Route `0.0.0.0/0` zum Internet Gateway): [webserver-mit-user-data-und-imdsv2.md](webserver-mit-user-data-und-imdsv2.md)
+Eine Instanz in einem öffentlichen Subnetz (Netzteil mit Weg ins Internet): [Webserver starten](webserver-mit-user-data-und-imdsv2.md).
 
 ## Schritte in der Konsole
 1. EC2 → Network & Security → **Elastic IPs** → **Allocate Elastic IP address**.
-2. Amazon's pool of IPv4 addresses lassen, optional Tag `Name` = `web-eip`, **Allocate**.
+2. Alles lassen, Tag `Name` = `web-eip` → **Allocate**.
 3. Adresse markieren → **Actions** → **Associate Elastic IP address**.
-4. **Resource type:** Instance, Instanz `web-1` wählen → **Associate**.
+4. **Resource type:** Instance → `web-1` wählen → **Associate**.
 
-## Schritte mit der CLI
-```bash
-# Adresse reservieren
-ALLOC_ID=$(aws ec2 allocate-address --domain vpc \
-  --tag-specifications 'ResourceType=elastic-ip,Tags=[{Key=Name,Value=web-eip}]' \
-  --query AllocationId --output text)
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| Name statt IP | [A-Eintrag](../route53/dns-eintraege-verstehen-und-eintragen.md) auf die Elastic IP setzen |
+| feste IP für einen Load Balancer | [Network Load Balancer](../elb/network-load-balancer-tcp.md) |
+| Adresse auf Ersatzserver umhängen | Schritte 3 und 4 mit der neuen Instanz wiederholen |
 
-# An die Instanz hängen
-ASSOC_ID=$(aws ec2 associate-address --instance-id "$INSTANCE_ID" \
-  --allocation-id "$ALLOC_ID" --query AssociationId --output text)
-```
-
-## Prüfen, ob es geht
-```bash
-aws ec2 describe-addresses --allocation-ids "$ALLOC_ID" \
-  --query 'Addresses[0].[PublicIp,InstanceId]' --output text
-aws ec2 describe-instances --instance-ids "$INSTANCE_ID" \
-  --query 'Reservations[0].Instances[0].PublicIpAddress' --output text
-```
-Erwartet: Beide Befehle zeigen dieselbe IP. Die frühere automatische Public IP ist durch die Elastic IP ersetzt. `curl http://<Elastic-IP>` liefert die Webseite.
+## Prüfen
+1. EC2 → **Instances** → `web-1`: Bei **Public IPv4 address** steht die Elastic IP.
+2. `http://` und die Adresse im Browser öffnen: Die Webseite kommt.
 
 ## Typische Fehler
-- Instanz nicht erreichbar über die Elastic IP → Subnet ohne Route zum Internet Gateway oder Port 80 zu → Route Table und Security Group prüfen.
-- Rechnung läuft weiter nach dem Löschen der Instanz → Elastic IP wurde nicht freigegeben → `release-address`.
-- `release-address` scheitert → Adresse ist noch zugewiesen → zuerst `disassociate-address`.
+- Webseite lädt endlos → Security Group (Firewall) braucht Port 80, die Route Table (Wegweiser) `0.0.0.0/0` zum Internet Gateway.
+- Alte Adresse geht nicht mehr → Normal, die Elastic IP ersetzt sie.
+- Keine neue Adresse möglich → Erlaubt sind normal 5 pro Region. Unbenutzte freigeben.
 
 ## Aufräumen
-Reihenfolge: zuerst lösen, dann freigeben.
-```bash
-aws ec2 disassociate-address --association-id "$ASSOC_ID"
-aws ec2 release-address --allocation-id "$ALLOC_ID"
-```
-Beim Aufräumen des Kontos immer `aws ec2 describe-addresses` laufen lassen. Vergessene Elastic IPs kosten Geld.
+Eine Elastic IP kostet immer, auch unbenutzt.
+1. **Actions** → **Disassociate Elastic IP address**.
+2. **Actions** → **Release Elastic IP addresses**.
 
-## Passende Policys
-- [../../Policy/ec2/ec2-nur-lesen.md](../../Policy/ec2/ec2-nur-lesen.md)
+## Mehr dazu
+[EC2 einfach erklärt](einfach-erklaert.md) · [AWS: Elastic IP](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html)

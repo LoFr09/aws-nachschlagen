@@ -4,6 +4,8 @@
 
 Wofür: wer hat was im Konto gemacht.
 
+**Neu hier oder unbekannte Aufgabe? Zuerst: [CloudTrail einfach erklärt](einfach-erklaert.md)**
+
 ## Aufgaben
 
 Zuerst selbst versuchen, dann die Lösung lesen.
@@ -17,6 +19,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 
 | Anleitung | Stichwörter |
 |---|---|
+| [CloudTrail einfach erklärt](einfach-erklaert.md) | cloudtrail, einfach erklärt, überblick, audit, protokoll, unbekannte aufgabe |
 | [Alarm, wenn sich der Root-Benutzer anmeldet](alarm-bei-root-anmeldung.md) | root login, root user, ConsoleLogin, metric filter, alarm, sicherheit, userIdentity.type, signin, sns mail, test-metric-filter |
 | [Alarm, wenn jemand eine Security Group ändert](alarm-bei-security-group-aenderung.md) | security group, AuthorizeSecurityGroupIngress, RevokeSecurityGroupIngress, ModifySecurityGroupRules, CreateSecurityGroup, metric filter, alarm, port geöffnet |
 | [Bestehenden Bucket für einen Trail freigeben](bucket-policy-fuer-trail.md) | bucket policy, InsufficientS3BucketPolicyException, aws:SourceArn, bucket-owner-full-control, prefix, s3-key-prefix, bestehender bucket, policy ergänzen |

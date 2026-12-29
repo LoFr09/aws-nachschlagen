@@ -4,6 +4,8 @@
 
 Wofür: relationale Datenbank.
 
+**Neu hier oder unbekannte Aufgabe? Zuerst: [RDS einfach erklärt](einfach-erklaert.md)**
+
 ## Aufgaben
 
 Zuerst selbst versuchen, dann die Lösung lesen.
@@ -16,6 +18,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 
 | Anleitung | Stichwörter |
 |---|---|
+| [RDS einfach erklärt](einfach-erklaert.md) | rds, datenbank, einfach erklärt, überblick, multi-az oder read replica, aurora, snapshot, backup, welche datenbank, unbekannte aufgabe |
 | [Aurora-Cluster mit Writer und Reader anlegen](aurora-cluster-anlegen.md) | aurora, aurora cluster, aurora postgresql, aurora mysql, serverless v2, acu, writer, reader, cluster endpoint, reader endpoint, failover, db.serverless, create-db-cluster |
 | [Automatische Backups und Point-in-Time-Restore](automatische-backups-und-point-in-time-restore.md) | rds, automated backups, automatische sicherung, backup retention period, aufbewahrung, pitr, point-in-time, zeitpunkt wiederherstellen, LatestRestorableTime, restore-db-instance-to-point-in-time |
 | [RDS-Datenbank Multi-AZ, privat, Passwort in Secrets Manager](datenbank-multi-az-mit-secrets-manager.md) | rds, create database, postgresql, mysql, multi-az, standby, private subnetze, public access no, manage master credentials, secrets manager, verschlüsselung, kms, db instance, create-db-instance |

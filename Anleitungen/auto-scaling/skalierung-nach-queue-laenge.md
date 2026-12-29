@@ -1,101 +1,63 @@
 [Startseite](../../README.md) · [EC2 Auto Scaling](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Worker nach Länge der SQS-Queue skalieren
 
 **Dienst:** EC2 Auto Scaling · **Stichwörter:** sqs, queue länge, backlog per instance, worker skalieren, ApproximateNumberOfMessagesVisible, GroupInServiceInstances, metric math, customized metric, target tracking
 
 ## Ziel
-`worker-asg` bekommt mehr Instanzen, wenn sich in `bestellungen-queue` Nachrichten stauen. Ziel: höchstens etwa 10 wartende Nachrichten pro Instanz.
+In einer Queue (Warteschlange) liegen Aufträge. Stauen sie sich, kommen mehr Server dazu. Ziel: etwa 10 wartende Nachrichten pro Server.
 
 ## Voraussetzungen
-- Queue `bestellungen-queue`: [../sqs/queue-mit-dead-letter-queue.md](../sqs/queue-mit-dead-letter-queue.md)
-- Auto Scaling Group `worker-asg` mit Min **mindestens 1**, Max 4: [asg-ohne-load-balancer.md](asg-ohne-load-balancer.md)
-- Programm, das die Nachrichten holt und löscht: [../sqs/python-worker-auf-ec2.md](../sqs/python-worker-auf-ec2.md)
+- [Queue `bestellungen-queue`](../sqs/queue-mit-dead-letter-queue.md)
+- [Auto Scaling Group `worker-asg`](asg-ohne-load-balancer.md) (Server-Gruppe), Min mindestens `1`, Max `4`
+- [Programm](../sqs/python-worker-auf-ec2.md), das Nachrichten holt und löscht
 
 ## Schritte in der Konsole
 1. EC2 → **Auto Scaling Groups** → `worker-asg` → Tab **Monitoring** → **Auto Scaling group metrics collection** → **Enable**.
-2. Policy mit der CLI anlegen (unten, Schritt 2).
-3. Tab **Automatic scaling**: Die Policy `queue-10` ist da.
-
-## Schritte mit der CLI
+2. Diese Regel beschreibt AWS nur für die Kommandozeile. Oben in der Konsole **CloudShell** öffnen und einfügen:
 ```bash
-# 1. Gruppenmetriken einschalten, sonst fehlt die Zahl der Instanzen
-aws autoscaling enable-metrics-collection --auto-scaling-group-name worker-asg \
-  --granularity 1Minute
-
-# 2. Policy: wartende Nachrichten / laufende Instanzen, Ziel 10
-cat > queue-policy.json <<'EOF'
+cat > regel.json <<'EOJ'
 {
   "TargetValue": 10,
   "CustomizedMetricSpecification": {
     "Metrics": [
-      {
-        "Id": "m1",
-        "MetricStat": {
-          "Metric": {
-            "Namespace": "AWS/SQS",
-            "MetricName": "ApproximateNumberOfMessagesVisible",
-            "Dimensions": [ { "Name": "QueueName", "Value": "bestellungen-queue" } ]
-          },
-          "Stat": "Sum"
-        },
-        "ReturnData": false
-      },
-      {
-        "Id": "m2",
-        "MetricStat": {
-          "Metric": {
-            "Namespace": "AWS/AutoScaling",
-            "MetricName": "GroupInServiceInstances",
-            "Dimensions": [ { "Name": "AutoScalingGroupName", "Value": "worker-asg" } ]
-          },
-          "Stat": "Average"
-        },
-        "ReturnData": false
-      },
+      { "Id": "m1", "ReturnData": false, "MetricStat": { "Stat": "Sum", "Metric": {
+        "Namespace": "AWS/SQS", "MetricName": "ApproximateNumberOfMessagesVisible",
+        "Dimensions": [ { "Name": "QueueName", "Value": "bestellungen-queue" } ] } } },
+      { "Id": "m2", "ReturnData": false, "MetricStat": { "Stat": "Average", "Metric": {
+        "Namespace": "AWS/AutoScaling", "MetricName": "GroupInServiceInstances",
+        "Dimensions": [ { "Name": "AutoScalingGroupName", "Value": "worker-asg" } ] } } },
       { "Id": "e1", "Expression": "m1 / m2", "ReturnData": true }
     ]
   }
 }
-EOF
+EOJ
 aws autoscaling put-scaling-policy --auto-scaling-group-name worker-asg \
   --policy-name queue-10 --policy-type TargetTrackingScaling \
-  --target-tracking-configuration file://queue-policy.json
+  --target-tracking-configuration file://regel.json
 ```
-Zielwert = erlaubte Wartezeit / Zeit pro Nachricht, z. B. 100 s / 10 s = 10.
+3. Tab **Automatic scaling**: Die Policy `queue-10` ist da.
 
-## Prüfen, ob es geht
-100 Nachrichten senden. Leert der Worker die Queue zu schnell, mehr senden.
-```bash
-QUEUE_URL=$(aws sqs get-queue-url --queue-name bestellungen-queue --query QueueUrl --output text)
-for i in $(seq 100); do
-  aws sqs send-message --queue-url "$QUEUE_URL" --message-body "test $i" > /dev/null
-done
-aws cloudwatch describe-alarms --alarm-name-prefix TargetTracking-worker-asg \
-  --query 'MetricAlarms[].[AlarmName,StateValue]' --output text
-aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names worker-asg \
-  --query 'AutoScalingGroups[0].[DesiredCapacity,MaxSize]' --output text
-```
-Erwartet nach einigen Minuten: `AlarmHigh` auf `ALARM`, Desired steigt bis Max.
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| anderer Name | `bestellungen-queue` oder `worker-asg` ersetzen |
+| «höchstens 100 s warten, 10 s pro Nachricht» | 100 geteilt durch 10 = `TargetValue` 10 |
+
+## Prüfen
+1. SQS → Queue → **Send and receive messages**: mehr als 10 Nachrichten pro Server senden. Dafür das Programm kurz stoppen.
+2. Nach einigen Minuten steigt Desired.
 
 ## Typische Fehler
-- Alarm bleibt auf `INSUFFICIENT_DATA` → Gruppenmetriken einschalten (Schritt 1).
-- Skaliert nicht von 0 hoch → Min auf 1 setzen, sonst wird durch 0 geteilt.
-- Alarm reagiert nicht → bei `QueueName` nur den Namen eintragen, nicht die URL.
-- Instanzen kommen, Queue bleibt voll → Worker läuft nicht oder löscht Nachrichten nicht.
-- Instanz wird mitten in der Arbeit beendet → [Instanz-Schutz](instanz-schutz-und-standby.md) setzen.
+- Alarm zeigt `Insufficient data` → Schritt 1 fehlt.
+- Nichts passiert → Queue-Name prüfen (nicht die URL), Min mindestens `1`.
+- Queue bleibt voll → Das Programm läuft nicht oder löscht nicht.
+- Server wird mitten in der Arbeit beendet → [Schutz setzen](instanz-schutz-und-standby.md).
 
 ## Aufräumen
-```bash
-aws autoscaling delete-policy --auto-scaling-group-name worker-asg --policy-name queue-10
-# Löscht ALLE Nachrichten in der Queue
-aws sqs purge-queue --queue-url "$QUEUE_URL"
-# Zusätzliche Instanzen kosten: zurück auf den Startwert
-aws autoscaling set-desired-capacity --auto-scaling-group-name worker-asg --desired-capacity 2
-```
+Policy und Testnachrichten löschen, Desired zurückstellen (Server kosten).
 
 ## Mehr dazu
-- [AWS: Target Tracking mit Metric Math](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-target-tracking-metric-math.html)
-- [AWS: Skalieren nach SQS](https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html)
+[Auto Scaling einfach erklärt](einfach-erklaert.md) · [AWS: Skalieren nach SQS](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-target-tracking-metric-math.html)

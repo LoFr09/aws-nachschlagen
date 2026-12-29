@@ -8,37 +8,41 @@ Springen: [Lösung](#lösung) · [Prüfen](#prüfen) · [Fehler](#wenn-es-nicht-
 
 ## Aufgabe
 
-Ein Container läuft zweimal auf Fargate, in zwei Zonen. Ein Load Balancer verteilt HTTP auf beide. Von aussen kommt man nur über den Load Balancer an die Container.
+Ein Container läuft zweimal auf Fargate (ohne eigene Server), in zwei Zonen. Ein Load Balancer verteilt HTTP auf beide. Von aussen kommt man nur über den Load Balancer an die Container.
 
 ## Lösung
 
+<details><summary>Zuerst selbst versuchen, dann aufklappen</summary>
+
 1. **Zwei öffentliche Subnetze** in zwei Zonen.
-2. **Zwei Security Groups:** Load Balancer mit Port 80 von `0.0.0.0/0`, Tasks mit Container-Port **nur von der Gruppe des Load Balancers**.
-3. **Target Group:** Typ **IP-Adressen**, Port des Containers, Health-Check-Pfad, der wirklich 200 liefert. Keine Ziele eintragen.
-   *Warum IP:* Fargate-Tasks sind keine Instanzen. Mit Typ «Instances» geht es nicht.
+2. **Zwei Security Groups** (Firewalls): Load Balancer mit Port 80 von `0.0.0.0/0`. Tasks mit dem Container-Port, Quelle nur die Gruppe des Load Balancers.
+3. **Target Group:** Typ **IP-Adressen**, Port des Containers, ein Pfad, der wirklich 200 liefert. Keine Ziele eintragen.
 4. **Application Load Balancer:** internetfähig, beide Subnetze, Listener 80 auf die Target Group.
-5. **Task Definition:** Fargate, Port, Logs. Siehe [Cluster und Task Definition](../cluster-und-task-definition-fargate.md).
+5. **Task Definition:** Fargate, Port, Logs.
 6. **Service:** 2 Aufgaben, beide Subnetze, Security Group der Tasks, öffentliche IP ein, vorhandenen Load Balancer und Target Group wählen.
-   *Warum öffentliche IP:* Ohne NAT Gateway holt die Task so ihr Image. Von aussen bleibt sie wegen der Security Group zu.
+
+Warum so?
+- Fargate-Tasks sind keine Instanzen. Darum Typ IP.
+- Ohne NAT Gateway holt der Task sein Image über die öffentliche IP. Die Security Group hält ihn trotzdem zu.
+
+Jeder Klick einzeln: [Task Definition](../cluster-und-task-definition-fargate.md), dann [Service hinter ALB](../service-hinter-alb-zwei-az.md).
+
+</details>
 
 ## Prüfen
 
 1. Target Group: 2 Ziele `healthy`.
-2. Mehrmals aufrufen. Zeigt das Image seinen Hostnamen (z. B. `traefik/whoami`), müssen zwei verschiedene erscheinen:
-
-```bash
-for i in 1 2 3 4 5 6; do curl -s http://DNS-NAME-DES-LB/ | grep Hostname; done
-```
+2. DNS-Namen des Load Balancers im Browser mehrmals neu laden. Zeigt das Image seinen Hostnamen (zum Beispiel `traefik/whoami`), erscheinen zwei verschiedene.
 
 ## Wenn es nicht geht
 
-- Tasks starten und stoppen immer wieder → Health Check schlägt fehl. Pfad und Port prüfen.
+- Tasks starten und stoppen immer wieder → Pfad und Port des Health Checks prüfen.
 - `503` → keine gesunden Ziele.
 - `504` → Security Group der Tasks lässt den Load Balancer nicht zu.
 - Task startet nicht → [Fehlersuche](../fehlersuche-tasks-stoppen-sofort.md).
 
 ## Aufräumen
 
-Service auf 0 und löschen, Load Balancer, Target Group, Cluster, Task Definition, Log Group, Security Groups.
+Service auf 0 und löschen, Load Balancer, Target Group, Cluster, Task Definition, Log Group, Security Groups. Tasks und Load Balancer kosten laufend.
 
 Passt zur offiziellen Beispielaufgabe: <https://skills53.ch/regionals/training/example-tasks/container-orchestration/>

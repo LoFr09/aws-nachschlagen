@@ -1,54 +1,39 @@
 [Startseite](../../README.md) · [SQS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Nachrichten verzögert zustellen: Delay Queue und Message Timer
 
 **Dienst:** SQS · **Stichwörter:** sqs, delay queue, message timer, DelaySeconds, delivery delay, verzögert, später zustellen, 15 minuten, ApproximateNumberOfMessagesDelayed
 
 ## Ziel
-Neue Nachrichten sind erst nach einer Wartezeit sichtbar: für die ganze Queue (Delay Queue) oder für eine Nachricht (Message Timer).
-
-## Voraussetzungen
-Keine. Maximum sind 15 Minuten. Für längere Zeiten nimm den [EventBridge Scheduler](../eventbridge/scheduler-einmal-mit-zeitzone.md).
+Eine neue Nachricht ist erst nach einer Wartezeit sichtbar. Das geht für die ganze Queue (Delay Queue) oder für eine einzelne Nachricht (Message Timer).
 
 ## Schritte in der Konsole
 1. SQS → **Create queue** → **Standard**, Name `erinnerung-queue`.
 2. **Delivery delay** auf `60` Sekunden setzen.
 3. **Create queue**.
-4. Einzelne Nachricht: **Send and receive messages** → **Delivery delay** bei der Nachricht setzen → **Send message**.
 
-## Schritte mit der CLI
-```bash
-# 1. Queue mit 60 s Verzögerung für alle Nachrichten
-QUEUE_URL=$(aws sqs create-queue --queue-name erinnerung-queue \
-  --attributes DelaySeconds=60 --query QueueUrl --output text)
+Nur eine Nachricht verzögern: Queue → **Send and receive messages** → bei der Nachricht **Delivery delay** setzen → **Send message**.
 
-# 2. Nachricht mit dem Wert der Queue (60 s)
-aws sqs send-message --queue-url "$QUEUE_URL" --message-body "nach-60s"
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| Queue besteht schon | Queue → **Edit** → **Delivery delay** |
+| 5 Minuten später | `5` Minuten |
+| Mehr als 15 Minuten | geht hier nicht, nimm den [EventBridge Scheduler](../eventbridge/scheduler-einmal-mit-zeitzone.md) |
+| FIFO-Queue | nur für die ganze Queue, nicht pro Nachricht |
 
-# 3. Nachricht mit eigenem Wert, übersteuert die Queue (10 s)
-aws sqs send-message --queue-url "$QUEUE_URL" --message-body "nach-10s" --delay-seconds 10
-```
-
-## Prüfen, ob es geht
-Gleich nach dem Senden:
-```bash
-aws sqs get-queue-attributes --queue-url "$QUEUE_URL" \
-  --attribute-names ApproximateNumberOfMessagesDelayed
-aws sqs receive-message --queue-url "$QUEUE_URL" --wait-time-seconds 20 --query 'Messages[].Body'
-```
-Erwartet: bis zu `2` verzögerte Nachrichten, dann nach rund 10 Sekunden `nach-10s`. `nach-60s` kommt erst nach einer Minute.
+## Prüfen
+1. Nachricht senden → sofort **Poll for messages**: Es kommt nichts.
+2. Nach 60 Sekunden nochmals: Die Nachricht ist da.
 
 ## Typische Fehler
-- `--delay-seconds` geht bei FIFO nicht → FIFO kennt keine Verzögerung pro Nachricht → `DelaySeconds` an der Queue setzen.
+- Nachricht scheint verloren → sie wartet noch. Verzögerung abwarten.
+- Verzögerung mit dem Visibility Timeout verwechselt → Delay wirkt **vor** dem ersten Abholen, das [Visibility Timeout](visibility-timeout-richtig-setzen.md) danach.
 
 ## Aufräumen
-```bash
-aws sqs delete-queue --queue-url "$QUEUE_URL"
-```
+Queue wählen → **Delete**.
 
 ## Mehr dazu
-- [AWS: Delay Queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-delay-queues.html)
-- [AWS: Message Timers](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-timers.html)
-- [Visibility Timeout](visibility-timeout-richtig-setzen.md)
+[SQS einfach erklärt](einfach-erklaert.md) · [AWS: Delay Queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-delay-queues.html) · [AWS: Message Timers](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-timers.html)

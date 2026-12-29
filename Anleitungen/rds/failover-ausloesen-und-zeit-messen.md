@@ -1,82 +1,53 @@
 [Startseite](../../README.md) · [RDS](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-Springen: [Konsole](#schritte-in-der-konsole) · [CLI](#schritte-mit-der-cli) · [Prüfen](#prüfen-ob-es-geht) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
+Springen: [Konsole](#schritte-in-der-konsole) · [Prüfen](#prüfen) · [Fehler](#typische-fehler) · [Aufräumen](#aufräumen)
 
 # Multi-AZ-Failover auslösen und Ausfallzeit messen
 
 **Dienst:** RDS · **Stichwörter:** rds, failover, multi-az, reboot with failover, force-failover, standby, ausfallzeit, downtime messen, events, multi-az instance failover completed, availability zone wechsel, endpoint
 
 ## Ziel
-Einen Failover von der Primary- auf die Standby-Instanz auslösen und messen, wie lange die Datenbank nicht erreichbar war.
+Failover heisst: Die Ersatz-Datenbank übernimmt. Du löst das von Hand aus und misst, wie lange die Datenbank weg ist.
 
 ## Voraussetzungen
-- Multi-AZ-DB `webshop-db` mit Status available, siehe [datenbank-multi-az-mit-secrets-manager.md](datenbank-multi-az-mit-secrets-manager.md). Ohne Multi-AZ lässt sich kein Failover erzwingen.
-- Eine EC2-Instanz in derselben VPC, die auf den DB-Port darf, siehe [verbindung-von-ec2-testen.md](verbindung-von-ec2-testen.md).
+- [Multi-AZ-Datenbank](datenbank-multi-az-mit-secrets-manager.md), Status **Available**.
+- [EC2-Instanz, die sie erreicht](verbindung-von-ec2-testen.md).
 
 ## Schritte in der Konsole
-1. Vorher notieren: RDS → Databases → `webshop-db` → Configuration bzw. Connectivity: aktuelle Availability Zone und Secondary Zone.
-2. Auf der EC2-Instanz die Messschleife aus dem CLI-Teil (Schritt 2) starten.
-3. RDS → Databases → `webshop-db` wählen → Actions → Reboot. Die Seite Reboot DB instance erscheint.
-4. **Reboot with failover?** anhaken → Reboot. Voraussetzung: Status available.
-5. Warten, bis die Schleife wieder «ok» zeigt. Dann abbrechen (Ctrl+C).
-6. Bei der DB die Events ansehen (Reiter mit den Logs und Events der Instanz): «Multi-AZ instance failover started» und «Multi-AZ instance failover completed» mit Uhrzeit.
-
-## Schritte mit der CLI
+1. RDS → `webshop-db`: Endpoint und beide Zonen aufschreiben.
+2. EC2 → Instanz → **Connect** → **Session Manager** → **Connect**.
+3. Messung starten, `HOST` durch deinen Endpoint ersetzen:
 ```bash
-DB_ID=webshop-db
-PORT=5432    # MySQL: 3306
-
-# 1. Vorzustand festhalten (auf dem Laptop)
-aws rds describe-db-instances --db-instance-identifier $DB_ID \
-  --query 'DBInstances[0].[Endpoint.Address,AvailabilityZone,SecondaryAvailabilityZone,MultiAZ]' --output text
-
-# 2. Messschleife auf der EC2-Instanz (Session Manager). HOST = Endpoint.Address von oben.
-#    Prueft jede Sekunde, ob der DB-Port antwortet, und schreibt Zeit + Ergebnis.
 HOST=webshop-db.xxxxxxxx.eu-central-1.rds.amazonaws.com
+PORT=5432    # MySQL: 3306
 while true; do
-  if timeout 2 bash -c "</dev/tcp/$HOST/$PORT" 2>/dev/null; then
-    echo "$(date +%T) ok"
-  else
-    echo "$(date +%T) WEG"
-  fi
-  sleep 1
-done | tee failover-messung.txt
-
-# 3. Failover ausloesen (auf dem Laptop, zweites Fenster)
-aws rds reboot-db-instance --db-instance-identifier $DB_ID --force-failover
-
-# 4. Nachher: Events der letzten 60 Minuten
-aws rds describe-events --source-type db-instance --source-identifier $DB_ID --duration 60 \
-  --query 'Events[].[Date,Message]' --output text
+  if timeout 2 bash -c "</dev/tcp/$HOST/$PORT" 2>/dev/null; then S=ok; else S=WEG; fi
+  echo "$(date +%T) $S"; sleep 1
+done | tee ~/messung.txt
 ```
-Die Ausfallzeit ist die Spanne zwischen der ersten und der letzten «WEG»-Zeile in `failover-messung.txt`:
-```bash
-grep WEG failover-messung.txt | sed -n '1p;$p'
-```
-Der Portcheck misst, ob der Endpunkt TCP annimmt. Wenn die Aufgabe eine echte Abfrage verlangt, statt `/dev/tcp` den DB-Client mit `SELECT 1` in die Schleife setzen (siehe [verbindung-von-ec2-testen.md](verbindung-von-ec2-testen.md)).
+4. RDS → `webshop-db` → **Actions** → **Reboot**.
+5. **Reboot with failover?** ankreuzen → **Reboot**.
+6. Warten, bis wieder `ok` kommt. Mit Ctrl+C stoppen.
+7. Ausfallzeit = erste bis letzte Zeile mit `WEG`.
 
-## Prüfen, ob es geht
-```bash
-aws rds describe-events --source-type db-instance --source-identifier webshop-db --duration 60 \
-  --query 'Events[].[Date,Message]' --output text | grep -i failover
-# erwartet: "Multi-AZ instance failover started" und "Multi-AZ instance failover completed"
+## Andere Werte in der Aufgabe?
+| In der Aufgabe steht | Ändern |
+|---|---|
+| Aurora | Instanz im Cluster wählen → **Actions** → **Failover** |
+| nur neu starten | Schritt 5 ohne Häkchen |
+| Mail bei Failover | RDS → **Event subscriptions** mit SNS |
 
-aws rds describe-db-instances --db-instance-identifier webshop-db \
-  --query 'DBInstances[0].[DBInstanceStatus,AvailabilityZone,SecondaryAvailabilityZone]' --output text
-# erwartet: "available", AZ und Secondary AZ gegenueber vorher vertauscht
-```
-Laut RDS-Doku dauert ein Failover typischerweise 60 bis 120 Sekunden. Der Endpunkt-Name bleibt gleich, RDS biegt den DNS-Eintrag auf die Standby-Instanz um. Die AZ-Anzeige kann nach dem Failover noch einige Minuten den alten Wert zeigen. Massgebend ist das Event «failover completed».
+## Prüfen
+Events der Datenbank ansehen: «Multi-AZ instance failover started» und «completed». Normal sind 60 bis 120 Sekunden. Der Endpoint bleibt gleich.
 
 ## Typische Fehler
-- «Reboot with failover?» fehlt oder Fehlermeldung → DB ist nicht Multi-AZ oder nicht available (z. B. Backup oder Änderung läuft) → Multi-AZ einschalten bzw. warten, bis available.
-- Daten fehlen nach dem Failover → laut Doku bricht der Failover die DB abrupt ab → vor dem Failover laufende Transaktionen stoppen.
-- AZ hat sich nicht geändert → Anzeige hinkt nach → Events prüfen statt AZ.
-- App bleibt nach dem Failover tot → sie hält alte Verbindungen oder hat die alte IP im DNS-Cache (z. B. Java-JVM ohne kurze DNS-TTL) → neu verbinden, DNS-TTL kurz halten.
-- Schleife zeigt nie «ok» → DB-Port von der EC2 gar nicht erreichbar (SG) → zuerst [verbindung-von-ec2-testen.md](verbindung-von-ec2-testen.md).
-- Zeit nicht belegt → Messung nur im Kopf → `tee` in eine Datei und Events als Beleg in die Notizen.
+- Häkchen fehlt → Datenbank ist nicht Multi-AZ oder nicht **Available**.
+- Zone sieht unverändert aus → Anzeige ist langsam, die Events zählen.
+- App bleibt tot → sie hält alte Verbindungen, App neu starten.
+- Nie `ok` → Security Group sperrt den Port.
 
 ## Aufräumen
-Nichts Zusätzliches. `failover-messung.txt` als Beleg behalten. DB löschen wie in [datenbank-multi-az-mit-secrets-manager.md](datenbank-multi-az-mit-secrets-manager.md).
+Die Messdatei als Beleg behalten. Datenbank und EC2-Instanz löschen, wenn du sie nicht mehr brauchst. Beide kosten laufend.
 
-## Passende Policys
-- [../../Policy/rds/rds-start-stop.md](../../Policy/rds/rds-start-stop.md)
+## Mehr dazu
+[RDS einfach erklärt](einfach-erklaert.md) · [Aurora-Cluster](aurora-cluster-anlegen.md) · [AWS: Neustart mit Failover](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RebootInstance.html)
