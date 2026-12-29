@@ -11,6 +11,10 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 | Aufgabe | Stichwörter |
 |---|---|
 | [DNS-Einträge für eine Domain anlegen (A, CNAME, MX, TXT)](aufgaben/a-cname-mx-txt-eintragen.md) | hosted zone, a record, cname, www, mx, mailserver, priorität, txt, verifizierung, apex, zonenspitze, dig, subdomain |
+| [DNS für eine Bäckerei: eigene Mailserver und Telefon](aufgaben/b-eintraege-unter-einer-subdomain.md) | subdomain, a record, ttl, cname, mx, spf, txt, srv, mailserver, telefon, sip, udp |
+| [DNS für eine Arztpraxis: Mail bei einem Anbieter (SPF, DKIM, DMARC)](aufgaben/c-mail-beim-anbieter-spf-dkim-dmarc.md) | apex, zonenspitze, mx, mailanbieter, spf include, dkim, _domainkey, dmarc, _dmarc, txt, cname, leerer name |
+| [DNS für ein Festival: IPv6, Wildcard, zwei Server und CAA](aufgaben/d-ipv6-wildcard-caa.md) | aaaa, ipv6, wildcard, sternchen, zwei ip adressen, caa, zertifikat, acm, keine mail, null spf, subdomain |
+| [DNS-Fehlersuche beim Velokurier: sieben Fehler finden](aufgaben/e-fehler-in-dns-eintraegen-finden.md) | fehlersuche, cname falsch, mx reihenfolge, spf doppelt, softfail, srv name, ttl, datensatzname, nicht berechtigt |
 | [Interne Namen in der VPC mit Route 53 (A-Record und CNAME)](../ablaeufe/interne-dns-namen-route53.md) | route 53, private hosted zone, privat gehostete zone, interner name, a record, cname, zweiter name, ttl, dig, nslookup, enablednshostnames, enablednssupport, vpc dns, nxdomain |
 
 ## Anleitungen
@@ -18,6 +22,7 @@ Zuerst selbst versuchen, dann die Lösung lesen.
 | Anleitung | Stichwörter |
 |---|---|
 | [Alias-Record auf Load Balancer oder CloudFront setzen](alias-auf-alb-oder-cloudfront.md) | route53, alias, alias record, a record alias, alb, load balancer, cloudfront, distribution, zone apex, canonicalhostedzoneid, z2fdtndataqyw2, evaluate target health, cname, dns |
+| [DNS-Einträge verstehen und richtig eintragen (A, CNAME, MX, TXT, SPF, SRV)](dns-eintraege-verstehen-und-eintragen.md) | route53, dns, a record, aaaa, cname, mx, txt, spf, dkim, dmarc, srv, caa, wildcard, record name, datensatzname, datensatz erstellen, subdomain in zone, changeresourcerecordsets, not authorized, nicht berechtigt, accessdenied, mail1, mail2, sip |
 | [Domain bei einem anderen Registrar: Name Server auf Route 53 umstellen](domain-extern-registriert-nameserver-umstellen.md) | route53, registrar, domain extern, name server, nameserver umstellen, ns, zonendatei importieren, zone file, bind, dnssec, ds record, servfail, dns umzug, whois |
 | [Fehlersuche: DNS-Name löst nicht auf](fehlersuche-dns-loest-nicht-auf.md) | route53, fehlersuche, dns, nxdomain, servfail, name or service not known, could not resolve host, falsche ip, alte ip, dig, nslookup, name server, private hosted zone, ttl, cache |
 | [Geolocation Routing: Antwort nach Land oder Kontinent](geolocation-routing.md) | route53, geolocation, geo routing, land, kontinent, countrycode, continentcode, default record, schweiz, ch, eu, sprache, test-dns-answer, edns0, noerror ohne antwort |

@@ -23,7 +23,7 @@ Alle 24 Dienste der Regio-Liste (Entwurf auf skills53.ch, Stand 22.12.2026, endg
 | Dienst | Wofür | Aufgaben | Anleitungen |
 |---|---|---|---|
 | [VPC](Anleitungen/vpc/README.md) | eigenes Netz | 2 | 16 |
-| [Route 53](Anleitungen/route53/README.md) | DNS, also Namen zu Adressen | 2 | 15 |
+| [Route 53](Anleitungen/route53/README.md) | DNS, also Namen zu Adressen | 6 | 16 |
 | [CloudFront](Anleitungen/cloudfront/README.md) | Inhalte weltweit schnell ausliefern | 1 | 15 |
 | [Certificate Manager (ACM)](Anleitungen/acm/README.md) | Zertifikate für HTTPS | 1 | 15 |
 | [API Gateway](Anleitungen/api-gateway/README.md) | HTTP-Schnittstelle vor Lambda | 1 | 15 |

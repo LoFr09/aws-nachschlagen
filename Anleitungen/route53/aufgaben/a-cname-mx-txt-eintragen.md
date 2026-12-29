@@ -52,6 +52,7 @@ Kommt nichts, direkt einen Nameserver der Zone fragen (steht im NS-Eintrag): `di
 ## Wenn es nicht geht
 
 - `www.kunde.example.com.kunde.example.com` → im Feld nur `www` eintragen.
+- Domain und Zone sind nicht gleich (z. B. Zone `example.com`) → siehe [DNS-Einträge verstehen](../dns-eintraege-verstehen-und-eintragen.md).
 - MX wird abgelehnt → Priorität oder Leerzeichen fehlt.
 - Alte Antwort → TTL abwarten.
 
