@@ -1,6 +1,6 @@
 [Startseite](../../../README.md) · [IAM](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-# «AccessDenied» beheben, ohne zu viel zu erlauben
+# «AccessDenied» beheben
 
 ## Aufgabe
 Eine Anwendung meldet `AccessDenied` (Zugriff verboten). Gib genau das fehlende Recht, nicht `*`.
@@ -37,8 +37,8 @@ s3:ListBucket on resource: "arn:aws:s3:::firma-reports" because no identity-base
 |---|---|
 | `ListBucket` auf `BUCKET/*` | nur `arn:aws:s3:::BUCKET` |
 | `GetObject` auf `BUCKET` | `arn:aws:s3:::BUCKET/*` |
-| `iam:PassRole` fehlt | nötig, wenn du einem Dienst eine Rolle gibst: [PassRole](../../../Policy/iam/iam-passrole.md) |
-| Bucket hat eigenen KMS-Key | zusätzlich [Rechte auf den Key](../../../Policy/secrets-ssm-kms/kms-key-nutzen.md) |
+| `iam:PassRole` fehlt | nötig, wenn du einem Dienst eine Rolle gibst: [PassRole](../../../Policy/iam/darf-eine-rolle-weitergeben-passrole.md) |
+| Bucket hat eigenen KMS-Key | zusätzlich [Rechte auf den Key](../../../Policy/secrets-ssm-kms/darf-schluessel-benutzen-kms.md) |
 | Rolle lässt sich nicht übernehmen | **Trust relationships** prüfen, nicht die Rechte |
 
 </details>
@@ -47,7 +47,7 @@ s3:ListBucket on resource: "arn:aws:s3:::firma-reports" because no identity-base
 1. IAM → **Policy simulator** → `app-rolle`, Aktion `s3:ListBucket`, Ressource `arn:aws:s3:::firma-reports`. Erwartet: erlaubt.
 2. Die Anwendung selbst testen. Neue Rechte brauchen manchmal ein paar Sekunden.
 
-Mehr: [IAM einfach erklärt](../einfach-erklaert.md) · [Policy Simulator](../policy-mit-simulator-pruefen.md)
+Mehr: [IAM einfach erklärt](../einfach-erklaert.md) · [Policy Simulator](../testen-was-ein-benutzer-darf-policy-simulator.md)
 
 ---
 

@@ -18,19 +18,19 @@ Ein Zertifikat ist wie ein Ausweis für deine Webseite. Der Browser prüft ihn u
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| HTTPS für eine Domain | [Zertifikat anfordern](zertifikat-anfordern-dns-validierung.md) |
-| mehrere Namen, alle Subdomains | [Wildcard](wildcard-zertifikat-mit-mehreren-namen.md) |
-| für CloudFront | [in us-east-1](zertifikat-fuer-cloudfront-in-us-east-1.md) |
-| für einen Load Balancer | [HTTPS-Listener](../elb/https-listener-mit-acm-und-umleitung.md) |
-| für eine API | [API Gateway](zertifikat-in-api-gateway-verwenden.md) |
-| DNS nicht bei AWS | [CNAME von Hand](validierung-mit-cname-in-fremdem-dns.md) |
-| keine Domain | [selbst machen](aufgaben/eigenes-zertifikat-importieren.md) |
-| neues Zertifikat einsetzen | [tauschen](zertifikat-am-alb-tauschen.md) |
-| importiertes läuft ab | [neu importieren](importiertes-zertifikat-erneuern.md) |
-| Warnung vor Ablauf | [ein Zertifikat](ablauf-ueberwachen-mit-cloudwatch.md), [alle](ablauf-event-mit-eventbridge-melden.md) |
-| per Vorlage | [CloudFormation](zertifikat-mit-cloudformation-anlegen.md) |
+| HTTPS für eine Domain | [Zertifikat für HTTPS holen](zertifikat-fuer-https-holen.md) |
+| mehrere Namen, alle Subdomains | [Ein Zertifikat für viele Namen (Wildcard)](ein-zertifikat-fuer-viele-namen-wildcard.md) |
+| für CloudFront | [Zertifikat für CloudFront holen](zertifikat-fuer-cloudfront-holen.md) |
+| für einen Load Balancer | [HTTPS am Load Balancer einschalten](../elb/https-am-load-balancer-einschalten.md) |
+| für eine API | [Zertifikat bei einer API benutzen](zertifikat-bei-einer-api-benutzen.md) |
+| DNS nicht bei AWS | [Zertifikat bestätigen, wenn DNS nicht bei AWS liegt](zertifikat-bestaetigen-wenn-dns-nicht-bei-aws-liegt.md) |
+| keine Domain | [HTTPS ohne eigene Domain](aufgaben/https-ohne-eigene-domain.md) |
+| neues Zertifikat einsetzen | [Zertifikat am Load Balancer austauschen](zertifikat-am-load-balancer-austauschen.md) |
+| importiertes läuft ab | [Selbst hochgeladenes Zertifikat erneuern](selbst-hochgeladenes-zertifikat-erneuern.md) |
+| Warnung vor Ablauf | [Alarm, bevor ein bestimmtes Zertifikat abläuft](alarm-bevor-ein-bestimmtes-zertifikat-ablaeuft.md), [Meldung, bevor irgendein Zertifikat abläuft](meldung-bevor-irgendein-zertifikat-ablaeuft.md) |
+| per Vorlage | [Zertifikat mit einer Vorlage erstellen (CloudFormation)](zertifikat-mit-einer-vorlage-erstellen-cloudformation.md) |
 | direkt auf EC2 | Load Balancer davor, dort das Zertifikat |
-| E-Mail als Beweis | [wird eingestellt](validierung-per-email.md) |
+| E-Mail als Beweis | [Zertifikat per E-Mail bestätigen](zertifikat-per-e-mail-bestaetigen.md) |
 
 ## Neue Aufgabe? So gehst du vor
 1. Wo kommt das Zertifikat hin? Das bestimmt die Region.
@@ -42,9 +42,9 @@ Ein Zertifikat ist wie ein Ausweis für deine Webseite. Der Browser prüft ihn u
 Status **Issued**. `https://` öffnet ohne Warnung.
 
 ## Typische Fehler
-- Bleibt auf Pending → [Fehlersuche](fehlersuche-pending-validation.md).
+- Bleibt auf Pending → [Fehlersuche](hilfe-zertifikat-wird-nicht-fertig-pending-validation.md).
 - Fehlt in der Auswahl → falsche Region.
-- Löschen geht nicht → [noch in Verwendung](zertifikat-loeschen-trotz-in-use.md).
+- Löschen geht nicht → [noch in Verwendung](zertifikat-laesst-sich-nicht-loeschen.md).
 
 ---
 

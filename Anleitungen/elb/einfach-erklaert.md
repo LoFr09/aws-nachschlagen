@@ -17,18 +17,18 @@ Wie der Empfang in einem Büro: Alle kommen zur gleichen Tür und werden auf die
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| Webseite auf mehreren Servern | [ALB](alb-mit-target-group-anlegen.md) |
-| feste IP, TCP, UDP | [NLB](network-load-balancer-tcp.md) |
-| nur intern erreichbar | [Interner ALB](interner-load-balancer.md) |
-| HTTPS, HTTP umleiten | [HTTPS-Listener](https-listener-mit-acm-und-umleitung.md) |
-| `/api` an andere Server | [Pfad-Regel](pfad-regeln-anlegen.md) |
-| mehrere Domains | [Host-Regel](host-regeln-anlegen.md), [Zertifikate](mehrere-zertifikate-mit-sni.md) |
-| Wartungsseite, Pfad sperren | [Feste Antwort](feste-antwort-und-umleitung.md) |
-| 10 % auf die neue Version | [Gewichte](gewichtete-target-groups-blue-green.md) |
-| Login geht verloren | [Sticky Sessions](sticky-sessions.md) |
-| Code ohne Server | [Lambda als Ziel](lambda-als-ziel.md) |
-| Anfragen aufzeichnen | [Access Logs](access-logs-nach-s3.md) |
-| Server kommen und gehen | [Auto Scaling](../auto-scaling/asg-mit-launch-template-hinter-alb.md) |
+| Webseite auf mehreren Servern | [Load Balancer für Webseiten erstellen (ALB)](load-balancer-fuer-webseiten-erstellen-alb.md) |
+| feste IP, TCP, UDP | [Load Balancer für alles ausser Webseiten (NLB)](load-balancer-fuer-alles-ausser-webseiten-nlb.md) |
+| nur intern erreichbar | [Load Balancer nur fürs interne Netz](load-balancer-nur-fuers-interne-netz.md) |
+| HTTPS, HTTP umleiten | [HTTPS am Load Balancer einschalten](https-am-load-balancer-einschalten.md) |
+| `/api` an andere Server | [Je nach Pfad anderer Server (Pfad-Regel)](je-nach-pfad-anderer-server-pfad-regel.md) |
+| mehrere Domains | [Je nach Domain anderer Server (Host-Regel)](je-nach-domain-anderer-server-host-regel.md), [Mehrere Zertifikate am Load Balancer (SNI)](mehrere-zertifikate-am-load-balancer-sni.md) |
+| Wartungsseite, Pfad sperren | [Feste Antwort oder Umleitung ohne Server](feste-antwort-oder-umleitung-ohne-server.md) |
+| 10 % auf die neue Version | [Neue Version zuerst für wenige (Blue Green)](neue-version-zuerst-fuer-wenige-blue-green.md) |
+| Login geht verloren | [Besucher bleibt beim gleichen Server (Sticky Sessions)](besucher-bleibt-beim-gleichen-server-sticky-sessions.md) |
+| Code ohne Server | [Funktion hinter dem Load Balancer (Lambda)](funktion-hinter-dem-load-balancer-lambda.md) |
+| Anfragen aufzeichnen | [Alle Anfragen aufschreiben (Access Logs)](alle-anfragen-aufschreiben-access-logs.md) |
+| Server kommen und gehen | [Mehrere Server hinter einem Load Balancer](../auto-scaling/mehrere-server-hinter-einem-load-balancer.md) |
 | Firewall-Geräte dazwischen | Gateway Load Balancer |
 
 ## Neue Aufgabe? So gehst du vor
@@ -41,8 +41,8 @@ Target Group → Tab **Targets**: alle `healthy`. Dann den DNS name öffnen.
 
 ## Typische Fehler
 - Seite lädt endlos → Firewall prüfen.
-- `unhealthy` → [Grund nachschlagen](health-check-einstellen-und-fehler-finden.md).
-- `502`, `503`, `504` → [Fehlersuche](fehlersuche-502-503-504.md).
+- `unhealthy` → [Grund nachschlagen](hilfe-server-ist-unhealthy-health-check.md).
+- `502`, `503`, `504` → [Fehlersuche](hilfe-load-balancer-meldet-502-503-oder-504.md).
 - Anlegen geht nicht → Ein ALB braucht zwei Subnetze in zwei Zonen.
 
 ---

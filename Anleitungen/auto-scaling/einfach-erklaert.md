@@ -17,20 +17,20 @@ Wie im Supermarkt: Kommen viele Kunden, gehen mehr Kassen auf. Fällt eine aus, 
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| Webseite, ausfallsicher | [mit Load Balancer](asg-mit-launch-template-hinter-alb.md) |
-| immer 2 Server | [ohne Load Balancer](asg-ohne-load-balancer.md) |
-| «CPU bei 50 % halten» | [Target Tracking](target-tracking-cpu.md) |
-| «ab 60 % einer, ab 80 % zwei mehr» | [Step Scaling](step-scaling-mit-alarm.md) |
-| Anfragen pro Server | [Nach Anfragen](skalierung-nach-anfragen-pro-ziel.md) |
-| viele wartende Aufträge | [Nach Queue](skalierung-nach-queue-laenge.md) |
-| zu festen Uhrzeiten | [Geplante Aktion](aufgaben/feste-zeiten-skalieren.md) |
+| Webseite, ausfallsicher | [Mehrere Server hinter einem Load Balancer](mehrere-server-hinter-einem-load-balancer.md) |
+| immer 2 Server | [Mehrere Server ohne Load Balancer](mehrere-server-ohne-load-balancer.md) |
+| «CPU bei 50 % halten» | [Mehr Server bei hoher CPU (Target Tracking)](mehr-server-bei-hoher-cpu-target-tracking.md) |
+| «ab 60 % einer, ab 80 % zwei mehr» | [Bei viel Last gleich mehrere Server dazu (Step Scaling)](bei-viel-last-gleich-mehrere-server-dazu-step-scaling.md) |
+| Anfragen pro Server | [Mehr Server bei vielen Anfragen](mehr-server-bei-vielen-anfragen.md) |
+| viele wartende Aufträge | [Mehr Server bei voller Queue](mehr-server-bei-voller-queue.md) |
+| zu festen Uhrzeiten | [Zu festen Zeiten mehr Server](aufgaben/zu-festen-zeiten-mehr-server.md) |
 | jede Woche gleiches Muster | Predictive Scaling |
-| Webseite abgestürzt | [ELB Health Check](elb-health-check-einschalten.md) |
-| neue Version ausrollen | [Instance Refresh](instance-refresh.md) |
-| Geld sparen | [Spot](mixed-instances-mit-spot.md) |
-| Start dauert zu lange | [Warm Pool](warm-pool.md) |
-| warten, bis alles installiert ist | [Lifecycle Hook](lifecycle-hook-beim-starten.md) |
-| Mail bei Änderung | [Meldung](benachrichtigung-bei-skalierung.md) |
+| Webseite abgestürzt | [Kaputte Server automatisch ersetzen (Health Check)](kaputte-server-automatisch-ersetzen-health-check.md) |
+| neue Version ausrollen | [Alle Server auf den neuen Stand bringen (Instance Refresh)](alle-server-auf-den-neuen-stand-bringen-instance-refresh.md) |
+| Geld sparen | [Geld sparen mit Spot-Servern](geld-sparen-mit-spot-servern.md) |
+| Start dauert zu lange | [Server vorbereiten, damit sie schnell starten (Warm Pool)](server-vorbereiten-damit-sie-schnell-starten-warm-pool.md) |
+| warten, bis alles installiert ist | [Server erst benutzen, wenn er fertig ist (Lifecycle Hook)](server-erst-benutzen-wenn-er-fertig-ist-lifecycle-hook.md) |
+| Mail bei Änderung | [Mail, wenn ein Server dazukommt oder wegfällt](mail-wenn-ein-server-dazukommt-oder-wegfaellt.md) |
 
 ## Neue Aufgabe? So gehst du vor
 1. Min, Max und Desired aufschreiben.
@@ -41,7 +41,7 @@ Wie im Supermarkt: Kommen viele Kunden, gehen mehr Kassen auf. Fällt eine aus, 
 Tab **Instance management**: alle `InService` und `Healthy`.
 
 ## Typische Fehler
-- Keine Server → [Fehlersuche](fehlersuche-instanzen-starten-nicht.md).
+- Keine Server → [Fehlersuche](hilfe-es-starten-keine-server.md).
 - Es werden nicht mehr → Max erhöhen.
 - Gelöschte Server kommen wieder → Die Gruppe löschen.
 

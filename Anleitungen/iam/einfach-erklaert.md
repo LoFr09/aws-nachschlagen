@@ -18,19 +18,19 @@ IAM ist der Schlüsseldienst von AWS. Er bestimmt, wer welche Tür öffnen darf.
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| Person soll sich anmelden | [Benutzer in Gruppe](benutzer-und-gruppe-anlegen.md) |
-| EC2 greift auf S3 zu | [Rolle für EC2](rolle-fuer-ec2-mit-instance-profile.md) |
-| Lambda braucht Rechte | [Rolle der Funktion](../lambda/funktion-mit-eigener-rolle-erstellen.md) |
-| Container braucht sie | [Task Role](../ecs/task-role-fuer-aws-zugriff.md) |
-| «nur genau diese Rechte» | [eigene Policy](eigene-policy-anlegen-und-anhaengen.md) |
-| Zugriff aus anderem Konto | [Rolle mit Vertrauen](rolle-fuer-anderes-konto.md) |
-| GitHub ohne Schlüssel | [OIDC](oidc-rolle-fuer-github-actions.md) |
-| nur eine Region | [Region sperren](policy-nur-eine-region-erlauben.md) |
-| nur mit Handy-Code | [MFA](mfa-fuer-benutzer-aktivieren.md) |
-| nur aus dem Firmennetz | [Policy nach IP](../../Policy/iam/nur-von-ip.md) |
-| «darf höchstens …» | [Boundary](permissions-boundary-setzen.md) |
-| jedes Team nur seine Server | [Tags](policy-mit-tags-abac.md) |
-| alte Schlüssel | [Credential Report](credential-report-und-letzte-nutzung.md) |
+| Person soll sich anmelden | [Benutzer und Gruppe erstellen](benutzer-und-gruppe-erstellen.md) |
+| EC2 greift auf S3 zu | [Server darf auf AWS zugreifen (Rolle für EC2)](server-darf-auf-aws-zugreifen-rolle-fuer-ec2.md) |
+| Lambda braucht Rechte | [Funktion erstellen (mit Rolle)](../lambda/funktion-erstellen-mit-rolle.md) |
+| Container braucht sie | [Container darf auf S3 und anderes zugreifen (Task Role)](../ecs/container-darf-auf-s3-und-anderes-zugreifen-task-role.md) |
+| «nur genau diese Rechte» | [Eigene Rechte schreiben und vergeben (Policy)](eigene-rechte-schreiben-und-vergeben-policy.md) |
+| Zugriff aus anderem Konto | [Zugriff für ein anderes AWS-Konto (Rolle)](zugriff-fuer-ein-anderes-aws-konto-rolle.md) |
+| GitHub ohne Schlüssel | [GitHub darf auf AWS zugreifen (OIDC)](github-darf-auf-aws-zugreifen-oidc.md) |
+| nur eine Region | [Nur eine Region erlauben](nur-eine-region-erlauben.md) |
+| nur mit Handy-Code | [Anmeldung mit zweitem Faktor (MFA)](anmeldung-mit-zweitem-faktor-mfa.md) |
+| nur aus dem Firmennetz | [Nur von bestimmten IP-Adressen erlaubt](../../Policy/iam/nur-von-bestimmten-ip-adressen-erlaubt.md) |
+| «darf höchstens …» | [Obergrenze für Rechte setzen (Permissions Boundary)](obergrenze-fuer-rechte-setzen-permissions-boundary.md) |
+| jedes Team nur seine Server | [Rechte nach Etikett vergeben (Tags)](rechte-nach-etikett-vergeben-tags.md) |
+| alte Schlüssel | [Wer hat sich wann angemeldet? (Credential Report)](wer-hat-sich-wann-angemeldet-credential-report.md) |
 
 ## Neue Aufgabe? So gehst du vor
 1. **Wer**? Person: Gruppe, Dienst: Rolle.
@@ -39,7 +39,7 @@ IAM ist der Schlüsseldienst von AWS. Er bestimmt, wer welche Tür öffnen darf.
 4. [Vorlage suchen](../../Policy/INDEX.md), anpassen, anhängen.
 
 ## Prüfen
-Mit dem [Policy Simulator](policy-mit-simulator-pruefen.md).
+Mit dem [Policy Simulator](testen-was-ein-benutzer-darf-policy-simulator.md).
 
 ## Typische Fehler
 - `AccessDenied` → [Meldung lesen](aufgaben/accessdenied-beheben.md), sie nennt das fehlende Recht.

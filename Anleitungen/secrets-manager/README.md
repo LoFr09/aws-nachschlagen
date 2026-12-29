@@ -8,25 +8,25 @@ Wofür: Passwörter sicher ablegen.
 
 ## Üben
 
-- [Lambda liest ein Passwort aus Secrets Manager](aufgaben/lambda-liest-secret.md)
+- [Funktion liest ein Passwort](aufgaben/funktion-liest-ein-passwort.md)
 
 ## Anleitungen
 
-- [Fehlersuche: Secret lässt sich nicht lesen](fehlersuche-secret-nicht-lesbar.md)
-- [RDS-Masterpasswort von Secrets Manager verwalten und rotieren lassen](rds-masterpasswort-von-secrets-manager-verwalten.md)
-- [Secret aus einem anderen Konto lesen (Resource Policy)](resource-policy-anderes-konto.md)
-- [Rotation für ein selbst angelegtes RDS-Secret mit Lambda einrichten](rotation-mit-lambda-fuer-rds-secret.md)
-- [Secret in Secrets Manager anlegen und lesen](secret-anlegen-und-lesen.md)
-- [Secret auf einer EC2-Instanz lesen](secret-auf-ec2-lesen.md)
-- [Secret in CloudFormation erzeugen und verwenden](secret-in-cloudformation-verwenden.md)
-- [Secret als Umgebungsvariable in einem ECS-Task](secret-in-ecs-task.md)
-- [Secret in eine zweite Region replizieren](secret-in-zweite-region-replizieren.md)
-- [Secret löschen und wiederherstellen](secret-loeschen-und-wiederherstellen.md)
-- [Ein Secret mit mehreren Werten (JSON)](secret-mit-mehreren-werten-json.md)
-- [Secret ändern und zur alten Version zurück](secret-wert-aendern-und-alte-version.md)
-- [Secrets Manager über VPC Endpoint erreichen](zugriff-ueber-vpc-endpoint.md)
+- [Anderes Konto darf das Passwort lesen](anderes-konto-darf-das-passwort-lesen.md)
+- [AWS verwaltet das Datenbank-Passwort](aws-verwaltet-das-datenbank-passwort.md)
+- [Container bekommt ein Passwort (ECS)](container-bekommt-ein-passwort-ecs.md)
+- [Datenbank-Passwort automatisch wechseln (Rotation)](datenbank-passwort-automatisch-wechseln-rotation.md)
+- [Hilfe: Passwort lässt sich nicht lesen](hilfe-passwort-laesst-sich-nicht-lesen.md)
+- [Mehrere Werte in einem Secret (JSON)](mehrere-werte-in-einem-secret-json.md)
+- [Passwort ändern und zum alten zurück](passwort-aendern-und-zum-alten-zurueck.md)
+- [Passwort in einer Vorlage erzeugen (CloudFormation)](passwort-in-einer-vorlage-erzeugen-cloudformation.md)
+- [Passwort in zweite Region kopieren](passwort-in-zweite-region-kopieren.md)
+- [Passwort löschen und zurückholen](passwort-loeschen-und-zurueckholen.md)
+- [Passwort ohne Internet lesen (VPC Endpoint)](passwort-ohne-internet-lesen-vpc-endpoint.md)
+- [Passwort speichern und lesen (Secret)](passwort-speichern-und-lesen-secret.md)
+- [Server liest ein Passwort (EC2)](server-liest-ein-passwort-ec2.md)
 
 ## Dazu: KMS
 
-- [Eigenen KMS-Key mit Alias und automatischer Rotation anlegen](../kms/eigenen-key-mit-alias-und-rotation.md)
-- [Key Policy eines KMS-Keys anpassen](../kms/key-policy-anpassen.md)
+- [Eigenen Schlüssel zum Verschlüsseln erstellen (KMS)](../kms/eigenen-schluessel-zum-verschluesseln-erstellen-kms.md)
+- [Wer darf den Schlüssel benutzen? (Key Policy)](../kms/wer-darf-den-schluessel-benutzen-key-policy.md)

@@ -6,6 +6,6 @@ Wofür: Festplatten für EC2.
 
 ## Anleitungen
 
-- [EBS-Snapshot erstellen und daraus ein Volume wiederherstellen](snapshot-erstellen-und-wiederherstellen.md)
-- [EBS-Volume anlegen, anhängen, formatieren und mounten](volume-anlegen-anhaengen-mounten.md)
-- [EBS-Volume vergrössern und Dateisystem erweitern](volume-vergroessern.md)
+- [Festplatte sichern und wiederherstellen (Snapshot)](festplatte-sichern-und-wiederherstellen-snapshot.md)
+- [Festplatte vergrössern (EBS)](festplatte-vergroessern-ebs.md)
+- [Zweite Festplatte an einen Server hängen (EBS)](zweite-festplatte-an-einen-server-haengen-ebs.md)

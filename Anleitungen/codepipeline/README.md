@@ -6,5 +6,5 @@ Wofür: automatisch ausliefern.
 
 ## Anleitungen
 
-- [Pipeline Quelle → Build → Deploy auf ECS (mit imagedefinitions.json)](pipeline-s3-build-ecs-deploy.md)
-- [Pipeline von Hand starten, Fehler finden, Stage wiederholen](pipeline-starten-und-fehler-finden.md)
+- [Code automatisch bauen und veröffentlichen (Pipeline)](code-automatisch-bauen-und-veroeffentlichen-pipeline.md)
+- [Pipeline starten und Fehler finden](pipeline-starten-und-fehler-finden.md)

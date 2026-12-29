@@ -2,30 +2,30 @@
 
 # CloudWatch
 
-Wofür: Metriken, Logs und Alarme.
+Wofür: Messwerte, Logs und Alarme.
 
 **Neu hier oder unbekannte Aufgabe? Zuerst: [CloudWatch einfach erklärt](einfach-erklaert.md)**
 
 ## Üben
 
-- [Mail bekommen, wenn eine Lambda-Funktion Fehler hat](aufgaben/alarm-wenn-lambda-fehler-hat.md)
-- [Container-Webseite auf Fargate mit Logs in CloudWatch](../ablaeufe/container-webseite-fargate-mit-logs.md)
-- [CPU-Alarm, der eine Mail schickt und eine Instanz dazunimmt](../ablaeufe/alarm-mit-mail-und-skalierung.md)
+- [Mail, wenn eine Funktion Fehler hat](aufgaben/mail-wenn-eine-funktion-fehler-hat.md)
+- [Webseite im Container laufen lassen (Fargate)](../ablaeufe/webseite-im-container-laufen-lassen-fargate.md)
+- [Bei viel Last: Mail schicken und Server dazunehmen](../ablaeufe/bei-viel-last-mail-schicken-und-server-dazunehmen.md)
 
 ## Anleitungen
 
-- [Alarm mit Metric Math (z. B. Fehlerquote in Prozent)](alarm-mit-metric-math.md)
-- [CloudWatch-Alarm mit SNS-Benachrichtigung](alarm-mit-sns.md)
-- [Alarm startet eine hängende Instanz neu](alarm-startet-instanz-neu.md)
-- [Alarm bei ungewöhnlichen Werten (Anomaly Detection)](anomaly-detection-alarm.md)
-- [CloudWatch Agent auf EC2 installieren (RAM, Disk, Logdateien)](cloudwatch-agent-auf-ec2.md)
-- [Composite Alarm: nur melden, wenn zwei Alarme zutreffen](composite-alarm.md)
-- [CloudWatch-Dashboard anlegen](dashboard-anlegen.md)
-- [Eigene Metrik an CloudWatch senden (Custom Metric)](eigene-metrik-senden.md)
-- [Logs live mitlesen (Live Tail)](live-tail-und-logs-mit-cli-verfolgen.md)
-- [Log Group mit Aufbewahrung und KMS-Key anlegen](log-group-mit-retention-und-kms.md)
-- [CloudWatch Logs Insights: Logs abfragen](logs-insights-abfrage.md)
-- [Logs einmalig nach S3 exportieren](logs-nach-s3-exportieren.md)
-- [Metric Filter: aus Log-Zeilen eine Metrik machen](metric-filter-aus-logs.md)
-- [Logs sofort an eine Lambda-Funktion schicken (Subscription Filter)](subscription-filter-an-lambda.md)
-- [Webseite automatisch testen (Synthetics Canary)](synthetics-canary-fuer-webseite.md)
+- [Alarm ab einer Fehlerquote in Prozent (Metric Math)](alarm-ab-einer-fehlerquote-in-prozent-metric-math.md)
+- [Alarm bei ungewöhnlichen Werten (Anomaly Detection)](alarm-bei-ungewoehnlichen-werten-anomaly-detection.md)
+- [Alle Werte auf einer Seite (Dashboard)](alle-werte-auf-einer-seite-dashboard.md)
+- [Eigene Zahlen messen (Custom Metric)](eigene-zahlen-messen-custom-metric.md)
+- [Ein Wort in den Logs zählen (Metric Filter)](ein-wort-in-den-logs-zaehlen-metric-filter.md)
+- [Hängenden Server automatisch neu starten](haengenden-server-automatisch-neu-starten.md)
+- [In Logs suchen (Logs Insights)](in-logs-suchen-logs-insights.md)
+- [Logs live mitlesen (Live Tail)](logs-live-mitlesen-live-tail.md)
+- [Logs nach einer Zeit löschen (Retention)](logs-nach-einer-zeit-loeschen-retention.md)
+- [Logs nach S3 kopieren](logs-nach-s3-kopieren.md)
+- [Mail bei zu hohem Wert (Alarm)](mail-bei-zu-hohem-wert-alarm.md)
+- [Neue Log-Zeilen sofort verarbeiten (Subscription Filter)](neue-log-zeilen-sofort-verarbeiten-subscription-filter.md)
+- [Nur melden, wenn zwei Alarme zutreffen (Composite Alarm)](nur-melden-wenn-zwei-alarme-zutreffen-composite-alarm.md)
+- [Prüfen, ob die Webseite erreichbar ist (Canary)](pruefen-ob-die-webseite-erreichbar-ist-canary.md)
+- [Speicher und Disk eines Servers messen (Agent)](speicher-und-disk-eines-servers-messen-agent.md)

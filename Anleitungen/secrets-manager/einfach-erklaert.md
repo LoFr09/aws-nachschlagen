@@ -18,19 +18,19 @@ Secrets Manager ist ein Tresor für Passwörter. KMS macht die Schlüssel, mit d
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| Passwort nicht im Code | [Secret anlegen](secret-anlegen-und-lesen.md) |
-| RDS-Passwort automatisch | [RDS macht es selbst](rds-masterpasswort-von-secrets-manager-verwalten.md) |
-| eigenes Secret wechseln | [Rotation mit Lambda](rotation-mit-lambda-fuer-rds-secret.md) |
-| Lambda liest Passwort | [Lambda](aufgaben/lambda-liest-secret.md) |
-| Container liest Passwort | [ECS](secret-in-ecs-task.md) |
-| Server liest Passwort | [EC2](secret-auf-ec2-lesen.md) |
-| Passwort in einer Vorlage | [CloudFormation](secret-in-cloudformation-verwenden.md) |
-| ohne Internet lesen | [Endpoint](zugriff-ueber-vpc-endpoint.md) |
-| auch in zweiter Region | [Replikation](secret-in-zweite-region-replizieren.md) |
-| anderes Konto liest | [Resource Policy](resource-policy-anderes-konto.md) |
-| einfache Einstellung | [Parameter Store](../ssm-parameter-store/string-und-securestring-anlegen-und-lesen.md) |
-| «mit eigenem Schlüssel» | [KMS-Key](../kms/eigenen-key-mit-alias-und-rotation.md) |
-| wer darf den Schlüssel benutzen | [Key Policy](../kms/key-policy-anpassen.md) |
+| Passwort nicht im Code | [Passwort speichern und lesen (Secret)](passwort-speichern-und-lesen-secret.md) |
+| RDS-Passwort automatisch | [AWS verwaltet das Datenbank-Passwort](aws-verwaltet-das-datenbank-passwort.md) |
+| eigenes Secret wechseln | [Datenbank-Passwort automatisch wechseln (Rotation)](datenbank-passwort-automatisch-wechseln-rotation.md) |
+| Lambda liest Passwort | [Funktion liest ein Passwort](aufgaben/funktion-liest-ein-passwort.md) |
+| Container liest Passwort | [Container bekommt ein Passwort (ECS)](container-bekommt-ein-passwort-ecs.md) |
+| Server liest Passwort | [Server liest ein Passwort (EC2)](server-liest-ein-passwort-ec2.md) |
+| Passwort in einer Vorlage | [Passwort in einer Vorlage erzeugen (CloudFormation)](passwort-in-einer-vorlage-erzeugen-cloudformation.md) |
+| ohne Internet lesen | [Passwort ohne Internet lesen (VPC Endpoint)](passwort-ohne-internet-lesen-vpc-endpoint.md) |
+| auch in zweiter Region | [Passwort in zweite Region kopieren](passwort-in-zweite-region-kopieren.md) |
+| anderes Konto liest | [Anderes Konto darf das Passwort lesen](anderes-konto-darf-das-passwort-lesen.md) |
+| einfache Einstellung | [Wert speichern und lesen (Parameter Store)](../ssm-parameter-store/wert-speichern-und-lesen-parameter-store.md) |
+| «mit eigenem Schlüssel» | [Eigenen Schlüssel zum Verschlüsseln erstellen (KMS)](../kms/eigenen-schluessel-zum-verschluesseln-erstellen-kms.md) |
+| wer darf den Schlüssel benutzen | [Wer darf den Schlüssel benutzen? (Key Policy)](../kms/wer-darf-den-schluessel-benutzen-key-policy.md) |
 
 ## Neue Aufgabe? So gehst du vor
 1. Secret anlegen, eigenen Key nur wenn verlangt.
@@ -42,9 +42,9 @@ Secrets Manager ist ein Tresor für Passwörter. KMS macht die Schlüssel, mit d
 Die Anwendung liest das Secret. Im Code steht nur sein Name.
 
 ## Typische Fehler
-- Lesen geht nicht → [Fehlersuche](fehlersuche-secret-nicht-lesbar.md).
+- Lesen geht nicht → [Fehlersuche](hilfe-passwort-laesst-sich-nicht-lesen.md).
 - Falscher Key → AWS wählt `aws/secretsmanager` vor, eigenen Key selbst wählen.
-- Name besetzt → Secret [wartet auf die Löschung](secret-loeschen-und-wiederherstellen.md).
+- Name besetzt → Secret [wartet auf die Löschung](passwort-loeschen-und-zurueckholen.md).
 
 ---
 

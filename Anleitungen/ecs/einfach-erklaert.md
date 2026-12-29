@@ -19,19 +19,19 @@ ECS startet Container (verpackte Programme). Wie im Restaurant: Das Rezept besch
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| Container auf Fargate | [Cluster und Task Definition](cluster-und-task-definition-fargate.md) |
-| Zwei Tasks, Load Balancer | [Service hinter ALB](service-hinter-alb-zwei-az.md) |
-| Einmal laufen, dann fertig | [Einmaliger Task](einmaligen-task-starten.md) |
-| Jede Nacht um 2 Uhr | [Geplanter Task](geplanter-task-mit-eventbridge.md) |
-| Neue Version ausrollen | [Neues Image](neues-image-ausrollen.md) |
-| Bei Fehler zurück | [Circuit Breaker](deployment-circuit-breaker-rollback.md) |
-| Mehr Tasks bei Last | [Auto Scaling](service-auto-scaling-cpu.md) |
-| Code liest S3 | [Task Role](task-role-fuer-aws-zugriff.md) |
-| Passwort im Container | [Secret](aufgaben/passwort-sicher-in-den-container.md) |
-| Dateien bleiben erhalten | [EFS](efs-volume-einbinden.md) |
-| Services rufen sich auf | [Service Connect](service-connect-zwischen-services.md) |
-| Ohne Internet | [Endpoints](task-im-privaten-subnetz-mit-endpoints.md) |
-| Günstiger | [Fargate Spot](fargate-spot-verwenden.md) |
+| Container auf Fargate | [Container vorbereiten (Cluster, Task Definition)](container-vorbereiten-cluster-task-definition.md) |
+| Zwei Tasks, Load Balancer | [Container mit Load Balancer (Service)](container-mit-load-balancer-service.md) |
+| Einmal laufen, dann fertig | [Container einmal laufen lassen (Task)](container-einmal-laufen-lassen-task.md) |
+| Jede Nacht um 2 Uhr | [Container nach Zeitplan starten](container-nach-zeitplan-starten.md) |
+| Neue Version ausrollen | [Neue Version des Containers veröffentlichen](neue-version-des-containers-veroeffentlichen.md) |
+| Bei Fehler zurück | [Bei Fehler zurück zur alten Version (Circuit Breaker)](bei-fehler-zurueck-zur-alten-version-circuit-breaker.md) |
+| Mehr Tasks bei Last | [Mehr Container bei hoher CPU](mehr-container-bei-hoher-cpu.md) |
+| Code liest S3 | [Container darf auf S3 und anderes zugreifen (Task Role)](container-darf-auf-s3-und-anderes-zugreifen-task-role.md) |
+| Passwort im Container | [Passwort sicher in den Container geben](aufgaben/passwort-sicher-in-den-container-geben.md) |
+| Dateien bleiben erhalten | [Dateien des Containers behalten (EFS)](dateien-des-containers-behalten-efs.md) |
+| Services rufen sich auf | [Container rufen sich mit Namen auf (Service Connect)](container-rufen-sich-mit-namen-auf-service-connect.md) |
+| Ohne Internet | [Container ohne Internet laufen lassen (Endpoints)](container-ohne-internet-laufen-lassen-endpoints.md) |
+| Günstiger | [Container günstiger laufen lassen (Spot)](container-guenstiger-laufen-lassen-spot.md) |
 
 ## Neue Aufgabe? So gehst du vor
 1. Image in ECR? Welcher Port?
@@ -42,7 +42,7 @@ ECS startet Container (verpackte Programme). Wie im Restaurant: Das Rezept besch
 Service: Running gleich Desired, keine Fehler unter **Events**.
 
 ## Typische Fehler
-- Task stoppt sofort → [Fehlersuche](fehlersuche-tasks-stoppen-sofort.md).
+- Task stoppt sofort → [Fehlersuche](hilfe-container-stoppt-sofort-wieder.md).
 - Image nicht ladbar → öffentliche IP oder NAT fehlt.
 - `AccessDenied` im Code → Recht gehört an die Task Role.
 - Änderung wirkt nicht → Service auf neue Revision umstellen.

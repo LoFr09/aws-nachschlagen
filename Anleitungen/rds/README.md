@@ -2,28 +2,28 @@
 
 # RDS
 
-Wofür: relationale Datenbank.
+Wofür: Datenbank mit SQL.
 
 **Neu hier oder unbekannte Aufgabe? Zuerst: [RDS einfach erklärt](einfach-erklaert.md)**
 
 ## Üben
 
-- [Datenbank entlasten mit einer Read Replica](aufgaben/lesezugriffe-auf-read-replica.md)
+- [Datenbank mit einer Kopie entlasten](aufgaben/datenbank-mit-einer-kopie-entlasten.md)
 
 ## Anleitungen
 
-- [Aurora-Cluster mit Writer und Reader anlegen](aurora-cluster-anlegen.md)
-- [Automatische Backups und Point-in-Time-Restore](automatische-backups-und-point-in-time-restore.md)
-- [RDS-Datenbank Multi-AZ, privat, Passwort in Secrets Manager](datenbank-multi-az-mit-secrets-manager.md)
-- [DB Subnet Group und Security Group für RDS anlegen](db-subnet-group-und-security-group.md)
-- [Dump in die Datenbank importieren (PostgreSQL und MySQL)](dump-importieren-mysql-postgresql.md)
-- [Multi-AZ-Failover auslösen und Ausfallzeit messen](failover-ausloesen-und-zeit-messen.md)
-- [Mit IAM statt Passwort an der Datenbank anmelden](iam-authentifizierung-verwenden.md)
-- [Datenbank-Logs nach CloudWatch schicken](logs-nach-cloudwatch-exportieren.md)
-- [Parameter Group anlegen und Werte ändern](parameter-group-anpassen.md)
-- [RDS Proxy zwischen Lambda und Datenbank](rds-proxy-vor-lambda.md)
-- [Manuellen Snapshot erstellen und daraus wiederherstellen](snapshot-und-restore.md)
-- [Speicher vergrössern und Instanzklasse ändern](speicher-und-instanzklasse-aendern.md)
-- [Datenbank nur mit TLS erlauben](verbindung-nur-mit-tls.md)
-- [Verbindung von EC2 zur RDS-Datenbank testen](verbindung-von-ec2-testen.md)
-- [Unverschlüsselte Datenbank nachträglich verschlüsseln](verschluesselung-nachtraeglich-einschalten.md)
+- [Aurora-Datenbank erstellen](aurora-datenbank-erstellen.md)
+- [Ausfall der Datenbank testen (Failover)](ausfall-der-datenbank-testen-failover.md)
+- [Ausfallsichere Datenbank erstellen (Multi-AZ)](ausfallsichere-datenbank-erstellen-multi-az.md)
+- [Bestehende Datenbank verschlüsseln](bestehende-datenbank-verschluesseln.md)
+- [Daten in die Datenbank laden (Dump)](daten-in-die-datenbank-laden-dump.md)
+- [Datenbank auf eine frühere Uhrzeit zurücksetzen](datenbank-auf-eine-fruehere-uhrzeit-zuruecksetzen.md)
+- [Datenbank grösser machen](datenbank-groesser-machen.md)
+- [Datenbank von Hand sichern (Snapshot)](datenbank-von-hand-sichern-snapshot.md)
+- [Einstellungen der Datenbank ändern (Parameter Group)](einstellungen-der-datenbank-aendern-parameter-group.md)
+- [Logs der Datenbank ansehen (CloudWatch)](logs-der-datenbank-ansehen-cloudwatch.md)
+- [Netz und Firewall für die Datenbank vorbereiten](netz-und-firewall-fuer-die-datenbank-vorbereiten.md)
+- [Nur verschlüsselte Verbindungen erlauben (TLS)](nur-verschluesselte-verbindungen-erlauben-tls.md)
+- [Ohne Passwort an der Datenbank anmelden (IAM)](ohne-passwort-an-der-datenbank-anmelden-iam.md)
+- [Vom Server auf die Datenbank verbinden](vom-server-auf-die-datenbank-verbinden.md)
+- [Zu viele Verbindungen: RDS Proxy davor](zu-viele-verbindungen-rds-proxy-davor.md)

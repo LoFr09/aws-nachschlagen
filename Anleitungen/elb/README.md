@@ -2,29 +2,29 @@
 
 # Elastic Load Balancing
 
-Wofür: Last auf mehrere Ziele verteilen.
+Wofür: Anfragen auf mehrere Server verteilen.
 
 **Neu hier oder unbekannte Aufgabe? Zuerst: [Elastic Load Balancing einfach erklärt](einfach-erklaert.md)**
 
 ## Üben
 
-- [Zwei Anwendungen hinter einem Load Balancer (nach Pfad)](aufgaben/zwei-anwendungen-ein-load-balancer.md)
-- [Load Balancer mit Auto Scaling über zwei Zonen](../ablaeufe/load-balancer-mit-auto-scaling.md)
+- [Zwei Anwendungen, ein Load Balancer](aufgaben/zwei-anwendungen-ein-load-balancer.md)
+- [Zwei Server mit Load Balancer, kaputte werden ersetzt](../ablaeufe/zwei-server-mit-load-balancer-kaputte-werden-ersetzt.md)
 
 ## Anleitungen
 
-- [Access Logs des ALB nach S3 schreiben](access-logs-nach-s3.md)
-- [Application Load Balancer mit Target Group und HTTP-Listener anlegen](alb-mit-target-group-anlegen.md)
-- [Deregistration Delay einstellen (Connection Draining)](deregistration-delay-einstellen.md)
-- [Fehlersuche: ALB meldet 502, 503 oder 504](fehlersuche-502-503-504.md)
-- [ALB: feste Antwort und Umleitung ohne Server](feste-antwort-und-umleitung.md)
-- [Blue/Green mit gewichteten Target Groups](gewichtete-target-groups-blue-green.md)
-- [Health Check der Target Group einstellen und unhealthy Ziele finden](health-check-einstellen-und-fehler-finden.md)
-- [ALB: Anfragen nach Hostname verteilen](host-regeln-anlegen.md)
-- [HTTPS-Listener mit ACM-Zertifikat und Umleitung von HTTP auf HTTPS](https-listener-mit-acm-und-umleitung.md)
-- [Internen Application Load Balancer anlegen](interner-load-balancer.md)
-- [Lambda-Funktion als Ziel hinter dem ALB](lambda-als-ziel.md)
-- [Mehrere Zertifikate auf einem HTTPS-Listener (SNI)](mehrere-zertifikate-mit-sni.md)
-- [Network Load Balancer für TCP anlegen](network-load-balancer-tcp.md)
-- [ALB: Anfragen nach Pfad verteilen](pfad-regeln-anlegen.md)
-- [Sticky Sessions beim ALB einschalten](sticky-sessions.md)
+- [Alle Anfragen aufschreiben (Access Logs)](alle-anfragen-aufschreiben-access-logs.md)
+- [Besucher bleibt beim gleichen Server (Sticky Sessions)](besucher-bleibt-beim-gleichen-server-sticky-sessions.md)
+- [Feste Antwort oder Umleitung ohne Server](feste-antwort-oder-umleitung-ohne-server.md)
+- [Funktion hinter dem Load Balancer (Lambda)](funktion-hinter-dem-load-balancer-lambda.md)
+- [Hilfe: Load Balancer meldet 502, 503 oder 504](hilfe-load-balancer-meldet-502-503-oder-504.md)
+- [Hilfe: Server ist unhealthy (Health Check)](hilfe-server-ist-unhealthy-health-check.md)
+- [HTTPS am Load Balancer einschalten](https-am-load-balancer-einschalten.md)
+- [Je nach Domain anderer Server (Host-Regel)](je-nach-domain-anderer-server-host-regel.md)
+- [Je nach Pfad anderer Server (Pfad-Regel)](je-nach-pfad-anderer-server-pfad-regel.md)
+- [Load Balancer für alles ausser Webseiten (NLB)](load-balancer-fuer-alles-ausser-webseiten-nlb.md)
+- [Load Balancer für Webseiten erstellen (ALB)](load-balancer-fuer-webseiten-erstellen-alb.md)
+- [Load Balancer nur fürs interne Netz](load-balancer-nur-fuers-interne-netz.md)
+- [Mehrere Zertifikate am Load Balancer (SNI)](mehrere-zertifikate-am-load-balancer-sni.md)
+- [Neue Version zuerst für wenige (Blue Green)](neue-version-zuerst-fuer-wenige-blue-green.md)
+- [Server sanft wegnehmen (Deregistration Delay)](server-sanft-wegnehmen-deregistration-delay.md)

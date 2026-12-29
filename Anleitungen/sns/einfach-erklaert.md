@@ -17,16 +17,16 @@ SNS ist ein Verteiler wie ein Gruppenchat. Einer schreibt hinein, alle Mitgliede
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| Mail bei Alarm oder Ereignis | [Mail-Abo](topic-mit-email-abo.md) |
-| SMS senden | [SMS](sms-senden-und-sandbox.md) |
-| Mehrere Empfänger | [Fan-out](fanout-an-zwei-queues.md) |
-| Funktion starten | [Lambda](lambda-als-abonnent.md) |
-| Webhook | [HTTPS](https-endpunkt-abonnieren.md) |
-| Jeder bekommt nur seine Art | [Filter](filter-policy-auf-nachrichteninhalt.md) |
-| Reihenfolge, keine Doppelten | [FIFO](fifo-topic-mit-fifo-queue.md) |
-| Nichts darf verloren gehen | [DLQ](dlq-fuer-ein-abo.md) oder Queue |
-| S3, CloudWatch, EventBridge sendet | [Topic Policy](topic-policy-fuer-aws-dienste.md) |
-| Verschlüsselt | [KMS](verschluesselung-mit-kms.md) |
+| Mail bei Alarm oder Ereignis | [Mail verschicken (Topic mit E-Mail)](mail-verschicken-topic-mit-e-mail.md) |
+| SMS senden | [SMS schicken](sms-schicken.md) |
+| Mehrere Empfänger | [Eine Nachricht an zwei Queues (Fan-out)](eine-nachricht-an-zwei-queues-fan-out.md) |
+| Funktion starten | [Nachricht startet eine Funktion (Lambda)](nachricht-startet-eine-funktion-lambda.md) |
+| Webhook | [Nachricht an eine Webadresse schicken (HTTPS)](nachricht-an-eine-webadresse-schicken-https.md) |
+| Jeder bekommt nur seine Art | [Nur passende Nachrichten bekommen (Filter)](nur-passende-nachrichten-bekommen-filter.md) |
+| Reihenfolge, keine Doppelten | [Nachrichten in fester Reihenfolge (FIFO)](nachrichten-in-fester-reihenfolge-fifo.md) |
+| Nichts darf verloren gehen | [Nicht zugestellte Nachrichten aufheben (DLQ)](nicht-zugestellte-nachrichten-aufheben-dlq.md) oder Queue |
+| S3, CloudWatch, EventBridge sendet | [AWS-Dienste dürfen Nachrichten schicken (Topic Policy)](aws-dienste-duerfen-nachrichten-schicken-topic-policy.md) |
+| Verschlüsselt | [Nachrichten verschlüsseln (KMS)](nachrichten-verschluesseln-kms.md) |
 | Schöne Mail an Kunden | nicht SNS, sondern SES (Maildienst) |
 | Auf Ereignisse in AWS reagieren | [EventBridge](../eventbridge/einfach-erklaert.md) |
 
@@ -43,7 +43,7 @@ Topic → **Publish message**. Jeder Empfänger hat die Nachricht.
 - Keine Mail → Abo nicht bestätigt.
 - Von Hand geht es, vom Dienst nicht → Topic Policy fehlt.
 - Queue leer → Abo in der SQS-Konsole anlegen, sie setzt das Recht.
-- Sonst → [Fehlersuche](fehlersuche-mail-oder-nachricht-kommt-nicht.md).
+- Sonst → [Fehlersuche](hilfe-mail-oder-nachricht-kommt-nicht-an.md).
 
 ---
 

@@ -8,25 +8,25 @@ Wofür: Server verwalten ohne SSH.
 
 ## Üben
 
-- [Private Datenbank vom eigenen PC erreichen, ohne offenen Port](aufgaben/private-datenbank-vom-eigenen-pc.md)
+- [Vom PC auf die private Datenbank](aufgaben/vom-pc-auf-die-private-datenbank.md)
 
 ## Anleitungen
 
-- [Automation Runbook ausführen](automation-runbook-ausfuehren.md)
-- [SSM für alle Instanzen ohne eigenes Instance Profile](default-host-management-einschalten.md)
-- [Eigenes Command-Dokument schreiben](eigenes-command-dokument.md)
-- [Fehlersuche: Instanz erscheint nicht in Systems Manager](fehlersuche-instanz-erscheint-nicht.md)
-- [Inventar einschalten: welche Software ist wo installiert?](inventory-einschalten.md)
-- [Wartungsfenster anlegen (Maintenance Window)](maintenance-window-anlegen.md)
-- [Parameter Store in CloudFormation und ECS verwenden](parameter-in-cloudformation-und-ecs.md)
-- [Instanzen patchen: zuerst prüfen, dann installieren](patch-manager-scan-und-installation.md)
-- [Port einer Instanz auf den eigenen PC holen (Port Forwarding)](port-forwarding-zur-instanz.md)
-- [Befehl mit Run Command auf Instanzen ausführen](run-command-ausfuehren.md)
-- [Session-Manager-Sitzungen aufzeichnen (S3 und CloudWatch Logs)](session-logs-nach-s3-und-cloudwatch.md)
-- [Mit Session Manager auf eine Instanz statt SSH](session-manager-statt-ssh.md)
-- [Zustand immer wieder herstellen (State Manager)](state-manager-association.md)
+- [Alle Server automatisch verwalten](alle-server-automatisch-verwalten.md)
+- [Auf den Server ohne SSH (Session Manager)](auf-den-server-ohne-ssh-session-manager.md)
+- [Aufzeichnen, was auf dem Server getippt wird](aufzeichnen-was-auf-dem-server-getippt-wird.md)
+- [Befehl auf vielen Servern ausführen (Run Command)](befehl-auf-vielen-servern-ausfuehren-run-command.md)
+- [Eigenen Befehl als Vorlage speichern (Dokument)](eigenen-befehl-als-vorlage-speichern-dokument.md)
+- [Einstellung immer wieder herstellen (State Manager)](einstellung-immer-wieder-herstellen-state-manager.md)
+- [Fertigen AWS-Ablauf ausführen (Automation)](fertigen-aws-ablauf-ausfuehren-automation.md)
+- [Gespeicherte Werte in Vorlage und Container benutzen](gespeicherte-werte-in-vorlage-und-container-benutzen.md)
+- [Hilfe: Server erscheint nicht in der Liste](hilfe-server-erscheint-nicht-in-der-liste.md)
+- [Port vom Server auf den eigenen PC holen](port-vom-server-auf-den-eigenen-pc-holen.md)
+- [Updates prüfen und installieren (Patch Manager)](updates-pruefen-und-installieren-patch-manager.md)
+- [Wartung zu festen Zeiten (Maintenance Window)](wartung-zu-festen-zeiten-maintenance-window.md)
+- [Welche Software ist wo installiert? (Inventory)](welche-software-ist-wo-installiert-inventory.md)
 
 ## Dazu: SSM Parameter Store
 
-- [Parameter nach Pfad lesen, Versionen und Verlauf ansehen](../ssm-parameter-store/parameter-nach-pfad-lesen-und-versionen.md)
-- [Parameter als String und SecureString anlegen und lesen](../ssm-parameter-store/string-und-securestring-anlegen-und-lesen.md)
+- [Mehrere gespeicherte Werte lesen (Pfad)](../ssm-parameter-store/mehrere-gespeicherte-werte-lesen-pfad.md)
+- [Wert speichern und lesen (Parameter Store)](../ssm-parameter-store/wert-speichern-und-lesen-parameter-store.md)

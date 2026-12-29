@@ -17,17 +17,17 @@ Route 53 ist ein Telefonbuch: Name rein, Adresse raus.
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| Name zeigt auf eine IP | [A, bei IPv6 AAAA](dns-eintraege-verstehen-und-eintragen.md) |
-| Name folgt einem anderen Namen | [CNAME](dns-eintraege-verstehen-und-eintragen.md) |
-| Name zeigt auf Load Balancer oder CloudFront | [Alias](alias-auf-alb-oder-cloudfront.md) |
-| Mail, Nachweis-Text, Telefon | [MX, TXT, SRV](dns-eintraege-verstehen-und-eintragen.md) |
-| Name nur intern im Netz | [Private Hosted Zone](private-hosted-zone-mehrere-vpcs.md) |
-| Bei Ausfall auf Ersatz wechseln | [Failover](health-check-und-failover-routing.md) |
-| 10 % auf die neue Version | [Weighted](weighted-routing.md) |
-| Je nach Land andere Seite | [Geolocation](geolocation-routing.md) |
-| Schnellste Region für den Benutzer | [Latency](latency-routing.md) |
-| Subdomain gehört einem anderen Team | [Delegieren mit NS](subdomain-an-andere-zone-delegieren.md) |
-| Firmennetz und VPC fragen sich gegenseitig | [Resolver Endpoints](resolver-endpoint-inbound-outbound.md) |
+| Name zeigt auf eine IP | [DNS-Einträge machen (Webseite, Mail, Telefon)](dns-eintraege-machen-webseite-mail-telefon.md) |
+| Name folgt einem anderen Namen | [DNS-Einträge machen (Webseite, Mail, Telefon)](dns-eintraege-machen-webseite-mail-telefon.md) |
+| Name zeigt auf Load Balancer oder CloudFront | [Domain auf Load Balancer oder CloudFront zeigen (Alias)](domain-auf-load-balancer-oder-cloudfront-zeigen-alias.md) |
+| Mail, Nachweis-Text, Telefon | [DNS-Einträge machen (Webseite, Mail, Telefon)](dns-eintraege-machen-webseite-mail-telefon.md) |
+| Name nur intern im Netz | [Interne Namen in mehreren Netzen (Private Hosted Zone)](interne-namen-in-mehreren-netzen-private-hosted-zone.md) |
+| Bei Ausfall auf Ersatz wechseln | [Bei Ausfall auf Ersatz wechseln (Failover)](bei-ausfall-auf-ersatz-wechseln-failover.md) |
+| 10 % auf die neue Version | [Besucher nach Prozent aufteilen (Weighted)](besucher-nach-prozent-aufteilen-weighted.md) |
+| Je nach Land andere Seite | [Je nach Land andere Adresse (Geolocation)](je-nach-land-andere-adresse-geolocation.md) |
+| Schnellste Region für den Benutzer | [Besucher zur schnellsten Region schicken (Latency)](besucher-zur-schnellsten-region-schicken-latency.md) |
+| Subdomain gehört einem anderen Team | [Subdomain jemand anderem geben (Delegieren)](subdomain-jemand-anderem-geben-delegieren.md) |
+| Firmennetz und VPC fragen sich gegenseitig | [DNS zwischen Firma und AWS verbinden (Resolver)](dns-zwischen-firma-und-aws-verbinden-resolver.md) |
 
 ## Neue Aufgabe? So gehst du vor
 1. Wie heisst die Zone, wie die Domain? Oft nicht gleich.

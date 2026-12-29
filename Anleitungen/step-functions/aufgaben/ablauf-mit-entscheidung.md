@@ -2,7 +2,7 @@
 
 **Vor dem Kopieren:** `111122223333` überall durch deine Kontonummer ersetzen. Sie steht in der Konsole oben rechts.
 
-# Ablauf mit Entscheidung bauen (Step Functions)
+# Ablauf mit Entscheidung
 
 ## Aufgabe
 Eine Funktion prüft eine Bestellung. Ist sie gültig, wird sie gespeichert, sonst endet der Ablauf mit einem Fehler. Man soll sehen, bei welchem Schritt eine Bestellung steht.
@@ -70,7 +70,7 @@ def lambda_handler(event, context):
 }
 ```
 
-Das ist die ältere Schreibweise JSONPath. `.$` am Namen heisst «Wert aus den Daten holen». `ResultPath` hängt das Ergebnis an die Bestellung an, statt sie zu überschreiben. Die neue Schreibweise steht in [Choice](../choice-verzweigung.md).
+Das ist die ältere Schreibweise JSONPath. `.$` am Namen heisst «Wert aus den Daten holen». `ResultPath` hängt das Ergebnis an die Bestellung an, statt sie zu überschreiben. Die neue Schreibweise steht in [Choice](../wenn-dann-weg-waehlen-choice.md).
 
 </details>
 
@@ -80,12 +80,12 @@ Das ist die ältere Schreibweise JSONPath. `.$` am Namen heisst «Wert aus den D
 ## Wenn es nicht geht
 - `Invalid path '$.pruefung.gueltig'` → die Funktion gibt das Feld nicht zurück.
 - Immer «Abgelehnt» → Funktion liefert `"true"` als Text statt `True`.
-- `AccessDeniedException` → der [Rolle](../../../Policy/vertrauen/trust-step-functions.md) fehlt `lambda:InvokeFunction`.
+- `AccessDeniedException` → der [Rolle](../../../Policy/rollen/rolle-fuer-step-functions.md) fehlt `lambda:InvokeFunction`.
 
 ## Aufräumen
 State Machine, Funktionen, Log Groups, Rollen.
 
-Weiter mit: [Fehler abfangen und wiederholen](fehler-abfangen-und-wiederholen.md)
+Weiter mit: [Fehler abfangen und wiederholen](bei-fehler-nochmals-versuchen.md)
 
 ---
 

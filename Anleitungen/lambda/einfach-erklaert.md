@@ -18,21 +18,21 @@ Wie ein Licht mit Bewegungsmelder: Passiert etwas, läuft dein Code.
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| Daten von einer Adresse holen | [Code zum Kopieren](code-selber-schreiben.md) |
-| Zugriff auf einen Dienst | [Funktion mit eigener Rolle](funktion-mit-eigener-rolle-erstellen.md) |
-| Datei wird hochgeladen | [S3-Trigger](s3-trigger.md) |
-| Nachrichten in Queue | [SQS-Trigger](sqs-trigger.md) |
-| Tabelle ändert sich | [DynamoDB Streams](dynamodb-streams-trigger.md) |
-| Jeden Tag um 6 Uhr | [Zeitplan](zeitplan-mit-eventbridge.md) |
-| Aufruf per Webadresse | [Function URL](function-url.md) oder [API Gateway](../api-gateway/http-api-mit-lambda.md) |
-| Private Datenbank | [Lambda in der VPC](lambda-in-vpc.md) |
-| Wert nicht im Code | [Umgebungsvariablen](umgebungsvariablen-setzen.md) |
-| Läuft zu lange | [Timeout und Speicher](timeout-und-speicher-einstellen.md) |
-| Neues zuerst für 10 % | [Alias](versionen-und-alias.md) |
-| Höchstens 5 gleichzeitig | [Concurrency](reserved-und-provisioned-concurrency.md) |
-| Fehler aufheben | [Destination](destinations-und-dlq-bei-async.md) |
-| Python-Paket fehlt | [Layer](layer-mit-python-paket.md) |
-| Ablauf | [Step Functions](../step-functions/lambda-aufrufen.md) |
+| Daten von einer Adresse holen | [Daten von einer Adresse holen (Code zum Kopieren)](daten-von-einer-adresse-holen-code-zum-kopieren.md) |
+| Zugriff auf einen Dienst | [Funktion erstellen (mit Rolle)](funktion-erstellen-mit-rolle.md) |
+| Datei wird hochgeladen | [Funktion startet, wenn eine Datei kommt (S3)](funktion-startet-wenn-eine-datei-kommt-s3.md) |
+| Nachrichten in Queue | [Funktion verarbeitet Nachrichten aus einer Queue (SQS)](funktion-verarbeitet-nachrichten-aus-einer-queue-sqs.md) |
+| Tabelle ändert sich | [Funktion startet, wenn sich eine Tabelle ändert](funktion-startet-wenn-sich-eine-tabelle-aendert.md) |
+| Jeden Tag um 6 Uhr | [Funktion nach Zeitplan starten](funktion-nach-zeitplan-starten.md) |
+| Aufruf per Webadresse | [Funktion im Browser aufrufen (Function URL)](funktion-im-browser-aufrufen-function-url.md) oder [Einfache API mit einer Funktion dahinter (HTTP API)](../api-gateway/einfache-api-mit-einer-funktion-dahinter-http-api.md) |
+| Private Datenbank | [Funktion darf ins private Netz (VPC)](funktion-darf-ins-private-netz-vpc.md) |
+| Wert nicht im Code | [Werte ausserhalb vom Code speichern (Umgebungsvariablen)](werte-ausserhalb-vom-code-speichern-umgebungsvariablen.md) |
+| Läuft zu lange | [Laufzeit und Speicher einstellen (Timeout)](laufzeit-und-speicher-einstellen-timeout.md) |
+| Neues zuerst für 10 % | [Version festhalten und umschalten (Alias)](version-festhalten-und-umschalten-alias.md) |
+| Höchstens 5 gleichzeitig | [Wie viele gleichzeitig laufen (Concurrency)](wie-viele-gleichzeitig-laufen-concurrency.md) |
+| Fehler aufheben | [Fehlgeschlagene Aufrufe aufheben (DLQ)](fehlgeschlagene-aufrufe-aufheben-dlq.md) |
+| Python-Paket fehlt | [Python-Paket dazugeben (Layer)](python-paket-dazugeben-layer.md) |
+| Ablauf | [Funktion im Ablauf aufrufen (Lambda)](../step-functions/funktion-im-ablauf-aufrufen-lambda.md) |
 
 ## Neue Aufgabe? So gehst du vor
 1. Was startet sie? Das ist der Trigger.

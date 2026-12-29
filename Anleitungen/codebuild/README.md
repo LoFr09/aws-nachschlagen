@@ -6,5 +6,5 @@ Wofür: Code bauen.
 
 ## Anleitungen
 
-- [buildspec.yml für Docker-Build mit Push nach ECR (und imagedefinitions.json für ECS)](buildspec-docker-ecr.md)
-- [CodeBuild-Projekt anlegen, das ein Docker-Image baut und nach ECR pusht (Privileged Mode)](projekt-docker-image-nach-ecr.md)
+- [Bauanleitung für ein Docker-Image (buildspec)](bauanleitung-fuer-ein-docker-image-buildspec.md)
+- [Docker-Image automatisch bauen (CodeBuild)](docker-image-automatisch-bauen-codebuild.md)

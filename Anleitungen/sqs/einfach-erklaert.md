@@ -18,18 +18,18 @@ SQS ist ein Briefkasten zwischen zwei Programmen. Eines wirft Nachrichten ein, d
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| «Entkoppeln», «Lastspitzen abfangen» | [Standard-Queue](queue-mit-dead-letter-queue.md) |
-| Reihenfolge, keine Doppelten | [FIFO](fifo-queue-anlegen.md) |
-| Fehlerhafte zur Seite legen | [DLQ](queue-mit-dead-letter-queue.md) |
-| Aus der DLQ zurückholen | [Redrive](dlq-redrive-zurueckschieben.md) |
-| Doppelt verarbeitet | [Visibility Timeout](visibility-timeout-richtig-setzen.md) |
-| Viele leere Abfragen | [Long Polling](long-polling-einschalten.md) |
-| Erst in 5 Minuten zustellen | [Delay](delay-queue-und-message-timer.md) |
-| Funktion soll starten | [Lambda-Trigger](../lambda/sqs-trigger.md) |
-| Server arbeiten ab | [Worker](python-worker-auf-ec2.md), [Skalierung](../auto-scaling/skalierung-nach-queue-laenge.md) |
-| S3 oder SNS schreibt hinein | [Queue Policy](queue-policy-fuer-sns-und-s3.md) |
-| Eine Nachricht an mehrere Empfänger | [SNS davor](../sns/fanout-an-zwei-queues.md) |
-| Eigener Schlüssel | [SSE-KMS](verschluesselung-sse-sqs-und-kms.md) |
+| «Entkoppeln», «Lastspitzen abfangen» | [Kaputte Nachrichten aufheben (Dead-Letter Queue)](kaputte-nachrichten-aufheben-dead-letter-queue.md) |
+| Reihenfolge, keine Doppelten | [Queue mit fester Reihenfolge (FIFO)](queue-mit-fester-reihenfolge-fifo.md) |
+| Fehlerhafte zur Seite legen | [Kaputte Nachrichten aufheben (Dead-Letter Queue)](kaputte-nachrichten-aufheben-dead-letter-queue.md) |
+| Aus der DLQ zurückholen | [Kaputte Nachrichten nochmals versuchen (Redrive)](kaputte-nachrichten-nochmals-versuchen-redrive.md) |
+| Doppelt verarbeitet | [Nachricht wird doppelt verarbeitet (Visibility Timeout)](nachricht-wird-doppelt-verarbeitet-visibility-timeout.md) |
+| Viele leere Abfragen | [Auf Nachrichten warten statt dauernd fragen (Long Polling)](auf-nachrichten-warten-statt-dauernd-fragen-long-polling.md) |
+| Erst in 5 Minuten zustellen | [Nachrichten später zustellen (Delay)](nachrichten-spaeter-zustellen-delay.md) |
+| Funktion soll starten | [Funktion verarbeitet Nachrichten aus einer Queue (SQS)](../lambda/funktion-verarbeitet-nachrichten-aus-einer-queue-sqs.md) |
+| Server arbeiten ab | [Server arbeitet eine Queue ab (Python)](server-arbeitet-eine-queue-ab-python.md), [Mehr Server bei voller Queue](../auto-scaling/mehr-server-bei-voller-queue.md) |
+| S3 oder SNS schreibt hinein | [SNS und S3 dürfen in die Queue schreiben](sns-und-s3-duerfen-in-die-queue-schreiben.md) |
+| Eine Nachricht an mehrere Empfänger | [Eine Nachricht an zwei Queues (Fan-out)](../sns/eine-nachricht-an-zwei-queues-fan-out.md) |
+| Eigener Schlüssel | [Queue verschlüsseln](queue-verschluesseln.md) |
 
 ## Neue Aufgabe? So gehst du vor
 1. Wer schreibt, wer holt ab?
@@ -44,7 +44,7 @@ Queue → **Send and receive messages**: senden, dann **Poll for messages**.
 ## Typische Fehler
 - Queue bleibt leer → Queue Policy fehlt.
 - Nachricht kommt wieder → Empfänger löscht sie nicht.
-- Sonst → [Fehlersuche](fehlersuche-nachrichten-verschwinden-oder-doppelt.md).
+- Sonst → [Fehlersuche](hilfe-nachrichten-fehlen-oder-kommen-doppelt.md).
 
 ---
 

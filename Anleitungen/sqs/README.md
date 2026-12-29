@@ -8,22 +8,22 @@ Wofür: Warteschlange für Nachrichten.
 
 ## Üben
 
-- [Nachrichten in fester Reihenfolge und ohne Doppelte (FIFO)](aufgaben/reihenfolge-ohne-doppelte.md)
+- [Feste Reihenfolge ohne Doppelte](aufgaben/feste-reihenfolge-ohne-doppelte.md)
 
 ## Anleitungen
 
-- [Alarm, wenn die Queue zu voll wird](alarm-auf-queue-laenge.md)
-- [Nachrichten verzögert zustellen: Delay Queue und Message Timer](delay-queue-und-message-timer.md)
-- [Nachrichten aus der Dead-Letter Queue zurückschieben (Redrive)](dlq-redrive-zurueckschieben.md)
-- [Fehlersuche: Nachrichten verschwinden oder kommen doppelt](fehlersuche-nachrichten-verschwinden-oder-doppelt.md)
-- [FIFO-Queue anlegen: Reihenfolge und keine Duplikate](fifo-queue-anlegen.md)
-- [Long Polling einschalten](long-polling-einschalten.md)
-- [Message Attributes mitsenden und lesen](message-attributes-verwenden.md)
-- [Bis zu 10 Nachrichten auf einmal senden und löschen](nachrichten-im-batch.md)
-- [SQS: Nachricht senden, empfangen, löschen und Visibility Timeout](nachrichten-senden-empfangen-loeschen.md)
-- [Python-Worker auf EC2, der eine Queue abarbeitet](python-worker-auf-ec2.md)
-- [Standard-Queue mit Dead-Letter Queue (maxReceiveCount)](queue-mit-dead-letter-queue.md)
-- [Queue Policy: SNS und S3 dürfen senden](queue-policy-fuer-sns-und-s3.md)
-- [Queue verschlüsseln: SSE-SQS und SSE-KMS](verschluesselung-sse-sqs-und-kms.md)
-- [Visibility Timeout richtig setzen](visibility-timeout-richtig-setzen.md)
-- [Queue aus einem anderen Konto benutzen](zugriff-aus-anderem-konto.md)
+- [Alarm, wenn die Queue voll wird](alarm-wenn-die-queue-voll-wird.md)
+- [Anderes Konto darf die Queue benutzen](anderes-konto-darf-die-queue-benutzen.md)
+- [Auf Nachrichten warten statt dauernd fragen (Long Polling)](auf-nachrichten-warten-statt-dauernd-fragen-long-polling.md)
+- [Hilfe: Nachrichten fehlen oder kommen doppelt](hilfe-nachrichten-fehlen-oder-kommen-doppelt.md)
+- [Kaputte Nachrichten aufheben (Dead-Letter Queue)](kaputte-nachrichten-aufheben-dead-letter-queue.md)
+- [Kaputte Nachrichten nochmals versuchen (Redrive)](kaputte-nachrichten-nochmals-versuchen-redrive.md)
+- [Mehrere Nachrichten auf einmal (Batch)](mehrere-nachrichten-auf-einmal-batch.md)
+- [Nachricht wird doppelt verarbeitet (Visibility Timeout)](nachricht-wird-doppelt-verarbeitet-visibility-timeout.md)
+- [Nachrichten senden, abholen, löschen](nachrichten-senden-abholen-loeschen.md)
+- [Nachrichten später zustellen (Delay)](nachrichten-spaeter-zustellen-delay.md)
+- [Queue mit fester Reihenfolge (FIFO)](queue-mit-fester-reihenfolge-fifo.md)
+- [Queue verschlüsseln](queue-verschluesseln.md)
+- [Server arbeitet eine Queue ab (Python)](server-arbeitet-eine-queue-ab-python.md)
+- [SNS und S3 dürfen in die Queue schreiben](sns-und-s3-duerfen-in-die-queue-schreiben.md)
+- [Zusatzinfos mitschicken (Attributes)](zusatzinfos-mitschicken-attributes.md)

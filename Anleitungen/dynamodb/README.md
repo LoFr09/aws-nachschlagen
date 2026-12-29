@@ -2,28 +2,28 @@
 
 # DynamoDB
 
-Wofür: NoSQL-Tabellen.
+Wofür: einfache, schnelle Tabellen.
 
 **Neu hier oder unbekannte Aufgabe? Zuerst: [DynamoDB einfach erklärt](einfach-erklaert.md)**
 
 ## Üben
 
-- [Bestellungen eines Kunden finden, ohne die ganze Tabelle zu lesen](aufgaben/bestellungen-eines-kunden-finden.md)
+- [Alle Bestellungen eines Kunden finden](aufgaben/alle-bestellungen-eines-kunden-finden.md)
 
 ## Anleitungen
 
-- [Tabelle von Hand sichern und wiederherstellen](backup-on-demand-und-restore.md)
-- [Viele Items aus einer JSON-Datei schreiben](batch-schreiben-aus-json-datei.md)
-- [Nur schreiben, wenn eine Bedingung stimmt](bedingtes-schreiben-gegen-ueberschreiben.md)
-- [Tabelle nach S3 exportieren](export-nach-s3.md)
-- [Tabelle in eine zweite Region replizieren (Global Table)](global-table-zweite-region.md)
-- [CSV aus S3 in eine neue Tabelle importieren](import-aus-s3-csv.md)
-- [Items schreiben, lesen, abfragen, ändern und löschen](items-schreiben-lesen-abfragen.md)
-- [Zwischen On-demand und Provisioned umstellen](on-demand-und-provisioned-umstellen.md)
-- [Point-in-time Recovery einschalten und Tabelle wiederherstellen](point-in-time-recovery.md)
-- [DynamoDB Streams aktivieren und an Lambda hängen](streams-aktivieren.md)
-- [Tabelle mit Partition Key, Sort Key und GSI anlegen](tabelle-mit-partition-sort-key-und-gsi.md)
-- [Zwei Items in einer Transaktion ändern](transaktion-ueber-zwei-items.md)
-- [TTL aktivieren, damit Items von selbst ablaufen](ttl-aktivieren.md)
-- [Zähler hochzählen ohne vorher zu lesen](zaehler-mit-update-expression.md)
-- [Tabelle nur über einen Gateway Endpoint erreichbar machen](zugriff-nur-ueber-gateway-endpoint.md)
+- [Alte Einträge automatisch löschen (TTL)](alte-eintraege-automatisch-loeschen-ttl.md)
+- [Bei Änderung in der Tabelle etwas starten (Streams)](bei-aenderung-in-der-tabelle-etwas-starten-streams.md)
+- [Bezahlen pro Zugriff oder fest (On-demand, Provisioned)](bezahlen-pro-zugriff-oder-fest-on-demand-provisioned.md)
+- [CSV-Datei in eine Tabelle laden (Import)](csv-datei-in-eine-tabelle-laden-import.md)
+- [Einträge anlegen, suchen, ändern, löschen](eintraege-anlegen-suchen-aendern-loeschen.md)
+- [Tabelle auf eine frühere Uhrzeit zurücksetzen (PITR)](tabelle-auf-eine-fruehere-uhrzeit-zuruecksetzen-pitr.md)
+- [Tabelle erstellen (Schlüssel und Index)](tabelle-erstellen-schluessel-und-index.md)
+- [Tabelle in zwei Regionen (Global Table)](tabelle-in-zwei-regionen-global-table.md)
+- [Tabelle nach S3 kopieren (Export)](tabelle-nach-s3-kopieren-export.md)
+- [Tabelle nur aus dem eigenen Netz erreichbar (Gateway Endpoint)](tabelle-nur-aus-dem-eigenen-netz-erreichbar-gateway-endpoint.md)
+- [Tabelle von Hand sichern (Backup)](tabelle-von-hand-sichern-backup.md)
+- [Viele Einträge auf einmal laden (JSON)](viele-eintraege-auf-einmal-laden-json.md)
+- [Vorhandenes nicht überschreiben (Bedingung)](vorhandenes-nicht-ueberschreiben-bedingung.md)
+- [Zahl hochzählen (Zähler)](zahl-hochzaehlen-zaehler.md)
+- [Zwei Änderungen: alles oder nichts (Transaktion)](zwei-aenderungen-alles-oder-nichts-transaktion.md)

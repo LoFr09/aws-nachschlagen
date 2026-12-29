@@ -17,19 +17,19 @@ CloudTrail ist die Überwachungskamera im Konto. Es zeichnet auf, wer wann was g
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| Wer hat das gelöscht? | [Event History](event-history-durchsuchen.md) |
-| Länger als 90 Tage aufbewahren | [Trail](trail-fuer-alle-regionen.md) |
-| Vorhandenen Bucket benutzen | [Bucket Policy](bucket-policy-fuer-trail.md) |
-| Wer hat die Datei gelesen? | [Data Events für S3](data-events-fuer-s3.md) |
-| Wer ruft die Funktion auf? | [Data Events für Lambda](data-events-fuer-lambda-und-dynamodb.md) |
-| Mail, wenn Root sich anmeldet | [Alarm](alarm-bei-root-anmeldung.md) |
-| Mail, wenn jemand die Firewall ändert | [Alarm Security Group](alarm-bei-security-group-aenderung.md) |
-| Sofort automatisch reagieren | [EventBridge](event-an-eventbridge-weiterleiten.md) |
-| Warum kommt `AccessDenied`? | [Abgelehnte Zugriffe](fehlgeschlagene-zugriffe-finden.md) |
-| Beweisen, dass Logs echt sind | [Logs prüfen](log-dateien-auf-aenderung-pruefen.md) |
-| Eigener Schlüssel | [KMS](log-dateien-verschluesseln-mit-kms.md) |
-| Mit SQL suchen | [Athena](logs-mit-athena-abfragen.md) |
-| Ungewöhnlich viele Aufrufe | [Insights](insights-einschalten.md) |
+| Wer hat das gelöscht? | [Nachsehen, wer was gemacht hat (Event History)](nachsehen-wer-was-gemacht-hat-event-history.md) |
+| Länger als 90 Tage aufbewahren | [Aufzeichnung für alle Regionen (Trail)](aufzeichnung-fuer-alle-regionen-trail.md) |
+| Vorhandenen Bucket benutzen | [Vorhandenen Bucket für die Aufzeichnung nehmen](vorhandenen-bucket-fuer-die-aufzeichnung-nehmen.md) |
+| Wer hat die Datei gelesen? | [Wer hat welche Datei gelesen? (S3 Data Events)](wer-hat-welche-datei-gelesen-s3-data-events.md) |
+| Wer ruft die Funktion auf? | [Wer hat Funktion oder Tabelle benutzt? (Data Events)](wer-hat-funktion-oder-tabelle-benutzt-data-events.md) |
+| Mail, wenn Root sich anmeldet | [Alarm, wenn sich Root anmeldet](alarm-wenn-sich-root-anmeldet.md) |
+| Mail, wenn jemand die Firewall ändert | [Alarm, wenn jemand die Firewall ändert (Security Group)](alarm-wenn-jemand-die-firewall-aendert-security-group.md) |
+| Sofort automatisch reagieren | [Sofort reagieren, wenn jemand etwas macht](sofort-reagieren-wenn-jemand-etwas-macht.md) |
+| Warum kommt `AccessDenied`? | [Verweigerte Zugriffe finden (AccessDenied)](verweigerte-zugriffe-finden-accessdenied.md) |
+| Beweisen, dass Logs echt sind | [Wurden die Aufzeichnungen verändert?](wurden-die-aufzeichnungen-veraendert.md) |
+| Eigener Schlüssel | [Aufzeichnungen verschlüsseln (KMS)](aufzeichnungen-verschluesseln-kms.md) |
+| Mit SQL suchen | [Aufzeichnungen mit SQL durchsuchen (Athena)](aufzeichnungen-mit-sql-durchsuchen-athena.md) |
+| Ungewöhnlich viele Aufrufe | [Ungewöhnliches melden lassen (Insights)](ungewoehnliches-melden-lassen-insights.md) |
 
 ## Neue Aufgabe? So gehst du vor
 1. Nur einmal nachsehen? Event History genügt.

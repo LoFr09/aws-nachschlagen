@@ -8,22 +8,22 @@ Wofür: Inhalte weltweit schnell ausliefern.
 
 ## Üben
 
-- [Statische Webseite weltweit und nur über HTTPS ausliefern](aufgaben/webseite-weltweit-mit-https.md)
+- [Webseite weltweit und nur mit HTTPS](aufgaben/webseite-weltweit-und-nur-mit-https.md)
 
 ## Anleitungen
 
-- [Cache Policy anlegen und TTL steuern](cache-policy-und-ttl.md)
-- [CloudFront Function: URLs umleiten](cloudfront-function-umleitung.md)
-- [Startseite und index.html in Unterordnern](default-root-object-und-unterordner.md)
-- [CloudFront vor einem Application Load Balancer](distribution-vor-alb.md)
-- [Distribution vor privatem S3-Bucket mit OAC](distribution-vor-privatem-s3-mit-oac.md)
-- [Eigene Domain mit ACM-Zertifikat an die Distribution hängen](eigene-domain-mit-acm-zertifikat.md)
-- [Eigene Fehlerseiten in CloudFront](eigene-fehlerseiten.md)
-- [Fehlersuche: CloudFront meldet 403, 502 oder 504](fehlersuche-403-und-504.md)
-- [Invalidation auslösen, damit neue Inhalte sichtbar werden](invalidation.md)
-- [Länder sperren oder erlauben (Geographic Restrictions)](laender-sperren.md)
-- [Origin Failover mit einer Origin Group](origin-failover-mit-origin-group.md)
-- [Sicherheits-Header mit einer Response Headers Policy](response-headers-policy-sicherheit.md)
-- [Signed URLs mit Key Group](signed-urls-mit-key-group.md)
-- [Standard Logs nach S3 schreiben](standard-logs-nach-s3.md)
-- [Zwei Origins: Webseite aus S3, /api/* vom Load Balancer](zwei-origins-mit-behaviors.md)
+- [Alle Besuche aufschreiben (Logs nach S3)](alle-besuche-aufschreiben-logs-nach-s3.md)
+- [Alte Adresse auf neue umleiten (Function)](alte-adresse-auf-neue-umleiten-function.md)
+- [Alte Seite wird noch gezeigt: Cache leeren](alte-seite-wird-noch-gezeigt-cache-leeren.md)
+- [Bei Ausfall Ersatzquelle benutzen (Origin Failover)](bei-ausfall-ersatzquelle-benutzen-origin-failover.md)
+- [CloudFront vor einen Load Balancer stellen](cloudfront-vor-einen-load-balancer-stellen.md)
+- [CloudFront vor einen privaten S3-Bucket stellen (OAC)](cloudfront-vor-einen-privaten-s3-bucket-stellen-oac.md)
+- [Datei nur mit geheimem Link öffnen (Signed URL)](datei-nur-mit-geheimem-link-oeffnen-signed-url.md)
+- [Eigene Fehlerseite zeigen (404)](eigene-fehlerseite-zeigen-404.md)
+- [Eigenen Namen für CloudFront benutzen](eigenen-namen-fuer-cloudfront-benutzen.md)
+- [Hilfe: CloudFront meldet 403, 502 oder 504](hilfe-cloudfront-meldet-403-502-oder-504.md)
+- [Länder sperren oder erlauben](laender-sperren-oder-erlauben.md)
+- [Sicherheits-Header mitschicken](sicherheits-header-mitschicken.md)
+- [Startseite festlegen (index.html)](startseite-festlegen-index-html.md)
+- [Webseite und API unter einer Adresse](webseite-und-api-unter-einer-adresse.md)
+- [Wie lange Inhalte gespeichert bleiben (Cache, TTL)](wie-lange-inhalte-gespeichert-bleiben-cache-ttl.md)

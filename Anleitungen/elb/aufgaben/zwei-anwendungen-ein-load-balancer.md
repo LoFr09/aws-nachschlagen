@@ -1,6 +1,6 @@
 [Startseite](../../../README.md) · [Elastic Load Balancing](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-# Zwei Anwendungen hinter einem Load Balancer (nach Pfad)
+# Zwei Anwendungen, ein Load Balancer
 
 ## Aufgabe
 Unter einer Adresse laufen zwei Anwendungen. `/api/...` geht an die Gruppe `api`, alles andere an die Gruppe `web`.
@@ -21,7 +21,7 @@ Gut zu wissen:
 - `/api/*` gilt **nicht** für `/api`. Darum beide eintragen.
 - Die Anwendung bekommt den ganzen Pfad, also `/api/test`, nicht `/test`.
 
-Alle Klicks: [Nach Pfad verteilen](../pfad-regeln-anlegen.md)
+Alle Klicks: [Nach Pfad verteilen](../je-nach-pfad-anderer-server-pfad-regel.md)
 
 </details>
 
@@ -38,7 +38,7 @@ Alle Klicks: [Nach Pfad verteilen](../pfad-regeln-anlegen.md)
 Regel, Load Balancer (kostet), Target Groups, Server.
 
 ## Mehr dazu
-[Load Balancer einfach erklärt](../einfach-erklaert.md) · [Nach Name verteilen](../host-regeln-anlegen.md) · [AWS: Bedingungen](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html)
+[Load Balancer einfach erklärt](../einfach-erklaert.md) · [Nach Name verteilen](../je-nach-domain-anderer-server-host-regel.md) · [AWS: Bedingungen](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html)
 
 ---
 

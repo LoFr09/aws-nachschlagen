@@ -1,6 +1,6 @@
 [Startseite](../../../README.md) · [CloudTrail](../README.md) · [Alle Anleitungen](../../README.md) · [Policys](../../../Policy/INDEX.md)
 
-# Herausfinden, wer etwas geändert oder gelöscht hat
+# Wer hat das gelöscht?
 
 ## Aufgabe
 
@@ -37,7 +37,7 @@ Du kannst drei Dinge nennen: Benutzer, Zeit und IP. Die Instance-ID im Ereignis 
 
 - Nichts gefunden → falsche Region. IAM steht in `us-east-1`.
 - Ganz frische Aktion fehlt → einige Minuten warten.
-- Herunterladen aus S3 fehlt → dafür braucht es [Datenereignisse](../data-events-fuer-s3.md).
+- Herunterladen aus S3 fehlt → dafür braucht es [Datenereignisse](../wer-hat-welche-datei-gelesen-s3-data-events.md).
 - Benutzer ist eine Rolle → unter `userIdentity` nachsehen, wer sie benutzt hat.
 
 ## Aufräumen
@@ -48,4 +48,4 @@ Quelle: <https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtr
 
 ---
 
-**Dienst:** CloudTrail · **Stichwörter:** event history, ereignisverlauf, wer hat gelöscht, lookup-events, terminateinstances, deletebucket, username, source ip, 90 tage, untersuchung
+**Dienst:** CloudTrail · **Stichwörter:** event history, ereignisverlauf, wer hat gelöscht, lookup-events, terminateinstances, deletebucket, username, source ip, 90 tage, untersuchung, Herausfinden

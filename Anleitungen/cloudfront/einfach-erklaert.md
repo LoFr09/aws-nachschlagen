@@ -18,22 +18,22 @@ CloudFront ist wie ein Kiosk in jeder Stadt. Er hat Kopien deiner Seite, darum g
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| S3 weltweit, Bucket privat | [Distribution mit OAC](distribution-vor-privatem-s3-mit-oac.md) |
-| vor einem Load Balancer | [Distribution vor ALB](distribution-vor-alb.md) |
-| eigene Domain | [Domain und Zertifikat](eigene-domain-mit-acm-zertifikat.md) |
+| S3 weltweit, Bucket privat | [CloudFront vor einen privaten S3-Bucket stellen (OAC)](cloudfront-vor-einen-privaten-s3-bucket-stellen-oac.md) |
+| vor einem Load Balancer | [CloudFront vor einen Load Balancer stellen](cloudfront-vor-einen-load-balancer-stellen.md) |
+| eigene Domain | [Eigenen Namen für CloudFront benutzen](eigenen-namen-fuer-cloudfront-benutzen.md) |
 | nur HTTPS | Behavior: **Redirect HTTP to HTTPS** |
-| `/api` woanders hin | [Zwei Origins](zwei-origins-mit-behaviors.md) |
-| alte Version sichtbar | [Invalidation](invalidation.md) |
-| länger oder kürzer behalten | [Cache Policy](cache-policy-und-ttl.md) |
-| eigene Fehlerseite | [Fehlerseiten](eigene-fehlerseiten.md) |
-| Startseite, Ordner | [Default root object](default-root-object-und-unterordner.md) |
-| alte Adresse umleiten | [Function](cloudfront-function-umleitung.md) |
-| nur bezahlte Benutzer | [Signed URLs](signed-urls-mit-key-group.md) |
-| Länder sperren | [Länder](laender-sperren.md) |
-| Ersatz bei Ausfall | [Origin Group](origin-failover-mit-origin-group.md) |
+| `/api` woanders hin | [Webseite und API unter einer Adresse](webseite-und-api-unter-einer-adresse.md) |
+| alte Version sichtbar | [Alte Seite wird noch gezeigt: Cache leeren](alte-seite-wird-noch-gezeigt-cache-leeren.md) |
+| länger oder kürzer behalten | [Wie lange Inhalte gespeichert bleiben (Cache, TTL)](wie-lange-inhalte-gespeichert-bleiben-cache-ttl.md) |
+| eigene Fehlerseite | [Eigene Fehlerseite zeigen (404)](eigene-fehlerseite-zeigen-404.md) |
+| Startseite, Ordner | [Startseite festlegen (index.html)](startseite-festlegen-index-html.md) |
+| alte Adresse umleiten | [Alte Adresse auf neue umleiten (Function)](alte-adresse-auf-neue-umleiten-function.md) |
+| nur bezahlte Benutzer | [Datei nur mit geheimem Link öffnen (Signed URL)](datei-nur-mit-geheimem-link-oeffnen-signed-url.md) |
+| Länder sperren | [Länder sperren oder erlauben](laender-sperren-oder-erlauben.md) |
+| Ersatz bei Ausfall | [Bei Ausfall Ersatzquelle benutzen (Origin Failover)](bei-ausfall-ersatzquelle-benutzen-origin-failover.md) |
 | Angriffe abwehren | WAF im Tab **Security** (kostet) |
 
-Auch da: [Security Headers](response-headers-policy-sicherheit.md), [Logs](standard-logs-nach-s3.md).
+Auch da: [Security Headers](sicherheits-header-mitschicken.md), [Logs](alle-besuche-aufschreiben-logs-nach-s3.md).
 
 ## Neue Aufgabe? So gehst du vor
 1. Woher kommen die Dateien? Das ist der Origin.
@@ -44,7 +44,7 @@ Auch da: [Security Headers](response-headers-policy-sicherheit.md), [Logs](stand
 `https://dxxxx.cloudfront.net` öffnen, wenn «Deploying» weg ist.
 
 ## Typische Fehler
-- 403, 502, 504 → [Fehlersuche](fehlersuche-403-und-504.md).
+- 403, 502, 504 → [Fehlersuche](hilfe-cloudfront-meldet-403-502-oder-504.md).
 - Zertifikat fehlt → es muss in **us-east-1** liegen.
 - Änderung unsichtbar → warten, dann Invalidation.
 

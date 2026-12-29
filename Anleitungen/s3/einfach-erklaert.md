@@ -18,18 +18,18 @@ S3 ist ein grosser Lagerraum für Dateien. Ein Bucket ist ein Regal darin. Du be
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| privat, verschlüsselt, Versionen | [Bucket privat](bucket-privat-versioning-verschluesselung.md) |
-| Webseite | [Website](static-website-hosting.md), mit HTTPS [CloudFront](../cloudfront/distribution-vor-privatem-s3-mit-oac.md) |
-| ein Ordner öffentlich | [Lesezugriff gezielt](oeffentlicher-lesezugriff-gezielt.md) |
-| Link für kurze Zeit | [Presigned URL](presigned-url.md) |
-| nur HTTPS | [Policy](bucket-policy-nur-https.md) |
-| anderes Konto | [Zugriff geben](zugriff-aus-anderem-konto.md) |
-| günstiger, nach Tagen löschen | [Lifecycle](lifecycle-regel.md), [Klassen](speicherklassen-waehlen-und-wechseln.md) |
-| Kopie in andere Region | [Replikation](replikation.md) |
-| darf nicht gelöscht werden | [Object Lock](object-lock-gegen-loeschen.md) |
-| neue Datei startet etwas | [Event Notification](event-notification-lambda-sqs.md) |
-| wer hat zugegriffen | [Access Logs](server-access-logs.md) |
-| Browser meldet CORS | [CORS](cors-einrichten.md) |
+| privat, verschlüsselt, Versionen | [Privaten Bucket erstellen (Versionen, Verschlüsselung)](privaten-bucket-erstellen-versionen-verschluesselung.md) |
+| Webseite | [Webseite direkt aus S3 zeigen](webseite-direkt-aus-s3-zeigen.md), mit HTTPS [CloudFront vor einen privaten S3-Bucket stellen (OAC)](../cloudfront/cloudfront-vor-einen-privaten-s3-bucket-stellen-oac.md) |
+| ein Ordner öffentlich | [Nur einen Ordner öffentlich machen](nur-einen-ordner-oeffentlich-machen.md) |
+| Link für kurze Zeit | [Link, der nach einer Zeit abläuft (Presigned URL)](link-der-nach-einer-zeit-ablaeuft-presigned-url.md) |
+| nur HTTPS | [Bucket nur mit HTTPS erlauben](bucket-nur-mit-https-erlauben.md) |
+| anderes Konto | [Bucket für ein anderes Konto freigeben](bucket-fuer-ein-anderes-konto-freigeben.md) |
+| günstiger, nach Tagen löschen | [Alte Dateien automatisch löschen oder verschieben (Lifecycle)](alte-dateien-automatisch-loeschen-oder-verschieben-lifecycle.md), [Günstiger speichern (Speicherklasse)](guenstiger-speichern-speicherklasse.md) |
+| Kopie in andere Region | [Dateien automatisch in zweiten Bucket kopieren (Replikation)](dateien-automatisch-in-zweiten-bucket-kopieren-replikation.md) |
+| darf nicht gelöscht werden | [Dateien gegen Löschen sperren (Object Lock)](dateien-gegen-loeschen-sperren-object-lock.md) |
+| neue Datei startet etwas | [Bei neuer Datei etwas starten (Event)](bei-neuer-datei-etwas-starten-event.md) |
+| wer hat zugegriffen | [Wer hat auf den Bucket zugegriffen? (Access Logs)](wer-hat-auf-den-bucket-zugegriffen-access-logs.md) |
+| Browser meldet CORS | [Andere Webseite darf Dateien laden (CORS)](andere-webseite-darf-dateien-laden-cors.md) |
 | schneller Upload von weit weg | **Properties** → **Transfer acceleration** |
 | Empfänger zahlt den Download | **Properties** → **Requester pays** |
 

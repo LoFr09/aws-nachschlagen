@@ -6,5 +6,5 @@ Wofür: Einstellungen ablegen.
 
 ## Anleitungen
 
-- [Parameter nach Pfad lesen, Versionen und Verlauf ansehen](parameter-nach-pfad-lesen-und-versionen.md)
-- [Parameter als String und SecureString anlegen und lesen](string-und-securestring-anlegen-und-lesen.md)
+- [Mehrere gespeicherte Werte lesen (Pfad)](mehrere-gespeicherte-werte-lesen-pfad.md)
+- [Wert speichern und lesen (Parameter Store)](wert-speichern-und-lesen-parameter-store.md)

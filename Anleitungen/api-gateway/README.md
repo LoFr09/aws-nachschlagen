@@ -2,28 +2,28 @@
 
 # API Gateway
 
-Wofür: HTTP-Schnittstelle vor Lambda.
+Wofür: Webadresse für deine Funktion (API).
 
 **Neu hier oder unbekannte Aufgabe? Zuerst: [API Gateway einfach erklärt](einfach-erklaert.md)**
 
 ## Üben
 
-- [API zum Speichern, Lesen und Löschen (API Gateway, Lambda, DynamoDB)](aufgaben/crud-api-mit-lambda-und-dynamodb.md)
+- [API zum Speichern, Lesen und Löschen](aufgaben/api-zum-speichern-lesen-und-loeschen.md)
 
 ## Anleitungen
 
-- [Access Logs einschalten](access-logs-einschalten.md)
-- [Anfrage mit einem Model prüfen (REST API)](anfrage-mit-model-pruefen.md)
-- [API Key und Usage Plan (REST API)](api-key-und-usage-plan.md)
-- [CORS einrichten (HTTP API und REST API)](cors-einrichten.md)
-- [API Gateway schreibt direkt in SQS](direkt-in-sqs-schreiben.md)
-- [Eigene Domain für eine HTTP API](eigene-domain-mit-zertifikat.md)
-- [Fehlersuche: API gibt 403, 500 oder 502](fehlersuche-403-500-502.md)
-- [HTTP API mit Lambda-Integration, Routen GET/POST und CORS](http-api-mit-lambda.md)
-- [API mit IAM schützen (AWS_IAM, SigV4)](iam-authentifizierung.md)
-- [JWT Authorizer mit Cognito](jwt-authorizer-mit-cognito.md)
-- [Lambda Authorizer für eine HTTP API](lambda-authorizer-http-api.md)
-- [Mock-Integration: Antwort ohne Backend](mock-integration-ohne-backend.md)
-- [REST API mit Ressource, Methoden GET/POST, Lambda-Proxy und Stage](rest-api-mit-methoden-und-stage.md)
-- [Stage-Variablen und Canary Release (REST API)](stage-variablen-und-canary.md)
-- [Throttling einstellen](throttling-einstellen.md)
+- [Alle Aufrufe der API aufschreiben (Access Logs)](alle-aufrufe-der-api-aufschreiben-access-logs.md)
+- [API gibt eine feste Antwort (Mock)](api-gibt-eine-feste-antwort-mock.md)
+- [API legt Anfragen direkt in eine Queue](api-legt-anfragen-direkt-in-eine-queue.md)
+- [API mit mehr Funktionen erstellen (REST API)](api-mit-mehr-funktionen-erstellen-rest-api.md)
+- [API mit Schlüssel und Limit pro Kunde (API Key)](api-mit-schluessel-und-limit-pro-kunde-api-key.md)
+- [API unter eigenem Namen erreichbar machen](api-unter-eigenem-namen-erreichbar-machen.md)
+- [Benutzer müssen sich an der API anmelden (Cognito)](benutzer-muessen-sich-an-der-api-anmelden-cognito.md)
+- [Einfache API mit einer Funktion dahinter (HTTP API)](einfache-api-mit-einer-funktion-dahinter-http-api.md)
+- [Falsche Eingaben an die API abweisen (Model)](falsche-eingaben-an-die-api-abweisen-model.md)
+- [Hilfe: API meldet 403, 500 oder 502](hilfe-api-meldet-403-500-oder-502.md)
+- [Neue API-Version zuerst für wenige (Canary)](neue-api-version-zuerst-fuer-wenige-canary.md)
+- [Nur AWS-Benutzer dürfen die API aufrufen (IAM)](nur-aws-benutzer-duerfen-die-api-aufrufen-iam.md)
+- [Webseite darf die API aufrufen (CORS)](webseite-darf-die-api-aufrufen-cors.md)
+- [Zu viele Anfragen bremsen (Throttling)](zu-viele-anfragen-bremsen-throttling.md)
+- [Zugang zur API selber prüfen (Lambda Authorizer)](zugang-zur-api-selber-pruefen-lambda-authorizer.md)

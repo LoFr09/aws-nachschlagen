@@ -8,22 +8,22 @@ Wofür: Container-Images ablegen.
 
 ## Üben
 
-- [Image von Docker Hub über ECR holen (Pull-Through-Cache)](aufgaben/docker-hub-pull-through-cache.md)
+- [Image von Docker Hub über AWS holen](aufgaben/image-von-docker-hub-ueber-aws-holen.md)
 
 ## Anleitungen
 
-- [Enhanced Scanning mit Amazon Inspector einschalten](enhanced-scanning-mit-inspector.md)
-- [Fehlersuche: docker push oder pull mit ECR geht nicht](fehlersuche-push-und-pull.md)
-- [Image aus Docker Hub oder anderer Registry nach ECR kopieren](image-aus-anderer-registry-kopieren.md)
-- [Images von Hand löschen](image-loeschen-und-aufraeumen.md)
-- [Image per Digest statt per Tag verwenden](image-per-digest-verwenden.md)
-- [Image-Tags unveränderlich machen (Tag Immutability)](image-tags-unveraenderlich.md)
-- [Lifecycle Policy setzen, damit alte Images automatisch gelöscht werden](lifecycle-policy-setzen.md)
-- [Image für x86 und ARM unter einem Tag pushen](multi-arch-image-pushen.md)
-- [Images automatisch in eine andere Region kopieren](replikation-in-andere-region.md)
-- [Repository mit Scan on push anlegen und Image bauen, taggen, pushen](repository-anlegen-image-pushen.md)
-- [Repository beim Push automatisch anlegen (Creation Template)](repository-creation-template.md)
-- [Anderes Konto darf Images ziehen (Repository Policy)](repository-policy-fuer-anderes-konto.md)
-- [Scan-Ergebnis eines Images ansehen](scan-ergebnis-ansehen.md)
-- [Repository mit eigenem KMS-Key verschlüsseln](verschluesselung-mit-kms.md)
-- [ECR privat erreichen und einschränken (VPC Endpoints mit Policy)](zugriff-ueber-vpc-endpoints.md)
+- [Alte Images automatisch löschen (Lifecycle)](alte-images-automatisch-loeschen-lifecycle.md)
+- [Anderes Konto darf Images holen](anderes-konto-darf-images-holen.md)
+- [Eigenes Image hochladen (Push)](eigenes-image-hochladen-push.md)
+- [Ein Image für Intel und ARM](ein-image-fuer-intel-und-arm.md)
+- [Fremdes Image nach AWS kopieren](fremdes-image-nach-aws-kopieren.md)
+- [Hat das Image Sicherheitslücken? (Scan)](hat-das-image-sicherheitsluecken-scan.md)
+- [Hilfe: Image hochladen oder holen geht nicht](hilfe-image-hochladen-oder-holen-geht-nicht.md)
+- [Images in eine andere Region kopieren (Replikation)](images-in-eine-andere-region-kopieren-replikation.md)
+- [Images laufend auf Lücken prüfen (Inspector)](images-laufend-auf-luecken-pruefen-inspector.md)
+- [Images löschen](images-loeschen.md)
+- [Images mit eigenem Schlüssel verschlüsseln (KMS)](images-mit-eigenem-schluessel-verschluesseln-kms.md)
+- [Images ohne Internet holen (VPC Endpoints)](images-ohne-internet-holen-vpc-endpoints.md)
+- [Immer genau dasselbe Image benutzen (Digest)](immer-genau-dasselbe-image-benutzen-digest.md)
+- [Repository entsteht beim Hochladen von selbst](repository-entsteht-beim-hochladen-von-selbst.md)
+- [Versionen dürfen nicht überschrieben werden (Tag Immutability)](versionen-duerfen-nicht-ueberschrieben-werden-tag-immutability.md)

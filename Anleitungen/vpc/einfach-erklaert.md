@@ -19,18 +19,18 @@ Eine VPC ist wie ein eigenes Haus mit Zimmern. Du bestimmst, welche Türen offen
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| Netz über zwei Zonen | [Eigene VPC](eigene-vpc-mit-subnetzen-anlegen.md) |
-| Nur Anzahl Hosts gegeben | [Subnetz-Grösse](aufgaben/subnetze-nach-anzahl-hosts.md) |
-| Private Server brauchen Updates | [NAT Gateway](nat-gateway-fuer-private-subnetze.md) |
-| S3 ohne Internet | [Endpoint](vpc-endpoints-s3-und-ssm.md) |
-| Datenbank nur vom Webserver | [Security Group](security-groups-mit-sg-referenz.md) |
-| Eine IP sperren | [Network ACL](network-acl-anlegen.md) |
-| Zwei Netze verbinden | [Peering](vpc-peering-einrichten.md) |
-| Viele Netze verbinden | [Transit Gateway](transit-gateway-zwei-vpcs.md) |
+| Netz über zwei Zonen | [Eigenes Netz erstellen (VPC mit Subnetzen)](eigenes-netz-erstellen-vpc-mit-subnetzen.md) |
+| Nur Anzahl Hosts gegeben | [Netz planen nach Anzahl Geräte](aufgaben/netz-planen-nach-anzahl-geraete.md) |
+| Private Server brauchen Updates | [Internet für private Server (NAT Gateway)](internet-fuer-private-server-nat-gateway.md) |
+| S3 ohne Internet | [S3 und AWS-Dienste ohne Internet (VPC Endpoints)](s3-und-aws-dienste-ohne-internet-vpc-endpoints.md) |
+| Datenbank nur vom Webserver | [Nur der Webserver darf zur Datenbank (Security Group)](nur-der-webserver-darf-zur-datenbank-security-group.md) |
+| Eine IP sperren | [Firewall für ein ganzes Subnetz (Network ACL)](firewall-fuer-ein-ganzes-subnetz-network-acl.md) |
+| Zwei Netze verbinden | [Zwei Netze verbinden (Peering)](zwei-netze-verbinden-peering.md) |
+| Viele Netze verbinden | [Mehrere Netze verbinden (Transit Gateway)](mehrere-netze-verbinden-transit-gateway.md) |
 | Firmennetz verschlüsselt übers Internet | Site-to-Site VPN |
-| IPv6, privat nur hinaus | [Egress-only Gateway](ipv6-aktivieren-mit-egress-only-gateway.md) |
-| Verkehr aufzeichnen | [Flow Logs](flow-logs-aktivieren.md) |
-| Etwas ist nicht erreichbar | [Fehlersuche](fehlersuche-instanz-nicht-erreichbar.md) |
+| IPv6, privat nur hinaus | [IPv6 im Netz einschalten](ipv6-im-netz-einschalten.md) |
+| Verkehr aufzeichnen | [Netzverkehr aufschreiben (Flow Logs)](netzverkehr-aufschreiben-flow-logs.md) |
+| Etwas ist nicht erreichbar | [Hilfe: Server ist nicht erreichbar](hilfe-server-ist-nicht-erreichbar.md) |
 
 ## Neue Aufgabe? So gehst du vor
 1. Zeichne: Wer spricht mit wem, auf welchem Port?

@@ -8,22 +8,22 @@ Wofür: Zertifikate für HTTPS.
 
 ## Üben
 
-- [HTTPS ohne eigene Domain: Zertifikat selbst machen und importieren](aufgaben/eigenes-zertifikat-importieren.md)
+- [HTTPS ohne eigene Domain](aufgaben/https-ohne-eigene-domain.md)
 
 ## Anleitungen
 
-- [Ablauf aller Zertifikate mit EventBridge melden](ablauf-event-mit-eventbridge-melden.md)
-- [Ablauf eines Zertifikats mit CloudWatch überwachen](ablauf-ueberwachen-mit-cloudwatch.md)
-- [CAA-Eintrag prüfen und setzen](caa-eintrag-pruefen-und-setzen.md)
-- [Fehlersuche: Zertifikat bleibt auf Pending validation](fehlersuche-pending-validation.md)
-- [Importiertes Zertifikat erneuern](importiertes-zertifikat-erneuern.md)
-- [Zertifikat validieren, wenn das DNS nicht bei Route 53 liegt](validierung-mit-cname-in-fremdem-dns.md)
-- [Validierung per E-Mail (wird eingestellt) und Wechsel auf DNS](validierung-per-email.md)
-- [Wildcard-Zertifikat mit mehreren Namen](wildcard-zertifikat-mit-mehreren-namen.md)
-- [Zertifikat am ALB tauschen](zertifikat-am-alb-tauschen.md)
-- [Zertifikat anfordern und per DNS über Route 53 validieren](zertifikat-anfordern-dns-validierung.md)
-- [Zertifikat finden und anzeigen, wo es verwendet wird](zertifikat-finden-und-verwendung-anzeigen.md)
-- [Zertifikat für CloudFront in us-east-1](zertifikat-fuer-cloudfront-in-us-east-1.md)
-- [Zertifikat in API Gateway verwenden und tauschen](zertifikat-in-api-gateway-verwenden.md)
-- [Zertifikat löschen, wenn es noch in Verwendung ist](zertifikat-loeschen-trotz-in-use.md)
-- [Zertifikat mit CloudFormation anlegen](zertifikat-mit-cloudformation-anlegen.md)
+- [Alarm, bevor ein bestimmtes Zertifikat abläuft](alarm-bevor-ein-bestimmtes-zertifikat-ablaeuft.md)
+- [Ein Zertifikat für viele Namen (Wildcard)](ein-zertifikat-fuer-viele-namen-wildcard.md)
+- [Festlegen, wer Zertifikate ausstellen darf (CAA)](festlegen-wer-zertifikate-ausstellen-darf-caa.md)
+- [Hilfe: Zertifikat wird nicht fertig (Pending validation)](hilfe-zertifikat-wird-nicht-fertig-pending-validation.md)
+- [Meldung, bevor irgendein Zertifikat abläuft](meldung-bevor-irgendein-zertifikat-ablaeuft.md)
+- [Selbst hochgeladenes Zertifikat erneuern](selbst-hochgeladenes-zertifikat-erneuern.md)
+- [Wo wird ein Zertifikat benutzt?](wo-wird-ein-zertifikat-benutzt.md)
+- [Zertifikat am Load Balancer austauschen](zertifikat-am-load-balancer-austauschen.md)
+- [Zertifikat bei einer API benutzen](zertifikat-bei-einer-api-benutzen.md)
+- [Zertifikat bestätigen, wenn DNS nicht bei AWS liegt](zertifikat-bestaetigen-wenn-dns-nicht-bei-aws-liegt.md)
+- [Zertifikat für CloudFront holen](zertifikat-fuer-cloudfront-holen.md)
+- [Zertifikat für HTTPS holen](zertifikat-fuer-https-holen.md)
+- [Zertifikat lässt sich nicht löschen](zertifikat-laesst-sich-nicht-loeschen.md)
+- [Zertifikat mit einer Vorlage erstellen (CloudFormation)](zertifikat-mit-einer-vorlage-erstellen-cloudformation.md)
+- [Zertifikat per E-Mail bestätigen](zertifikat-per-e-mail-bestaetigen.md)

@@ -2,28 +2,28 @@
 
 # CloudFormation
 
-Wofür: Infrastruktur als Vorlage.
+Wofür: alles mit einer Vorlage bauen.
 
 **Neu hier oder unbekannte Aufgabe? Zuerst: [CloudFormation einfach erklärt](einfach-erklaert.md)**
 
 ## Üben
 
-- [Webserver mit einer Vorlage aufbauen (CloudFormation)](aufgaben/webserver-als-vorlage.md)
+- [Webserver mit einer Vorlage bauen](aufgaben/webserver-mit-einer-vorlage-bauen.md)
 
 ## Anleitungen
 
-- [Eine Vorlage für Test und Produktion (Conditions und Mappings)](bedingungen-und-mappings.md)
-- [Von Hand angelegte Ressource in einen Stack übernehmen](bestehende-ressource-importieren.md)
-- [Stack wartet, bis der Webserver wirklich läuft (cfn-init, CreationPolicy)](cfn-init-und-creation-policy.md)
-- [Daten behalten, wenn der Stack gelöscht wird (DeletionPolicy)](deletion-policy-daten-behalten.md)
-- [Drift eines Stacks erkennen](drift-erkennen.md)
-- [Werte zwischen Stacks weitergeben (Export und ImportValue)](exports-und-imports-zwischen-stacks.md)
-- [Fehlersuche: Stack macht Rollback](fehlersuche-rollback.md)
-- [Lambda-Funktion mit eigener Rolle als Vorlage](lambda-mit-rolle-als-vorlage.md)
-- [Nested Stacks: grosse Vorlage aufteilen](nested-stacks.md)
-- [S3-Bucket mit Bucket Policy als Vorlage](s3-bucket-mit-policy-als-vorlage.md)
-- [Stack aus einer Vorlage erstellen (Beispiel: privater S3-Bucket)](stack-aus-vorlage-erstellen.md)
-- [Stack löschen, auch wenn es hängt (DELETE_FAILED)](stack-loeschen.md)
-- [Stack mit einem Change Set aktualisieren](stack-mit-change-set-aktualisieren.md)
-- [Vorlage mit Parameters, Conditions und Outputs schreiben](vorlage-mit-parametern-und-outputs.md)
-- [VPC mit öffentlichen und privaten Subnetzen als Vorlage](vpc-als-vorlage.md)
+- [Änderung zuerst ansehen, dann ausführen (Change Set)](aenderung-zuerst-ansehen-dann-ausfuehren-change-set.md)
+- [Daten behalten, wenn der Stack gelöscht wird](daten-behalten-wenn-der-stack-geloescht-wird.md)
+- [Eine Vorlage für Test und Produktion (Conditions)](eine-vorlage-fuer-test-und-produktion-conditions.md)
+- [Fertige Vorlage: Lambda mit Rolle](fertige-vorlage-lambda-mit-rolle.md)
+- [Fertige Vorlage: Netz mit Subnetzen (VPC)](fertige-vorlage-netz-mit-subnetzen-vpc.md)
+- [Fertige Vorlage: S3-Bucket](fertige-vorlage-s3-bucket.md)
+- [Grosse Vorlage aufteilen (Nested Stacks)](grosse-vorlage-aufteilen-nested-stacks.md)
+- [Hat jemand etwas von Hand geändert? (Drift)](hat-jemand-etwas-von-hand-geaendert-drift.md)
+- [Hilfe: Stack schlägt fehl (Rollback)](hilfe-stack-schlaegt-fehl-rollback.md)
+- [Stack löschen, auch wenn er hängt](stack-loeschen-auch-wenn-er-haengt.md)
+- [Stack wartet, bis der Server läuft (cfn-init)](stack-wartet-bis-der-server-laeuft-cfn-init.md)
+- [Von Hand Erstelltes in einen Stack übernehmen (Import)](von-hand-erstelltes-in-einen-stack-uebernehmen-import.md)
+- [Vorlage hochladen und Stack erstellen](vorlage-hochladen-und-stack-erstellen.md)
+- [Vorlage mit Fragen und Ergebnissen (Parameters, Outputs)](vorlage-mit-fragen-und-ergebnissen-parameters-outputs.md)
+- [Werte an einen anderen Stack geben (Export)](werte-an-einen-anderen-stack-geben-export.md)

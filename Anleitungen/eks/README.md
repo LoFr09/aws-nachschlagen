@@ -6,6 +6,6 @@ Wofür: Kubernetes.
 
 ## Anleitungen
 
-- [EKS-Cluster und Managed Node Group anlegen, kubectl verbinden (Vertiefung, Grundzüge)](cluster-und-node-group-anlegen.md)
-- [Deployment und Service in EKS ausrollen (Vertiefung, Grundzüge)](deployment-und-service.md)
-- [Horizontal Pod Autoscaler auf CPU einrichten (Vertiefung, Grundzüge)](horizontal-pod-autoscaler.md)
+- [Anwendung auf Kubernetes starten](anwendung-auf-kubernetes-starten.md)
+- [Kubernetes starten (EKS Cluster)](kubernetes-starten-eks-cluster.md)
+- [Mehr Kopien bei hoher CPU (Kubernetes)](mehr-kopien-bei-hoher-cpu-kubernetes.md)
