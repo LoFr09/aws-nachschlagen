@@ -4,6 +4,8 @@ Meine Nachschlagesammlung für AWS.
 
 **Unbekannte Aufgabe?** Unten den Dienst öffnen, dann «einfach erklärt» lesen. Dort steht, was du bei welchem Satz in der Aufgabe nimmst.
 
+**Knöpfe heissen bei dir anders?** Die meisten Anleitungen nennen die englischen Namen. In AWS oben rechts auf das Zahnrad ⚙ klicken und bei Sprache (Language) **English (US)** wählen.
+
 <!-- dienste:start -->
 ## Dienst öffnen
 

@@ -11,15 +11,15 @@ Ein [Bucket](privaten-bucket-erstellen-versionen-verschluesselung.md). Für alte
 ## Schritte in der Konsole
 1. S3 → Bucket → **Management** → **Create lifecycle rule**.
 2. Name `reports-archiv`.
-3. **Limit the scope to specific prefixes or tags** → Prefix (Ordner) `reports/`.
+3. **Limit the scope to specific prefixes or tags** → **Präfix** (Prefix): `reports/`, immer mit `/` am Ende.
 4. Aktionen anhaken und Tage eintragen:
 
-| Ich will | Aktion | Beispiel |
-|---|---|---|
-| günstiger lagern | Transition current versions | 30 Tage Standard-IA, 90 Tage Glacier Flexible Retrieval |
-| löschen | Expire current versions | 365 Tage |
-| alte Versionen löschen | Permanently delete noncurrent versions | 30 Tage |
-| halbe Uploads löschen | Delete incomplete multipart uploads | 7 Tage |
+| Ich will | Deutsche Konsole | Englische Konsole | Beispiel |
+|---|---|---|---|
+| günstiger lagern | Übergang von aktuellen Versionen von Objekten in andere Speicherklassen | Transition current versions | 30 Tage Standard-IA, 90 Tage Glacier Flexible Retrieval |
+| löschen | Aktuelle Objektversionen ablaufen lassen | Expire current versions | 365 Tage |
+| alte Versionen löschen | Nicht aktuelle Versionen von Objekten endgültig löschen | Permanently delete noncurrent versions | 30 Tage |
+| halbe Uploads löschen | Abgelaufene Objekt-Löschmarkierungen oder unvollständige mehrteilige Uploads löschen | Delete incomplete multipart uploads | 7 Tage |
 
 5. **Create rule**.
 
@@ -27,14 +27,14 @@ Ein [Bucket](privaten-bucket-erstellen-versionen-verschluesselung.md). Für alte
 | In der Aufgabe steht | Ändern |
 |---|---|
 | ganzer Bucket | **This rule applies to all objects in the bucket** und bestätigen |
-| nur bestimmte Tags | **Add tag** |
+| nur bestimmte Tags | **Tag hinzufügen** (Add tag) |
 | die letzten 3 Versionen behalten | **Number of newer versions to retain** `3` |
 
 ## Prüfen
 **Management** → die Regel steht da und ist «Enabled». Die Wirkung siehst du erst nach Tagen.
 
 ## Typische Fehler
-- Regel wirkt nicht → Prefix genau wie der Ordner schreiben, mit `/` am Ende.
+- Falsche Dateien betroffen → `/` am Ende vom Präfix fehlt. `previews` trifft auch `previews-alt.png`.
 - Regel abgelehnt → zu wenig Tage zwischen zwei Klassen. [Mindestdauer](guenstiger-speichern-speicherklasse.md) beachten.
 - Kleine Dateien wandern nicht → unter 128 KB ist das normal.
 - **Ohne Versioning löscht «Expire» endgültig.**
