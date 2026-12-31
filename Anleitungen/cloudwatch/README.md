@@ -25,6 +25,7 @@ Wofür: Messwerte, Logs und Alarme.
 - [Logs nach einer Zeit löschen (Retention)](logs-nach-einer-zeit-loeschen-retention.md)
 - [Logs nach S3 kopieren](logs-nach-s3-kopieren.md)
 - [Mail bei zu hohem Wert (Alarm)](mail-bei-zu-hohem-wert-alarm.md)
+- [Metriken aus Logs erstellen (viele Beispiele)](metriken-aus-logs-erstellen-viele-beispiele.md)
 - [Neue Log-Zeilen sofort verarbeiten (Subscription Filter)](neue-log-zeilen-sofort-verarbeiten-subscription-filter.md)
 - [Nur melden, wenn zwei Alarme zutreffen (Composite Alarm)](nur-melden-wenn-zwei-alarme-zutreffen-composite-alarm.md)
 - [Prüfen, ob die Webseite erreichbar ist (Canary)](pruefen-ob-die-webseite-erreichbar-ist-canary.md)

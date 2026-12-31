@@ -38,7 +38,7 @@ Log Group (Ordner für Logs), z. B. `/aws/lambda/report-schreiber`. Der Filter z
 Zuerst den Alarm, dann den Filter löschen. Die Metrik verschwindet von selbst.
 
 ## Mehr dazu
-[CloudWatch einfach erklärt](einfach-erklaert.md) · [Policy: Alarme](../../Policy/cloudwatch/darf-alarme-erstellen.md) · [AWS: Metric Filter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html)
+[Viele Beispiele](metriken-aus-logs-erstellen-viele-beispiele.md) · [CloudWatch einfach erklärt](einfach-erklaert.md) · [Policy: Alarme](../../Policy/cloudwatch/darf-alarme-erstellen.md) · [AWS: Metric Filter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html)
 
 ---
 

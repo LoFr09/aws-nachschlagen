@@ -56,7 +56,7 @@ Alle 24 Dienste der Regio-Liste (Entwurf auf skills53.ch, Stand 22.12.2026, endg
 | [IAM](Anleitungen/iam/README.md) | wer darf was | 2 | 16 |
 | [Secrets Manager](Anleitungen/secrets-manager/README.md) | Passwörter sicher ablegen | 1 | 16 |
 | [Systems Manager (SSM)](Anleitungen/ssm/README.md) | Server verwalten ohne SSH | 1 | 16 |
-| [CloudWatch](Anleitungen/cloudwatch/README.md) | Messwerte, Logs und Alarme | 3 | 16 |
+| [CloudWatch](Anleitungen/cloudwatch/README.md) | Messwerte, Logs und Alarme | 3 | 17 |
 | [CloudTrail](Anleitungen/cloudtrail/README.md) | wer hat was im Konto gemacht | 2 | 16 |
 | [CloudFormation](Anleitungen/cloudformation/README.md) | alles mit einer Vorlage bauen | 1 | 16 |
 
