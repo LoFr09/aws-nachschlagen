@@ -3,56 +3,59 @@
 # Ablauf zusammenklicken (Weiche, Funktionen, Fehler)
 
 ## Ziel
-Ein Ablauf ruft Funktionen auf und entscheidet, wie es weitergeht. Die Daten vom Anfang bleiben dabei erhalten. Gilt, wenn beim Schritt **JSONPath** steht.
+Ein Ablauf ist eine Kette von Kästchen. Jedes Kästchen macht etwas und gibt seine Daten dem nächsten weiter. Hier baust du so eine Kette mit der Maus.
+
+Beispiel: Eine Bestellung kommt herein. Ist die Ware da, bekommt der Kunde eine Zusage, sonst eine Absage.
 
 ## Schritte in der Konsole
-1. Ablauf öffnen → **Bearbeiten** → **Entwerfen**.
-2. **AWS Lambda Invoke** hineinziehen, Funktion wählen. Nutzlast: **Zustandseingabe als Nutzlast verwenden**.
-3. Kommt danach noch ein Schritt? Reiter **Eingabe/Ausgabe**:
+Ablauf öffnen → **Bearbeiten** → **Entwerfen**.
 
-| Einstellung | Wert |
-|---|---|
-| OutputPath | Haken **weg**, sonst gehen die Daten verloren |
-| ResultPath | Haken, `$.antwort` (Name vom neuen Fach) |
+### 1. Eine Funktion aufrufen
+Zieh **AWS Lambda Invoke** ins Bild und wähl rechts die Funktion aus.
 
-4. **Choice** darunterziehen → Rule #1 → **Bedingungen bearbeiten**: `$.antwort.Payload.frei` · is equal to · Boolean constant · `true`.
-5. An jeden Weg die passende Funktion hängen.
-6. **Speichern** → **Ausführen**.
+### 2. Die Daten behalten
+Sonst bleibt nur die Antwort der Funktion übrig, und die Bestellung ist weg. Kommt noch ein Kästchen danach, öffne **Eingabe/Ausgabe**:
+- **OutputPath:** Haken weg.
+- **ResultPath:** Haken setzen und `$.lager` eintragen. Die Antwort liegt dann im Fach `lager`, neben der Bestellung. Den Namen wählst du.
 
-## So findest du den Weg zu einem Wert
-Ausführen, Schritt anklicken, Ausgabe lesen. `$` ist der Anfang, jeder Punkt öffnet ein Fach:
+### 3. Nachschauen, wo der Wert liegt
+Speichern, **Ausführen**, Kästchen anklicken, Ausgabe lesen:
 ```
-{ "antwort": { "Payload": { "frei": true } } }
+{ "kunde": "Mia", "lager": { "Payload": { "da": true } } }
 ```
-Das ergibt `$.antwort.Payload.frei`.
+Geh von aussen nach innen. `$` ist der Anfang, jeder Punkt öffnet ein Fach: `$.lager.Payload.da`.
+
+### 4. Eine Frage stellen
+Zieh **Choice** darunter. Öffne Rule #1 → **Bedingungen bearbeiten** und trag ein: `$.lager.Payload.da`, **is equal to**, **Boolean constant**, `true`.
+
+Rule #1 ist der Weg für Ja, **Default** der für alles andere. Häng an beide ein Kästchen.
+
+### 5. Einen Notausgang bauen
+Bei einem Fehler bricht der ganze Ablauf ab. Soll er weitergehen, öffne beim Kästchen **Fehlerbehandlung** → neuer Catcher:
+- **Errors:** `States.ALL` (jeder Fehler)
+- **Fallback state:** das Kästchen, das dann kommt
+- **ResultPath:** `$.error`, damit die Daten bleiben
 
 ## Andere Werte in der Aufgabe?
-**`Payload` stört?** Haken bei **ResultSelector**. Links der Name, den du brauchst, rechts der Weg:
+Manchmal darf `Payload` nicht dazwischen liegen. Dann setz bei **ResultSelector** den Haken und passe das Wort `da` an:
 ```json
-{ "nummer.$": "$.Payload.nummer" }
+{ "da.$": "$.Payload.da" }
 ```
-Das `.$` heisst: Hol den Wert. Ohne steht dort nur der Text.
-
-**Bei einem Fehler trotzdem weiter?** Reiter **Fehlerbehandlung** → neuer Catcher:
-
-| Feld | Wert |
-|---|---|
-| Errors | `States.ALL` |
-| Fallback state | der Schritt, der dann kommt |
-| ResultPath | `$.error` |
+Links steht der Name, rechts der Weg. Das `.$` gehört immer dazu.
 
 ## Prüfen
-Jeden Weg einmal ausführen, auch den mit dem Fehler.
+Führ jeden Weg einmal aus: Ja, Nein und Fehler.
 
 ## Typische Fehler
-- Dem nächsten Schritt fehlen Daten → OutputPath hat noch einen Haken.
-- «Invalid JSON» bei der Choice → Bedingung steht bei **Zugewiesene Variablen**.
+- Beim nächsten Kästchen fehlen Daten → **OutputPath** hat noch einen Haken.
+- «Invalid JSON» → die Frage steht im falschen Feld. Sie gehört in **Bedingungen bearbeiten**.
+- Du findest diese Felder nicht → sie gibt es nur, wenn beim Kästchen **JSONPath** steht.
 
 ## Aufräumen
 Nichts nötig.
 
 ## Mehr dazu
-[Weiche als Code](wenn-dann-weg-waehlen-choice.md) · [Hilfe: Ablauf ist fehlgeschlagen](hilfe-ablauf-ist-fehlgeschlagen.md) · [AWS: Eingabe und Ausgabe](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-input-output-filtering.html)
+[Einfach erklärt](einfach-erklaert.md) · [Weiche als Code](wenn-dann-weg-waehlen-choice.md) · [Hilfe: Ablauf ist fehlgeschlagen](hilfe-ablauf-ist-fehlgeschlagen.md) · [AWS: Eingabe und Ausgabe](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-input-output-filtering.html)
 
 ---
 
