@@ -36,7 +36,7 @@ Die Antwort zeigt dein Ergebnis. Im Log stehen `START`, deine `print`-Zeilen, `E
 CloudWatch → **Log groups** → `/aws/lambda/report-schreiber` → **Actions** → **Delete log group(s)**.
 
 ## Mehr dazu
-[Lambda einfach erklärt](einfach-erklaert.md) · [Policy: Lambda-Logs](../../Policy/lambda/funktion-darf-logs-schreiben.md) · [Übung: defekte Funktion](aufgaben/funktion-kann-den-bucket-nicht-lesen.md) · [AWS: Testen](https://docs.aws.amazon.com/lambda/latest/dg/testing-functions.html)
+[Hilfe: Funktion gibt einen Fehler](hilfe-funktion-gibt-einen-fehler.md) · [Lambda einfach erklärt](einfach-erklaert.md) · [Policy: Lambda-Logs](../../Policy/lambda/funktion-darf-logs-schreiben.md) · [Übung: defekte Funktion](aufgaben/funktion-kann-den-bucket-nicht-lesen.md) · [AWS: Testen](https://docs.aws.amazon.com/lambda/latest/dg/testing-functions.html)
 
 ---
 

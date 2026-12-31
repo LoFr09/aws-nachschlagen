@@ -5,6 +5,19 @@
 ## Ziel
 Eine Umgebungsvariable ist ein Wert neben dem Code, zum Beispiel ein Bucket-Name. Du änderst ihn, ohne den Code anzufassen.
 
+**Wieso?** Der Laden gibt heute 15 % Rabatt, morgen 20 %. Du änderst nur die Zahl in den Einstellungen, der Code bleibt gleich.
+
+## Welche Variablen braucht der Code?
+Im Code nach `os.environ` suchen (Ctrl+F). Der **Name** steht im Code, der **Wert** in der Aufgabe:
+
+| Im Code | In der Aufgabe | Key | Value |
+|---|---|---|---|
+| `os.environ["DISCOUNT_FROM_DAYS"]` | «for 7 days or more» | `DISCOUNT_FROM_DAYS` | `7` |
+| `os.environ["DISCOUNT_PERCENT"]` | «a discount of 15%» | `DISCOUNT_PERCENT` | `15` |
+| `os.environ["TABLE_NAME"]` | «table `orders`» | `TABLE_NAME` | `orders` |
+
+Ohne Anführungszeichen, bei Zahlen ohne `%`.
+
 ## Voraussetzungen
 [Funktion `report-schreiber`](funktion-erstellen-mit-rolle.md). Passwörter gehören nicht hierher, sondern in den [Secrets Manager](../secrets-manager/passwort-speichern-und-lesen-secret.md).
 

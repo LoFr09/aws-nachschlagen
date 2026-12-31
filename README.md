@@ -18,7 +18,7 @@ Alle 24 Dienste der Regio-Liste (Entwurf auf skills53.ch, Stand 22.12.2026, endg
 | [EC2](Anleitungen/ec2/README.md) | virtuelle Server | 3 | 17 |
 | [EC2 Auto Scaling](Anleitungen/auto-scaling/README.md) | Anzahl Server automatisch anpassen | 3 | 17 |
 | [Elastic Load Balancing](Anleitungen/elb/README.md) | Anfragen auf mehrere Server verteilen | 2 | 16 |
-| [Lambda](Anleitungen/lambda/README.md) | Code ohne Server ausführen | 4 | 18 |
+| [Lambda](Anleitungen/lambda/README.md) | Code ohne Server ausführen | 4 | 19 |
 | [ECS (Fargate)](Anleitungen/ecs/README.md) | Container laufen lassen | 3 | 16 |
 | [ECR](Anleitungen/ecr/README.md) | Container-Images ablegen | 1 | 16 |
 
@@ -80,6 +80,7 @@ Alle 24 Dienste der Regio-Liste (Entwurf auf skills53.ch, Stand 22.12.2026, endg
 - [CloudFront meldet 403, 502 oder 504](Anleitungen/cloudfront/hilfe-cloudfront-meldet-403-502-oder-504.md)
 - [Container stoppt sofort wieder](Anleitungen/ecs/hilfe-container-stoppt-sofort-wieder.md)
 - [Es starten keine Server](Anleitungen/auto-scaling/hilfe-es-starten-keine-server.md)
+- [Funktion gibt einen Fehler (Lambda)](Anleitungen/lambda/hilfe-funktion-gibt-einen-fehler.md)
 - [Image hochladen oder holen geht nicht](Anleitungen/ecr/hilfe-image-hochladen-oder-holen-geht-nicht.md)
 - [Load Balancer meldet 502, 503 oder 504](Anleitungen/elb/hilfe-load-balancer-meldet-502-503-oder-504.md)
 - [Mail oder Nachricht kommt nicht an](Anleitungen/sns/hilfe-mail-oder-nachricht-kommt-nicht-an.md)

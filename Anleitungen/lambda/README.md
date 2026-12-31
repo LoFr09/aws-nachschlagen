@@ -27,6 +27,7 @@ Wofür: Code ohne Server ausführen.
 - [Funktion startet, wenn sich eine Tabelle ändert](funktion-startet-wenn-sich-eine-tabelle-aendert.md)
 - [Funktion testen und Fehler lesen](funktion-testen-und-fehler-lesen.md)
 - [Funktion verarbeitet Nachrichten aus einer Queue (SQS)](funktion-verarbeitet-nachrichten-aus-einer-queue-sqs.md)
+- [Hilfe: Funktion gibt einen Fehler](hilfe-funktion-gibt-einen-fehler.md)
 - [Laufzeit und Speicher einstellen (Timeout)](laufzeit-und-speicher-einstellen-timeout.md)
 - [Python-Paket dazugeben (Layer)](python-paket-dazugeben-layer.md)
 - [Version festhalten und umschalten (Alias)](version-festhalten-und-umschalten-alias.md)
