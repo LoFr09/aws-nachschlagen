@@ -3,45 +3,73 @@
 # Hilfe: API meldet 403, 500 oder 502
 
 ## Ziel
-Die API gibt einen Fehler. Nummer und Text zeigen dir, wo du suchen musst.
+Die API gibt einen Fehler. Zahl und Text sagen dir, wo du suchen musst.
 
-## Der Reihe nach prüfen
-1. Echte Antwort ansehen, in CloudShell mit deiner Adresse:
+## Zuerst: die echte Antwort ansehen
+In der CloudShell, mit deiner Adresse:
 ```bash
 curl -i https://abc123.execute-api.eu-central-1.amazonaws.com/bestellungen
 ```
-2. In der Tabelle suchen:
 
-| Antwort | Nachsehen und beheben |
-|---|---|
-| `403 Missing Authentication Token` | Pfad, Methode oder Stage falsch, oder nicht deployt (REST) |
-| `403 Forbidden` | [API Key](api-mit-schluessel-und-limit-pro-kunde-api-key.md), [IAM](nur-aws-benutzer-duerfen-die-api-aufrufen-iam.md), Authorizer, WAF oder [Domain](api-unter-eigenem-namen-erreichbar-machen.md) |
-| `401` | [Token](benutzer-muessen-sich-an-der-api-anmelden-cognito.md) fehlt oder ist abgelaufen |
-| `404` | keine passende Route |
-| `429` | [Limit](zu-viele-anfragen-bremsen-throttling.md) erreicht |
-| `500` | Schritt 3, dann 4 |
-| `502` | Schritt 4 |
-| `504` | Schritt 5 |
+## Fall 1: Die Adresse stimmt nicht
+```
+404 Not Found
+403 Missing Authentication Token
+```
+**Das heisst:** Diesen Pfad kennt die API nicht. Mit Anmelden hat es trotz des Textes meistens nichts zu tun.
 
-3. **Darf die API die Lambda aufrufen?** Lambda → **Configuration** → **Permissions** → **Resource-based policy statements**. Dort muss deine API stehen. Fehlt sie: **Edit** → [diesen Eintrag](../../Policy/lambda/api-darf-die-funktion-starten.md) ergänzen, die anderen stehen lassen → **Save**.
-4. **Stürzt der Code ab?** Lambda → **Monitor** → **View CloudWatch logs**. `body` muss Text sein:
+**Das machst du:** Pfad und Methode (GET, POST) mit den Routen vergleichen. Bei einer REST API danach **Deploy API**.
+
+## Fall 2: Du darfst nicht
+```
+403 Forbidden
+401 Unauthorized
+```
+**Das heisst:** Die API verlangt einen Ausweis, und er fehlt oder ist falsch.
+
+**Das machst du:** Nachsehen, was sie verlangt: [Schlüssel](api-mit-schluessel-und-limit-pro-kunde-api-key.md), [Anmeldung](benutzer-muessen-sich-an-der-api-anmelden-cognito.md) oder [IAM](nur-aws-benutzer-duerfen-die-api-aufrufen-iam.md).
+
+## Fall 3: Etwas ist hinter der API kaputt
+```
+500 Internal Server Error
+502 Bad Gateway
+```
+**Das heisst:** Die API geht, aber die Funktion dahinter nicht.
+
+**Das machst du:**
+1. Lambda → **Monitor** → **View CloudWatch logs**. Steht dort ein Fehler: [Hilfe: Funktion gibt einen Fehler](../lambda/hilfe-funktion-gibt-einen-fehler.md).
+2. Steht dort gar nichts, darf die API die Funktion nicht starten: **Configuration** → **Permissions** → **Resource-based policy statements** → [diesen Eintrag](../../Policy/lambda/api-darf-die-funktion-starten.md) ergänzen.
+3. Kein Fehler im Log? Dann ist die Antwort falsch gebaut. So muss sie aussehen:
 ```python
 import json
 
 def lambda_handler(event, context):
     return {"statusCode": 200, "body": json.dumps({"ok": True})}
 ```
-5. **Zu langsam?** HTTP API wartet höchstens 30 Sekunden, REST normal 29. Langes über [SQS](api-legt-anfragen-direkt-in-eine-queue.md) auslagern.
-6. REST API: **Deploy API**.
-7. Immer noch unklar? [Access Logs](alle-aufrufe-der-api-aufschreiben-access-logs.md).
+
+## Fall 4: Zu langsam
+```
+504
+```
+**Das heisst:** Die Funktion braucht zu lange. Eine HTTP API wartet höchstens 30 Sekunden, REST normal 29.
+
+**Das machst du:** Lange Arbeit über eine [Warteschlange](api-legt-anfragen-direkt-in-eine-queue.md) machen.
+
+## Fall 5: Zu viele Anfragen
+```
+429 Too Many Requests
+```
+**Das heisst:** Das Limit ist erreicht.
+
+**Das machst du:** [Limit ansehen](zu-viele-anfragen-bremsen-throttling.md).
 
 ## Prüfen
-Befehl aus Schritt 1 nochmals: `200`.
+Den Befehl von oben nochmals ausführen: `200`.
 
 ## Typische Fehler
-- Test in Lambda geht, über die API nicht → Schritt 3.
-- `KeyError: 'httpMethod'` → bei HTTP API `event["routeKey"]` nehmen.
-- `json.loads(None)` → GET hat keinen Inhalt: `event.get("body") or "{}"`.
+- `KeyError: 'httpMethod'` → Bei einer HTTP API `event["routeKey"]` nehmen.
+- GET hat keinen Inhalt → Im Code `event.get("body") or "{}"` schreiben.
+- Immer noch unklar → [Access Logs](alle-aufrufe-der-api-aufschreiben-access-logs.md) einschalten.
 
 ## Aufräumen
 Access Logs wieder ausschalten, sie kosten.

@@ -118,7 +118,7 @@ Neue eigene Anleitung: `_vorlage.md` kopieren.
 | [Laufzeit und Speicher einstellen (Timeout)](lambda/laufzeit-und-speicher-einstellen-timeout.md) | lambda, timeout, memory, speicher, memory-size, task timed out, Runtime.OutOfMemory, signal killed, max memory used, report zeile, langsam, cpu, 128 mb |
 | [Python-Paket dazugeben (Layer)](lambda/python-paket-dazugeben-layer.md) | lambda, layer, pip, requests, python paket, bibliothek, abhängigkeit, create-layer, publish-layer-version, no module named, Runtime.ImportModuleError, /opt/python |
 | [Version festhalten und umschalten (Alias)](lambda/version-festhalten-und-umschalten-alias.md) | lambda, version, alias, publish-version, create-alias, update-alias, $LATEST, qualifier, weighted alias, routing-config, canary, rollback, traffic aufteilen |
-| [Werte ausserhalb vom Code speichern (Umgebungsvariablen)](lambda/werte-ausserhalb-vom-code-speichern-umgebungsvariablen.md) | lambda, umgebungsvariablen, environment variables, env, os.environ, konfiguration, tabellenname, bucketname, update function configuration, variables, Lambda-Funktion |
+| [Umgebungsvariablen eintragen (Werte neben dem Code)](lambda/werte-ausserhalb-vom-code-speichern-umgebungsvariablen.md) | lambda, umgebungsvariablen, environment variables, env, os.environ, konfiguration, tabellenname, bucketname, update function configuration, variables, Lambda-Funktion |
 | [Wie viele gleichzeitig laufen (Concurrency)](lambda/wie-viele-gleichzeitig-laufen-concurrency.md) | lambda, concurrency, reserved concurrency, provisioned concurrency, throttling, TooManyRequestsException, Rate Exceeded, 429, cold start, kaltstart, gleichzeitige aufrufe, UnreservedConcurrentExecution |
 
 ## [ECS (Fargate)](ecs/README.md)

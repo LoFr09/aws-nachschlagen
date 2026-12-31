@@ -3,31 +3,56 @@
 # Hilfe: CloudFront meldet 403, 502 oder 504
 
 ## Ziel
-Finden, wer den Fehler macht: CloudFront oder der Origin (Quelle: S3 oder Load Balancer).
+Statt deiner Seite kommt ein Fehler. Die Zahl sagt dir, wo du suchen musst. Steht noch «Deploying»? Dann zuerst warten.
 
-## Der Reihe nach prüfen
-Steht noch «Deploying»? Dann warten.
+## Fall 1: 403 nur auf der Startseite
+```
+/ geht nicht, /index.html geht
+```
+**Das heisst:** CloudFront weiss nicht, welche Datei die Startseite ist.
 
-| Du siehst | Nachsehen | Beheben |
-|---|---|---|
-| 403 nur auf `/` | **General** | [Default root object](startseite-festlegen-index-html.md) |
-| 403, `AccessDenied` als XML | Gibt es die Datei in S3? | hochladen, gross und klein zählt |
-| 403, Datei ist da | Bucket Policy: Stimmt die Distribution? | [Policy für OAC](../../Policy/s3/bucket-nur-cloudfront-darf-lesen-oac.md) |
-| 403, Policy stimmt | **Origins**: OAC gewählt? KMS-Key? | [OAC-Anleitung](cloudfront-vor-einen-privaten-s3-bucket-stellen-oac.md) |
-| 403, «The request could not be satisfied» | Domain, Land, WAF, Methode POST | [Domain](eigenen-namen-fuer-cloudfront-benutzen.md), [Länder](laender-sperren-oder-erlauben.md), Allowed methods |
-| 403 nur auf geschütztem Pfad | Link ohne Unterschrift | [Signed URL](datei-nur-mit-geheimem-link-oeffnen-signed-url.md) |
-| 502 | Origin: Name und Protocol | **HTTP only** oder gültiges Zertifikat am Origin |
-| 504 | Security Group des ALB | CloudFront erlauben: [ALB](cloudfront-vor-einen-load-balancer-stellen.md) |
-| 504, ALB ist `internal` | EC2 → **Load Balancers** → Scheme | **internet-facing** neu bauen oder VPC Origin |
-| 504, alles offen | **Target groups** → Health | [Health Check](../elb/hilfe-server-ist-unhealthy-health-check.md) |
+**Das machst du:** **General** → **Edit** → [Default root object](startseite-festlegen-index-html.md) `index.html`.
+
+## Fall 2: 403, AccessDenied
+```
+<Code>AccessDenied</Code>
+```
+**Das heisst:** S3 gibt die Datei nicht heraus. Entweder gibt es sie nicht, oder CloudFront darf sie nicht lesen.
+
+**Das machst du:** Zuerst in S3 nachsehen: Ist die Datei da, gleich geschrieben, auch gross und klein? Wenn ja, die [Bucket Policy](../../Policy/s3/bucket-nur-cloudfront-darf-lesen-oac.md) prüfen. Dann unter **Origins**, ob [OAC](cloudfront-vor-einen-privaten-s3-bucket-stellen-oac.md) gewählt ist.
+
+## Fall 3: 403, CloudFront sperrt selbst
+```
+The request could not be satisfied
+```
+**Das heisst:** CloudFront lässt die Anfrage nicht durch.
+
+**Das machst du:** Prüfen: Ist dein [eigener Name](eigenen-namen-fuer-cloudfront-benutzen.md) eingetragen? Ist das [Land gesperrt](laender-sperren-oder-erlauben.md)? Blockiert die WAF? Ist die Methode (POST) erlaubt?
+
+## Fall 4: 502, Verbindung klappt nicht
+```
+502
+```
+**Das heisst:** CloudFront kann mit deinem Server nicht richtig reden, meistens wegen HTTPS.
+
+**Das machst du:** **Origins** → **Edit** → Name prüfen. Hat der Server kein gültiges Zertifikat, **HTTP only** wählen.
+
+## Fall 5: 504, keine Antwort
+```
+504
+```
+**Das heisst:** Dein Load Balancer antwortet nicht.
+
+**Das machst du:** Seine Firewall muss [CloudFront erlauben](cloudfront-vor-einen-load-balancer-stellen.md). Steht bei Scheme `internal`, braucht es einen neuen mit **internet-facing** oder einen VPC Origin. Sonst [Health Check prüfen](../elb/hilfe-server-ist-unhealthy-health-check.md).
 
 ## Prüfen
-[Invalidation](alte-seite-wird-noch-gezeigt-cache-leeren.md) auf `/*`, dann die Seite neu laden. Sie erscheint.
+[Cache leeren](alte-seite-wird-noch-gezeigt-cache-leeren.md) mit `/*`, dann die Seite neu laden.
 
 ## Typische Fehler
-- Origin ist die `s3-website`-Adresse → OAC geht damit nicht. Normalen Bucket wählen.
-- Statt Fehler kommt die Startseite → unter **Error pages** wird er versteckt. Zum Suchen entfernen.
-- S3 mit **AllViewer** → gibt 403. Origin request policy entfernen.
+- Origin ist die `s3-website`-Adresse → OAC geht damit nicht. Den normalen Bucket wählen.
+- S3 mit **AllViewer** gibt 403 → Origin request policy entfernen.
+- Nur ein geschützter Pfad gibt 403 → Der Link braucht eine [Unterschrift](datei-nur-mit-geheimem-link-oeffnen-signed-url.md).
+- Statt des Fehlers kommt die Startseite → Unter **Error pages** wird er versteckt.
 
 ## Aufräumen
 Zum Suchen entfernte Einstellungen wieder setzen.

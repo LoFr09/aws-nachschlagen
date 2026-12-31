@@ -31,5 +31,5 @@ Wofür: Code ohne Server ausführen.
 - [Laufzeit und Speicher einstellen (Timeout)](laufzeit-und-speicher-einstellen-timeout.md)
 - [Python-Paket dazugeben (Layer)](python-paket-dazugeben-layer.md)
 - [Version festhalten und umschalten (Alias)](version-festhalten-und-umschalten-alias.md)
-- [Werte ausserhalb vom Code speichern (Umgebungsvariablen)](werte-ausserhalb-vom-code-speichern-umgebungsvariablen.md)
+- [Umgebungsvariablen eintragen (Werte neben dem Code)](werte-ausserhalb-vom-code-speichern-umgebungsvariablen.md)
 - [Wie viele gleichzeitig laufen (Concurrency)](wie-viele-gleichzeitig-laufen-concurrency.md)

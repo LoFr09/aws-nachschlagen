@@ -1,6 +1,6 @@
 [Startseite](../../README.md) · [Lambda](README.md) · [Alle Anleitungen](../README.md) · [Policys](../../Policy/INDEX.md)
 
-# Werte ausserhalb vom Code speichern (Umgebungsvariablen)
+# Umgebungsvariablen eintragen (Werte neben dem Code)
 
 ## Ziel
 Eine Umgebungsvariable ist ein Wert neben dem Code, zum Beispiel ein Bucket-Name. Du änderst ihn, ohne den Code anzufassen.

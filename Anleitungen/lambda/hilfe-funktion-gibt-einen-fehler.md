@@ -11,7 +11,7 @@ Im Browser steht nur `Internal Server Error`. Du findest heraus, was wirklich ka
 3. Den obersten Eintrag öffnen und die Zeile mit `ERROR` lesen.
 4. Unten den Fehler suchen, der gleich aussieht.
 
-## Fehler 1: Falsche Sprache
+## Fall 1: Falsche Sprache
 ```
 Cannot find module 'index'
 ```
@@ -19,7 +19,7 @@ Cannot find module 'index'
 
 **Das machst du:** Tab **Code** → ganz unten **Laufzeiteinstellungen** (Runtime settings) → **Bearbeiten** → bei Laufzeit Python wählen.
 
-## Fehler 2: AWS findet den Start nicht
+## Fall 2: AWS findet den Start nicht
 ```
 Handler 'py' missing on module 'rental_api'
 No module named 'index'
@@ -35,7 +35,7 @@ No module named 'index'
 
 Zusammen: `rental_api.handle_request`
 
-## Fehler 3: Eine Einstellung fehlt
+## Fall 3: Eine Einstellung fehlt
 ```
 KeyError: 'DISCOUNT_PERCENT'
 ```
@@ -43,7 +43,7 @@ KeyError: 'DISCOUNT_PERCENT'
 
 **Das machst du:** Den Namen im Code suchen. Steht `os.environ` davor, trägst du ihn ein: **Configuration** → **Environment variables** → **Edit**. Den Wert liest du in der Aufgabe. [Beispiel ansehen](werte-ausserhalb-vom-code-speichern-umgebungsvariablen.md)
 
-## Fehler 4: Die Funktion darf etwas nicht
+## Fall 4: Die Funktion darf etwas nicht
 ```
 AccessDenied ... not authorized to perform: s3:GetObject
 ```
@@ -51,7 +51,7 @@ AccessDenied ... not authorized to perform: s3:GetObject
 
 **Das machst du:** Dieses Recht bei der Rolle der Funktion ergänzen. [Rechte zum Kopieren](../../Policy/INDEX.md)
 
-## Fehler 5: Zu langsam
+## Fall 5: Zu langsam
 ```
 Task timed out after 3.00 seconds
 ```
@@ -59,7 +59,7 @@ Task timed out after 3.00 seconds
 
 **Das machst du:** [Mehr Zeit geben](laufzeit-und-speicher-einstellen-timeout.md).
 
-## Fehler 6: Abstände im Code falsch
+## Fall 6: Abstände im Code falsch
 ```
 unexpected indent
 ```

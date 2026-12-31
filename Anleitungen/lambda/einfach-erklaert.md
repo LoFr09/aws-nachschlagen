@@ -26,7 +26,7 @@ Wie ein Licht mit Bewegungsmelder: Passiert etwas, läuft dein Code.
 | Jeden Tag um 6 Uhr | [Funktion nach Zeitplan starten](funktion-nach-zeitplan-starten.md) |
 | Aufruf per Webadresse | [Funktion im Browser aufrufen (Function URL)](funktion-im-browser-aufrufen-function-url.md) oder [Einfache API mit einer Funktion dahinter (HTTP API)](../api-gateway/einfache-api-mit-einer-funktion-dahinter-http-api.md) |
 | Private Datenbank | [Funktion darf ins private Netz (VPC)](funktion-darf-ins-private-netz-vpc.md) |
-| Wert nicht im Code | [Werte ausserhalb vom Code speichern (Umgebungsvariablen)](werte-ausserhalb-vom-code-speichern-umgebungsvariablen.md) |
+| Wert nicht im Code | [Umgebungsvariablen eintragen (Werte neben dem Code)](werte-ausserhalb-vom-code-speichern-umgebungsvariablen.md) |
 | Läuft zu lange | [Laufzeit und Speicher einstellen (Timeout)](laufzeit-und-speicher-einstellen-timeout.md) |
 | Neues zuerst für 10 % | [Version festhalten und umschalten (Alias)](version-festhalten-und-umschalten-alias.md) |
 | Höchstens 5 gleichzeitig | [Wie viele gleichzeitig laufen (Concurrency)](wie-viele-gleichzeitig-laufen-concurrency.md) |
