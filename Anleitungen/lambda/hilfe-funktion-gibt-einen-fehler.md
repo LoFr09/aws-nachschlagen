@@ -3,47 +3,75 @@
 # Hilfe: Funktion gibt einen Fehler
 
 ## Ziel
-Im Browser steht nur `Internal Server Error`. Der echte Grund steht im Log.
+Im Browser steht nur `Internal Server Error`. Du findest heraus, was wirklich kaputt ist.
 
-## Der Reihe nach
-1. Adresse der Funktion im Browser aufrufen, damit ein neuer Eintrag entsteht.
-2. Lambda → Funktion → **Monitor** → **View CloudWatch logs** → obersten Log Stream öffnen.
-3. Zeile mit `ERROR` suchen und in der Tabelle nachsehen.
-4. **Einen** Fehler beheben, dann nochmals ab 1. Oft kommt danach der nächste.
+## Zuerst: den echten Fehler finden
+1. Die Adresse der Funktion im Browser öffnen.
+2. In Lambda die Funktion öffnen → **Monitor** → **View CloudWatch logs**.
+3. Den obersten Eintrag öffnen und die Zeile mit `ERROR` lesen.
+4. Unten den Fehler suchen, der gleich aussieht.
 
-| Im Log steht | Grund | Beheben |
+## Fehler 1: Falsche Sprache
+```
+Cannot find module 'index'
+```
+**Das heisst:** Dein Code ist Python (Dateien enden auf `.py`), aber AWS startet ihn als Node.js.
+
+**Das machst du:** Tab **Code** → ganz unten **Laufzeiteinstellungen** (Runtime settings) → **Bearbeiten** → bei Laufzeit Python wählen.
+
+## Fehler 2: AWS findet den Start nicht
+```
+Handler 'py' missing on module 'rental_api'
+No module named 'index'
+```
+**Das heisst:** Beim Handler steht ein falscher Name. Der Handler sagt AWS, welche Datei und welche Funktion starten soll.
+
+**Das machst du:** Am gleichen Ort den Handler ändern. Er besteht aus zwei Namen mit einem Punkt dazwischen:
+
+| Was | Wo du es findest | Beispiel |
 |---|---|---|
-| `Cannot find module 'index'`, Dateien enden auf `.py` | Python-Code, aber Laufzeit Node.js | Laufzeit auf Python |
-| `Unable to import module 'abc'`: `No module named 'abc'` | Datei `abc.py` gibt es nicht | Handler: Teil **vor** dem Punkt |
-| `Handler 'abc' missing on module` | Funktion `abc` gibt es nicht | Handler: Teil **nach** dem Punkt |
-| `No module named 'requests'` | Paket fehlt | [Layer](python-paket-dazugeben-layer.md) |
-| `unexpected indent`, `expected an indented block` | Einrückung falsch | Code neu einfügen, **Deploy** |
-| `KeyError: 'NAME'`, im Code `os.environ["NAME"]` | Umgebungsvariable fehlt | [Variable anlegen](werte-ausserhalb-vom-code-speichern-umgebungsvariablen.md) |
-| `KeyError: 'name'`, im Code `event["name"]` | Feld fehlt in der Anfrage | Anfrage oder Test-Event anpassen |
-| `AccessDenied`, `not authorized to perform` | Recht fehlt | genanntes Recht in die Rolle |
-| `Task timed out` | zu wenig Zeit | [Timeout erhöhen](laufzeit-und-speicher-einstellen-timeout.md) |
+| Datei, ohne `.py` | links in der Dateiliste | `rental_api` |
+| Funktion | im Code beim `def` mit `(event, context)` | `handle_request` |
 
-## Laufzeit und Handler ändern
-Tab **Code** → unten **Runtime settings** (Laufzeiteinstellungen) → **Edit** (Bearbeiten).
+Zusammen: `rental_api.handle_request`
 
-Handler = Datei ohne `.py` + Punkt + Funktion. Nimm das `def` mit zwei Werten in der Klammer, meistens `(event, context)`:
+## Fehler 3: Eine Einstellung fehlt
+```
+KeyError: 'DISCOUNT_PERCENT'
+```
+**Das heisst:** Der Code braucht einen Wert, den niemand eingetragen hat.
 
-| Datei | Im Code | Handler |
-|---|---|---|
-| `rental_api.py` | `def handle_request(event, context):` | `rental_api.handle_request` |
-| `index.py` | `def handler(event, context):` | `index.handler` |
+**Das machst du:** Den Namen im Code suchen. Steht `os.environ` davor, trägst du ihn ein: **Configuration** → **Environment variables** → **Edit**. Den Wert liest du in der Aufgabe. [Beispiel ansehen](werte-ausserhalb-vom-code-speichern-umgebungsvariablen.md)
 
-Namen kopieren, nicht abtippen.
+## Fehler 4: Die Funktion darf etwas nicht
+```
+AccessDenied ... not authorized to perform: s3:GetObject
+```
+**Das heisst:** Der Funktion fehlt ein Recht. Es steht hinter `perform:`.
+
+**Das machst du:** Dieses Recht bei der Rolle der Funktion ergänzen. [Rechte zum Kopieren](../../Policy/INDEX.md)
+
+## Fehler 5: Zu langsam
+```
+Task timed out after 3.00 seconds
+```
+**Das heisst:** Die Zeit hat nicht gereicht.
+
+**Das machst du:** [Mehr Zeit geben](laufzeit-und-speicher-einstellen-timeout.md).
+
+## Fehler 6: Abstände im Code falsch
+```
+unexpected indent
+```
+**Das heisst:** Am Anfang einer Zeile hat es zu viele Leerzeichen.
+
+**Das machst du:** Den Code nochmals sauber einfügen, dann **Deploy**.
 
 ## Prüfen
-Jede Adresse aus der Aufgabe aufrufen, nicht nur die erste.
-
-## Typische Fehler
-- «Der Code ist richtig» in der Aufgabe → nur Einstellungen ändern, nie **Deploy**.
-- Test `hello-world` meldet `KeyError: 'rawPath'` → das Test-Event passt nicht. Im Browser testen.
+Die Adresse nochmals öffnen. Kommt ein **anderer** Fehler? Gut, der erste ist weg. Such den neuen oben.
 
 ## Aufräumen
-Nichts nötig, du hast nur Einstellungen geändert.
+Nichts nötig.
 
 ## Mehr dazu
 [Lambda einfach erklärt](einfach-erklaert.md) · [Funktion testen und Fehler lesen](funktion-testen-und-fehler-lesen.md) · [AWS: Fehler beim Import](https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-deployment.html)
