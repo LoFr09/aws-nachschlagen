@@ -15,6 +15,7 @@ Wofür: mehrere Schritte zu einem Ablauf verbinden.
 
 - [Ablauf automatisch starten (Ereignis, Zeitplan)](ablauf-automatisch-starten-ereignis-zeitplan.md)
 - [Ablauf über eine Webadresse starten (API)](ablauf-ueber-eine-webadresse-starten-api.md)
+- [Ablauf zusammenklicken (Weiche, Funktionen, Fehler)](ablauf-zusammenklicken-weiche-funktionen-fehler.md)
 - [Container starten und auf das Ende warten](container-starten-und-auf-das-ende-warten.md)
 - [Ersten Ablauf erstellen (State Machine)](ersten-ablauf-erstellen-state-machine.md)
 - [Funktion im Ablauf aufrufen (Lambda)](funktion-im-ablauf-aufrufen-lambda.md)

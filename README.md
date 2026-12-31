@@ -44,7 +44,7 @@ Alle 24 Dienste der Regio-Liste (Entwurf auf skills53.ch, Stand 22.12.2026, endg
 
 | Dienst | Wofür | Üben | Anleitungen |
 |---|---|---|---|
-| [Step Functions](Anleitungen/step-functions/README.md) | mehrere Schritte zu einem Ablauf verbinden | 2 | 16 |
+| [Step Functions](Anleitungen/step-functions/README.md) | mehrere Schritte zu einem Ablauf verbinden | 2 | 17 |
 | [EventBridge und Scheduler](Anleitungen/eventbridge/README.md) | auf Ereignisse oder Zeiten reagieren | 2 | 16 |
 | [SQS](Anleitungen/sqs/README.md) | Warteschlange für Nachrichten | 1 | 16 |
 | [SNS](Anleitungen/sns/README.md) | Nachrichten an viele verteilen | 2 | 16 |
