@@ -17,18 +17,18 @@ Wie der Empfang in einem Büro: Alle kommen zur gleichen Tür und werden auf die
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| Webseite auf mehreren Servern | [Load Balancer für Webseiten erstellen (ALB)](load-balancer-fuer-webseiten-erstellen-alb.md) |
-| feste IP, TCP, UDP | [Load Balancer für alles ausser Webseiten (NLB)](load-balancer-fuer-alles-ausser-webseiten-nlb.md) |
-| nur intern erreichbar | [Load Balancer nur fürs interne Netz](load-balancer-nur-fuers-interne-netz.md) |
-| HTTPS, HTTP umleiten | [HTTPS am Load Balancer einschalten](https-am-load-balancer-einschalten.md) |
-| `/api` an andere Server | [Je nach Pfad anderer Server (Pfad-Regel)](je-nach-pfad-anderer-server-pfad-regel.md) |
-| mehrere Domains | [Je nach Domain anderer Server (Host-Regel)](je-nach-domain-anderer-server-host-regel.md), [Mehrere Zertifikate am Load Balancer (SNI)](mehrere-zertifikate-am-load-balancer-sni.md) |
-| Wartungsseite, Pfad sperren | [Feste Antwort oder Umleitung ohne Server](feste-antwort-oder-umleitung-ohne-server.md) |
-| 10 % auf die neue Version | [Neue Version zuerst für wenige (Blue Green)](neue-version-zuerst-fuer-wenige-blue-green.md) |
-| Login geht verloren | [Besucher bleibt beim gleichen Server (Sticky Sessions)](besucher-bleibt-beim-gleichen-server-sticky-sessions.md) |
-| Code ohne Server | [Funktion hinter dem Load Balancer (Lambda)](funktion-hinter-dem-load-balancer-lambda.md) |
-| Anfragen aufzeichnen | [Alle Anfragen aufschreiben (Access Logs)](alle-anfragen-aufschreiben-access-logs.md) |
-| Server kommen und gehen | [Mehrere Server hinter einem Load Balancer](../auto-scaling/mehrere-server-hinter-einem-load-balancer.md) |
+| Webseite auf mehreren Servern | [ALB erstellen](alb-erstellen.md) |
+| feste IP, TCP, UDP | [NLB erstellen](nlb-erstellen.md) |
+| nur intern erreichbar | [Interner Loadbalancer](interner-loadbalancer.md) |
+| HTTPS, HTTP umleiten | [HTTPS](https.md) |
+| `/api` an andere Server | [Pfad Regel](pfad-regel.md) |
+| mehrere Domains | [Domain Regel](domain-regel.md), [Mehrere Zertifikate](mehrere-zertifikate.md) |
+| Wartungsseite, Pfad sperren | [Feste Antwort](feste-antwort.md) |
+| 10 % auf die neue Version | [Blue Green](blue-green.md) |
+| Login geht verloren | [Sticky Sessions](sticky-sessions.md) |
+| Code ohne Server | [Lambda Ziel](lambda-ziel.md) |
+| Anfragen aufzeichnen | [Access Logs](access-logs.md) |
+| Server kommen und gehen | [Mit Loadbalancer](../auto-scaling/mit-loadbalancer.md) |
 | Firewall-Geräte dazwischen | Gateway Load Balancer |
 
 ## Neue Aufgabe? So gehst du vor
@@ -41,8 +41,8 @@ Target Group → Tab **Targets**: alle `healthy`. Dann den DNS name öffnen.
 
 ## Typische Fehler
 - Seite lädt endlos → Firewall prüfen.
-- `unhealthy` → [Grund nachschlagen](hilfe-server-ist-unhealthy-health-check.md).
-- `502`, `503`, `504` → [Fehlersuche](hilfe-load-balancer-meldet-502-503-oder-504.md).
+- `unhealthy` → [Grund nachschlagen](hilfe-unhealthy.md).
+- `502`, `503`, `504` → [Fehlersuche](hilfe-loadbalancer.md).
 - Anlegen geht nicht → Ein ALB braucht zwei Subnetze in zwei Zonen.
 
 ---

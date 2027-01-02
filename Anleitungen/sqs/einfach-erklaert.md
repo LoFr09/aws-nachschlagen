@@ -18,18 +18,18 @@ SQS ist ein Briefkasten zwischen zwei Programmen. Eines wirft Nachrichten ein, d
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| «Entkoppeln», «Lastspitzen abfangen» | [Kaputte Nachrichten aufheben (Dead-Letter Queue)](kaputte-nachrichten-aufheben-dead-letter-queue.md) |
-| Reihenfolge, keine Doppelten | [Queue mit fester Reihenfolge (FIFO)](queue-mit-fester-reihenfolge-fifo.md) |
-| Fehlerhafte zur Seite legen | [Kaputte Nachrichten aufheben (Dead-Letter Queue)](kaputte-nachrichten-aufheben-dead-letter-queue.md) |
-| Aus der DLQ zurückholen | [Kaputte Nachrichten nochmals versuchen (Redrive)](kaputte-nachrichten-nochmals-versuchen-redrive.md) |
-| Doppelt verarbeitet | [Nachricht wird doppelt verarbeitet (Visibility Timeout)](nachricht-wird-doppelt-verarbeitet-visibility-timeout.md) |
-| Viele leere Abfragen | [Auf Nachrichten warten statt dauernd fragen (Long Polling)](auf-nachrichten-warten-statt-dauernd-fragen-long-polling.md) |
-| Erst in 5 Minuten zustellen | [Nachrichten später zustellen (Delay)](nachrichten-spaeter-zustellen-delay.md) |
-| Funktion soll starten | [Funktion verarbeitet Nachrichten aus einer Queue (SQS)](../lambda/funktion-verarbeitet-nachrichten-aus-einer-queue-sqs.md) |
-| Server arbeiten ab | [Server arbeitet eine Queue ab (Python)](server-arbeitet-eine-queue-ab-python.md), [Mehr Server bei voller Queue](../auto-scaling/mehr-server-bei-voller-queue.md) |
-| S3 oder SNS schreibt hinein | [SNS und S3 dürfen in die Queue schreiben](sns-und-s3-duerfen-in-die-queue-schreiben.md) |
-| Eine Nachricht an mehrere Empfänger | [Eine Nachricht an zwei Queues (Fan-out)](../sns/eine-nachricht-an-zwei-queues-fan-out.md) |
-| Eigener Schlüssel | [Queue verschlüsseln](queue-verschluesseln.md) |
+| «Entkoppeln», «Lastspitzen abfangen» | [Fehler Queue](fehler-queue.md) |
+| Reihenfolge, keine Doppelten | [FIFO Queue](fifo-queue.md) |
+| Fehlerhafte zur Seite legen | [Fehler Queue](fehler-queue.md) |
+| Aus der DLQ zurückholen | [Redrive](redrive.md) |
+| Doppelt verarbeitet | [Visibility Timeout](visibility-timeout.md) |
+| Viele leere Abfragen | [Long Polling](long-polling.md) |
+| Erst in 5 Minuten zustellen | [Verzögern](verzoegern.md) |
+| Funktion soll starten | [SQS Auslöser](../lambda/sqs-ausloeser.md) |
+| Server arbeiten ab | [Python Abholer](python-abholer.md), [Queue Skalierung](../auto-scaling/queue-skalierung.md) |
+| S3 oder SNS schreibt hinein | [SNS & S3](sns-s3.md) |
+| Eine Nachricht an mehrere Empfänger | [Zwei Queues](../sns/zwei-queues.md) |
+| Eigener Schlüssel | [Verschlüsseln](verschluesseln.md) |
 
 ## Neue Aufgabe? So gehst du vor
 1. Wer schreibt, wer holt ab?
@@ -44,7 +44,7 @@ Queue → **Send and receive messages**: senden, dann **Poll for messages**.
 ## Typische Fehler
 - Queue bleibt leer → Queue Policy fehlt.
 - Nachricht kommt wieder → Empfänger löscht sie nicht.
-- Sonst → [Fehlersuche](hilfe-nachrichten-fehlen-oder-kommen-doppelt.md).
+- Sonst → [Fehlersuche](hilfe-queue.md).
 
 ---
 

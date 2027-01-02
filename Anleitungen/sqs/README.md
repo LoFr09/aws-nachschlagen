@@ -8,22 +8,22 @@ Wofür: Warteschlange für Nachrichten.
 
 ## Üben
 
-- [Feste Reihenfolge ohne Doppelte](aufgaben/feste-reihenfolge-ohne-doppelte.md)
+- [Feste Reihenfolge](aufgaben/feste-reihenfolge.md)
 
 ## Anleitungen
 
-- [Alarm, wenn die Queue voll wird](alarm-wenn-die-queue-voll-wird.md)
-- [Anderes Konto darf die Queue benutzen](anderes-konto-darf-die-queue-benutzen.md)
-- [Auf Nachrichten warten statt dauernd fragen (Long Polling)](auf-nachrichten-warten-statt-dauernd-fragen-long-polling.md)
-- [Hilfe: Nachrichten fehlen oder kommen doppelt](hilfe-nachrichten-fehlen-oder-kommen-doppelt.md)
-- [Kaputte Nachrichten aufheben (Dead-Letter Queue)](kaputte-nachrichten-aufheben-dead-letter-queue.md)
-- [Kaputte Nachrichten nochmals versuchen (Redrive)](kaputte-nachrichten-nochmals-versuchen-redrive.md)
-- [Mehrere Nachrichten auf einmal (Batch)](mehrere-nachrichten-auf-einmal-batch.md)
-- [Nachricht wird doppelt verarbeitet (Visibility Timeout)](nachricht-wird-doppelt-verarbeitet-visibility-timeout.md)
-- [Nachrichten senden, abholen, löschen](nachrichten-senden-abholen-loeschen.md)
-- [Nachrichten später zustellen (Delay)](nachrichten-spaeter-zustellen-delay.md)
-- [Queue mit fester Reihenfolge (FIFO)](queue-mit-fester-reihenfolge-fifo.md)
-- [Queue verschlüsseln](queue-verschluesseln.md)
-- [Server arbeitet eine Queue ab (Python)](server-arbeitet-eine-queue-ab-python.md)
-- [SNS und S3 dürfen in die Queue schreiben](sns-und-s3-duerfen-in-die-queue-schreiben.md)
-- [Zusatzinfos mitschicken (Attributes)](zusatzinfos-mitschicken-attributes.md)
+- [Anderes Konto](anderes-konto.md)
+- [Attribute](attribute.md)
+- [Batch](batch.md)
+- [Fehler Queue](fehler-queue.md)
+- [FIFO Queue](fifo-queue.md)
+- [Hilfe: Queue](hilfe-queue.md)
+- [Long Polling](long-polling.md)
+- [Nachrichten senden](nachrichten-senden.md)
+- [Python Abholer](python-abholer.md)
+- [Queue Alarm](queue-alarm.md)
+- [Redrive](redrive.md)
+- [SNS & S3](sns-s3.md)
+- [Verschlüsseln](verschluesseln.md)
+- [Verzögern](verzoegern.md)
+- [Visibility Timeout](visibility-timeout.md)

@@ -19,18 +19,18 @@ Eine VPC ist wie ein eigenes Haus mit Zimmern. Du bestimmst, welche Türen offen
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| Netz über zwei Zonen | [Eigenes Netz erstellen (VPC mit Subnetzen)](eigenes-netz-erstellen-vpc-mit-subnetzen.md) |
-| Nur Anzahl Hosts gegeben | [Netz planen nach Anzahl Geräte](aufgaben/netz-planen-nach-anzahl-geraete.md) |
-| Private Server brauchen Updates | [Internet für private Server (NAT Gateway)](internet-fuer-private-server-nat-gateway.md) |
-| S3 ohne Internet | [S3 und AWS-Dienste ohne Internet (VPC Endpoints)](s3-und-aws-dienste-ohne-internet-vpc-endpoints.md) |
-| Datenbank nur vom Webserver | [Nur der Webserver darf zur Datenbank (Security Group)](nur-der-webserver-darf-zur-datenbank-security-group.md) |
-| Eine IP sperren | [Firewall für ein ganzes Subnetz (Network ACL)](firewall-fuer-ein-ganzes-subnetz-network-acl.md) |
-| Zwei Netze verbinden | [Zwei Netze verbinden (Peering)](zwei-netze-verbinden-peering.md) |
-| Viele Netze verbinden | [Mehrere Netze verbinden (Transit Gateway)](mehrere-netze-verbinden-transit-gateway.md) |
+| Netz über zwei Zonen | [Netz erstellen](netz-erstellen.md) |
+| Nur Anzahl Hosts gegeben | [Netz planen](aufgaben/netz-planen.md) |
+| Private Server brauchen Updates | [NAT Gateway](nat-gateway.md) |
+| S3 ohne Internet | [VPC Endpoints](vpc-endpoints.md) |
+| Datenbank nur vom Webserver | [Datenbank Firewall](datenbank-firewall.md) |
+| Eine IP sperren | [Network ACL](network-acl.md) |
+| Zwei Netze verbinden | [Peering](peering.md) |
+| Viele Netze verbinden | [Transit Gateway](transit-gateway.md) |
 | Firmennetz verschlüsselt übers Internet | Site-to-Site VPN |
-| IPv6, privat nur hinaus | [IPv6 im Netz einschalten](ipv6-im-netz-einschalten.md) |
-| Verkehr aufzeichnen | [Netzverkehr aufschreiben (Flow Logs)](netzverkehr-aufschreiben-flow-logs.md) |
-| Etwas ist nicht erreichbar | [Hilfe: Server ist nicht erreichbar](hilfe-server-ist-nicht-erreichbar.md) |
+| IPv6, privat nur hinaus | [IPv6](ipv6.md) |
+| Verkehr aufzeichnen | [Flow Logs](flow-logs.md) |
+| Etwas ist nicht erreichbar | [Hilfe: Verbindung](hilfe-verbindung.md) |
 
 ## Neue Aufgabe? So gehst du vor
 1. Zeichne: Wer spricht mit wem, auf welchem Port?

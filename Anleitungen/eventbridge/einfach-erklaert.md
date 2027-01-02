@@ -17,24 +17,24 @@ EventBridge ist wie ein Bewegungsmelder: Passiert etwas in AWS, startet es etwas
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| «Sobald», «wenn etwas passiert» | [Auf ein Ereignis reagieren (Regel)](auf-ein-ereignis-reagieren-regel.md) |
-| Mail, wenn eine Instanz stoppt | [Mail, wenn ein Server stoppt](aufgaben/mail-wenn-ein-server-stoppt.md) |
-| Datei in S3 löst etwas aus | [Mail, wenn eine Datei kommt oder gelöscht wird](mail-wenn-eine-datei-kommt-oder-geloescht-wird.md) |
-| Jeden Tag um 6 Uhr | [Etwas regelmässig starten (Zeitplan)](etwas-regelmaessig-starten-zeitplan.md) |
-| Einmal am 1. März | [Etwas einmal zu einer bestimmten Zeit starten](etwas-einmal-zu-einer-bestimmten-zeit-starten.md) |
-| Server abends ausschalten | [Server abends aus, morgens ein](server-abends-aus-morgens-ein.md) |
-| Eigenes Programm meldet etwas | [Eigene Ereignisse senden (Event Bus)](eigene-ereignisse-senden-event-bus.md) |
-| Zentral in anderem Konto sammeln | [Ereignisse an anderes Konto oder Region schicken](ereignisse-an-anderes-konto-oder-region-schicken.md) |
-| Webadresse aufrufen | [Fremde Webadresse aufrufen (Webhook)](fremde-webadresse-aufrufen-webhook.md) |
-| Queue mit Ziel verbinden, ohne Code | [Nachricht aus Queue startet einen Ablauf (Pipe)](nachricht-aus-queue-startet-einen-ablauf-pipe.md) |
-| Events nochmals | [Ereignisse aufheben und nochmals abspielen](ereignisse-aufheben-und-nochmals-abspielen.md) |
-| Schwellwert, z. B. CPU über 80 % | [Mail bei zu hohem Wert (Alarm)](../cloudwatch/mail-bei-zu-hohem-wert-alarm.md) |
+| «Sobald», «wenn etwas passiert» | [Regel erstellen](regel-erstellen.md) |
+| Mail, wenn eine Instanz stoppt | [Server Mail](aufgaben/server-mail.md) |
+| Datei in S3 löst etwas aus | [S3 Mail](s3-mail.md) |
+| Jeden Tag um 6 Uhr | [Zeitplan](zeitplan.md) |
+| Einmal am 1. März | [Einmal starten](einmal-starten.md) |
+| Server abends ausschalten | [Server Zeitplan](server-zeitplan.md) |
+| Eigenes Programm meldet etwas | [Eigene Ereignisse](eigene-ereignisse.md) |
+| Zentral in anderem Konto sammeln | [Anderes Konto](anderes-konto.md) |
+| Webadresse aufrufen | [Webhook](webhook.md) |
+| Queue mit Ziel verbinden, ohne Code | [Pipe](pipe.md) |
+| Events nochmals | [Archiv](archiv.md) |
+| Schwellwert, z. B. CPU über 80 % | [Alarm Mail](../cloudwatch/alarm-mail.md) |
 
 ## Neue Aufgabe? So gehst du vor
 1. Ereignis oder Uhrzeit? Regel oder Scheduler.
 2. Ziel zuerst anlegen und einzeln testen.
-3. Muster schreiben: [Filter zum Abschreiben](filter-zum-abschreiben-event-pattern.md).
-4. Muster unklar? Events [in ein Log schreiben](ereignisse-ansehen-in-logs-schreiben.md) und ansehen.
+3. Muster schreiben: [Filter zum Abschreiben](filter-beispiele.md).
+4. Muster unklar? Events [in ein Log schreiben](ereignisse-loggen.md) und ansehen.
 
 ## Prüfen
 Ereignis auslösen. Regel → **Monitoring**: `Invocations` steigt, und das Ziel ist gelaufen.
@@ -43,7 +43,7 @@ Ereignis auslösen. Regel → **Monitoring**: `Invocations` steigt, und das Ziel
 - Falscher Bus → AWS-Dienste senden an `default`.
 - Falsche Stunde → UTC statt `Europe/Zurich`.
 - Regel löst aus, Ziel nicht → Recht fehlt.
-- Sonst → [Fehlersuche](hilfe-regel-startet-nicht.md).
+- Sonst → [Fehlersuche](hilfe-regel.md).
 
 ---
 

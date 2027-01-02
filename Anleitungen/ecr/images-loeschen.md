@@ -17,7 +17,7 @@ Achtung: Löschen lässt sich nicht rückgängig machen. Zuerst in ECS (**Task d
 | In der Aufgabe steht | Ändern |
 |---|---|
 | Alle ohne Tag (Etikett) löschen | in der Liste die Images ohne Tag anhaken |
-| Automatisch löschen | [Lifecycle Policy](alte-images-automatisch-loeschen-lifecycle.md) |
+| Automatisch löschen | [Lifecycle Policy](alte-loeschen.md) |
 | Ganzes Repository | in der Liste `webshop` auswählen → **Delete** |
 | Nur ein Tag entfernen, Image bleibt | Befehl unten |
 
@@ -31,8 +31,8 @@ aws ecr batch-delete-image --repository-name webshop --image-ids imageTag=v1
 Liste neu laden: Die gelöschten Images fehlen.
 
 ## Typische Fehler
-- Löschen abgelehnt, etwas verweist darauf → zuerst das übergeordnete [Multi-Arch-Image](ein-image-fuer-intel-und-arm.md) löschen.
-- Task startet nicht mehr → sein Image ist weg. Neu pushen und [ausrollen](../ecs/neue-version-des-containers-veroeffentlichen.md).
+- Löschen abgelehnt, etwas verweist darauf → zuerst das übergeordnete [Multi-Arch-Image](intel-arm.md) löschen.
+- Task startet nicht mehr → sein Image ist weg. Neu pushen und [ausrollen](../ecs/neue-version.md).
 - Image ist noch da → falsche Region.
 
 ## Aufräumen
@@ -43,4 +43,4 @@ Nichts weiter.
 
 ---
 
-**Dienst:** ECR · **Stichwörter:** ecr, image löschen, batch-delete-image, untagged, tag entfernen, digest, delete-repository, RepositoryNotEmptyException, speicher aufräumen, Hand
+**Dienst:** ECR · **Stichwörter:** ecr, image löschen, batch-delete-image, untagged, tag entfernen, digest, delete-repository, RepositoryNotEmptyException, speicher aufräumen, Hand, Images löschen

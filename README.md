@@ -18,7 +18,7 @@ Alle 24 Dienste der Regio-Liste (Entwurf auf skills53.ch, Stand 22.12.2026, endg
 | [EC2](Anleitungen/ec2/README.md) | virtuelle Server | 3 | 17 |
 | [EC2 Auto Scaling](Anleitungen/auto-scaling/README.md) | Anzahl Server automatisch anpassen | 3 | 17 |
 | [Elastic Load Balancing](Anleitungen/elb/README.md) | Anfragen auf mehrere Server verteilen | 2 | 16 |
-| [Lambda](Anleitungen/lambda/README.md) | Code ohne Server ausführen | 4 | 19 |
+| [Lambda](Anleitungen/lambda/README.md) | Code ohne Server ausführen | 4 | 20 |
 | [ECS (Fargate)](Anleitungen/ecs/README.md) | Container laufen lassen | 3 | 16 |
 | [ECR](Anleitungen/ecr/README.md) | Container-Images ablegen | 1 | 16 |
 
@@ -64,36 +64,36 @@ Alle 24 Dienste der Regio-Liste (Entwurf auf skills53.ch, Stand 22.12.2026, endg
 
 ## Was soll ich bauen?
 
-- [Webserver starten, den alle sehen (EC2)](Anleitungen/ablaeufe/webserver-starten-den-alle-sehen-ec2.md)
-- [Eigenes Netz mit öffentlichem und privatem Server (VPC)](Anleitungen/ablaeufe/eigenes-netz-mit-oeffentlichem-und-privatem-server-vpc.md)
-- [Einfache Webseite ohne Server (S3)](Anleitungen/ablaeufe/einfache-webseite-ohne-server-s3.md)
-- [Funktion speichert Dateien in S3 (Lambda)](Anleitungen/ablaeufe/funktion-speichert-dateien-in-s3-lambda.md)
-- [Eigene Namen nur im internen Netz (Route 53)](Anleitungen/ablaeufe/eigene-namen-nur-im-internen-netz-route-53.md)
-- [Zwei Server mit Load Balancer, kaputte werden ersetzt](Anleitungen/ablaeufe/zwei-server-mit-load-balancer-kaputte-werden-ersetzt.md)
-- [Bei viel Last: Mail schicken und Server dazunehmen](Anleitungen/ablaeufe/bei-viel-last-mail-schicken-und-server-dazunehmen.md)
-- [Webseite im Container laufen lassen (Fargate)](Anleitungen/ablaeufe/webseite-im-container-laufen-lassen-fargate.md)
+- [Webserver](Anleitungen/ablaeufe/webserver.md)
+- [Eigenes Netz](Anleitungen/ablaeufe/eigenes-netz.md)
+- [S3 Webseite](Anleitungen/ablaeufe/s3-webseite.md)
+- [Funktion S3](Anleitungen/ablaeufe/funktion-s3.md)
+- [Interne Namen](Anleitungen/ablaeufe/interne-namen.md)
+- [Zwei Server](Anleitungen/ablaeufe/zwei-server.md)
+- [Last Alarm](Anleitungen/ablaeufe/last-alarm.md)
+- [Container Webseite](Anleitungen/ablaeufe/container-webseite.md)
 
 ## Etwas geht nicht?
 
-- [API meldet 403, 500 oder 502](Anleitungen/api-gateway/hilfe-api-meldet-403-500-oder-502.md)
-- [Ablauf ist fehlgeschlagen](Anleitungen/step-functions/hilfe-ablauf-ist-fehlgeschlagen.md)
-- [CloudFront meldet 403, 502 oder 504](Anleitungen/cloudfront/hilfe-cloudfront-meldet-403-502-oder-504.md)
-- [Container stoppt sofort wieder](Anleitungen/ecs/hilfe-container-stoppt-sofort-wieder.md)
-- [Es starten keine Server](Anleitungen/auto-scaling/hilfe-es-starten-keine-server.md)
-- [Funktion gibt einen Fehler (Lambda)](Anleitungen/lambda/hilfe-funktion-gibt-einen-fehler.md)
-- [Image hochladen oder holen geht nicht](Anleitungen/ecr/hilfe-image-hochladen-oder-holen-geht-nicht.md)
-- [Load Balancer meldet 502, 503 oder 504](Anleitungen/elb/hilfe-load-balancer-meldet-502-503-oder-504.md)
-- [Mail oder Nachricht kommt nicht an](Anleitungen/sns/hilfe-mail-oder-nachricht-kommt-nicht-an.md)
-- [Nachrichten fehlen oder kommen doppelt](Anleitungen/sqs/hilfe-nachrichten-fehlen-oder-kommen-doppelt.md)
-- [Name wird nicht gefunden](Anleitungen/route53/hilfe-name-wird-nicht-gefunden.md)
-- [Passwort lässt sich nicht lesen](Anleitungen/secrets-manager/hilfe-passwort-laesst-sich-nicht-lesen.md)
-- [Regel startet nicht](Anleitungen/eventbridge/hilfe-regel-startet-nicht.md)
-- [Server erscheint nicht in der Liste](Anleitungen/ssm/hilfe-server-erscheint-nicht-in-der-liste.md)
-- [Server ist nicht erreichbar](Anleitungen/vpc/hilfe-server-ist-nicht-erreichbar.md)
-- [Server ist unhealthy (Health Check)](Anleitungen/elb/hilfe-server-ist-unhealthy-health-check.md)
-- [Stack schlägt fehl (Rollback)](Anleitungen/cloudformation/hilfe-stack-schlaegt-fehl-rollback.md)
-- [Startskript läuft nicht (User Data)](Anleitungen/ec2/hilfe-startskript-laeuft-nicht-user-data.md)
-- [Zertifikat wird nicht fertig (Pending validation)](Anleitungen/acm/hilfe-zertifikat-wird-nicht-fertig-pending-validation.md)
+- [Ablauf](Anleitungen/step-functions/hilfe-ablauf.md)
+- [API](Anleitungen/api-gateway/hilfe-api.md)
+- [Auto Scaling](Anleitungen/auto-scaling/hilfe-server.md)
+- [CloudFront](Anleitungen/cloudfront/hilfe-cloudfront.md)
+- [Container](Anleitungen/ecs/hilfe-container.md)
+- [DNS](Anleitungen/route53/hilfe-dns.md)
+- [Funktion](Anleitungen/lambda/hilfe-funktion.md)
+- [Image](Anleitungen/ecr/hilfe-image.md)
+- [Loadbalancer](Anleitungen/elb/hilfe-loadbalancer.md)
+- [Nachricht](Anleitungen/sns/hilfe-nachricht.md)
+- [Passwort](Anleitungen/secrets-manager/hilfe-passwort.md)
+- [Queue](Anleitungen/sqs/hilfe-queue.md)
+- [Regel](Anleitungen/eventbridge/hilfe-regel.md)
+- [SSM Server](Anleitungen/ssm/hilfe-server.md)
+- [Stack](Anleitungen/cloudformation/hilfe-stack.md)
+- [Startskript](Anleitungen/ec2/hilfe-startskript.md)
+- [Unhealthy](Anleitungen/elb/hilfe-unhealthy.md)
+- [Verbindung](Anleitungen/vpc/hilfe-verbindung.md)
+- [Zertifikat](Anleitungen/acm/hilfe-zertifikat.md)
 
 ## Alles durchsuchen
 

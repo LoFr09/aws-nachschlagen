@@ -18,19 +18,19 @@ IAM ist der Schlüsseldienst von AWS. Er bestimmt, wer welche Tür öffnen darf.
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| Person soll sich anmelden | [Benutzer und Gruppe erstellen](benutzer-und-gruppe-erstellen.md) |
-| EC2 greift auf S3 zu | [Server darf auf AWS zugreifen (Rolle für EC2)](server-darf-auf-aws-zugreifen-rolle-fuer-ec2.md) |
-| Lambda braucht Rechte | [Funktion erstellen (mit Rolle)](../lambda/funktion-erstellen-mit-rolle.md) |
-| Container braucht sie | [Container darf auf S3 und anderes zugreifen (Task Role)](../ecs/container-darf-auf-s3-und-anderes-zugreifen-task-role.md) |
-| «nur genau diese Rechte» | [Eigene Rechte schreiben und vergeben (Policy)](eigene-rechte-schreiben-und-vergeben-policy.md) |
-| Zugriff aus anderem Konto | [Zugriff für ein anderes AWS-Konto (Rolle)](zugriff-fuer-ein-anderes-aws-konto-rolle.md) |
-| GitHub ohne Schlüssel | [GitHub darf auf AWS zugreifen (OIDC)](github-darf-auf-aws-zugreifen-oidc.md) |
-| nur eine Region | [Nur eine Region erlauben](nur-eine-region-erlauben.md) |
-| nur mit Handy-Code | [Anmeldung mit zweitem Faktor (MFA)](anmeldung-mit-zweitem-faktor-mfa.md) |
-| nur aus dem Firmennetz | [Nur von bestimmten IP-Adressen erlaubt](../../Policy/iam/nur-von-bestimmten-ip-adressen-erlaubt.md) |
-| «darf höchstens …» | [Obergrenze für Rechte setzen (Permissions Boundary)](obergrenze-fuer-rechte-setzen-permissions-boundary.md) |
-| jedes Team nur seine Server | [Rechte nach Etikett vergeben (Tags)](rechte-nach-etikett-vergeben-tags.md) |
-| alte Schlüssel | [Wer hat sich wann angemeldet? (Credential Report)](wer-hat-sich-wann-angemeldet-credential-report.md) |
+| Person soll sich anmelden | [Benutzer & Gruppe](benutzer-gruppe.md) |
+| EC2 greift auf S3 zu | [EC2 Rolle](ec2-rolle.md) |
+| Lambda braucht Rechte | [Funktion erstellen](../lambda/funktion-erstellen.md) |
+| Container braucht sie | [Task Role](../ecs/task-role.md) |
+| «nur genau diese Rechte» | [Policy schreiben](policy-schreiben.md) |
+| Zugriff aus anderem Konto | [Anderes Konto](anderes-konto.md) |
+| GitHub ohne Schlüssel | [GitHub Zugriff](github-zugriff.md) |
+| nur eine Region | [Region beschränken](region-beschraenken.md) |
+| nur mit Handy-Code | [MFA](mfa.md) |
+| nur aus dem Firmennetz | [Nur IP](../../Policy/iam/nur-ip.md) |
+| «darf höchstens …» | [Rechte Obergrenze](rechte-obergrenze.md) |
+| jedes Team nur seine Server | [Tag Rechte](tag-rechte.md) |
+| alte Schlüssel | [Anmelde Bericht](anmelde-bericht.md) |
 
 ## Neue Aufgabe? So gehst du vor
 1. **Wer**? Person: Gruppe, Dienst: Rolle.
@@ -39,10 +39,10 @@ IAM ist der Schlüsseldienst von AWS. Er bestimmt, wer welche Tür öffnen darf.
 4. [Vorlage suchen](../../Policy/INDEX.md), anpassen, anhängen.
 
 ## Prüfen
-Mit dem [Policy Simulator](testen-was-ein-benutzer-darf-policy-simulator.md).
+Mit dem [Policy Simulator](rechte-testen.md).
 
 ## Typische Fehler
-- `AccessDenied` → [Meldung lesen](aufgaben/accessdenied-beheben.md), sie nennt das fehlende Recht.
+- `AccessDenied` → [Meldung lesen](aufgaben/accessdenied.md), sie nennt das fehlende Recht.
 - Erlaubt und trotzdem verboten → ein `Deny` gewinnt immer.
 - Dienst kann die Rolle nicht benutzen → Trust Policy nennt den falschen Dienst.
 

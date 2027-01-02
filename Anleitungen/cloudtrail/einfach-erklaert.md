@@ -17,19 +17,19 @@ CloudTrail ist die Überwachungskamera im Konto. Es zeichnet auf, wer wann was g
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| Wer hat das gelöscht? | [Nachsehen, wer was gemacht hat (Event History)](nachsehen-wer-was-gemacht-hat-event-history.md) |
-| Länger als 90 Tage aufbewahren | [Aufzeichnung für alle Regionen (Trail)](aufzeichnung-fuer-alle-regionen-trail.md) |
-| Vorhandenen Bucket benutzen | [Vorhandenen Bucket für die Aufzeichnung nehmen](vorhandenen-bucket-fuer-die-aufzeichnung-nehmen.md) |
-| Wer hat die Datei gelesen? | [Wer hat welche Datei gelesen? (S3 Data Events)](wer-hat-welche-datei-gelesen-s3-data-events.md) |
-| Wer ruft die Funktion auf? | [Wer hat Funktion oder Tabelle benutzt? (Data Events)](wer-hat-funktion-oder-tabelle-benutzt-data-events.md) |
-| Mail, wenn Root sich anmeldet | [Alarm, wenn sich Root anmeldet](alarm-wenn-sich-root-anmeldet.md) |
-| Mail, wenn jemand die Firewall ändert | [Alarm, wenn jemand die Firewall ändert (Security Group)](alarm-wenn-jemand-die-firewall-aendert-security-group.md) |
-| Sofort automatisch reagieren | [Sofort reagieren, wenn jemand etwas macht](sofort-reagieren-wenn-jemand-etwas-macht.md) |
-| Warum kommt `AccessDenied`? | [Verweigerte Zugriffe finden (AccessDenied)](verweigerte-zugriffe-finden-accessdenied.md) |
-| Beweisen, dass Logs echt sind | [Wurden die Aufzeichnungen verändert?](wurden-die-aufzeichnungen-veraendert.md) |
-| Eigener Schlüssel | [Aufzeichnungen verschlüsseln (KMS)](aufzeichnungen-verschluesseln-kms.md) |
-| Mit SQL suchen | [Aufzeichnungen mit SQL durchsuchen (Athena)](aufzeichnungen-mit-sql-durchsuchen-athena.md) |
-| Ungewöhnlich viele Aufrufe | [Ungewöhnliches melden lassen (Insights)](ungewoehnliches-melden-lassen-insights.md) |
+| Wer hat das gelöscht? | [Event History](event-history.md) |
+| Länger als 90 Tage aufbewahren | [Trail erstellen](trail-erstellen.md) |
+| Vorhandenen Bucket benutzen | [Eigener Bucket](eigener-bucket.md) |
+| Wer hat die Datei gelesen? | [S3 Zugriffe](s3-zugriffe.md) |
+| Wer ruft die Funktion auf? | [Lambda & DynamoDB](lambda-dynamodb.md) |
+| Mail, wenn Root sich anmeldet | [Root Alarm](root-alarm.md) |
+| Mail, wenn jemand die Firewall ändert | [Firewall Alarm](firewall-alarm.md) |
+| Sofort automatisch reagieren | [Sofort reagieren](sofort-reagieren.md) |
+| Warum kommt `AccessDenied`? | [Verweigerte Zugriffe](verweigerte-zugriffe.md) |
+| Beweisen, dass Logs echt sind | [Echtheit prüfen](echtheit-pruefen.md) |
+| Eigener Schlüssel | [Logs verschlüsseln](logs-verschluesseln.md) |
+| Mit SQL suchen | [SQL Suche](sql-suche.md) |
+| Ungewöhnlich viele Aufrufe | [Insights](insights.md) |
 
 ## Neue Aufgabe? So gehst du vor
 1. Nur einmal nachsehen? Event History genügt.

@@ -18,19 +18,19 @@ DynamoDB ist ein Karteikasten ohne Server. Du findest jede Karte über ihren Sch
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| Zweites Suchfeld | [Tabelle erstellen (Schlüssel und Index)](tabelle-erstellen-schluessel-und-index.md) |
-| Suchen und ändern | [Einträge anlegen, suchen, ändern, löschen](eintraege-anlegen-suchen-aendern-loeschen.md) |
-| Viele Einträge laden | [Viele Einträge auf einmal laden (JSON)](viele-eintraege-auf-einmal-laden-json.md) |
-| CSV aus S3 laden | [CSV-Datei in eine Tabelle laden (Import)](csv-datei-in-eine-tabelle-laden-import.md) |
-| Daten nach S3 | [Tabelle nach S3 kopieren (Export)](tabelle-nach-s3-kopieren-export.md) |
-| Automatisch löschen | [Alte Einträge automatisch löschen (TTL)](alte-eintraege-automatisch-loeschen-ttl.md) |
-| Auf Änderung reagieren | [Bei Änderung in der Tabelle etwas starten (Streams)](bei-aenderung-in-der-tabelle-etwas-starten-streams.md) |
-| Auf eine Uhrzeit zurück | [Tabelle auf eine frühere Uhrzeit zurücksetzen (PITR)](tabelle-auf-eine-fruehere-uhrzeit-zuruecksetzen-pitr.md) |
-| Einmal sichern | [Tabelle von Hand sichern (Backup)](tabelle-von-hand-sichern-backup.md) |
-| Zweite Region | [Tabelle in zwei Regionen (Global Table)](tabelle-in-zwei-regionen-global-table.md) |
-| Nichts überschreiben | [Vorhandenes nicht überschreiben (Bedingung)](vorhandenes-nicht-ueberschreiben-bedingung.md) |
-| Alles oder nichts | [Zwei Änderungen: alles oder nichts (Transaktion)](zwei-aenderungen-alles-oder-nichts-transaktion.md) |
-| Zugriff ohne Internet | [Tabelle nur aus dem eigenen Netz erreichbar (Gateway Endpoint)](tabelle-nur-aus-dem-eigenen-netz-erreichbar-gateway-endpoint.md) |
+| Zweites Suchfeld | [Tabelle erstellen](tabelle-erstellen.md) |
+| Suchen und ändern | [Einträge bearbeiten](eintraege-bearbeiten.md) |
+| Viele Einträge laden | [JSON laden](json-laden.md) |
+| CSV aus S3 laden | [CSV Import](csv-import.md) |
+| Daten nach S3 | [S3 Export](s3-export.md) |
+| Automatisch löschen | [Ablaufzeit (TTL)](ablaufzeit-ttl.md) |
+| Auf Änderung reagieren | [Streams](streams.md) |
+| Auf eine Uhrzeit zurück | [Zurücksetzen (PITR)](zuruecksetzen-pitr.md) |
+| Einmal sichern | [Backup](backup.md) |
+| Zweite Region | [Zwei Regionen](zwei-regionen.md) |
+| Nichts überschreiben | [Nicht überschreiben](nicht-ueberschreiben.md) |
+| Alles oder nichts | [Transaktion](transaktion.md) |
+| Zugriff ohne Internet | [Gateway Endpoint](gateway-endpoint.md) |
 | Antwort in Mikrosekunden | DAX (Zwischenspeicher) |
 
 ## Neue Aufgabe? So gehst du vor

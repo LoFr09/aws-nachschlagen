@@ -18,18 +18,18 @@ RDS ist eine Mietwohnung für deine Datenbank. AWS macht die Reparaturen, du nur
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| Privat, nur für die App | [Netz und Firewall für die Datenbank vorbereiten](netz-und-firewall-fuer-die-datenbank-vorbereiten.md) |
-| Muss bei Ausfall weiterlaufen | [Ausfallsichere Datenbank erstellen (Multi-AZ)](ausfallsichere-datenbank-erstellen-multi-az.md) |
-| Viele Lesezugriffe, Berichte bremsen | [Datenbank mit einer Kopie entlasten](aufgaben/datenbank-mit-einer-kopie-entlasten.md) |
-| Aurora, Writer und Reader | [Aurora-Datenbank erstellen](aurora-datenbank-erstellen.md) |
-| Stand von gestern 14 Uhr zurückholen | [Datenbank auf eine frühere Uhrzeit zurücksetzen](datenbank-auf-eine-fruehere-uhrzeit-zuruecksetzen.md) |
-| Sichern vor einer Änderung | [Datenbank von Hand sichern (Snapshot)](datenbank-von-hand-sichern-snapshot.md) |
-| Zu klein, Speicher voll | [Datenbank grösser machen](datenbank-groesser-machen.md) |
-| Lambda, zu viele Verbindungen | [Zu viele Verbindungen: RDS Proxy davor](zu-viele-verbindungen-rds-proxy-davor.md) |
-| Daten verschlüsselt speichern | [Bestehende Datenbank verschlüsseln](bestehende-datenbank-verschluesseln.md) |
-| Verbindung verschlüsseln | [Nur verschlüsselte Verbindungen erlauben (TLS)](nur-verschluesselte-verbindungen-erlauben-tls.md) |
-| Anmelden ohne Passwort | [Ohne Passwort an der Datenbank anmelden (IAM)](ohne-passwort-an-der-datenbank-anmelden-iam.md) |
-| Einstellung ändern | [Einstellungen der Datenbank ändern (Parameter Group)](einstellungen-der-datenbank-aendern-parameter-group.md) |
+| Privat, nur für die App | [Netz vorbereiten](netz-vorbereiten.md) |
+| Muss bei Ausfall weiterlaufen | [Multi AZ](multi-az.md) |
+| Viele Lesezugriffe, Berichte bremsen | [Lesekopie](aufgaben/lesekopie.md) |
+| Aurora, Writer und Reader | [Aurora](aurora.md) |
+| Stand von gestern 14 Uhr zurückholen | [Zurücksetzen](zuruecksetzen.md) |
+| Sichern vor einer Änderung | [Snapshot](snapshot.md) |
+| Zu klein, Speicher voll | [Datenbank vergrössern](datenbank-vergroessern.md) |
+| Lambda, zu viele Verbindungen | [RDS Proxy](rds-proxy.md) |
+| Daten verschlüsselt speichern | [Nachträglich verschlüsseln](nachtraeglich-verschluesseln.md) |
+| Verbindung verschlüsseln | [TLS erzwingen](tls-erzwingen.md) |
+| Anmelden ohne Passwort | [IAM Anmeldung](iam-anmeldung.md) |
+| Einstellung ändern | [Parameter Group](parameter-group.md) |
 | Keine Tabellen, nur Schlüssel und Wert | [DynamoDB](../dynamodb/einfach-erklaert.md) |
 
 ## Neue Aufgabe? So gehst du vor
@@ -38,7 +38,7 @@ RDS ist eine Mietwohnung für deine Datenbank. AWS macht die Reparaturen, du nur
 3. Datenbank früh anlegen, es dauert Minuten. Verschlüsselung geht nur jetzt.
 
 ## Prüfen
-Status **Available**, dann [verbinden](vom-server-auf-die-datenbank-verbinden.md).
+Status **Available**, dann [verbinden](verbinden.md).
 
 ## Typische Fehler
 - Keine Verbindung → fast immer die Security Group.

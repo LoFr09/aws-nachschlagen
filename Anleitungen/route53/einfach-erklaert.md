@@ -17,17 +17,17 @@ Route 53 ist ein Telefonbuch: Name rein, Adresse raus.
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| Name zeigt auf eine IP | [DNS-Einträge machen (Webseite, Mail, Telefon)](dns-eintraege-machen-webseite-mail-telefon.md) |
-| Name folgt einem anderen Namen | [DNS-Einträge machen (Webseite, Mail, Telefon)](dns-eintraege-machen-webseite-mail-telefon.md) |
-| Name zeigt auf Load Balancer oder CloudFront | [Domain auf Load Balancer oder CloudFront zeigen (Alias)](domain-auf-load-balancer-oder-cloudfront-zeigen-alias.md) |
-| Mail, Nachweis-Text, Telefon | [DNS-Einträge machen (Webseite, Mail, Telefon)](dns-eintraege-machen-webseite-mail-telefon.md) |
-| Name nur intern im Netz | [Interne Namen in mehreren Netzen (Private Hosted Zone)](interne-namen-in-mehreren-netzen-private-hosted-zone.md) |
-| Bei Ausfall auf Ersatz wechseln | [Bei Ausfall auf Ersatz wechseln (Failover)](bei-ausfall-auf-ersatz-wechseln-failover.md) |
-| 10 % auf die neue Version | [Besucher nach Prozent aufteilen (Weighted)](besucher-nach-prozent-aufteilen-weighted.md) |
-| Je nach Land andere Seite | [Je nach Land andere Adresse (Geolocation)](je-nach-land-andere-adresse-geolocation.md) |
-| Schnellste Region für den Benutzer | [Besucher zur schnellsten Region schicken (Latency)](besucher-zur-schnellsten-region-schicken-latency.md) |
-| Subdomain gehört einem anderen Team | [Subdomain jemand anderem geben (Delegieren)](subdomain-jemand-anderem-geben-delegieren.md) |
-| Firmennetz und VPC fragen sich gegenseitig | [DNS zwischen Firma und AWS verbinden (Resolver)](dns-zwischen-firma-und-aws-verbinden-resolver.md) |
+| Name zeigt auf eine IP | [DNS Einträge](dns-eintraege.md) |
+| Name folgt einem anderen Namen | [DNS Einträge](dns-eintraege.md) |
+| Name zeigt auf Load Balancer oder CloudFront | [Alias](alias.md) |
+| Mail, Nachweis-Text, Telefon | [DNS Einträge](dns-eintraege.md) |
+| Name nur intern im Netz | [Interne Zone](interne-zone.md) |
+| Bei Ausfall auf Ersatz wechseln | [Failover](failover.md) |
+| 10 % auf die neue Version | [Prozent (Weighted)](prozent-weighted.md) |
+| Je nach Land andere Seite | [Nach Land](nach-land.md) |
+| Schnellste Region für den Benutzer | [Schnellste Region](schnellste-region.md) |
+| Subdomain gehört einem anderen Team | [Subdomain abgeben](subdomain-abgeben.md) |
+| Firmennetz und VPC fragen sich gegenseitig | [Resolver](resolver.md) |
 
 ## Neue Aufgabe? So gehst du vor
 1. Wie heisst die Zone, wie die Domain? Oft nicht gleich.

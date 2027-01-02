@@ -17,19 +17,19 @@ Systems Manager (SSM) ist die Fernbedienung für deine Server. Du steuerst sie, 
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| auf den Server ohne SSH | [Auf den Server ohne SSH (Session Manager)](auf-den-server-ohne-ssh-session-manager.md) |
-| Sitzungen aufzeichnen | [Aufzeichnen, was auf dem Server getippt wird](aufzeichnen-was-auf-dem-server-getippt-wird.md) |
-| Befehl auf vielen Servern | [Befehl auf vielen Servern ausführen (Run Command)](befehl-auf-vielen-servern-ausfuehren-run-command.md) |
-| eigenen Befehl speichern | [Eigenen Befehl als Vorlage speichern (Dokument)](eigenen-befehl-als-vorlage-speichern-dokument.md) |
-| immer wieder prüfen | [Einstellung immer wieder herstellen (State Manager)](einstellung-immer-wieder-herstellen-state-manager.md) |
-| Updates installieren | [Updates prüfen und installieren (Patch Manager)](updates-pruefen-und-installieren-patch-manager.md) |
-| nur nachts, feste Zeit | [Wartung zu festen Zeiten (Maintenance Window)](wartung-zu-festen-zeiten-maintenance-window.md) |
-| Instanz automatisch neu starten | [Fertigen AWS-Ablauf ausführen (Automation)](fertigen-aws-ablauf-ausfuehren-automation.md) |
-| welche Programme sind wo? | [Welche Software ist wo installiert? (Inventory)](welche-software-ist-wo-installiert-inventory.md) |
-| private Webseite auf dem PC | [Port vom Server auf den eigenen PC holen](port-vom-server-auf-den-eigenen-pc-holen.md) |
-| alle Server ohne eigene Rolle | [Alle Server automatisch verwalten](alle-server-automatisch-verwalten.md) |
-| Einstellung speichern | [Wert speichern und lesen (Parameter Store)](../ssm-parameter-store/wert-speichern-und-lesen-parameter-store.md) |
-| viele Einstellungen, alte Werte | [Mehrere gespeicherte Werte lesen (Pfad)](../ssm-parameter-store/mehrere-gespeicherte-werte-lesen-pfad.md) |
+| auf den Server ohne SSH | [Session Manager](session-manager.md) |
+| Sitzungen aufzeichnen | [Sitzung aufzeichnen](sitzung-aufzeichnen.md) |
+| Befehl auf vielen Servern | [Run Command](run-command.md) |
+| eigenen Befehl speichern | [Eigener Befehl](eigener-befehl.md) |
+| immer wieder prüfen | [State Manager](state-manager.md) |
+| Updates installieren | [Updates](updates.md) |
+| nur nachts, feste Zeit | [Wartungsfenster](wartungsfenster.md) |
+| Instanz automatisch neu starten | [Automation](automation.md) |
+| welche Programme sind wo? | [Software Liste](software-liste.md) |
+| private Webseite auf dem PC | [Port weiterleiten](port-weiterleiten.md) |
+| alle Server ohne eigene Rolle | [Alle Server](alle-server.md) |
+| Einstellung speichern | [Wert speichern](../parameter-store/wert-speichern.md) |
+| viele Einstellungen, alte Werte | [Mehrere Werte](../parameter-store/mehrere-werte.md) |
 
 ## Neue Aufgabe? So gehst du vor
 1. Ist der Server **Online**? Das zeigt **Fleet Manager**.
@@ -41,7 +41,7 @@ Systems Manager (SSM) ist die Fernbedienung für deine Server. Du steuerst sie, 
 **Fleet Manager** zeigt **Online**, der Lauf zeigt **Success**.
 
 ## Typische Fehler
-- Server fehlt → [Fehlersuche](hilfe-server-erscheint-nicht-in-der-liste.md).
+- Server fehlt → [Fehlersuche](hilfe-server.md).
 - Tag findet nichts → `Test` ist nicht `test`.
 - Falsche Uhrzeit → meist gilt UTC.
 

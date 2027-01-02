@@ -1,6 +1,6 @@
 # Löschen verbieten
 
-**Stichwörter:** s3, deleteobject, löschen verbieten, deny, schutz
+**Stichwörter:** s3, deleteobject, löschen verbieten, deny, schutz, Löschen verbieten
 
 ## Wofür
 

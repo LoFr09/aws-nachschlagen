@@ -17,19 +17,19 @@ Step Functions ist wie ein Kochrezept: zuerst dies, dann das, und wenn etwas sch
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| Mehrere Schritte nacheinander | [Ersten Ablauf erstellen (State Machine)](ersten-ablauf-erstellen-state-machine.md) |
-| Funktion aufrufen | [Funktion im Ablauf aufrufen (Lambda)](funktion-im-ablauf-aufrufen-lambda.md) |
-| «Wenn, dann» | [Wenn, dann: Weg wählen (Choice)](wenn-dann-weg-waehlen-choice.md) |
-| Gleichzeitig | [Mehrere Schritte gleichzeitig (Parallel)](mehrere-schritte-gleichzeitig-parallel.md) |
-| Für jeden Eintrag | [Jeden Eintrag einer Liste verarbeiten (Map)](jeden-eintrag-einer-liste-verarbeiten-map.md) |
-| Pause | [Im Ablauf warten (Wait)](im-ablauf-warten-wait.md) |
-| Bei Fehler nochmals oder melden | [Bei Fehler nochmals versuchen](aufgaben/bei-fehler-nochmals-versuchen.md) |
-| Jemand muss zustimmen | [Warten, bis jemand Ja sagt (Task Token)](warten-bis-jemand-ja-sagt-task-token.md) |
-| Mail oder Queue | [Nachricht schicken ohne Lambda (SNS, SQS)](nachricht-schicken-ohne-lambda-sns-sqs.md) |
-| In Datenbank speichern | [In eine Tabelle schreiben ohne Lambda](in-eine-tabelle-schreiben-ohne-lambda.md) |
-| Container starten | [Container starten und auf das Ende warten](container-starten-und-auf-das-ende-warten.md) |
-| Automatisch starten | [Ablauf automatisch starten (Ereignis, Zeitplan)](ablauf-automatisch-starten-ereignis-zeitplan.md) |
-| Viele kurze Läufe | [Kurzer, günstiger Ablauf (Express)](kurzer-guenstiger-ablauf-express.md) |
+| Mehrere Schritte nacheinander | [Ablauf erstellen](ablauf-erstellen.md) |
+| Funktion aufrufen | [Lambda aufrufen](lambda-aufrufen.md) |
+| «Wenn, dann» | [Entscheidung (Choice)](entscheidung-choice.md) |
+| Gleichzeitig | [Gleichzeitig (Parallel)](gleichzeitig-parallel.md) |
+| Für jeden Eintrag | [Liste (Map)](liste-map.md) |
+| Pause | [Warten](warten.md) |
+| Bei Fehler nochmals oder melden | [Nochmals versuchen](aufgaben/nochmals-versuchen.md) |
+| Jemand muss zustimmen | [Freigabe abwarten](freigabe-abwarten.md) |
+| Mail oder Queue | [Nachricht senden](nachricht-senden.md) |
+| In Datenbank speichern | [DynamoDB schreiben](dynamodb-schreiben.md) |
+| Container starten | [Container starten](container-starten.md) |
+| Automatisch starten | [Automatisch starten](automatisch-starten.md) |
+| Viele kurze Läufe | [Express](express.md) |
 | Nur ein Schritt | Lambda reicht |
 
 ## Neue Aufgabe? So gehst du vor
@@ -45,7 +45,7 @@ Step Functions ist wie ein Kochrezept: zuerst dies, dann das, und wenn etwas sch
 - `AccessDeniedException` → der Rolle des Ablaufs fehlt ein Recht.
 - Feld nicht gefunden → Input des roten Schritts ansehen.
 - Speichern geht nicht → `Next` oder `End` falsch.
-- Sonst → [Fehlersuche](hilfe-ablauf-ist-fehlgeschlagen.md).
+- Sonst → [Fehlersuche](hilfe-ablauf.md).
 
 ---
 

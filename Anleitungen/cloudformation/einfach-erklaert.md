@@ -19,22 +19,22 @@ CloudFormation ist wie ein Bauplan. Du schreibst auf, was du willst, und AWS bau
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| Vorlage hochladen | [Vorlage hochladen und Stack erstellen](vorlage-hochladen-und-stack-erstellen.md) |
-| Name oder Umgebung wählbar | [Vorlage mit Fragen und Ergebnissen (Parameters, Outputs)](vorlage-mit-fragen-und-ergebnissen-parameters-outputs.md) |
-| Test klein, Produktion gross | [Eine Vorlage für Test und Produktion (Conditions)](eine-vorlage-fuer-test-und-produktion-conditions.md) |
-| Änderung zuerst ansehen | [Änderung zuerst ansehen, dann ausführen (Change Set)](aenderung-zuerst-ansehen-dann-ausfuehren-change-set.md) |
-| Hat jemand von Hand geändert? | [Hat jemand etwas von Hand geändert? (Drift)](hat-jemand-etwas-von-hand-geaendert-drift.md) |
-| Stack schlägt fehl | [Hilfe: Stack schlägt fehl (Rollback)](hilfe-stack-schlaegt-fehl-rollback.md) |
-| Stack lässt sich nicht löschen | [Stack löschen, auch wenn er hängt](stack-loeschen-auch-wenn-er-haengt.md) |
-| Daten beim Löschen behalten | [Daten behalten, wenn der Stack gelöscht wird](daten-behalten-wenn-der-stack-geloescht-wird.md) |
-| Werte an anderen Stack geben | [Werte an einen anderen Stack geben (Export)](werte-an-einen-anderen-stack-geben-export.md) |
-| Grosse Vorlage aufteilen | [Grosse Vorlage aufteilen (Nested Stacks)](grosse-vorlage-aufteilen-nested-stacks.md) |
-| Bestehendes übernehmen | [Von Hand Erstelltes in einen Stack übernehmen (Import)](von-hand-erstelltes-in-einen-stack-uebernehmen-import.md) |
-| Warten, bis der Server läuft | [Stack wartet, bis der Server läuft (cfn-init)](stack-wartet-bis-der-server-laeuft-cfn-init.md) |
+| Vorlage hochladen | [Stack erstellen](stack-erstellen.md) |
+| Name oder Umgebung wählbar | [Parameter & Outputs](parameter-outputs.md) |
+| Test klein, Produktion gross | [Bedingungen (Conditions)](bedingungen-conditions.md) |
+| Änderung zuerst ansehen | [Change Set](change-set.md) |
+| Hat jemand von Hand geändert? | [Drift](drift.md) |
+| Stack schlägt fehl | [Hilfe: Stack](hilfe-stack.md) |
+| Stack lässt sich nicht löschen | [Stack löschen](stack-loeschen.md) |
+| Daten beim Löschen behalten | [Daten behalten](daten-behalten.md) |
+| Werte an anderen Stack geben | [Export](export.md) |
+| Grosse Vorlage aufteilen | [Nested Stacks](nested-stacks.md) |
+| Bestehendes übernehmen | [Import](import.md) |
+| Warten, bis der Server läuft | [Server abwarten](server-abwarten.md) |
 | Mehrere Konten oder Regionen | StackSets |
 
 ## Neue Aufgabe? So gehst du vor
-1. Ähnliche Vorlage nehmen: [VPC](fertige-vorlage-netz-mit-subnetzen-vpc.md), [S3](fertige-vorlage-s3-bucket.md), [Lambda](fertige-vorlage-lambda-mit-rolle.md), [Webserver](aufgaben/webserver-mit-einer-vorlage-bauen.md).
+1. Ähnliche Vorlage nehmen: [VPC](netz-vorlage.md), [S3](s3-vorlage.md), [Lambda](lambda-vorlage.md), [Webserver](aufgaben/webserver.md).
 2. Pro Satz der Aufgabe eine Ressource oder Eigenschaft ergänzen.
 3. Hochladen. Bei Fehlern den ersten roten Eintrag lesen.
 

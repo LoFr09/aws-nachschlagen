@@ -6,6 +6,6 @@ Wofür: Kubernetes.
 
 ## Anleitungen
 
-- [Anwendung auf Kubernetes starten](anwendung-auf-kubernetes-starten.md)
-- [Kubernetes starten (EKS Cluster)](kubernetes-starten-eks-cluster.md)
-- [Mehr Kopien bei hoher CPU (Kubernetes)](mehr-kopien-bei-hoher-cpu-kubernetes.md)
+- [Anwendung starten](anwendung-starten.md)
+- [Cluster erstellen](cluster-erstellen.md)
+- [Mehr Kopien](mehr-kopien.md)

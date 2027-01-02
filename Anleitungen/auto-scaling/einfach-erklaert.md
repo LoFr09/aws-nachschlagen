@@ -17,20 +17,20 @@ Wie im Supermarkt: Kommen viele Kunden, gehen mehr Kassen auf. Fällt eine aus, 
 ## Was nehme ich?
 | In der Aufgabe steht | Nimm |
 |---|---|
-| Webseite, ausfallsicher | [Mehrere Server hinter einem Load Balancer](mehrere-server-hinter-einem-load-balancer.md) |
-| immer 2 Server | [Mehrere Server ohne Load Balancer](mehrere-server-ohne-load-balancer.md) |
-| «CPU bei 50 % halten» | [Mehr Server bei hoher CPU (Target Tracking)](mehr-server-bei-hoher-cpu-target-tracking.md) |
-| «ab 60 % einer, ab 80 % zwei mehr» | [Bei viel Last gleich mehrere Server dazu (Step Scaling)](bei-viel-last-gleich-mehrere-server-dazu-step-scaling.md) |
-| Anfragen pro Server | [Mehr Server bei vielen Anfragen](mehr-server-bei-vielen-anfragen.md) |
-| viele wartende Aufträge | [Mehr Server bei voller Queue](mehr-server-bei-voller-queue.md) |
-| zu festen Uhrzeiten | [Zu festen Zeiten mehr Server](aufgaben/zu-festen-zeiten-mehr-server.md) |
+| Webseite, ausfallsicher | [Mit Loadbalancer](mit-loadbalancer.md) |
+| immer 2 Server | [Ohne Loadbalancer](ohne-loadbalancer.md) |
+| «CPU bei 50 % halten» | [CPU Skalierung](cpu-skalierung.md) |
+| «ab 60 % einer, ab 80 % zwei mehr» | [Step Scaling](step-scaling.md) |
+| Anfragen pro Server | [Anfragen Skalierung](anfragen-skalierung.md) |
+| viele wartende Aufträge | [Queue Skalierung](queue-skalierung.md) |
+| zu festen Uhrzeiten | [Feste Zeiten](aufgaben/feste-zeiten.md) |
 | jede Woche gleiches Muster | Predictive Scaling |
-| Webseite abgestürzt | [Kaputte Server automatisch ersetzen (Health Check)](kaputte-server-automatisch-ersetzen-health-check.md) |
-| neue Version ausrollen | [Alle Server auf den neuen Stand bringen (Instance Refresh)](alle-server-auf-den-neuen-stand-bringen-instance-refresh.md) |
-| Geld sparen | [Geld sparen mit Spot-Servern](geld-sparen-mit-spot-servern.md) |
-| Start dauert zu lange | [Server vorbereiten, damit sie schnell starten (Warm Pool)](server-vorbereiten-damit-sie-schnell-starten-warm-pool.md) |
-| warten, bis alles installiert ist | [Server erst benutzen, wenn er fertig ist (Lifecycle Hook)](server-erst-benutzen-wenn-er-fertig-ist-lifecycle-hook.md) |
-| Mail bei Änderung | [Mail, wenn ein Server dazukommt oder wegfällt](mail-wenn-ein-server-dazukommt-oder-wegfaellt.md) |
+| Webseite abgestürzt | [Health Check](health-check.md) |
+| neue Version ausrollen | [Server erneuern](server-erneuern.md) |
+| Geld sparen | [Spot Server](spot-server.md) |
+| Start dauert zu lange | [Warm Pool](warm-pool.md) |
+| warten, bis alles installiert ist | [Lifecycle Hook](lifecycle-hook.md) |
+| Mail bei Änderung | [Server Mail](server-mail.md) |
 
 ## Neue Aufgabe? So gehst du vor
 1. Min, Max und Desired aufschreiben.
@@ -41,7 +41,7 @@ Wie im Supermarkt: Kommen viele Kunden, gehen mehr Kassen auf. Fällt eine aus, 
 Tab **Instance management**: alle `InService` und `Healthy`.
 
 ## Typische Fehler
-- Keine Server → [Fehlersuche](hilfe-es-starten-keine-server.md).
+- Keine Server → [Fehlersuche](hilfe-server.md).
 - Es werden nicht mehr → Max erhöhen.
 - Gelöschte Server kommen wieder → Die Gruppe löschen.
 

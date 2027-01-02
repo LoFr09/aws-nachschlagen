@@ -8,22 +8,22 @@ Wofür: Zertifikate für HTTPS.
 
 ## Üben
 
-- [HTTPS ohne eigene Domain](aufgaben/https-ohne-eigene-domain.md)
+- [Ohne Domain](aufgaben/ohne-domain.md)
 
 ## Anleitungen
 
-- [Alarm, bevor ein bestimmtes Zertifikat abläuft](alarm-bevor-ein-bestimmtes-zertifikat-ablaeuft.md)
-- [Ein Zertifikat für viele Namen (Wildcard)](ein-zertifikat-fuer-viele-namen-wildcard.md)
-- [Festlegen, wer Zertifikate ausstellen darf (CAA)](festlegen-wer-zertifikate-ausstellen-darf-caa.md)
-- [Hilfe: Zertifikat wird nicht fertig (Pending validation)](hilfe-zertifikat-wird-nicht-fertig-pending-validation.md)
-- [Meldung, bevor irgendein Zertifikat abläuft](meldung-bevor-irgendein-zertifikat-ablaeuft.md)
-- [Selbst hochgeladenes Zertifikat erneuern](selbst-hochgeladenes-zertifikat-erneuern.md)
-- [Wo wird ein Zertifikat benutzt?](wo-wird-ein-zertifikat-benutzt.md)
-- [Zertifikat am Load Balancer austauschen](zertifikat-am-load-balancer-austauschen.md)
-- [Zertifikat bei einer API benutzen](zertifikat-bei-einer-api-benutzen.md)
-- [Zertifikat bestätigen, wenn DNS nicht bei AWS liegt](zertifikat-bestaetigen-wenn-dns-nicht-bei-aws-liegt.md)
-- [Zertifikat für CloudFront holen](zertifikat-fuer-cloudfront-holen.md)
-- [Zertifikat für HTTPS holen](zertifikat-fuer-https-holen.md)
-- [Zertifikat lässt sich nicht löschen](zertifikat-laesst-sich-nicht-loeschen.md)
-- [Zertifikat mit einer Vorlage erstellen (CloudFormation)](zertifikat-mit-einer-vorlage-erstellen-cloudformation.md)
-- [Zertifikat per E-Mail bestätigen](zertifikat-per-e-mail-bestaetigen.md)
+- [Ablauf Alarm](ablauf-alarm.md)
+- [Ablauf Meldung](ablauf-meldung.md)
+- [API Zertifikat](api-zertifikat.md)
+- [Aussteller (CAA)](aussteller-caa.md)
+- [CloudFront Zertifikat](cloudfront-zertifikat.md)
+- [Fremdes DNS](fremdes-dns.md)
+- [Hilfe: Zertifikat](hilfe-zertifikat.md)
+- [Mail Bestätigung](mail-bestaetigung.md)
+- [Mit Vorlage](mit-vorlage.md)
+- [Wildcard](wildcard.md)
+- [Zertifikat erneuern](zertifikat-erneuern.md)
+- [Zertifikat holen](zertifikat-holen.md)
+- [Zertifikat löschen](zertifikat-loeschen.md)
+- [Zertifikat suchen](zertifikat-suchen.md)
+- [Zertifikat tauschen](zertifikat-tauschen.md)
