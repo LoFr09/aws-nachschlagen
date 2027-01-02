@@ -70,7 +70,7 @@ Nur neue Zeilen zählen. Nach einigen Minuten: **Metriken** → dein Namespace.
 Filter löschen.
 
 ## Mehr dazu
-[Wort zählen](wort-zaehlen.md) · [Logs durchsuchen](logs-durchsuchen.md) · [AWS: Metric Filter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntaxForMetricFilters.html)
+[Filtermuster bauen](filtermuster-bauen.md) · [Filter Alarm](filter-alarm.md) · [Wort zählen](wort-zaehlen.md) · [Logs durchsuchen](logs-durchsuchen.md) · [AWS: Metric Filter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntaxForMetricFilters.html)
 
 ---
 

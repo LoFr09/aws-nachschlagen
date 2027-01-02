@@ -25,6 +25,8 @@ CloudWatch ist das Armaturenbrett im Auto. Es zeigt Messwerte, schreibt mit und 
 | Arbeitsspeicher oder Disk einer Instanz | [Agent](agent.md) |
 | Zahl aus der eigenen App | [Eigene Metrik](eigene-metrik.md) |
 | Wort `ERROR` im Log zählen | [Wort zählen](wort-zaehlen.md) |
+| Nur bestimmte Logzeilen zählen | [Filtermuster bauen](filtermuster-bauen.md) |
+| Alarm, wenn der Filter zu viel zählt | [Filter Alarm](filter-alarm.md) |
 | Zahlen aus Logs, zusammenzählen, pro Filiale | [Metrik Beispiele](metrik-beispiele.md) |
 | Log-Zeile sofort verarbeiten | [Logs weiterleiten](logs-weiterleiten.md) |
 | In Logs suchen | [Logs durchsuchen](logs-durchsuchen.md) |

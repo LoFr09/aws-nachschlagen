@@ -19,6 +19,8 @@ Wofür: Messwerte, Logs und Alarme.
 - [Dashboard](dashboard.md)
 - [Eigene Metrik](eigene-metrik.md)
 - [Fehlerquote](fehlerquote.md)
+- [Filter Alarm](filter-alarm.md)
+- [Filtermuster bauen](filtermuster-bauen.md)
 - [Live Tail](live-tail.md)
 - [Logs durchsuchen](logs-durchsuchen.md)
 - [Logs exportieren](logs-exportieren.md)
