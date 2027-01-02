@@ -3,9 +3,9 @@
 # Metrik Beispiele
 
 ## Ziel
-Eine App schreibt Zeilen in ein Logbuch. Ein **Metrikfilter** liest mit und schreibt bei jeder passenden Zeile eine Zahl auf. Daraus entsteht eine Kurve (Metrik).
+Ein **Metrikfilter** liest die Logs mit und macht aus passenden Zeilen eine Kurve (Metrik).
 
-Die Beispiele sind von einem Laden mit mehreren Filialen:
+Beispiel: ein Laden mit Filialen.
 ```
 {"typ": "verkauf", "laden": "Zug", "franken": 12, "modus": "echt"}
 {"typ": "umtausch", "laden": "Bern", "franken": 8, "modus": "echt"}
@@ -17,10 +17,17 @@ Links vom Doppelpunkt steht das **Feld**, rechts der **Wert**. Den Weg zu einem 
 2. Bei **Testmuster** einen Log-Stream wählen und echte Zeilen lesen.
 3. **Filtermuster** selbst eintippen → **Testmuster**. Richtige Zeilen? → **Weiter**.
 4. Namespace und Metrikname genau aus der Aufgabe abschreiben.
-5. Metrikwert, Standardwert und Dimension eintragen.
+5. Metrikwert, Standardwert und Dimension eintragen:
+
+| Feld in AWS | Frag dich | Eintragen |
+|---|---|---|
+| Metrikwert | **Wie oft?** | `1` |
+| Metrikwert | **Wie viel?** | `$.` und das Feld mit der Zahl |
+| Feldname | Wie heisst die Dimension in der Aufgabe? | dieses Wort |
+| Feldwert | Wo steht das in der Logzeile? | `$.` und das Wort links |
 
 ## Beispiel 1: Zählen, wie oft
-Wie viele Umtausche gibt es? Jede Zeile ist ein Strich, also 1.
+Wie oft gab es einen Umtausch?
 ```
 Filtermuster:  { $.typ = "umtausch" }
 Metrikwert:    1
@@ -28,14 +35,14 @@ Standardwert:  0
 ```
 
 ## Beispiel 2: Zusammenzählen, wie viel
-Wie viel Geld kam herein? Die Zahl steht in der Zeile, also gibst du den Weg an.
+Wie viel Geld kam herein?
 ```
 Filtermuster:  { $.typ = "verkauf" }
 Metrikwert:    $.franken
 ```
 
 ## Beispiel 3: Pro Filiale
-Dimension heisst «pro was?». Hier darf kein Standardwert stehen.
+Eine Dimension heisst «pro was?».
 ```
 Filtermuster:  { $.typ = "verkauf" }
 Metrikwert:    $.franken
@@ -65,15 +72,15 @@ Fehler 500 bis 599     [ip, name, zeit, anfrage, status = 5*, bytes]
 ```
 
 ## Prüfen
-Der Filter zählt nur neue Zeilen. Nach einigen Minuten: **Metriken** → dein Namespace.
+Nur neue Zeilen zählen. Nach Minuten: **Metriken** → dein Namespace.
 
 ## Typische Fehler
-- 0 Treffer → Feld oder Wert steht so nicht in der Zeile. Gross und klein zählt.
-- Feldwert `$.Zug` → falsch, das ist der Wert. Richtig ist `$.laden`.
-- Zu viele Treffer → nur ein Wort gesucht. Es kommt auch in Notizen vor, nimm das Feld.
+- 0 Treffer → Feld oder Wert falsch geschrieben, auch gross und klein.
+- Feldwert `$.Zug` → falsch, richtig ist `$.laden`.
+- Zu viele Treffer → das Feld nehmen, nicht nur ein Wort.
 
 ## Aufräumen
-Filter löschen. Die Metrik verschwindet von selbst.
+Filter löschen.
 
 ## Mehr dazu
 [Ein Wort zählen, mit Alarm](wort-zaehlen.md) · [In Logs suchen](logs-durchsuchen.md) · [AWS: Metric Filter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntaxForMetricFilters.html)
