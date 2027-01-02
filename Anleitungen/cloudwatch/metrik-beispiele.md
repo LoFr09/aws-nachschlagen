@@ -3,87 +3,74 @@
 # Metrik Beispiele
 
 ## Ziel
-Ein **Metrikfilter** liest die Logs mit und macht aus passenden Zeilen eine Kurve (Metrik).
+Aus Logzeilen wird eine Zahl, die du als Kurve siehst.
 
-Beispiel: ein Laden mit Filialen.
+## Zuerst: die Logzeile lesen
 ```
-{"typ": "verkauf", "laden": "Zug", "franken": 12, "modus": "echt"}
-{"typ": "umtausch", "laden": "Bern", "franken": 8, "modus": "echt"}
+{"aktion": "einfahrt", "parkhaus": "Nord", "franken": 6}
 ```
-Links vom Doppelpunkt steht das **Feld**, rechts der **Wert**. Den Weg zu einem Feld schreibst du so: `$.` und das Wort **links**, also `$.laden`.
+Links vom Doppelpunkt steht das **Feld**, rechts der **Wert**.
+`$.parkhaus` heisst: «Nimm, was bei `parkhaus` steht.» Nach `$.` kommt immer das Wort **links**.
 
 ## Schritte in der Konsole
 1. CloudWatch → **Protokollverwaltung** → Log-Gruppe öffnen → Metrikfilter erstellen.
-2. Bei **Testmuster** einen Log-Stream wählen und echte Zeilen lesen.
-3. **Filtermuster** selbst eintippen → **Testmuster**. Richtige Zeilen? → **Weiter**.
-4. Namespace und Metrikname genau aus der Aufgabe abschreiben.
-5. Metrikwert, Standardwert und Dimension eintragen:
+2. **Filtermuster** eintippen → **Testmuster** → **Weiter**.
+3. Die Felder ausfüllen:
 
 | Feld in AWS | Frag dich | Eintragen |
 |---|---|---|
+| Filtermuster | Welche Zeilen zählen? | `{ $.aktion = "einfahrt" }` |
 | Metrikwert | **Wie oft?** | `1` |
-| Metrikwert | **Wie viel?** | `$.` und das Feld mit der Zahl |
-| Feldname | Wie heisst die Dimension in der Aufgabe? | dieses Wort |
-| Feldwert | Wo steht das in der Logzeile? | `$.` und das Wort links |
+| Metrikwert | **Wie viel?** | `$.franken` |
+| Standardwert | 0 statt Lücke? | `0`, mit Dimension leer |
+| Feldname | Wie heisst die Dimension in der Aufgabe? | `Parkhaus` |
+| Feldwert | Wo steht das in der Zeile? | `$.parkhaus` |
 
-## Beispiel 1: Zählen, wie oft
-Wie oft gab es einen Umtausch?
+Namespace und Metrikname schreibst du aus der Aufgabe ab.
+
+## Beispiel 1: Wie oft fährt jemand ein?
 ```
-Filtermuster:  { $.typ = "umtausch" }
+Filtermuster:  { $.aktion = "einfahrt" }
 Metrikwert:    1
 Standardwert:  0
 ```
 
-## Beispiel 2: Zusammenzählen, wie viel
-Wie viel Geld kam herein?
+## Beispiel 2: Wie viel Geld pro Parkhaus?
+«Pro» heisst: Es braucht eine Dimension.
 ```
-Filtermuster:  { $.typ = "verkauf" }
-Metrikwert:    $.franken
-```
-
-## Beispiel 3: Pro Filiale
-Eine Dimension heisst «pro was?».
-```
-Filtermuster:  { $.typ = "verkauf" }
+Filtermuster:  { $.aktion = "einfahrt" }
 Metrikwert:    $.franken
 Standardwert:  leer
-Feldname:      Laden
-Feldwert:      $.laden
+Feldname:      Parkhaus
+Feldwert:      $.parkhaus
 ```
 
-## Andere Werte in der Aufgabe?
-Das Filtermuster sagt, **welche** Zeilen zählen:
+## Andere Filtermuster
 ```
-Beides muss stimmen    { $.typ = "verkauf" && $.modus = "echt" }
-Eines von beiden       { $.typ = "umtausch" || $.typ = "diebstahl" }
-Alles ausser           { $.typ = "verkauf" && $.modus != "test" }
+Beides muss stimmen    { $.aktion = "einfahrt" && $.parkhaus = "Nord" }
+Eines von beiden       { $.aktion = "einfahrt" || $.aktion = "ausfahrt" }
+Alles ausser           { $.aktion != "test" }
 Grösser als            { $.franken > 100 }
 Feld in einem Feld     { $.kunde.land = "CH" }
-```
-Die Zeilen sind normaler Text, ohne `{ }`:
-```
-Ein Wort               ERROR
+Text ohne { }          ERROR
 Mehrere Wörter         "timed out"
 Eines von beiden       ?ERROR ?WARN
-```
-Zugriffe auf eine Webseite, `10.0.0.6 tom [Zeit] "GET /kasse" 503 90`. Jeder Teil bekommt einen Namen:
-```
-Fehler 500 bis 599     [ip, name, zeit, anfrage, status = 5*, bytes]
+Webseite, Fehler 5xx   [ip, name, zeit, anfrage, status = 5*, bytes]
 ```
 
 ## Prüfen
-Nur neue Zeilen zählen. Nach Minuten: **Metriken** → dein Namespace.
+Nur neue Zeilen zählen. Nach einigen Minuten: **Metriken** → dein Namespace.
 
 ## Typische Fehler
-- 0 Treffer → Feld oder Wert falsch geschrieben, auch gross und klein.
-- Feldwert `$.Zug` → falsch, richtig ist `$.laden`.
-- Zu viele Treffer → das Feld nehmen, nicht nur ein Wort.
+- 0 Treffer → Wort genau aus der Logzeile abschreiben, nicht den Namen der Metrik.
+- `$.Nord` → falsch, das ist der Wert. Richtig ist `$.parkhaus`.
+- Summe zu klein → beim Metrikwert steht `1` statt `$.franken`.
 
 ## Aufräumen
 Filter löschen.
 
 ## Mehr dazu
-[Ein Wort zählen, mit Alarm](wort-zaehlen.md) · [In Logs suchen](logs-durchsuchen.md) · [AWS: Metric Filter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntaxForMetricFilters.html)
+[Wort zählen](wort-zaehlen.md) · [Logs durchsuchen](logs-durchsuchen.md) · [AWS: Metric Filter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntaxForMetricFilters.html)
 
 ---
 
